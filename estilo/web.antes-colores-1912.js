@@ -1,0 +1,147 @@
+/* La Liga Pava · interacción mínima. Todo el contenido está en el HTML (buscadores e IAs lo leen entero);
+   el script solo enseña una pestaña, cambia split/temporada y calcula el precio por jugador. */
+(function () {
+  document.querySelectorAll('[data-tabs]').forEach(function (t) {
+    var bs = t.querySelectorAll(':scope > .tabs [role=tab]');
+    function abre(id) {
+      bs.forEach(function (b) {
+        var on = b.getAttribute('aria-controls') === id;
+        b.setAttribute('aria-selected', on);
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    bs.forEach(function (b) { b.addEventListener('click', function () { abre(b.getAttribute('aria-controls')); }); });
+    if (bs.length) abre(bs[0].getAttribute('aria-controls'));
+  });
+
+  // Calculadora de precio (página de precios)
+  var fmt = function (n) { return n.toLocaleString('es-ES') + ' €'; };
+  document.querySelectorAll('[data-calc]').forEach(function (c) {
+    var turno = c.querySelector('[data-g=turno] [aria-pressed=true]'), modo = 'split';
+    var r = c.querySelector('input[type=range]');
+    function pinta() {
+      var precio = +turno.getAttribute('data-' + modo), max = +turno.getAttribute('data-fichas');
+      r.max = max; if (+r.value > max) r.value = max;
+      var n = +r.value;
+      c.querySelector('[data-o=n]').textContent = n;
+      c.querySelector('[data-o=total]').textContent = fmt(precio);
+      c.querySelector('[data-o=unidad]').textContent = modo === 'split' ? 'por equipo y split' : 'por equipo, temporada completa';
+      c.querySelector('[data-o=pp]').textContent = fmt(Math.ceil(precio / n));
+      c.querySelector('[data-o=fichas]').textContent = max;
+      // Partidos garantizados (presi, 19/12/2026): 8 por split de mañana y fútbol 5, 10 de tarde
+      var pj = +turno.getAttribute(modo === 'split' ? 'data-psplit' : 'data-ptemp');
+      c.querySelector('[data-o=partidos]').textContent = pj;
+    }
+    c.querySelectorAll('[data-g] button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        if (b.parentNode.getAttribute('data-g') === 'turno') turno = b; else modo = b.getAttribute('data-ver');
+        pinta();
+      });
+    });
+    r.addEventListener('input', pinta);
+    pinta();
+  });
+
+  // Carga diferida: Instagram (iframes con data-src) al acercarse a la pantalla
+  var dif = document.querySelectorAll('iframe[data-src]');
+  function abre(f) { if (!f.src) f.src = f.getAttribute('data-src'); }
+  if ('IntersectionObserver' in window) {
+    var od = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { abre(x.target); od.unobserve(x.target); } }); }, { rootMargin: '400px' });
+    dif.forEach(function (f) { od.observe(f); });
+  } else dif.forEach(abre);
+  // Mapa de sedes: MapLibre + estilo oscuro vectorial de CARTO (sin clave, como TikiTaka) con tinte naranja (presi, 19/12/2026).
+  var mapas = document.querySelectorAll('[data-mapa]');
+  function cargaML(cb) {
+    if (window.maplibregl) return cb();
+    if (window._mlCola) return window._mlCola.push(cb);
+    window._mlCola = [cb];
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+    css.integrity = 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V'; css.crossOrigin = 'anonymous';
+    document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+    js.integrity = 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj'; js.crossOrigin = 'anonymous';
+    js.onload = function () { window._mlCola.forEach(function (f) { f(); }); };
+    document.head.appendChild(js);
+  }
+  function montaMapa(el) {
+    var ss = JSON.parse(el.getAttribute('data-mapa')), caja = el.closest('.mapa-caja');
+    var foco = ss.filter(function (s) { return s.f; })[0] || (ss.length === 1 ? ss[0] : null);
+    var m = new maplibregl.Map({ container: el, style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: foco ? [foco.ln, foco.la] : [ss[0].ln, ss[0].la], zoom: foco ? 13 : 11, cooperativeGestures: true, attributionControl: { compact: true } });
+    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+    m.addControl(new maplibregl.FullscreenControl({ container: el }), 'top-right');
+    ss.forEach(function (s) {
+      var d = document.createElement('a'); d.className = 'pin-pava'; d.href = s.u; d.innerHTML = '<i></i><b></b>'; d.querySelector('b').textContent = s.n;
+      new maplibregl.Marker({ element: d, anchor: 'left', offset: [-9, 0] }).setLngLat([s.ln, s.la]).addTo(m);
+    });
+    if (!foco && ss.length > 1) {
+      var bb = new maplibregl.LngLatBounds(); ss.forEach(function (s) { bb.extend([s.ln, s.la]); });
+      m.fitBounds(bb, { padding: { top: 70, bottom: 70, left: 60, right: 180 }, maxZoom: 14, duration: 0 });
+    }
+    caja.querySelectorAll('.mapa-lista button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        caja.querySelectorAll('.mapa-lista button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        var s = ss[+b.getAttribute('data-i')]; m.flyTo({ center: [s.ln, s.la], zoom: 15, speed: 1.4 });
+      });
+    });
+  }
+  if (mapas.length) {
+    var om = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { om.unobserve(x.target); cargaML(function () { montaMapa(x.target); }); } });
+    }, { rootMargin: '300px' }) : null;
+    mapas.forEach(function (el) { if (om) om.observe(el); else cargaML(function () { montaMapa(el); }); });
+  }
+  // Precios: un split / toda la temporada
+  document.querySelectorAll('[data-precios]').forEach(function (c) {
+    c.querySelectorAll('[data-periodo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-periodo');
+        c.querySelectorAll('[data-periodo]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        c.querySelectorAll('[data-p-split]').forEach(function (x) { x.textContent = x.getAttribute('data-p-' + p); });
+      });
+    });
+  });
+  // Horario semanal de la sede: filtro por competición
+  document.querySelectorAll('[data-horario]').forEach(function (c) {
+    c.querySelectorAll('[data-f]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        c.querySelectorAll('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        c.querySelectorAll('.hs-liga').forEach(function (x) { x.hidden = !!f && x.getAttribute('data-comp') !== f; });
+        c.querySelectorAll('.hs-dia').forEach(function (d) { d.classList.toggle('vacio', !d.querySelector('.hs-liga:not([hidden])')); });
+      });
+    });
+  });
+  // YouTube: miniatura hasta que se pulsa (sin cookies, youtube-nocookie)
+  document.querySelectorAll('[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      var cont = document.createElement('div'); cont.className = 'yt yt-on'; cont.appendChild(f); b.replaceWith(cont);
+    });
+  });
+  // Buscador de la normativa
+  document.querySelectorAll('[data-buscar]').forEach(function (inp) {
+    var items = document.querySelectorAll(inp.getAttribute('data-buscar')), nada = document.querySelector('.sin-res');
+    var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    inp.addEventListener('input', function () {
+      var q = norm(inp.value.trim()), n = 0;
+      items.forEach(function (d) {
+        var ok = !q || norm(d.textContent).indexOf(q) > -1;
+        d.hidden = !ok; if (ok) n++;
+        if (q && ok) d.open = true; else if (!q) d.open = false;
+      });
+      if (nada) nada.hidden = n > 0;
+    });
+  });
+  if (location.hash) { var dh = document.getElementById(location.hash.slice(1)); if (dh && dh.tagName === 'DETAILS') dh.open = true; }
+
+  var h = document.querySelector('.hamb'), m = document.querySelector('.menu');
+  if (h) h.addEventListener('click', function () { var a = m.classList.toggle('abierto'); h.setAttribute('aria-expanded', a); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visto'); });
+})();

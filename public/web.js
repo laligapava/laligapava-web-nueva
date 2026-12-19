@@ -72,7 +72,7 @@
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
     m.addControl(new maplibregl.FullscreenControl({ container: el }), 'top-right');
     ss.forEach(function (s) {
-      var d = document.createElement('a'); d.className = 'pin-pava'; d.href = s.u; d.innerHTML = '<i></i><b></b>'; d.querySelector('b').textContent = s.n;
+      var d = document.createElement('a'); d.className = 'pin-pava' + (s.id ? ' s-' + s.id : ''); d.href = s.u; d.innerHTML = '<i></i><b></b>'; d.querySelector('b').textContent = s.n;
       new maplibregl.Marker({ element: d, anchor: 'left', offset: [-9, 0] }).setLngLat([s.ln, s.la]).addTo(m);
     });
     if (!foco && ss.length > 1) {

@@ -217,7 +217,8 @@ def faq_items():
         # Presi, 19/12/2026: «no se anulan partidos, el calendario es anual desde que empieza la liga con las preferencias horarias
         # que se detallan al inicio, se juegan 3 domingos al mes y se descansa 1, evitando festivos locales o fechas comprometidas /
         # solo se anulan por causas mayores como efectos meteorologicos y se recuperaria en jornada de descanso».
-        ('¿Se anulan o aplazan partidos?', 'No. El calendario es anual y se hace al empezar la liga con las preferencias horarias de cada equipo: se juegan 3 domingos al mes y se descansa 1, evitando festivos locales y fechas comprometidas. Un partido solo se suspende por causa mayor, como el mal tiempo, y entonces se recupera en una jornada de descanso.'),
+        # Presi, 19/12/2026: «AQUI SERIA 3 DOMINGOS AL MES O 3 SABADOS AL MES, IGUAL QUE ENTRE SEMANA DEPENDE EL DIA DE JORNADA».
+        ('¿Se anulan o aplazan partidos?', 'No. El calendario es anual y se hace al empezar la liga con las preferencias horarias de cada equipo: se juegan 3 jornadas al mes y se descansa 1 (3 sábados o 3 domingos, según tu liga; en fútbol 5, 3 martes o 3 miércoles), evitando festivos locales y fechas comprometidas. Un partido solo se suspende por causa mayor, como el mal tiempo, y entonces se recupera en una jornada de descanso.'),
         ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
         ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
         ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en un campo propio del Constantí Miranda los sábados y los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Cada día hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
@@ -346,9 +347,9 @@ def mapa_sedes(b, ids=None, foco=None):
     ss = [s for s in L['sedes'] if s.get('lat') and (ids is None or s['id'] in ids)]
     if not ss:
         return ''
-    datos = json.dumps([{'n': s['nombre'], 'c': s['ciudad'], 'la': s['lat'], 'ln': s['lng'], 'u': f'{b}sedes/{s["id"]}/', 'f': s['id'] == foco} for s in ss],
+    datos = json.dumps([{'n': s['nombre'], 'c': s['ciudad'], 'la': s['lat'], 'ln': s['lng'], 'u': f'{b}sedes/{s["id"]}/', 'f': s['id'] == foco, 'id': s['id']} for s in ss],
                        ensure_ascii=False)
-    botones = ''.join(f'<div class="sede-b"><button type="button" data-i="{i}"{" aria-pressed=true" if (s["id"] == foco or (foco is None and i == 0)) else ""}>{ico("pin")}<span><b>{e(s["nombre"])}</b>'
+    botones = ''.join(f'<div class="sede-b s-{s["id"]}"><button type="button" data-i="{i}"{" aria-pressed=true" if (s["id"] == foco or (foco is None and i == 0)) else ""}>{ico("pin")}<span><b>{e(s["nombre"])}</b>'
                       f'<small>{e(s["ciudad"])} · {s["campos"]} {"campo" if s["campos"] == 1 else "campos"}</small></span></button>'
                       f'<span class="sede-acc"><a href="{s["mapa"]}" rel="noopener">Cómo llegar</a><a href="{b}sedes/{s["id"]}/">Ver la sede</a></span></div>' for i, s in enumerate(ss))
     return (f'<div class="mapa-caja"><div class="mapa" data-mapa="{e(datos)}" role="region" aria-label="Mapa de las sedes de La Liga Pava">'
@@ -465,6 +466,35 @@ def unicos(xs):
     return out
 
 
+# Presi, 19/12/2026: «aqui confunde los dias sabado y domingo... es que hay liga de sabado mañana, tarde y lo mismo de domingo
+# … debe quedar super claro esto … igual que jugaria con colores, futbol 5 de un color, mañanas de otro y tardes de otro, igual que la sede».
+TURNO_TXT = {'man': 'Mañana', 'tar': 'Tarde', 'f5': 'Entre semana'}
+
+
+def turno_de(x):
+    if x['dia'] not in ('Sábado', 'Domingo'):
+        return 'f5'
+    return 'man' if x['horario'].startswith('12') else 'tar'
+
+
+def dias_o(ligas):
+    """«Sábado o domingo»: cada liga juega un solo día, el equipo elige una."""
+    ds = sorted(unicos(x['dia'] for x in ligas), key=DIAS.index)
+    return ds[0] if len(ds) == 1 else ', '.join(ds[:-1]) + ' o ' + ds[-1].lower()
+
+
+def sede_tag(x):
+    t = sede_de(x)
+    return f'<span class="nb sede-tag s-{x["sede"]}">{e(t)}</span>' if x.get('sede') else f'<span class="nb">{e(t)}</span>'
+
+
+def leyenda(turnos=('man', 'tar', 'f5'), sedes=True):
+    out = ''.join(f'<span class="ley t-{t}"><i></i>{TURNO_TXT[t] if t != "f5" else "Fútbol 5 · entre semana"}</span>' for t in turnos)
+    if sedes:
+        out += ''.join(f'<span class="ley s-{s["id"]}"><i></i>{e(s["nombre"])}</span>' for s in L['sedes'])
+    return f'<div class="leyenda" aria-label="Leyenda de colores">{out}</div>'
+
+
 def liga_html(x, extra=''):
     est = x.get('estado') or ''
     if x.get('plazas') and 'plaza' not in est:
@@ -473,12 +503,13 @@ def liga_html(x, extra=''):
     chip = f'<em class="{cls}" style="font-style:normal">{e(est)}</em>' if est else ''
     nueva = ' <em class="chip oro" style="font-style:normal">Nueva</em>' if x.get('nueva') else ''
     pre = e(extra) + ' · ' if extra else ''
-    return (f'<div class="liga"><b>{e(x["nombre"])}{nueva}</b>{chip}'
-            f'<span>{pre}<span class="nb">{e(x["dia"])} {e(x["horario"])}</span> · <span class="nb">{e(sede_de(x))}</span></span></div>')
+    t = turno_de(x)
+    return (f'<div class="liga t-{t}"><b>{e(x["nombre"])}{nueva}</b>{chip}'
+            f'<span>{pre}<span class="nb turno-tag">{e(x["dia"])} · {TURNO_TXT[t] if t != "f5" else "noche"}</span> <span class="nb">{e(x["horario"])}</span> {sede_tag(x)}</span></div>')
 
 
 def comp_panel(c, b, enlace=True):
-    dias = ' y '.join(unicos(x['dia'] for x in c['ligas']))
+    dias = dias_o(c['ligas'])
     horas = ' · '.join(unicos(x['horario'].replace(':00', '') for x in c['ligas']))
     boton = (f'<a class="btn" href="{b}competiciones/{c["id"]}/">Ver {e(c["nombre"])}</a>' if enlace
              else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza</a>')
@@ -486,9 +517,11 @@ def comp_panel(c, b, enlace=True):
             f'<div class="precio">{c["precio_desde"]} €<small>desde, por split</small></div>'
             f'<p class="garant">{ico("calendario")}<span>{e(garantizados(c))}</span></p>'
             f'<p class="lead" style="font-size:16px">{e(c["corto"])}</p>'
-            + hechos([('Días', dias), ('Horario', horas), ('Plantilla', f'{c["fichas"]} fichas'), ('Empieza', re.sub(r'^(Desde )?[Ss]eptiembre de (\d{4}).*$', r'Sept. \2', c.get('inicio') or 'Vuelve el 10/01/2027'))])
+            + hechos([('Día', dias), ('Horario', horas), ('Plantilla', f'{c["fichas"]} fichas'), ('Empieza', re.sub(r'^(Desde )?[Ss]eptiembre de (\d{4}).*$', r'Sept. \2', c.get('inicio') or 'Vuelve el 10/01/2027'))])
             + f'<div style="display:flex;gap:8px;flex-wrap:wrap">{boton}<a class="btn sec" href="{b}precios/">Ver precios</a></div></div>')
-    return f'<div class="comp">{caja}<div class="ligas">{"".join(liga_html(x) for x in c["ligas"])}</div></div>'
+    ligas = sorted(c['ligas'], key=lambda x: (DIAS.index(x['dia']), x['horario']))
+    return (f'<div class="comp">{caja}<div class="ligas"><p class="nota-dia">Cada liga juega siempre el mismo día y franja: eliges una.</p>'
+            f'{leyenda(tuple(unicos(turno_de(x) for x in ligas)), sedes=len(unicos(x.get("sede") for x in ligas)) > 1)}{"".join(liga_html(x) for x in ligas)}</div></div>')
 
 
 def goles(j):
@@ -514,9 +547,16 @@ def faq_de(*preguntas):
     return [q for q in faq_items() if q[0] in preguntas]
 
 
+def dias_sede(s):
+    """L M X J V S D con los días que hay liga en la sede (como TikiTaka)."""
+    hay = {x['dia'] for c in L['competiciones'] for x in c['ligas'] if en_sede(x, s)}
+    letras = dict(zip(DIAS, 'LMXJVSD'))
+    return '<span class="dias-sem" aria-label="Días con liga">' + ''.join(f'<span class="{"on" if d in hay else ""}" title="{d}">{letras[d]}</span>' for d in DIAS) + '</span>'
+
+
 def tarjeta_sede(s, href, img, flecha):
-    return (f'<a class="tarjeta reveal" href="{href}"><img class="foto" src="{img}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" loading="lazy" width="1100" height="619">'
-            f'<span class="k">{s["campos"]} {"campo" if s["campos"] == 1 else "campos"} · {e(s["ciudad"])}</span><h3>{e(s["nombre"])}</h3><span class="flecha">{flecha}</span></a>')
+    return (f'<a class="tarjeta reveal s-{s["id"]}" href="{href}"><img class="foto" src="{img}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" loading="lazy" width="1100" height="619">'
+            f'<span class="k sede-tag s-{s["id"]}">{s["campos"]} {"campo" if s["campos"] == 1 else "campos"} · {e(s["ciudad"])}</span><h3>{e(s["nombre"])}</h3>{dias_sede(s)}<span class="flecha">{flecha}</span></a>')
 
 
 def caja_tabla(t):
@@ -587,6 +627,48 @@ def portada():
            cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'}, faq_schema(items)])
 
 
+def compara(b):
+    """Presi, 19/12/2026: «aqui tambien estaria bien comparar fut7/femenino son mismas condiciones, cambia el fut5 asi que podrias hacer 2 tablas»."""
+    cs = {c['id']: c for c in L['competiciones']}
+    m, t, f = TURNO['manana'], TURNO['tarde'], TURNO['f5']
+    h = lambda x: x['horario'].replace(':00', '')
+    def sedes(ids):
+        ss = sorted({x['sede'] for i in ids for x in cs[i]['ligas'] if x.get('sede')})
+        return '<br>'.join(f'<a class="sede-tag s-{s_}" href="{b}sedes/{s_}/">{e(SEDES[s_]["nombre"])}</a>' for s_ in ss)
+    def tabla(cls, k, titulo, filas, botones):
+        fs = ''.join(f'<div><dt>{e(a)}</dt><dd>{v}</dd></div>' for a, v in filas)
+        return (f'<div class="formato reveal {cls}"><span class="k">{e(k)}</span><h3>{e(titulo)}</h3><dl class="pt-filas">{fs}</dl>'
+                f'<div class="formato-bt">{botones}</div></div>')
+    f7 = tabla('t-tar', 'Mismas condiciones', 'Fútbol 7 · masculino y femenino', [
+        ('Jugadores', '7 por equipo'),
+        ('Duración', '2 × 25 min'),
+        ('Cuándo', f'Sábado o domingo<br><span class="t-man tc">Mañana {e(h(m))}</span> · <span class="t-tar tc">Tarde {e(h(t))}</span>'),
+        ('Partidos por split', f'<span class="t-man tc">Mañana {m["partidos_split"]}</span> · <span class="t-tar tc">Tarde {t["partidos_split"]}</span>'),
+        ('Precio por split', f'<b>{eur(m["split"])}</b> mañana · <b>{eur(t["split"])}</b> tarde'),
+        ('Temporada completa', f'{eur(m["temporada"])} · {eur(t["temporada"])}'),
+        ('Fichas incluidas', f'Hasta {m["fichas"]}'),
+        ('Fichajes', f'{cs["futbol-7"].get("fichajes", 3)} incluidos'),
+        ('Formato', e(cs['futbol-7']['formato'])),
+        ('F7 World Cup', 'Sí'),
+        ('Sedes', sedes(['futbol-7', 'futbol-7-femenino'])),
+    ], f'<a class="btn sec" href="{b}competiciones/futbol-7/">Ver Fútbol 7</a><a class="btn sec" href="{b}competiciones/futbol-7-femenino/">Ver Femenino</a>')
+    c5 = cs['futbol-5']
+    f5 = tabla('t-f5', 'Entre semana', 'Fútbol 5', [
+        ('Jugadores', '5 por equipo'),
+        ('Duración', e(c5.get('duracion') or 'Por confirmar')),
+        ('Cuándo', f'Martes o miércoles<br><span class="t-f5 tc">Noche {e(h(f))}</span>'),
+        ('Partidos por split', str(f['partidos_split'])),
+        ('Precio por split', f'<b>{eur(f["split"])}</b>'),
+        ('Temporada completa', eur(f['temporada'])),
+        ('Fichas incluidas', f'Hasta {f["fichas"]}'),
+        ('Fichajes', f'{c5.get("fichajes", 3)} incluidos'),
+        ('Formato', e(c5['formato'])),
+        ('F7 World Cup', 'No'),
+        ('Sedes', sedes(['futbol-5'])),
+    ], f'<a class="btn sec" href="{b}competiciones/futbol-5/">Ver Fútbol 5</a>')
+    return f'<div class="formatos">{f7}{f5}</div>'
+
+
 def competiciones():
     tarj = ''.join(f'<a class="tarjeta reveal tl" href="{c["id"]}/">{logo_comp(c, "../", 160)}<span class="k">{e(c["formato"])}</span><h3>{e(c["nombre"])}</h3>'
                    f'<div class="precio" style="font-size:48px">{c["precio_desde"]} €<small>desde, por split</small></div><p>{e(c["corto"])}</p><span class="flecha">Ligas y horarios</span></a>'
@@ -595,6 +677,7 @@ def competiciones():
               + cabeza('Temporada 5 · 2026/27', 'Competiciones.', '', 'Fútbol 7, femenino y fútbol 5. Todas con árbitros, estadísticas y producción audiovisual.', h='h1')
               + f'<div class="tarjetas tres">{tarj}</div><h2 class="mini" style="margin:44px 0 18px">Ligas y horarios</h2>'
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
+              + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Incluido en todas", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>')
     pagina('competiciones/', 'Competiciones de fútbol 7 y fútbol 5 · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
            cuerpo, activo='competiciones/', migas=[('Competiciones', 'competiciones/')])
@@ -637,9 +720,10 @@ def precios():
     tarjetas = ''
     for t in P['turnos']:
         c = cs[comp_de[t['id']]]
-        dias = ' y '.join(unicos(x['dia'] for x in c['ligas']))
+        dias = dias_o(c['ligas'])
+        tt = {'manana': 'man', 'tarde': 'tar', 'f5': 'f5'}[t['id']]
         inc = [x for x in inc_f7 if t['id'] != 'f5' or x != 'F7 World Cup']
-        tarjetas += (f'<div class="pt reveal{" dest" if t["id"] == "tarde" else ""}">'
+        tarjetas += (f'<div class="pt reveal t-{tt}{" dest" if t["id"] == "tarde" else ""}">'
                      + f'<div class="pt-cab">{logo_comp(c, "../", 64, "pt-logo")}<div><span class="k">{e(c["nombre"])}</span><h3>{e(t["nombre"].split(" · ")[1].capitalize())}</h3></div></div>'
                      f'<div class="pt-precio"><b data-p-split="{eur(t["split"])}" data-p-temp="{eur(t["temporada"])}">{eur(t["split"])}</b>'
                      f'<small data-p-split="por split" data-p-temp="toda la temporada, en un único pago">por split</small></div>'
@@ -647,10 +731,11 @@ def precios():
                      f'<p class="pt-iva">IVA incluido · por equipo</p>'
                      f'<a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza</a>'
                      f'<dl class="pt-filas"><div><dt>Partidos garantizados</dt><dd data-p-split="{t["partidos_split"]}" data-p-temp="{t["partidos_temporada"]}">{t["partidos_split"]}</dd></div>'
-                     f'<div><dt>Días</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
+                     f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
                      f'<div><dt>Fichas incluidas</dt><dd>Hasta {t["fichas"]}</dd></div>'
                      f'<div><dt>Fichajes</dt><dd>{c.get("fichajes", 3)} incluidos</dd></div>'
                      f'<div><dt>Pago</dt><dd data-p-split="Por split" data-p-temp="Único · −{eur(t["ahorro_temporada"])}">Por split</dd></div></dl>'
+                     f'<p class="pt-nota">Tu liga juega siempre el mismo día: {e(dias.lower())}, tú eliges.</p>'
                      f'<span class="k" style="margin-top:4px">Incluye</span><ul class="pt-inc">' + ''.join(f'<li>{ico("check")}{e(x)}</li>' for x in inc) + '</ul></div>')
     interruptor = ('<div class="periodo" role="group" aria-label="Periodo"><button type="button" aria-pressed="true" data-periodo="split">Un split</button>'
                    '<button type="button" aria-pressed="false" data-periodo="temp">Toda la temporada</button></div>')
@@ -669,8 +754,9 @@ def precios():
     items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza(L['temporada_actual']['nombre'], 'Precios.', '', f'Por equipo, no por jugador. IVA incluido. Dos splits por temporada: paga la temporada completa de una vez y ahórrate {eur(TURNO["manana"]["ahorro_temporada"])}.', h='h1')
-              + f'<div data-precios>{interruptor}<div class="pts">{tarjetas}</div></div>'
+              + f'<div data-precios>{interruptor}{leyenda(sedes=False)}<div class="pts">{tarjetas}</div></div>'
               + f'<p class="nota">Fútbol 7 femenino: mismo precio que el fútbol 7. {e(L["precio"]["equipacion"])}</p>{ejemplo}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Formatos", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(P["abiertas"]["completo"]))}<div class="tarjetas">{abiertas}</div></div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Compara", "Más liga", "por menos.", "Frente a otra liga de referencia en Barcelona.")}{caja_tabla(comp)}'
               + '<p class="nota">Precios públicos por equipo, IVA incluido, temporada 2026-27.</p></div></section>'
@@ -805,13 +891,13 @@ def horario_semanal(s):
     cols = ''
     for d in DIAS:
         xs = sorted(por_dia[d], key=lambda cx: cx[1]['horario'])
-        cel = ''.join(f'<div class="hs-liga" data-comp="{c["id"]}"><span class="k">{e(c["nombre"])}</span><b>{e(x["nombre"])}</b>'
+        cel = ''.join(f'<div class="hs-liga t-{turno_de(x)}" data-comp="{c["id"]}"><span class="k">{e(c["nombre"])}</span><b>{e(x["nombre"])}</b>'
                       f'<span class="hs-h">{e(x["horario"].replace(":00", "").replace(" h", " h"))}</span>'
                       + (f'<em class="chip{" lleno" if x.get("estado") == "Completo" else ""}">{e(x.get("estado") or (str(x["plazas"]) + " plazas"))}</em>' if x.get('estado') or x.get('plazas') else '')
                       + '</div>' for c, x in xs)
         cols += f'<div class="hs-dia{"" if xs else " vacio"}"><span class="hs-d">{d[:3]}<span class="ancho">{d[3:]}</span></span>{cel or "<span class=hs-no>—</span>"}</div>'
     plantilla = ' '.join('minmax(0,1.7fr)' if por_dia[d] else 'minmax(0,.6fr)' for d in DIAS)
-    return f'<div data-horario>{filtro}<div class="hs" style="--hs:{plantilla}">{cols}</div></div>'
+    return f'<div data-horario>{filtro}{leyenda(tuple(unicos(turno_de(x) for d in DIAS for _, x in por_dia[d])), sedes=False)}<div class="hs" style="--hs:{plantilla}">{cols}</div></div>'
 
 
 def equipos_sede(s, b):

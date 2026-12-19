@@ -554,7 +554,7 @@ h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
 @media(max-width:560px){.fotos-mosaico{grid-template-columns:minmax(0,1fr)}}
 .fotos-mosaico.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.fotos-mosaico.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bo-datos{color:var(--acento,#ff7a1a);opacity:.9}
+.bo-datos{color:var(--nar);opacity:.9}
 /* gala: dónde es */
 .lugar-gala{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch;margin-bottom:18px}
 .lugar-gala>img{width:100%;height:100%;object-fit:cover;border-radius:18px;min-height:260px}
@@ -579,7 +579,7 @@ h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
 .persona img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid var(--line)}
 .persona img.flip-x{transform:scaleX(-1)}
 .persona b{display:block;margin-top:10px}.persona span{display:block;color:var(--soft);font-size:13.5px}
-.persona:first-child img,.persona:nth-child(2) img{border-color:var(--acento,#ff7a1a)}
+.persona:first-child img,.persona:nth-child(2) img{border-color:var(--nar)}
 @media(max-width:1000px){.equipo-staff{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.equipo-staff{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .marcas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -590,8 +590,41 @@ h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
 .pm-trab img{aspect-ratio:3/2;object-fit:contain;background:#0b0b0c}
 @media(min-width:901px) and (max-width:1320px){.marca{font-size:0;gap:0}.marca img{margin:0}}
 @media(min-width:901px) and (max-width:1060px){.menu a{padding-left:7px;padding-right:7px;font-size:12.5px}}
-.pm-tipo{display:block;color:var(--acento,#ff7a1a);font-size:13px;margin:-2px 0 8px}
+.pm-tipo{display:block;color:var(--nar);font-size:13px;margin:-2px 0 8px}
 .mapa-caja.uno{grid-template-columns:minmax(0,1fr)}
 .mapa-caja.uno .mapa{height:320px}
 .mapa-caja.uno .mapa-lista{grid-template-columns:minmax(0,1fr)}
 .lugar-gala>img{max-height:432px}
+/* colores por turno y sede (presi, 19/12/2026) */
+:root{--c-man:#4FB3F6;--c-tar:#F26B1F;--c-f5:#A78BFA;--s-la-pava-stadium:#FF5A6E;--s-constanti-miranda:#3CCB8C}
+.t-man{--tc:var(--c-man)}.t-tar{--tc:var(--c-tar)}.t-f5{--tc:var(--c-f5)}
+.s-la-pava-stadium{--sc:var(--s-la-pava-stadium)}.s-constanti-miranda{--sc:var(--s-constanti-miranda)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 14px;font-size:13px;color:var(--soft)}
+.ley{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ley i{width:9px;height:9px;border-radius:50%;background:var(--tc,var(--sc));box-shadow:0 0 10px var(--tc,var(--sc))}
+.liga[class*=" t-"]{border-left:3px solid var(--tc)}
+.liga .turno-tag{color:var(--tc);font-weight:700}
+.sede-tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc);margin-right:6px;vertical-align:1px}
+.nota-dia{font-size:13.5px;color:var(--soft);margin:0 0 6px}
+.hs-liga[class*=" t-"]{border-left:3px solid var(--tc)}
+.hs-liga[class*=" t-"] .hs-h{color:var(--tc)}
+.pt[class*=" t-"]{border-top:3px solid var(--tc)}
+.pt[class*=" t-"] .pt-cab h3{color:var(--tc)}
+.pt.dest[class*=" t-"]{border-color:var(--tc)}
+.pt-nota{font-size:13px;color:var(--soft);margin:10px 0 0}
+.pin-pava[class*=" s-"] i{background:var(--sc);box-shadow:0 0 0 6px color-mix(in srgb,var(--sc) 30%,transparent),0 0 22px var(--sc)}
+.pin-pava[class*=" s-"] b{border-color:color-mix(in srgb,var(--sc) 60%,transparent)}
+.sede-b[class*=" s-"] button svg{color:var(--sc)}
+.dias-sem{display:inline-flex;gap:4px}
+.dias-sem span{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;font:700 11px var(--mono,monospace);color:var(--apagado);border:1px solid transparent}
+.dias-sem span.on{color:var(--txt);background:var(--bg3);border-color:var(--line)}
+.formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.formato{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--tc);border-radius:var(--r);padding:24px 24px 20px}
+.claro .formato{background:var(--bg3)}
+.formato h3{font-size:clamp(22px,2.4vw,30px);margin:4px 0 10px;color:var(--tc)}
+.formato .pt-filas dd{text-align:right}
+.formato .tc{color:var(--tc);font-weight:700}
+.formato .sede-tag{text-decoration:none;color:var(--txt)}
+.formato-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media(max-width:800px){.formatos{grid-template-columns:minmax(0,1fr)}}
+.liga .sede-tag{margin-left:6px}
