@@ -143,7 +143,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>La Liga Pava</h3><p>{e(L['propuesta']['corta'])} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Sedes en Castelldefels (La Pava Stadium) y Sant Boi de Llobregat (Constantí Miranda). {e(L['lema'])}.</p>
 <p>WhatsApp <a href="{WA}">{L['contacto']['whatsapp_texto']}</a> · <a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>La liga</h3><ul>{''.join(f'<li><a href="{b}{u}">{n}</a></li>' for n, u in MENU)}<li><a href="{b}normativa/">Normativa</a></li></ul></div>
-<div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Pre-reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
+<div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
 <div><h3>Pava Media</h3><p>Productora audiovisual deportiva: narración en directo, fotografía, vídeo y cobertura de eventos.</p><ul><li><a href="{b}pava-media/">Lo que hacemos</a></li><li><a href="{L['pava_media']['instagram']}">@lapavamedia</a></li><li><a href="{b}nosotros/">Sobre nosotros y contacto</a></li></ul></div>
 <div><h3>Síguenos</h3><ul><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['klasifica']}">Klasifica</a></li></ul></div>
 </div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: <a href="{b}pava-media/">{e(L['produccion'])}</a> · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
@@ -512,7 +512,7 @@ def comp_panel(c, b, enlace=True):
     dias = dias_o(c['ligas'])
     horas = ' · '.join(unicos(x['horario'].replace(':00', '') for x in c['ligas']))
     boton = (f'<a class="btn" href="{b}competiciones/{c["id"]}/">Ver {e(c["nombre"])}</a>' if enlace
-             else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza</a>')
+             else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>')
     caja = (f'<div class="caja"><span class="k">{e(c["formato"])}</span>'
             f'<div class="precio">{c["precio_desde"]} €<small>desde, por split</small></div>'
             f'<p class="garant">{ico("calendario")}<span>{e(garantizados(c))}</span></p>'
@@ -596,7 +596,7 @@ def portada():
 <div><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · vuelve el 10 de enero</span>
 <h1>La liga de <span class="nb">fútbol 7</span> <span class="envivo">en directo</span> <span class="g">en el Baix Llobregat</span></h1>
 <p class="lead">{e(L['propuesta']['frase'])}</p>
-<div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Pre-reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
+<div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
 </div>
 <div class="cifras"><div><b>{L['acumulado']['jugadores']}</b><span>jugadores desde {L['fundacion']}</span></div><div><b>{L['acumulado']['equipos']}</b><span>equipos desde {L['fundacion']}</span></div>
@@ -729,7 +729,7 @@ def precios():
                      f'<small data-p-split="por split" data-p-temp="toda la temporada, en un único pago">por split</small></div>'
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
                      f'<p class="pt-iva">IVA incluido · por equipo</p>'
-                     f'<a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza</a>'
+                     f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>'
                      f'<dl class="pt-filas"><div><dt>Partidos garantizados</dt><dd data-p-split="{t["partidos_split"]}" data-p-temp="{t["partidos_temporada"]}">{t["partidos_split"]}</dd></div>'
                      f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
                      f'<div><dt>Fichas incluidas</dt><dd>Hasta {t["fichas"]}</dd></div>'
@@ -928,7 +928,7 @@ def sedes():
         eqs = equipos_sede(s, b)
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero">'
                   f'<div><span class="eyebrow">{e(s["ciudad"])} · {campos}</span><h1>{e(s["nombre"])}<span class="g">.</span></h1>'
-                  f'<p class="lead">{e(s["texto"])}</p><div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza aquí</a>'
+                  f'<p class="lead">{e(s["texto"])}</p><div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza aquí</a>'
                   f'<a class="btn sec" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></div></div>'
                   f'<img src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" width="1100" height="619"></div>'
                   + '<dl class="datos-sede">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in [('Instalación', s.get('nombre_largo', s['nombre'])), ('Superficie', s['superficie'].capitalize()),
@@ -1077,7 +1077,7 @@ def nosotros():
               + f'<section><div class="wrap">{cabeza("Contacto", "Hablamos.", "", "Te respondemos por WhatsApp o por correo.")}'
               + hechos([('WhatsApp', c['whatsapp_texto']), ('Correo', c['email']), ('Instagram', '@laligapava'), ('Productora', '@lapavamedia')])
               + f'<div class="medios" style="margin-top:20px"><a class="btn" href="{WA}" rel="noopener">WhatsApp</a><a class="btn sec" href="mailto:{c["email"]}">Correo</a>'
-              f'<a class="btn sec" href="{L["redes"]["instagram"]}" rel="noopener">Instagram</a><a class="btn sec" href="{c["prereserva"]}" rel="noopener">Pre-reservar plaza</a></div></div></section>')
+              f'<a class="btn sec" href="{L["redes"]["instagram"]}" rel="noopener">Instagram</a><a class="btn sec" href="{c["prereserva"]}" rel="noopener">Reservar plaza</a></div></div></section>')
     pagina('nosotros/', 'Sobre nosotros y contacto · La Liga Pava',
            f'Quién hay detrás de La Liga Pava: Joan Mora (fundador y CEO), Cristian García (responsable de narradores) y el staff. Marcas que confían en nosotros y contacto por WhatsApp ({c["whatsapp_texto"]}).',
            cuerpo, [{'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Sobre nosotros', 'url': URL + '/nosotros/',
