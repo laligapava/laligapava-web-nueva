@@ -1,5 +1,5 @@
 {
- "fuente": "Klasifica, 2026-12-19",
+ "fuente": "Klasifica, 2026-12-18",
  "jugadores": 458,
  "equipos": 34,
  "partidos_jugados": 121,
@@ -869,6 +869,184 @@
     "liga": "Superliga Tarde",
     "n": 3,
     "goles": 7
+   }
+  ],
+  "invierno": {
+   "Superliga Mañana": {
+    "equipo": "Marroni FC",
+    "pts": 25,
+    "pj": 9,
+    "dg": 24,
+    "cerrado": true,
+    "jornada": 9
+   },
+   "Superliga Tarde": {
+    "equipo": "Reyes del Pescaito FC",
+    "pts": 20,
+    "pj": 9,
+    "dg": 23,
+    "cerrado": true,
+    "jornada": 9
+   },
+   "Liga Oro Tarde": {
+    "equipo": "Magol FC",
+    "pts": 21,
+    "pj": 9,
+    "dg": 34,
+    "cerrado": true,
+    "jornada": 9
+   }
+  },
+  "balon_oro": [
+   {
+    "puesto": "Porteros",
+    "jugadores": [
+     {
+      "jugador": "Marc Rodríguez",
+      "equipo": "Reyes del Pescaito FC",
+      "liga": "Superliga Tarde",
+      "pos": "goalkeeper",
+      "indice": 8.2,
+      "nota": 7.2,
+      "mvp": 0,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 7
+     },
+     {
+      "jugador": "Miquel Valles",
+      "equipo": "Garchandgo FC",
+      "liga": "Superliga Tarde",
+      "pos": "goalkeeper",
+      "indice": 7.39,
+      "nota": 6.64,
+      "mvp": 0,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 100,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Defensas",
+    "jugadores": [
+     {
+      "jugador": "K. Bernardino",
+      "equipo": "Chiricirco FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "defender",
+      "indice": 9.03,
+      "nota": 7.28,
+      "mvp": 2,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 9
+     },
+     {
+      "jugador": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "defender",
+      "indice": 8.46,
+      "nota": 7.46,
+      "mvp": 0,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 89,
+      "pj": 8
+     },
+     {
+      "jugador": "Aitor Moreno",
+      "equipo": "Reyes del Pescaito FC",
+      "liga": "Superliga Tarde",
+      "pos": "defender",
+      "indice": 8.29,
+      "nota": 7.54,
+      "mvp": 0,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 86,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Medios",
+    "jugadores": [
+     {
+      "jugador": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "midfielder",
+      "indice": 10.63,
+      "nota": 7.88,
+      "mvp": 4,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 100,
+      "pj": 9
+     },
+     {
+      "jugador": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "liga": "Superliga Tarde",
+      "pos": "midfielder",
+      "indice": 10.59,
+      "nota": 8.09,
+      "mvp": 3,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 5
+     },
+     {
+      "jugador": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "liga": "Superliga Mañana",
+      "pos": "midfielder",
+      "indice": 9.22,
+      "nota": 7.47,
+      "mvp": 2,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 86,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Delanteros",
+    "jugadores": [
+     {
+      "jugador": "Jere",
+      "equipo": "Velika FC",
+      "liga": "Superliga Mañana",
+      "pos": "forward",
+      "indice": 10.99,
+      "nota": 8.24,
+      "mvp": 4,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 8
+     },
+     {
+      "jugador": "Agustín Sena",
+      "equipo": "Marroni FC",
+      "liga": "Superliga Mañana",
+      "pos": "forward",
+      "indice": 10.04,
+      "nota": 7.79,
+      "mvp": 4,
+      "ideal": 1,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 9
+     }
+    ]
    }
   ]
  }

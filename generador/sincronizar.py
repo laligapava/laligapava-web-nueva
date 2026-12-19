@@ -18,6 +18,7 @@ Uso: python generador/sincronizar.py --bot "D:/CLAUDE CEREBRO/bot telegram/liga-
 Aborta si falta una fuente obligatoria (Klasifica); las demás son opcionales y se dicen en la salida.
 """
 import argparse
+from collections import Counter
 import datetime as dt
 import glob
 import hashlib
@@ -74,7 +75,15 @@ def klasifica(bot):
     fs = sorted(glob.glob(os.path.join(bot, 'datos-klasifica', '20*.json')))
     if not fs:
         sys.exit('ABORTO: no hay ninguna descarga de Klasifica en datos-klasifica/')
-    return lee(fs[-1]), os.path.basename(fs[-1])[:10]
+    for f in reversed(fs):  # la más reciente que esté entera
+        k = lee(f)
+        eqs = [x['team_name'] for t in (k.get('clasificaciones') or {}).values() for x in t]
+        if eqs and len(eqs) == len(set(eqs)):
+            return k, os.path.basename(f)[:10]
+        # 19/12/2026: la descarga de ese día traía la Superliga Tarde con 20 equipos (repetidos y de otra liga), seguramente
+        # porque se estaban montando los grupos de enero en Klasifica. Una tabla así no se publica.
+        print(f'AVISO: {os.path.basename(f)} descartada: equipos repetidos o en dos ligas')
+    sys.exit('ABORTO: ninguna descarga de Klasifica está entera')
 
 
 def fotos_por_jornada(bot):
@@ -181,7 +190,7 @@ def nombre_mvp(m):
     return n.title() if n.isupper() else n
 
 
-def premios_temporada(k, pb, pr):
+def premios_temporada(k, pb, pr, ij=None):
     """Carreras a los premios de la gala con las reglas del bot (skill-liga-pava/scripts/premios.py, Normativa 26-27 art. 17):
     pichichi, MVP y zamora por liga; fair play (amarilla 1, azul 3, roja 5) y Balón de Oro con todas las competiciones.
     Nunca se publica quién está a una amarilla de sanción (eso es solo para el presi)."""
@@ -203,7 +212,117 @@ def premios_temporada(k, pb, pr):
             'fairplay': {NOMBRE_LIGA.get(l2, l2.title()): [{'equipo': nombre_equipo(e), 'n': pt} for e, l, pt, a, z, r in pr.fair_play(k) if l == l2][:3]
                          for l2 in k['clasificaciones']},
             'balon': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': n, 'goles': g}
-                      for j, e, l, n, g in pr.nominados_balon(k, 7)]}
+                      for j, e, l, n, g in pr.nominados_balon(k, 7)],
+            'invierno': campeones_invierno(k),
+            'balon_oro': balon_oro(k, ij)}
+
+
+# Presi, 19/12/2026: «meteria campeon de invierno de cada liga». Es el líder al acabar el primer split (jornada 9), como
+# en las stories «Campeón de invierno … Tras la jornada 9» (Marroni, Reyes del Pescaíto y Magol).
+JORNADAS_SPLIT = 9
+
+
+def campeones_invierno(k):
+    out = {}
+    for liga in k['clasificaciones']:
+        ms = [m for m in k['partidos'] if m['group_name'] == liga and m['status'] == 'played']
+        rondas = {m['round'] for m in ms}
+        if not rondas:
+            continue
+        t = {}
+        for m in ms:
+            if m['round'] > JORNADAS_SPLIT:
+                continue
+            for eq, gf, gc in ((m['home_team']['name'], m['home_goals'] or 0, m['away_goals'] or 0), (m['away_team']['name'], m['away_goals'] or 0, m['home_goals'] or 0)):
+                x = t.setdefault(eq, {'pts': 0, 'pj': 0, 'dg': 0, 'gf': 0, 'gv': 0})
+                x['pj'] += 1; x['gf'] += gf; x['dg'] += gf - gc; x['gv'] += gf > gc
+                x['pts'] += 3 if gf > gc else 1 if gf == gc else 0
+        def directo(eq):  # puntos contra los empatados a puntos con él (normativa: primer desempate)
+            rivales = {e2 for e2, y in t.items() if y['pts'] == t[eq]['pts'] and e2 != eq}
+            pt = 0
+            for m in ms:
+                if m['round'] > JORNADAS_SPLIT:
+                    continue
+                h, a2, gh, ga = m['home_team']['name'], m['away_team']['name'], m['home_goals'] or 0, m['away_goals'] or 0
+                if eq == h and a2 in rivales:
+                    pt += 3 if gh > ga else 1 if gh == ga else 0
+                elif eq == a2 and h in rivales:
+                    pt += 3 if ga > gh else 1 if ga == gh else 0
+            return pt
+        orden = sorted(t.items(), key=lambda kv: (-kv[1]['pts'], -directo(kv[0]), -kv[1]['dg'], -kv[1]['gv'], -kv[1]['gf']))
+        cerrado = max(rondas) >= JORNADAS_SPLIT
+        eq, x = orden[0]
+        out[NOMBRE_LIGA.get(liga, liga.title())] = {'equipo': nombre_equipo(eq), 'pts': x['pts'], 'pj': x['pj'], 'dg': x['dg'],
+                                                     'cerrado': cerrado, 'jornada': JORNADAS_SPLIT if cerrado else max(rondas)}
+    return out
+
+
+# Presi, 19/12/2026: «si que meteria balon de oro de los nominados momentaneos pero tienen que tener en cuenta zamoras, algun
+# defensa, 60% asistencia a los partidos disputados hasta la vista, menor cantidad de tarjetas en caso de empate a mvps y veces
+# del 7 ideal, todo eso contabiliza para el balon de oro como la nota de promedio que calculaste, pero deberia repartirse no
+# solo en goleadores sino tambien porteros o cualquier posicion del campo».
+# Índice = nota Pava media de la temporada (ideal_jornada.temporada: incluye portería a cero de porteros y defensas y
+# penaliza las ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal de la jornada. Solo entra quien ha estado convocado
+# en el 60 % de los partidos de su equipo. Empate: menos tarjetas (amarilla 1, azul 3, roja 5) y luego más partidos.
+# Reparto por puestos: 2 porteros, 3 defensas, 3 medios y 2 delanteros. El ganador se vota en la gala.
+BALON_PESOS = {'mvp': .5, 'ideal': .25, 'asistencia': .6}
+BALON_CUPOS = [('goalkeeper', 'Porteros', 2), ('defender', 'Defensas', 3), ('midfielder', 'Medios', 3), ('forward', 'Delanteros', 2)]
+PUNTOS_TARJETA = {'yellow': 1, 'blue': 3, 'red': 5}
+
+
+def balon_oro(k, ij):
+    if not ij:
+        return []
+    ms = [m for m in k['partidos'] if m['status'] == 'played']
+    tpj, conv, pos, eq_de = Counter(), Counter(), {}, {}
+    for m in ms:
+        tit = (k.get('titulares') or {}).get(str(m['id'])) or {}
+        for t in (m['home_team']['name'], m['away_team']['name']):
+            if t not in tit:
+                continue
+            tpj[t] += 1
+            for x in tit[t]:
+                if x.get('convocado'):
+                    conv[x['id']] += 1
+                    pos.setdefault(x['id'], Counter())[x.get('pos')] += 1
+                    eq_de[x['id']] = t
+    mvp = Counter(m['mvp']['player_id'] for m in ms if m.get('mvp'))
+    tar = Counter()
+    for m in ms:
+        for ev in k['eventos'].get(str(m['id']), []):
+            if ev['tipo'] == 'card' and ev.get('jugador'):
+                tar[ev['jugador']] += PUNTOS_TARJETA.get(ev.get('tarjeta'), 0)
+    nota, ide, liga_de = {}, Counter(), {}
+    for liga in k['clasificaciones']:
+        for nom, eq, media, jug, aus, pid in ij.temporada(k, liga, PLANTILLAS, minimo=1):
+            if pid:
+                nota[pid] = (nom, eq, media, jug)
+                liga_de[pid] = liga
+        for J in sorted({m['round'] for m in ms if m['group_name'] == liga}):
+            try:
+                r = ij.calcula(k, liga, J, PLANTILLAS)
+            except Exception:
+                r = None
+            if not r:
+                continue
+            idx = {(v['nombre'], v['equipo']): p for p, v in r['notas'].items()}
+            for x in r['jugadores']:
+                if idx.get((x['nombre'], x['equipo'])):
+                    ide[idx[(x['nombre'], x['equipo'])]] += 1
+    filas = []
+    for pid, (nom, eq, media, jug) in nota.items():
+        t = eq_de.get(pid, eq)
+        if not tpj.get(t) or conv[pid] / tpj[t] < BALON_PESOS['asistencia']:
+            continue
+        p = (pos.get(pid) or Counter()).most_common(1)
+        p = (p[0][0] if p else None) or (PLANTILLAS.get(pid) or {}).get('pos')
+        if not p:
+            continue
+        filas.append({'jugador': nom, 'equipo': nombre_equipo(eq), 'liga': NOMBRE_LIGA.get(liga_de[pid], liga_de[pid].title()), 'pos': p,
+                      'indice': round(media + BALON_PESOS['mvp'] * mvp[pid] + BALON_PESOS['ideal'] * ide[pid], 2), 'nota': round(media, 2),
+                      'mvp': mvp[pid], 'ideal': ide[pid], 'tarjetas': tar[pid], 'asistencia': round(100 * conv[pid] / tpj[t]), 'pj': conv[pid]})
+    filas.sort(key=lambda x: (-x['indice'], x['tarjetas'], -x['pj']))
+    return [{'puesto': nombre, 'jugadores': [x for x in filas if x['pos'] == clave][:n]} for clave, nombre, n in BALON_CUPOS]
 
 
 def ideal_de(ij, k, liga, n):
@@ -321,7 +440,7 @@ def main():
     r = k['resumen']
     escribe(os.path.join(DATOS, 'temporada.json'), {'fuente': f'Klasifica, {fecha_k}', 'jugadores': r['players_teams']['players'],
             'equipos': r['players_teams']['teams'], 'partidos_jugados': r['matches']['played'], 'clasificaciones': clas, 'goleadores': gol,
-            'premios': premios_temporada(k, pb, PR)})
+            'premios': premios_temporada(k, pb, PR, ij)})
     escribe(os.path.join(DATOS, 'equipos.json'), {'fuente': f'Klasifica, {fecha_k}', 'equipos': equipos(k, PR)})
 
     # ---- jornadas ----
