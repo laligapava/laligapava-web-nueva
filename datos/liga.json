@@ -106,7 +106,7 @@
           "horario": "12:00 – 16:00 h",
           "nueva": true,
           "plazas": 8,
-          "estado": "Desde septiembre de 2027"
+          "estado": "Sept. 2027"
         },
         {
           "nombre": "Sábado tarde",
@@ -115,11 +115,12 @@
           "horario": "16:00 – 21:00 h",
           "nueva": true,
           "plazas": 10,
-          "estado": "Desde septiembre de 2027"
+          "estado": "Sept. 2027"
         }
       ],
       "texto": "La competición de siempre: ligas de fútbol 7 los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
-      "precio_desde": 840
+      "precio_desde": 840,
+      "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027."
     },
     {
       "id": "futbol-7-femenino",
@@ -147,7 +148,8 @@
         }
       ],
       "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
-      "precio_desde": 840
+      "precio_desde": 840,
+      "corto": "Domingos en Sant Boi, desde septiembre de 2027."
     },
     {
       "id": "futbol-5",
@@ -177,7 +179,8 @@
       ],
       "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
       "precio_desde": 640,
-      "inicio": "Desde septiembre de 2027"
+      "inicio": "Desde septiembre de 2027",
+      "corto": "Martes y miércoles por la noche en La Pava Stadium."
     }
   ],
   "precio": {
@@ -320,7 +323,8 @@
         "horario": "12:00 – 16:00 h",
         "split": 840,
         "temporada": 1680,
-        "fichas": 16
+        "fichas": 16,
+        "corto": "F7 mañana"
       },
       {
         "id": "tarde",
@@ -328,7 +332,8 @@
         "horario": "16:00 – 21:00 h",
         "split": 940,
         "temporada": 1880,
-        "fichas": 16
+        "fichas": 16,
+        "corto": "F7 tarde"
       },
       {
         "id": "f5",
@@ -336,7 +341,8 @@
         "horario": "19:00 – 23:00 h",
         "split": 640,
         "temporada": 1280,
-        "fichas": 12
+        "fichas": 12,
+        "corto": "Fútbol 5"
       }
     ],
     "abiertas": {
