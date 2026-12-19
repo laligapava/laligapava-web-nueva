@@ -812,7 +812,7 @@
     "nombre": "La Liga Pava",
     "texto": "Narración, streaming y fotografía cada domingo, temporada tras temporada.",
     "url": "https://www.youtube.com/@laligapava/videos",
-    "foto": "liga-pava.jpg"
+    "foto": "liga-pava-entrevista.jpg"
    },
    {
     "deporte": "Fútbol 7",
@@ -851,7 +851,7 @@
     "tipo": "Cobertura audiovisual y videoresumen",
     "nombre": "EPA · Torneig Torro Torro",
     "texto": "Con Esports Pàdel Adaptat (EPA), diciembre de 2026 en el Club de Tennis Andrés Gimeno (Castelldefels): pádel en silla de ruedas e inclusivo, con entrevistas a pie de pista. El deporte adaptado también merece ser visto.",
-    "foto": "epa-padel.jpg",
+    "foto": "epa-torro-torro.jpg",
     "logo": "epa-logo.png"
    }
   ],

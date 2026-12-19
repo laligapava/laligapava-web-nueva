@@ -1043,7 +1043,7 @@ def vp_valor(premio):
     return f'<em>{"Hasta " if len(set(v)) > 1 else ""}{eur_txt(max(v))} por equipo</em>'
 
 
-PM_POS = {'cikup.jpg': 28, 'epa-padel.jpg': 40, 'liga-pava.jpg': 22}
+PM_POS = {'cikup.jpg': 28}
 
 
 def pava_media():
