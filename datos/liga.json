@@ -401,7 +401,18 @@
    "Campeón de la Copa Oro": 1500,
    "Campeón de la Copa Plata": 500
   },
-  "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores)."
+  "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores).",
+  "material": {
+   "Trofeos": {
+    "uds": 42,
+    "precio": 50
+   },
+   "Medallas": {
+    "uds": 128,
+    "precio": 4
+   }
+  },
+  "_cita_material": "Presi, 19/12/2026: «cada medalla son 4€ y el trofeo puede rondar los 50€ cada uno». Cantidades del PDF Gala_La_Liga_Pava_2027 (tabla de material: 42 trofeos, 128 medallas)."
  },
  "staff": [
   [
