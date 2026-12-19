@@ -14,7 +14,8 @@
      "gl": 4,
      "gv": 11,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Rodrigo Araujo"
     },
     {
      "local": "Junior do Brasil FC",
@@ -24,7 +25,8 @@
      "gl": 1,
      "gv": 3,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Maxi Debiasi"
     },
     {
      "local": "Recreativo de Hierba FC",
@@ -34,7 +36,8 @@
      "gl": 3,
      "gv": 1,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Pol Castelar"
     },
     {
      "local": "Nakama Lounge FC",
@@ -44,7 +47,8 @@
      "gl": 2,
      "gv": 2,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Antonio Lajara"
     },
     {
      "local": "Gente de Zona FC",
@@ -54,10 +58,73 @@
      "gl": 2,
      "gv": 4,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Angel Ramos"
     }
    ],
-   "cronica": "33 goles en 5 partidos en la Superliga Tarde. West Jamon FC firmó el resultado más contundente de la jornada: 11-4 a Pachanguitas FC. Nakama Lounge FC y Mamitongas FC se repartieron los puntos (2-2)."
+   "cronica": "33 goles en 5 partidos en la Superliga Tarde. West Jamon FC firmó el resultado más contundente de la jornada: 11-4 a Pachanguitas FC. Nakama Lounge FC y Mamitongas FC se repartieron los puntos (2-2).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Miquel Valles",
+      "equipo": "Garchandgo FC",
+      "nota": 7.6,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Marc Pascual",
+      "equipo": "West Jamon FC",
+      "nota": 7.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Cristian Guarneri",
+      "equipo": "Garchandgo FC",
+      "nota": 7.5,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jordi Moya",
+      "equipo": "West Jamon FC",
+      "nota": 6.1,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Maxi Debiasi",
+      "equipo": "Garchandgo FC",
+      "nota": 8.7,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Pol Castelar",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.7,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Rodrigo Araujo",
+      "equipo": "West Jamon FC",
+      "nota": 9.5,
+      "detalle": "4 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -70,7 +137,8 @@
      "gl": 3,
      "gv": 2,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergio Mercado"
     },
     {
      "local": "Jagger de Munchen FC",
@@ -80,7 +148,8 @@
      "gl": 4,
      "gv": 3,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Leo Matos"
     },
     {
      "local": "Betis365 FC",
@@ -90,7 +159,8 @@
      "gl": 6,
      "gv": 0,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Aitor Fernandez"
     },
     {
      "local": "Magol FC",
@@ -100,7 +170,8 @@
      "gl": 5,
      "gv": 2,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Lucas Angulo"
     },
     {
      "local": "Payo Vallecano FC",
@@ -110,10 +181,73 @@
      "gl": 5,
      "gv": 4,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergi Gómez"
     }
    ],
-   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 6-0 a Yeguas Grises FC. Payo Vallecano FC ganó por la mínima a Estrella Coja FC, 5-4."
+   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 6-0 a Yeguas Grises FC. Payo Vallecano FC ganó por la mínima a Estrella Coja FC, 5-4.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Angel Valera",
+      "equipo": "Betis365 FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "nota": 8.2,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Carlos Gonzalez",
+      "equipo": "Payo Vallecano FC",
+      "nota": 7.8,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Juan Carlos",
+      "equipo": "Payo Vallecano FC",
+      "nota": 7.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Bruno Calvi",
+      "equipo": "Magol FC",
+      "nota": 8.5,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "nota": 8.2,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Aitor Fernandez",
+      "equipo": "Betis365 FC",
+      "nota": 9.2,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Mañana": {
    "sede": "la-pava-stadium",
@@ -126,7 +260,8 @@
      "gl": 1,
      "gv": 3,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Toro"
     },
     {
      "local": "UE Rodanois",
@@ -136,7 +271,8 @@
      "gl": 3,
      "gv": 3,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Jere"
     },
     {
      "local": "Marroni FC",
@@ -146,7 +282,8 @@
      "gl": 6,
      "gv": 2,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergio Chacon"
     },
     {
      "local": "Montau Gavà FC",
@@ -156,10 +293,73 @@
      "gl": 3,
      "gv": 3,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Luis Mezquita"
     }
    ],
-   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 6-2 a Panzer FC. UE Rodanois y Velika FC se repartieron los puntos (3-3)."
+   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 6-2 a Panzer FC. UE Rodanois y Velika FC se repartieron los puntos (3-3).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Edgar Soriano",
+      "equipo": "Olimpo FC",
+      "nota": 7.5,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Lautaro Miniño",
+      "equipo": "Olimpo FC",
+      "nota": 8.1,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Nachete",
+      "equipo": "Montau Gavà FC",
+      "nota": 7.8,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Albert Obelleiro",
+      "equipo": "Olimpo FC",
+      "nota": 7.5,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "nota": 8.8,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sergio Chacon",
+      "equipo": "Marroni FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Jere",
+      "equipo": "Velika FC",
+      "nota": 8.5,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -197,7 +397,7 @@
   }
  ],
  "youtube": [],
- "version": 1,
- "huella": "74b74ac4a974",
+ "version": 2,
+ "huella": "963a80294649",
  "actualizada": "2026-12-19"
 }

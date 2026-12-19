@@ -14,7 +14,8 @@
      "gl": 4,
      "gv": 2,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Albert Moreno"
     },
     {
      "local": "UE Rodanois",
@@ -24,7 +25,8 @@
      "gl": 3,
      "gv": 6,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Agustín Sena"
     },
     {
      "local": "Quillo United FC",
@@ -34,7 +36,8 @@
      "gl": 7,
      "gv": 3,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Charly"
     },
     {
      "local": "Olimpo FC",
@@ -44,10 +47,73 @@
      "gl": 4,
      "gv": 8,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Rodrigo Castro"
     }
    ],
-   "cronica": "37 goles en 4 partidos en la Superliga Mañana. Quillo United FC firmó el resultado más contundente de la jornada: 7-3 a Staff FC."
+   "cronica": "37 goles en 4 partidos en la Superliga Mañana. Quillo United FC firmó el resultado más contundente de la jornada: 7-3 a Staff FC.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marc Bargués",
+      "equipo": "Panzer FC",
+      "nota": 6.9,
+      "detalle": "2 encajados",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Facundo Serrano",
+      "equipo": "Marroni FC",
+      "nota": 8.4,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Pablo Castelblanque",
+      "equipo": "Quillo United FC",
+      "nota": 7.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Sergi Torremorell",
+      "equipo": "Panzer FC",
+      "nota": 7.0,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Rodrigo Castro",
+      "equipo": "Velika FC",
+      "nota": 8.9,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "nota": 8.4,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "Agustín Sena",
+      "equipo": "Marroni FC",
+      "nota": 9.3,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 3,
      "gv": 11,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Antonio Lajara"
     },
     {
      "local": "Gente de Zona FC",
@@ -70,7 +137,8 @@
      "gl": 9,
      "gv": 1,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Esteban Duvan Alvarez"
     },
     {
      "local": "Mamitongas FC",
@@ -80,7 +148,8 @@
      "gl": 1,
      "gv": 3,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Mateo Longone"
     },
     {
      "local": "West Jamon FC",
@@ -90,7 +159,8 @@
      "gl": 5,
      "gv": 1,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Gabriel Medina"
     },
     {
      "local": "Los Reyes del Pescaito Frito FC",
@@ -100,10 +170,73 @@
      "gl": 3,
      "gv": 4,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Moral"
     }
    ],
-   "cronica": "41 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Los Reyes del Pescaito Frito FC, 4-3."
+   "cronica": "41 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Los Reyes del Pescaito Frito FC, 4-3.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Jonatan Valdes",
+      "equipo": "Gente de Zona FC",
+      "nota": 7.8,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Andrés Cevallos",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.4,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Anderson Silva",
+      "equipo": "Garchandgo FC",
+      "nota": 7.9,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Cristian Guarneri",
+      "equipo": "Garchandgo FC",
+      "nota": 7.8,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sebastián Larrea",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.6,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Moral",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.2,
+      "detalle": "1 gol · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Antonio Lajara",
+      "equipo": "Nakama Lounge FC",
+      "nota": 9.8,
+      "detalle": "6 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 10,
      "gv": 5,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Gabriel Durán"
     },
     {
      "local": "Chiricirco FC",
@@ -126,7 +260,8 @@
      "gl": 10,
      "gv": 3,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Alejandro Mercado"
     },
     {
      "local": "Betis365 FC",
@@ -136,7 +271,8 @@
      "gl": 6,
      "gv": 2,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Edu Ayvens"
     },
     {
      "local": "Pollablava FC",
@@ -146,7 +282,8 @@
      "gl": 0,
      "gv": 5,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Lucas Angulo"
     },
     {
      "local": "Recreativo de Huevo FC",
@@ -156,10 +293,73 @@
      "gl": 7,
      "gv": 0,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Alexis La Marca"
     }
    ],
-   "cronica": "48 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de Munchen FC."
+   "cronica": "48 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de Munchen FC.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marcel Culla",
+      "equipo": "Recreativo de Huevo FC",
+      "nota": 8.9,
+      "detalle": "Portería a cero · 1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Pol Albaladejo",
+      "equipo": "Estrella Coja FC",
+      "nota": 9.0,
+      "detalle": "3 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jorge Torres",
+      "equipo": "Magol FC",
+      "nota": 8.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Juan Schildknecht",
+      "equipo": "Magol FC",
+      "nota": 8.2,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Ivan Rodríguez",
+      "equipo": "Yeguas Grises FC",
+      "nota": 9.1,
+      "detalle": "5 goles",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "David Zhou",
+      "equipo": "Chiricirco FC",
+      "nota": 9.0,
+      "detalle": "3 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "Alejandro Mercado",
+      "equipo": "Chiricirco FC",
+      "nota": 9.5,
+      "detalle": "4 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -212,7 +412,7 @@
   }
  ],
  "youtube": [],
- "version": 1,
- "huella": "6e1cb8c244fa",
+ "version": 2,
+ "huella": "0113f773a552",
  "actualizada": "2026-12-19"
 }

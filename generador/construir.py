@@ -12,6 +12,7 @@ import glob
 import html
 import json
 import os
+import re
 import shutil
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -142,8 +143,9 @@ def partidos_html(ps):
     for p in ps:
         m = f"{p['gl']} - {p['gv']}" if p['estado'] == 'jugado' else 'Aplazado'
         cls = 'partido' if p['estado'] == 'jugado' else 'partido aplazado'
+        mvp = f'<span class="pm">{ico("estrella")}MVP · {e(p["mvp"])}</span>' if p.get('mvp') else ''
         out += (f'<div class="{cls}"><span class="l">{e(p["local"])}{escudo(p.get("escudo_l"))}</span><span class="m">{m}</span>'
-                f'<span class="v">{escudo(p.get("escudo_v"))}{e(p["visitante"])}</span></div>')
+                f'<span class="v">{escudo(p.get("escudo_v"))}{e(p["visitante"])}</span>{mvp}</div>')
     return out
 
 
@@ -160,7 +162,8 @@ def faq_items():
     return [
         ('¿Qué hace diferente a La Liga Pava?', f"Es la única liga de fútbol 7 en directo: todos los partidos se narran en streaming y se emiten varios campos a la vez (multicampo), en La Pava Stadium y en el Constantí Miranda, por Twitch (twitch.tv/laligapava y twitch.tv/laligapava2), con la repetición en YouTube y las estadísticas al momento en Klasifica."),
         ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Desde {L['fundacion']} han pasado por la liga {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos; esta temporada compiten {T['jugadores']} jugadores en {T['equipos']} equipos."),
-        ('¿Cuánto cuesta inscribir a un equipo?', f"En fútbol 7 (masculino o femenino), 840 € por equipo y split en horario de mañana y 940 € de tarde: 1.680 € y 1.880 € la temporada completa, que tiene dos splits. En fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}"),
+        ('¿Cuánto cuesta inscribir a un equipo?', f"En fútbol 7 (masculino o femenino), 840 € por equipo y split en horario de mañana y 940 € de tarde: 1.680 € y 1.880 € la temporada completa, que tiene dos splits. La tarde cuesta más porque incluye más partidos garantizados: 10 por split en vez de 8. En fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}"),
+        ('¿Cuántos partidos se juegan?', f"Como mínimo, garantizados: {TURNO['manana']['partidos_temporada']} partidos por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split) y {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split). Por eso la tarde cuesta algo más: juegas más partidos, y cada partido te sale más barato ({por_partido(TURNO['tarde'])} € por equipo frente a {por_partido(TURNO['manana'])} € de mañana; en fútbol 5, {por_partido(TURNO['f5'])} €)."),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
         ('¿Cuántos jugadores puede tener un equipo?', 'Hasta 16 fichas en fútbol 7 y hasta 12 en fútbol 5, con 3 fichajes incluidos durante la temporada. El precio es el mismo tengas los jugadores que tengas.'),
         ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados. El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
@@ -212,6 +215,9 @@ ICON = {
     'multicampo': '<rect x="2" y="4" width="9" height="7" rx="1"/><rect x="13" y="4" width="9" height="7" rx="1"/><rect x="7.5" y="13" width="9" height="7" rx="1"/><path d="M6.5 4v7M17.5 4v7M12 13v7"/>',
     'estrella': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     'play': '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    'calendario': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/>',
+    'copa': '<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 21h8M9.5 17h5"/><path d="M12 6.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>',
+    'pin': '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.6"/>',
 }
 ICONO_INCLUYE = {'Árbitros federados': 'silbato', 'Narración en directo': 'mic', 'Streaming multicampo': 'multicampo', 'Fotografía profesional': 'camara', 'Estadísticas en vivo': 'grafica',
                  'Pack de bienvenida': 'regalo', 'Material deportivo': 'balon', 'Hidratación': 'gota', 'Premios exclusivos': 'trofeo',
@@ -231,7 +237,88 @@ def iconos(items):
 
 
 def incluye(world_cup=True):
-    return iconos([(ICONO_INCLUYE.get(a, 'check'), a, b) for a, b in L['incluye'] if world_cup or a != 'F7 World Cup'])
+    """Cuatro bloques (competición, producción, en el campo, premios) con icono, nombre y una línea."""
+    out = ''
+    for g in L['incluye_grupos']:
+        lis = ''.join(f'<li>{ico(i)}<div><b>{e(t)}</b><span>{e(x)}</span></div></li>' for i, t, x in g['items'] if world_cup or t != 'F7 World Cup')
+        out += f'<div class="grupo reveal"><span class="k">{e(g["titulo"])}</span><ul>{lis}</ul></div>'
+    return f'<div class="incluye">{out}</div>'
+
+
+# ---------- Partidos garantizados (presi, 19/12/2026, ver datos/liga.json precios._cita_partidos) ----------
+TURNO = {t['id']: t for t in L['precios']['turnos']}
+
+
+def por_partido(t):
+    return round(t['split'] / t['partidos_split'])
+
+
+def garantizados(c):
+    """Línea de partidos garantizados de una competición."""
+    if c['id'] == 'futbol-5':
+        return f"{TURNO['f5']['partidos_split']} partidos garantizados por split"
+    return f"{TURNO['manana']['partidos_split']} partidos garantizados por split de mañana · {TURNO['tarde']['partidos_split']} de tarde"
+
+
+# ---------- Mapa de sedes (Leaflet + OpenStreetMap, gratis; se carga solo al llegar al mapa) ----------
+def mapa_sedes(b, ids=None):
+    ss = [s for s in L['sedes'] if s.get('lat') and (ids is None or s['id'] in ids)]
+    if not ss:
+        return ''
+    datos = [{'n': s['nombre'], 'c': s['ciudad'], 'lat': s['lat'], 'lng': s['lng'], 'k': f"{s['campos']} {'campo' if s['campos'] == 1 else 'campos'}",
+              'v': f'{b}sedes/{s["id"]}/', 'm': s['mapa']} for s in ss]
+    botones = ''.join(f'<button type="button" data-i="{i}">{ico("pin")}<span><b>{e(d["n"])}</b><small>{e(d["c"])} · {e(d["k"])}</small></span></button>' for i, d in enumerate(datos))
+    js = json.dumps(datos, ensure_ascii=False).replace("'", '&#39;')
+    return (f'<div class="mapa-caja"><div class="mapa" data-mapa=\'{js}\' role="region" aria-label="Mapa de las sedes de La Liga Pava">'
+            f'<p class="mapa-sin">Mapa de las sedes. <a href="{ss[0]["mapa"]}" rel="noopener">Ábrelo en Google Maps</a>.</p></div>'
+            f'<div class="mapa-lista">{botones}</div></div>')
+
+
+# ---------- 7 ideal en el campo y carreras a los premios de la gala ----------
+FILAS = [('forward', 'Delantero'), ('midfielder', 'Medios'), ('defender', 'Defensas'), ('goalkeeper', 'Portero')]
+
+
+def ideal_html(ide, titulo, nota_txt='Nota Pava'):
+    if not ide or not ide.get('jugadores'):
+        return ''
+    por = {k: [] for k, _ in FILAS}
+    for x in ide['jugadores']:
+        por.get(x.get('pos') or 'midfielder', por['midfielder']).append(x)
+    filas = ''
+    for k, _ in FILAS:
+        filas += '<div class="linea">' + ''.join(
+            f'<div class="jug{" estrella" if x.get("mvp") else ""}"><em>{str(x["nota"]).replace(".", ",") if x.get("nota") is not None else ""}</em><b>{e(x["nombre"])}</b><small>{e(x["equipo"])}</small></div>'
+            for x in por[k]) + '</div>'
+    return (f'<div class="ideal"><div class="ideal-cab"><span class="k">{e(titulo)}</span><span class="nota" style="margin:0">{e(ide.get("formacion") or "1-3-2-1")} · {e(nota_txt)}</span></div>'
+            f'<div class="campo">{filas}</div></div>')
+
+
+def ranking(titulo, filas, unidad, icono):
+    if not filas:
+        return ''
+    lis = ''.join(f'<li><span class="pos">{i + 1}</span><span class="q"><b>{e(a)}</b>' + (f'<small>{e(c)}</small>' if c else '') + f'</span><em>{n}</em></li>'
+                  for i, (a, c, n) in enumerate(filas))
+    return f'<div class="rank reveal"><div class="rank-cab">{ico(icono)}<span class="k">{e(titulo)}</span><small>{e(unidad)}</small></div><ol>{lis}</ol></div>'
+
+
+def carrera(b, completo=True):
+    """Cómo van los premios de la gala, por liga (pichichi, MVP, zamora y 7 ideal) y de toda la competición."""
+    pr = T.get('premios') or {}
+    if not pr.get('ligas'):
+        return ''
+    pest = []
+    for n, v in pr['ligas'].items():
+        h = '<div class="ranks">' + ranking('Pichichi', [(x['jugador'], x['equipo'], x['n']) for x in v['pichichi'][:5 if completo else 3]], 'goles', 'balon')
+        h += ranking('MVP', [(x['jugador'], x['equipo'], x['n']) for x in v['mvp'][:5 if completo else 3]], 'veces MVP', 'estrella')
+        h += ranking('Zamora', [(x['equipo'], f"{x['pj']} partidos", x['n']) for x in v['zamora']], 'goles encajados', 'escudo') + '</div>'
+        if completo:
+            h += ideal_html(v.get('ideal'), '7 ideal de la temporada', 'nota de Klasifica')
+        pest.append((n, h))
+    out = tabs('car' + ('c' if completo else 'p'), pest)
+    if completo:
+        out += '<div class="ranks dos">' + ranking('Nominados al Balón de Oro', [(x['jugador'], f"{x['equipo']} · {x['liga']}", x['n']) for x in pr.get('balon', [])], 'veces MVP', 'trofeo')
+        out += ranking('Fair Play', [(x['equipo'], x['liga'], x['n']) for x in pr.get('fairplay', [])], 'puntos (amarilla 1, azul 3, roja 5)', 'check') + '</div>'
+    return out
 
 
 def cabeza(eyebrow, t1, t2='', lead='', h='h2'):
@@ -272,8 +359,9 @@ def comp_panel(c, b, enlace=True):
              else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Pre-reservar plaza</a>')
     caja = (f'<div class="caja"><span class="k">{e(c["formato"])}</span>'
             f'<div class="precio">{c["precio_desde"]} €<small>desde, por split</small></div>'
+            f'<p class="garant">{ico("calendario")}<span>{e(garantizados(c))}</span></p>'
             f'<p class="lead" style="font-size:16px">{e(c["corto"])}</p>'
-            + hechos([('Días', dias), ('Horario', horas), ('Plantilla', f'{c["fichas"]} fichas'), ('Empieza', c.get('inicio') or 'Vuelve el 10/01/2027')])
+            + hechos([('Días', dias), ('Horario', horas), ('Plantilla', f'{c["fichas"]} fichas'), ('Empieza', re.sub(r'^(Desde )?[Ss]eptiembre de (\d{4}).*$', r'Sept. \2', c.get('inicio') or 'Vuelve el 10/01/2027'))])
             + f'<div style="display:flex;gap:8px;flex-wrap:wrap">{boton}<a class="btn sec" href="{b}precios/">Calcular precio</a></div></div>')
     return f'<div class="comp">{caja}<div class="ligas">{"".join(liga_html(x) for x in c["ligas"])}</div></div>'
 
@@ -286,8 +374,9 @@ def n_partidos(j):
     return sum(1 for l in j['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado')
 
 
-def resultados_tabs(j, ident):
-    return tabs(ident, [(n, f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>')
+def resultados_tabs(j, ident, ideal=False):
+    return tabs(ident, [(n, f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>'
+                         + (ideal_html(l.get('ideal'), f"7 ideal · jornada {j['jornada']}") if ideal else ''))
                         for n, l in j['ligas'].items()])
 
 
@@ -341,9 +430,12 @@ def portada():
 
 <section><div class="wrap">{cabeza('Qué incluye', 'Tú juegas.', 'Nosotros, todo lo demás.', e(L['precio']['equipacion']))}{incluye()}</div></section>
 {jor}
-<section class="claro"><div class="wrap">{cabeza('Sedes', 'Dónde se juega.', '2 sedes, 3 campos.')}<div class="tarjetas">{sedes}</div></div></section>
+<section class="claro"><div class="wrap">{cabeza('Camino a la gala', 'Así van', 'los premios.', 'Pichichi, MVP y Zamora de cada liga, al día con cada jornada.')}{carrera('', completo=False)}
+<div class="medios"><a class="btn" href="gala/">Todos los premios</a><a class="btn sec" href="jornadas/">Clasificación</a></div></div></section>
 
-<section><div class="wrap"><div class="banda"><div><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
+<section><div class="wrap">{cabeza('Sedes', 'Dónde se juega.', '2 sedes, 3 campos.')}{mapa_sedes('')}<div class="tarjetas" style="margin-top:14px">{sedes}</div></div></section>
+
+<section class="claro"><div class="wrap"><div class="banda"><div><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar']), ('Entrada', f"{g['entrada']} €")])}</div>
 <a class="btn" href="gala/">Ver la gala</a></div></div></section>
 {faq_bloque(items)}"""
@@ -366,7 +458,7 @@ def competiciones():
         ruta = f'competiciones/{c["id"]}/'
         b = '../../'
         cuarta = '¿Qué incluye el fútbol 5?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
-        items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
+        items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(c['formato'], c['nombre'] + '.', c['corto'], h='h1') + comp_panel(c, b, enlace=False)
                   + f'<details style="margin-top:22px"><summary>Más sobre el {e(c["nombre"])}</summary><p>{e(c["texto"])} {e(L["precio"]["plantilla"])}</p></details></div></section>'
                   + f'<section class="claro"><div class="wrap">{cabeza("Incluido", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye(c["world_cup"])}</div></section>'
@@ -384,7 +476,8 @@ def competiciones():
 def precios():
     P = L['precios']
     t0 = P['turnos'][0]
-    turnos = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-split="{t["split"]}" data-temp="{t["temporada"]}" data-fichas="{t["fichas"]}">{e(t["corto"])}</button>'
+    turnos = ''.join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-split="{t["split"]}" data-temp="{t["temporada"]}" data-fichas="{t["fichas"]}" '
+                     f'data-psplit="{t["partidos_split"]}" data-ptemp="{t["partidos_temporada"]}">{e(t["corto"])}</button>'
                      for i, t in enumerate(P['turnos']))
     pp0 = eur(-(-t0['split'] // t0['fichas']))
     calc = f"""<div class="calc" data-calc>
@@ -392,37 +485,42 @@ def precios():
 <span class="k">2 · Periodo</span><div class="tabs" data-g="modo" role="group" aria-label="Periodo" style="margin-top:12px"><button type="button" aria-pressed="true" data-ver="split">Por split</button><button type="button" aria-pressed="false" data-ver="temp">Temporada</button></div>
 <span class="k">3 · Tu plantilla</span><label for="jug">Jugadores <output data-o="n">{t0['fichas']}</output></label><input id="jug" type="range" min="5" max="{t0['fichas']}" value="{t0['fichas']}"></div>
 <div class="caja res"><span class="k">Tu precio</span><div class="precio" data-o="total">{eur(t0['split'])}</div><span style="color:var(--soft)" data-o="unidad">por equipo y split</span>
-<p class="pp">≈ <b data-o="pp">{pp0}</b> por jugador</p>
-<ul><li>{ico('check')}Hasta <span data-o="fichas">{t0['fichas']}</span>&nbsp;fichas: el precio no sube</li><li>{ico('check')}3 fichajes incluidos</li><li>{ico('check')}IVA incluido · en 1 o 2 plazos</li></ul>
+<p class="pp">≈ <b data-o="pp">{pp0}</b> por jugador · <b data-o="ppart">{por_partido(t0)} €</b> por partido</p>
+<ul><li>{ico('calendario')}<span><span data-o="partidos">{t0['partidos_split']}</span>&nbsp;partidos garantizados</span></li><li>{ico('check')}Hasta <span data-o="fichas">{t0['fichas']}</span>&nbsp;fichas: el precio no sube</li><li>{ico('check')}3 fichajes incluidos</li><li>{ico('check')}IVA incluido · en 1 o 2 plazos</li></ul>
 <p style="margin:22px 0 0"><a class="btn" href="{L['contacto']['prereserva']}">Pre-reservar plaza</a></p></div></div>"""
     tabla = ''.join(f'<tr><td class="izq"><b style="font-family:var(--body);font-weight:700;font-size:15px">{e(t["nombre"])}</b></td><td class="izq ancho" style="color:var(--soft)">{e(t["horario"])}</td>'
-                    f'<td><b>{eur(t["split"])}</b></td><td><b>{eur(t["temporada"])}</b></td></tr>' for t in P['turnos'])
-    tabla = f'<table class="tabla"><thead><tr><th class="izq">Turno</th><th class="izq ancho">Horario</th><th>Split</th><th>Temporada</th></tr></thead><tbody>{tabla}</tbody></table>'
+                    f'<td>{t["partidos_split"]}<span class="ancho"> / {t["partidos_temporada"]}</span></td><td><b>{eur(t["split"])}</b></td><td class="ancho"><b>{eur(t["temporada"])}</b></td>'
+                    f'<td><b class="nar">{por_partido(t)} €</b></td></tr>' for t in P['turnos'])
+    tabla = (f'<table class="tabla"><thead><tr><th class="izq">Turno</th><th class="izq ancho">Horario</th><th>Partidos<span class="ancho"> split / temp.</span></th>'
+             f'<th>Split</th><th class="ancho">Temporada</th><th>Por partido</th></tr></thead><tbody>{tabla}</tbody></table>')
+    pq = ''.join(f'<div class="pq reveal"><span class="k">{e(t["corto"])}</span><b>{t["partidos_split"]}</b><span>partidos por split</span><i>{eur(t["split"])} el split</i><em>{por_partido(t)} € / partido</em></div>' for t in P['turnos'])
+    pq = f'<div class="porque"><p class="lead">{e(P["por_que"])}</p><div class="pqs">{pq}</div></div>'
     abiertas = ''.join(f'<div class="tarjeta reveal"><span class="k">{e(x["estado"])}</span><h3>{e(x["liga"])}</h3><p>{e(x["dia"])} {e(x["horario"])} · {e(SEDES[x["sede"]]["nombre"])}</p>'
                        f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p></div>' for x in P['abiertas']['plazas'])
     C = L['comparativa']
     comp = ''.join(f'<tr><td class="izq">{e(a)}</td><td class="izq"><span class="gana">{e(n)}</span></td><td class="izq" style="color:var(--soft)">{e(o)}</td></tr>' for a, n, o in C['filas'])
     comp = f'<table class="tabla"><thead><tr><th class="izq"></th><th class="izq">La Liga Pava</th><th class="izq">Otra liga</th></tr></thead><tbody>{comp}</tbody></table>'
-    items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
+    items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza(L['temporada_actual']['nombre'], 'Precios.', 'Por equipo, no por jugador.', 'IVA incluido. En un pago o en dos plazos. Dos splits por temporada.', h='h1')
-              + calc + f'<div style="margin-top:16px">{caja_tabla(tabla)}</div><p class="nota">Fútbol 7 masculino y femenino, mismo precio.</p></div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(P["abiertas"]["completo"]))}<div class="tarjetas">{abiertas}</div></div></section>'
-              + f'<section><div class="wrap">{cabeza("Compara", "Más liga", "por menos.", "Frente a otra liga de referencia en Barcelona.")}{caja_tabla(comp)}'
+              + calc + f'<div style="margin-top:16px">{caja_tabla(tabla)}</div><p class="nota">Fútbol 7 masculino y femenino, mismo precio. Precio por partido: el del split entre sus partidos garantizados, por equipo.</p></div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Partidos garantizados", "¿Por qué la tarde", "cuesta más?")}{pq}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(P["abiertas"]["completo"]))}<div class="tarjetas">{abiertas}</div></div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Compara", "Más liga", "por menos.", "Frente a otra liga de referencia en Barcelona.")}{caja_tabla(comp)}'
               + '<p class="nota">Precios públicos por equipo, IVA incluido, temporada 2026-27.</p></div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("Incluido", "Qué pagas.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Incluido", "Qué pagas.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>'
               + faq_bloque(items, '../'))
     pagina('precios/', 'Precios de la liga de fútbol 7 y fútbol 5 · La Liga Pava',
-           'Fútbol 7: 840 € por split de mañana y 940 € de tarde (1.680 € y 1.880 € la temporada). Fútbol 5: 640 € por split. Por equipo, IVA incluido, hasta 16 fichas.',
+           'Fútbol 7: 840 € por split de mañana (8 partidos garantizados) y 940 € de tarde (10 partidos). Fútbol 5: 640 € por split (8 partidos). Por equipo, IVA incluido, hasta 16 fichas.',
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'Offer', 'name': t['nombre'], 'price': t['split'], 'priceCurrency': 'EUR',
-                                           'description': f"Precio por equipo y split ({t['horario']}); temporada completa {t['temporada']} €, IVA incluido.",
+                                           'description': f"Precio por equipo y split ({t['horario']}, {t['partidos_split']} partidos garantizados); temporada completa {t['temporada']} € ({t['partidos_temporada']} partidos), IVA incluido.",
                                            'offeredBy': {'@id': URL + '/#liga'}} for t in P['turnos']], activo='precios/', migas=[('Precios', 'precios/')])
 
 
 def sedes():
     tarj = ''.join(tarjeta_sede(s, f'{s["id"]}/', '../' + s['foto'], 'Ligas y cómo llegar →') for s in L['sedes'])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Castelldefels y Sant Boi', 'Sedes.', '2 sedes, 3 campos.', 'Siempre en césped artificial.', h='h1')
-              + f'<div class="tarjetas">{tarj}</div></div></section>')
+              + mapa_sedes('../') + f'<div class="tarjetas" style="margin-top:14px">{tarj}</div></div></section>')
     pagina('sedes/', 'Sedes: La Pava Stadium y Constantí Miranda · La Liga Pava', 'Dónde se juega La Liga Pava: La Pava Stadium en Castelldefels (1 campo) y el Constantí Miranda en Sant Boi de Llobregat (2 campos).',
            cuerpo, activo='sedes/', migas=[('Sedes', 'sedes/')])
     for s in L['sedes']:
@@ -432,7 +530,8 @@ def sedes():
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(s['ciudad'], s['nombre'] + '.', campos, e(s['texto']), h='h1')
                   + f'<div class="comp"><div><img src="../../{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" width="1100" height="619" style="border-radius:var(--r)">'
                   + hechos([('Campos', s['campos']), ('Superficie', s['superficie'].capitalize()), ('Ciudad', s['ciudad'])])
-                  + f'<p style="margin-top:18px"><a class="btn" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></p></div><div class="ligas">{ligas}</div></div></div></section>')
+                  + f'<p style="margin-top:18px"><a class="btn" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></p></div><div class="ligas">{ligas}</div></div>'
+                  + f'<div style="margin-top:16px">{mapa_sedes("../../", [s["id"]])}</div></div></section>')
         pagina(ruta, f"{s['nombre']} ({s['ciudad']}) · Sede de La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos[:-1]} de fútbol 7 de césped artificial. Ligas, horarios y cómo llegar.",
                cuerpo, [{'@context': 'https://schema.org', '@type': 'SportsActivityLocation', 'name': s.get('nombre_largo', s['nombre']), 'hasMap': s['mapa'], 'description': s['texto'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
@@ -456,7 +555,7 @@ def jornadas():
     gol = caja_tabla(f'<table class="tabla"><thead><tr><th>#</th><th class="izq">Jugador</th><th class="izq">Equipo</th><th>Goles</th></tr></thead><tbody>{gol}</tbody></table>')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza(L['temporada_actual']['nombre'], 'Jornadas.', 'Resultados, fotos y vídeos.', 'Datos de Klasifica, actualizados después de cada jornada.', h='h1')
-              + tabs('jor', [('Jornadas', '<div class="tarjetas">' + lista + '</div>'), ('Clasificación', clas), ('Goleadores', gol)]) + '</div></section>')
+              + tabs('jor', [('Jornadas', '<div class="tarjetas">' + lista + '</div>'), ('Clasificación', clas), ('Premios', carrera('../')), ('Goleadores', gol)]) + '</div></section>')
     pagina('jornadas/', f"Jornadas, resultados y clasificación · {L['temporada_actual']['nombre']} · La Liga Pava",
            'Resultados de cada jornada, clasificación de la Superliga Mañana, Superliga Tarde y Liga Oro Tarde, goleadores, fotos y vídeos de La Liga Pava.',
            cuerpo, activo='jornadas/', migas=[('Jornadas', 'jornadas/')])
@@ -470,11 +569,7 @@ def jornadas():
         fotos = tabs(f'fot{j["jornada"]}', paneles) if paneles else ''
         med = ''.join(f'<a class="btn sec" href="{v["url"]}" rel="noopener">{ico("play")} {e(v.get("titulo", "Vídeo en YouTube"))}</a>' for v in j['youtube'])
         med += ''.join(f'<a class="btn sec" href="{p["url"]}" rel="noopener">Instagram · {e(p["titulo"][:48])}</a>' for p in j['instagram'])
-        mvp = ''
-        if j.get('mvp'):
-            gl = f' · {j["mvp"]["goles"]} goles' if j['mvp'].get('goles') else ''
-            mvp = (f'<div class="mvp">{ico("estrella")}<div><span class="k" style="color:var(--oro)">MVP de la jornada</span><b>{e(j["mvp"]["jugador"])}</b>'
-                   f'<span>{e(j["mvp"]["equipo"])}{gl}</span></div></div>')
+        mvp = ''  # el MVP va en cada partido y el 7 ideal en cada liga (presi, 19/12/2026: «la jornada no se actualiza el mvp, sale siempre el mismo»)
         ant = f'<a class="btn sec" href="../t{J[i - 1]["temporada"]}-jornada-{J[i - 1]["jornada"]}/">← Jornada {J[i - 1]["jornada"]}</a>' if i else '<span></span>'
         sig = f'<a class="btn sec" href="../t{J[i + 1]["temporada"]}-jornada-{J[i + 1]["jornada"]}/">Jornada {J[i + 1]["jornada"]} →</a>' if i + 1 < len(J) else ''
         nf = sum(v['n'] for v in j['fotos'].values())
@@ -483,7 +578,8 @@ def jornadas():
             galeria = f'<section class="claro"><div class="wrap">{cabeza("Galería", "Fotos", "y vídeos.")}{fotos}' + (f'<div class="medios">{med}</div>' if med else '') + '</div></section>'
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f"Temporada {j['temporada']}", f"Jornada {j['jornada']}.", fecha_es(j['fecha']) + '.', h='h1')
                   + hechos([('Partidos', n_partidos(j)), ('Goles', goles(j)), ('Fotos', nf), ('Ligas', len(j['ligas']))]) + mvp
-                  + f'<div style="margin-top:26px">{resultados_tabs(j, "res" + str(j["jornada"]))}</div></div></section>' + galeria
+                  + f'<div style="margin-top:26px">{resultados_tabs(j, "res" + str(j["jornada"]), ideal=True)}</div>'
+                  + '<p class="nota">El 7 ideal de la jornada sale de la Nota Pava de cada jugador: goles, resultado, portería, tarjetas y MVP.</p></div></section>' + galeria
                   + f'<section style="padding-top:20px"><div class="wrap"><p class="nota">Versión {j["version"]} · actualizada el {fecha_es(j["actualizada"])} · datos de Klasifica.</p>'
                   + f'<div class="pagina-j">{ant}{sig}</div></div></section>')
         PAGINAS_J = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"La Liga Pava · Jornada {j['jornada']} · Temporada {j['temporada']}",
@@ -506,7 +602,11 @@ def gala():
               f'<span class="eyebrow">Fin de la Temporada 5 · jugadores e invitados</span><h1>Gala <span class="oro">Pava</span></h1>'
               f'<p class="lead" style="margin-top:16px">La noche de los premios de la temporada.</p>{datos}'
               f'<p style="margin-top:22px"><span class="chip oro">Venta online: próximamente</span></p></div></div></div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("Premios", "Todos", "los premios.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([("trofeo", p, "") for p in g["premios"]])}</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", "Descuentos en la inscripción, equipaciones y la invitación al Mundial de Barcelona.")}'
+              + '<div class="valor">' + ''.join(f'<div class="vp reveal"><span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span></div>' for a, b2, c2 in g['premios_valor']) + '</div></div></section>'
+              + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
+              + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
               + faq_bloque(items, '../'))
     pagina('gala/', 'Gala Pava 2027 · 8 de mayo · Hotel SB BCN Castelldefels · La Liga Pava',
            f"Gala de fin de temporada de La Liga Pava: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Entrada 3 €, grupos 2 €. Balón de Oro, Gol del año, Fair Play y más.",
@@ -538,6 +638,7 @@ def extras():
 ## Datos clave
 - Temporada: {L['temporada']} La segunda parte de la {L['temporada_actual']['nombre']} empieza el {L['temporada_actual']['vuelta_texto']}.
 - Precio por equipo (la temporada tiene 2 splits): fútbol 7 masculino o femenino, 840 € por split de mañana (12–16 h) y 940 € de tarde (16–21 h), es decir 1.680 € y 1.880 € la temporada; fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}
+- Partidos garantizados: {TURNO['manana']['partidos_temporada']} por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split), {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split). Por eso la tarde cuesta más; por partido sale más barata ({por_partido(TURNO['tarde'])} € frente a {por_partido(TURNO['manana'])} €; fútbol 5, {por_partido(TURNO['f5'])} €).
 - {L['precio']['equipacion']}
 - Fútbol 7: domingos de 12 a 16 h y de 16 a 21 h (y sábados desde septiembre de 2027). Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.
 - Fútbol 7 Femenino: Constantí Miranda, domingos 12–16 h y 16–21 h, {c['futbol-7-femenino']['inicio'].lower()}.
@@ -545,6 +646,7 @@ def extras():
 - Plazas abiertas para enero de 2027: Liga Oro Mañanas (Constantí Miranda, domingo 12–16 h, 1.440 €) y Liga Oro Tarde (domingo 16–21 h, 1.060 €). La Pava Stadium está completo los domingos.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Entrada {g['entrada']} €, grupos {g['entrada_grupo']} € por persona.
+- Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 
 ## Páginas

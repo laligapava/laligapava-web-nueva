@@ -14,7 +14,8 @@
      "gl": 2,
      "gv": 1,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Hugo Balanza"
     },
     {
      "local": "Staff FC",
@@ -24,7 +25,8 @@
      "gl": 3,
      "gv": 5,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Matías Guanco"
     },
     {
      "local": "Olimpo FC",
@@ -34,7 +36,8 @@
      "gl": 8,
      "gv": 2,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Nil García"
     },
     {
      "local": "Velika FC",
@@ -44,10 +47,73 @@
      "gl": 9,
      "gv": 2,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Jere"
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 9-2 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Rodanois, 2-1."
+   "cronica": "32 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 9-2 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Rodanois, 2-1.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Hugo Balanza",
+      "equipo": "Montau Gavà FC",
+      "nota": 9.0,
+      "detalle": "2 paradas · 1 encajado",
+      "mvp": true
+     },
+     {
+      "pos": "defender",
+      "nombre": "Huevo",
+      "equipo": "Marroni FC",
+      "nota": 7.5,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Nachete",
+      "equipo": "Montau Gavà FC",
+      "nota": 7.4,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Gabriel Marquez",
+      "equipo": "Montau Gavà FC",
+      "nota": 7.4,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Toro",
+      "equipo": "Olimpo FC",
+      "nota": 8.5,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Alexis Alvarenga",
+      "equipo": "Velika FC",
+      "nota": 8.5,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "Nil García",
+      "equipo": "Olimpo FC",
+      "nota": 9.2,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 1,
      "gv": 0,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Balanza"
     },
     {
      "local": "Junior do Brasil FC",
@@ -70,7 +137,8 @@
      "gl": 5,
      "gv": 5,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Paniagua"
     },
     {
      "local": "Mamitongas FC",
@@ -80,7 +148,8 @@
      "gl": 7,
      "gv": 2,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Nabil Ahallat"
     },
     {
      "local": "West Jamon FC",
@@ -90,7 +159,8 @@
      "gl": 3,
      "gv": 2,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Razzvan Valentin"
     },
     {
      "local": "Los Reyes del Pescaito Frito FC",
@@ -100,10 +170,73 @@
      "gl": 2,
      "gv": 2,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Juan Camilo"
     }
    ],
-   "cronica": "29 goles en 5 partidos en la Superliga Tarde. Mamitongas FC firmó el resultado más contundente de la jornada: 7-2 a Pachanguitas FC. Junior do Brasil FC y Gente de Zona FC se repartieron los puntos (5-5)."
+   "cronica": "29 goles en 5 partidos en la Superliga Tarde. Mamitongas FC firmó el resultado más contundente de la jornada: 7-2 a Pachanguitas FC. Junior do Brasil FC y Gente de Zona FC se repartieron los puntos (5-5).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Lahosa",
+      "equipo": "Milagritos FC",
+      "nota": 8.2,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Pol Herrera",
+      "equipo": "Mamitongas FC",
+      "nota": 7.6,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "David Clavellina",
+      "equipo": "Pachanguitas FC",
+      "nota": 7.1,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Francis",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 7.0,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "nota": 9.6,
+      "detalle": "5 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Nabil Ahallat",
+      "equipo": "Mamitongas FC",
+      "nota": 9.0,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Balanza",
+      "equipo": "Milagritos FC",
+      "nota": 8.2,
+      "detalle": "1 gol · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 0,
      "gv": 0,
      "hora": "16:00",
-     "estado": "aplazado"
+     "estado": "aplazado",
+     "mvp": null
     },
     {
      "local": "Chiricirco FC",
@@ -126,7 +260,8 @@
      "gl": 5,
      "gv": 2,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "K. Bernardino"
     },
     {
      "local": "Estrella Coja FC",
@@ -136,7 +271,8 @@
      "gl": 5,
      "gv": 4,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Gabriel Durán"
     },
     {
      "local": "Omiedo FC",
@@ -146,7 +282,8 @@
      "gl": 3,
      "gv": 6,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Ivan Rodríguez"
     },
     {
      "local": "Betis365 FC",
@@ -156,10 +293,73 @@
      "gl": 1,
      "gv": 6,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "David Martín"
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 6-1 a Betis365 FC. Estrella Coja FC ganó por la mínima a Magol FC, 5-4."
+   "cronica": "32 goles en 4 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 6-1 a Betis365 FC. Estrella Coja FC ganó por la mínima a Magol FC, 5-4.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Iker Rodríguez",
+      "equipo": "Pollablava FC",
+      "nota": 8.0,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "K. Bernardino",
+      "equipo": "Chiricirco FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "defender",
+      "nombre": "Carlos Gaona",
+      "equipo": "Pollablava FC",
+      "nota": 7.9,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Roberto Cebrián",
+      "equipo": "Chiricirco FC",
+      "nota": 6.8,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Gabriel Durán",
+      "equipo": "Estrella Coja FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Ivan Rodríguez",
+      "equipo": "Yeguas Grises FC",
+      "nota": 8.2,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "David Martín",
+      "equipo": "Pollablava FC",
+      "nota": 9.6,
+      "detalle": "5 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -212,12 +412,7 @@
   }
  ],
  "youtube": [],
- "mvp": {
-  "jugador": "Daniel Paniagua",
-  "equipo": "Junior do Brasil FC",
-  "goles": 5
- },
- "version": 1,
- "huella": "8e5d7f67028a",
+ "version": 2,
+ "huella": "c67881aa94bc",
  "actualizada": "2026-12-19"
 }

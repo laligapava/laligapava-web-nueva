@@ -249,3 +249,133 @@ h1,h2,h3{text-wrap:balance}
   .partido .m{align-self:center}
 }
 @media(max-width:600px){[data-tabs]>.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
+
+/* ===== 19/12/2026 (2): botones nuevos, «Qué incluye» completo, mapa, partidos garantizados, 7 ideal y carrera a la gala =====
+   Presi: «quizas podriamos cambiar la forma de los botones ya que cambiamos todo el diseño de la web» · «en web en mi caso tengo
+   una pantalla ultrawide y se ve poco optimizada la web de espacios … algunas tildes desbordan el titulo». */
+/* Botones: rectángulo redondeado, mayúsculas, flecha en el principal; el secundario va con borde */
+.btn{border-radius:12px;padding:14px 20px 14px 22px;font:800 14px/1.1 var(--body);letter-spacing:.05em;text-transform:uppercase}
+.btn:not(.sec):after{content:"→";font-weight:700;transition:transform .2s}
+.btn:not(.sec):hover:after{transform:translateX(4px)}
+.btn.sec{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.sec:hover{background:var(--bg3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}
+.claro .btn.sec:hover{background:#24242a}
+.top .btn{padding:10px 14px;font-size:13px}
+.barra .btn{padding:15px 12px}
+.barra .btn.sec{box-shadow:none}
+.hamb{border-radius:10px}.menu a{border-radius:9px}
+.tabs{border-radius:14px}.tabs button{border-radius:10px}
+.chip{border-radius:7px}
+/* Titulares: interlineado que deja sitio a las tildes de Anton (Á, É, Ú…) */
+h1,h2{line-height:1.07;padding-top:.06em}h3{line-height:1.08}
+/* Pantallas grandes y ultrawide */
+@media(min-width:1600px){
+  :root{--maxw:1440px;--pad:64px}
+  body{font-size:18px}
+  h1{font-size:112px}h2{font-size:72px}
+  section{padding:120px 0}
+  .hero-foto{max-width:540px}
+  .cabeza{grid-template-columns:1.3fr .7fr;gap:24px 80px}
+  .cabeza .lead{font-size:19px}
+  .incluye{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:2200px){:root{--maxw:1680px}h1{font-size:128px}h2{font-size:80px}}
+
+/* Qué incluye: cuatro bloques */
+.incluye{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grupo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 10px}
+.claro .grupo{background:var(--bg3)}
+.grupo ul{list-style:none;margin:14px 0 0;padding:0}
+.grupo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.grupo li svg{color:var(--nar);margin-top:1px}
+.grupo b{display:block;font-size:15.5px}.grupo li span{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+
+/* Partidos garantizados */
+.garant{display:flex;gap:10px;align-items:center;margin:6px 0 12px;font-weight:700;font-size:15px;color:var(--txt)}
+.garant svg{color:var(--nar)}
+.porque .lead{margin-bottom:20px}
+.pqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pq{background:var(--bg3);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.pq b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(54px,6vw,76px);line-height:1;margin:10px 0 2px}
+.pq span:not(.k){color:var(--soft);font-size:14px}
+.pq em{display:block;font-style:normal;font-weight:800;margin-top:12px;color:var(--oro)}
+.tabla .nar{color:var(--nar)}
+
+/* MVP de cada partido */
+.partido .pm{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--oro);margin-top:-2px}
+.partido .pm svg{width:14px;height:14px}
+
+/* 7 ideal en el campo */
+.ideal{margin-top:16px}
+.ideal-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.campo{position:relative;display:grid;gap:12px;padding:22px 12px;border-radius:var(--r);border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(255,255,255,.025) 50%,transparent 50%) 0 0/100% 25%,linear-gradient(180deg,#102016,#0b150f)}
+.campo:before{content:"";position:absolute;left:12px;right:12px;top:50%;border-top:1px solid rgba(255,255,255,.10)}
+.campo:after{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border:1px solid rgba(255,255,255,.10);border-radius:50%}
+.linea{position:relative;z-index:1;display:flex;justify-content:center;gap:10px}
+.jug{width:min(170px,31%);background:rgba(8,10,9,.78);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 8px 8px;text-align:center}
+.jug.estrella{border-color:rgba(233,185,74,.6)}
+.jug em{display:inline-block;font:700 12px var(--mono);font-style:normal;color:#fff;background:var(--nar);border-radius:6px;padding:2px 6px;margin-bottom:5px}
+.jug.estrella em{background:var(--oro);color:#1a1205}
+.jug b{display:block;font-size:14px;line-height:1.15;text-wrap:balance}
+.jug small{display:block;font-size:11.5px;color:var(--soft);margin-top:2px;line-height:1.2}
+
+/* Carrera a los premios */
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ranks.dos{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.rank{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 8px}
+.claro .rank{background:var(--bg3)}
+.rank-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.rank-cab svg{color:var(--oro)}
+.rank-cab small{flex-basis:100%;font-size:12.5px;color:var(--soft)}
+.rank ol{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rank .pos{font:700 12px var(--mono);color:var(--soft)}
+.rank li:first-child .pos{color:var(--oro)}
+.rank .q b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .q small{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank em{font-style:normal;font-family:var(--disp);font-size:24px}
+
+/* Premios con valor */
+.valor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vp{background:radial-gradient(120% 120% at 0 0,rgba(233,185,74,.14),transparent 60%),var(--bg3);border:1px solid rgba(233,185,74,.25);border-radius:var(--r);padding:22px 20px}
+.vp .k{color:var(--oro)}
+.vp b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.05;text-transform:uppercase;margin:10px 0 6px}
+.vp span:not(.k){color:var(--soft);font-size:14.5px}
+
+/* Mapa de sedes */
+.mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+.mapa{height:380px;border-radius:var(--r);overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
+.mapa-sin{padding:20px;color:var(--soft)}
+.mapa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.5)}
+.mapa .leaflet-container{background:#101014;font-family:var(--body)}
+.mapa .leaflet-control-attribution{background:rgba(11,11,14,.75);color:var(--soft)}.mapa .leaflet-control-attribution a{color:var(--txt)}
+.mapa .leaflet-popup-content-wrapper,.mapa .leaflet-popup-tip{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+.mapa .leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.45}
+.mapa .leaflet-popup-content b{font-size:16px}
+.mapa .leaflet-popup-content a{color:var(--nar);font-weight:700}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--nar);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.mapa-lista{display:grid;gap:10px;align-content:start}
+.mapa-lista button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--txt);cursor:pointer;font:inherit}
+.claro .mapa-lista button{background:var(--bg3)}
+.mapa-lista button:hover,.mapa-lista button[aria-pressed=true]{border-color:rgba(242,107,31,.6)}
+.mapa-lista svg{color:var(--nar)}
+.mapa-lista b{display:block;font-size:16px}.mapa-lista small{color:var(--soft);font-size:13.5px}
+
+@media(max-width:900px){.ranks,.valor{grid-template-columns:repeat(2,minmax(0,1fr))}.mapa-caja{grid-template-columns:minmax(0,1fr)}.mapa-lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .btn{padding:14px 16px;font-size:13px}
+  .ranks,.ranks.dos,.valor,.pqs{grid-template-columns:minmax(0,1fr)}
+  .pqs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pq{padding:14px 10px}.pq b{font-size:44px}.pq em{font-size:13px}.pq span:not(.k){font-size:12px}
+  .pq .k{font-size:10px;letter-spacing:.06em}
+  .incluye{grid-template-columns:minmax(0,1fr)}
+  .mapa{height:300px}.mapa-lista{grid-template-columns:minmax(0,1fr)}
+  .campo{padding:16px 6px;gap:9px}.linea{gap:5px}.jug{width:32%;padding:7px 4px 6px}.jug b{font-size:12px}.jug small{font-size:10px}.jug em{font-size:11px}
+  .partido .pm{font-size:11.5px}
+  .garant{font-size:13.5px;align-items:flex-start}
+}
+/* Etiquetas largas que pueden bajar de línea sin salirse (comprobado a 360 px) */
+.ideal-cab .k,.caja>.k,.tarjeta .k{white-space:normal}
+@media(max-width:600px){.tarjetas{grid-template-columns:minmax(0,1fr)}.pq em{white-space:nowrap;font-size:clamp(10.5px,3.2vw,13px)}}
+@media(max-width:600px){.tarjeta .k,.caja>.k{letter-spacing:.05em;font-size:clamp(10px,3vw,12px)}}
+.pq i{display:block;font-style:normal;font-size:14px;color:var(--txt);margin-top:6px;white-space:nowrap}
+@media(max-width:600px){.pq span:not(.k){white-space:nowrap;font-size:clamp(9.5px,2.9vw,12px)}.pq i{font-size:clamp(10.5px,3.2vw,13px)}}

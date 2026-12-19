@@ -1,0 +1,437 @@
+{
+  "_doc": "Datos oficiales de La Liga Pava para la web. Un dato, un sitio: todo lo que la web afirma sale de aquí (o de datos/jornadas/ y datos/temporada.json, que escribe generador/sincronizar.py). Confirmados por el presi el 17 y el 19/12/2026. Lo que está en 'pendiente' no se publica.",
+  "nombre": "La Liga Pava",
+  "url": "https://laligapava.com",
+  "fundacion": 2023,
+  "fundador": "Joan Mora",
+  "temporada_actual": {
+    "numero": 5,
+    "nombre": "Temporada 5 · 2026/27",
+    "vuelta": "2027-01-10",
+    "vuelta_texto": "domingo 10 de enero de 2027"
+  },
+  "acumulado": {
+    "jugadores": "+950",
+    "equipos": "+50",
+    "nota": "jugadores y equipos que han pasado por la liga desde 2023"
+  },
+  "temporada": "De septiembre a mayo, con liga y copa. Parón de invierno en diciembre.",
+  "lema": "Fútbol 7 en directo",
+  "contacto": {
+    "whatsapp": "+34638704620",
+    "whatsapp_texto": "638 704 620",
+    "email": "laligapava@gmail.com",
+    "prereserva": "https://laligapava.fillout.com/nuevasplazas",
+    "patrocinio": "https://laligapava.fillout.com/patrocinador",
+    "staff": "https://laligapava.fillout.com/staff"
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/laligapava",
+    "twitch": "https://www.twitch.tv/laligapava",
+    "twitch2": "https://www.twitch.tv/laligapava2",
+    "youtube": "https://www.youtube.com/@laligapava",
+    "facebook": "https://www.facebook.com/laligapava2023",
+    "klasifica": "https://laligapava.klasifica.app/"
+  },
+  "normativa_pdf": "https://drive.google.com/file/d/1ybJq2dJP5VPR5Ss2IitVzS9zRsXO_enX",
+  "sedes": [
+    {
+      "id": "la-pava-stadium",
+      "nombre": "La Pava Stadium",
+      "ciudad": "Castelldefels",
+      "campos": 1,
+      "superficie": "césped artificial",
+      "lat": 41.2733457,
+      "lng": 2.0005095,
+      "mapa": "https://maps.app.goo.gl/w8k7oJUGnKEdoWYb9",
+      "foto": "assets/st-la-pava.jpg",
+      "texto": "El estadio de casa en Castelldefels: aquí se juegan la Superliga Mañana y la Superliga Tarde los domingos y, desde septiembre de 2027, el fútbol 5 entre semana y el fútbol 7 de los sábados."
+    },
+    {
+      "id": "constanti-miranda",
+      "nombre": "Constantí Miranda",
+      "nombre_largo": "Estadi Municipal d'Atletisme Constantí Miranda",
+      "ciudad": "Sant Boi de Llobregat",
+      "campos": 2,
+      "superficie": "césped artificial",
+      "mapa": "https://maps.app.goo.gl/BoBrGZhjnXJQdW6YA",
+      "foto": "assets/st-constanti-opt.jpg",
+      "texto": "Dos campos de fútbol 7 en Sant Boi de Llobregat: Liga Oro Mañanas, Liga Oro Tarde, el Fútbol 7 Femenino (desde septiembre de 2027) y los sábados."
+    }
+  ],
+  "competiciones": [
+    {
+      "id": "futbol-7",
+      "nombre": "Fútbol 7",
+      "titular": "Fútbol 7 masculino, domingos y (desde septiembre de 2027) sábados",
+      "fichas": 16,
+      "fichajes": 3,
+      "world_cup": true,
+      "formato": "Liga y copa",
+      "ligas": [
+        {
+          "nombre": "Superliga Mañana",
+          "sede": "la-pava-stadium",
+          "dia": "Domingo",
+          "horario": "12:00 – 16:00 h",
+          "estado": "Completo"
+        },
+        {
+          "nombre": "Superliga Tarde",
+          "sede": "la-pava-stadium",
+          "dia": "Domingo",
+          "horario": "16:00 – 21:00 h",
+          "estado": "Completo"
+        },
+        {
+          "nombre": "Liga Oro Mañanas",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "12:00 – 16:00 h",
+          "nueva": true,
+          "estado": "Quedan 3",
+          "nota": "Nueva liga: arranca el 10 de enero de 2027."
+        },
+        {
+          "nombre": "Liga Oro Tarde",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "16:00 – 21:00 h",
+          "estado": "Última plaza"
+        },
+        {
+          "nombre": "Sábado mañana",
+          "sede_texto": "La Pava Stadium o Sant Boi (tú eliges)",
+          "dia": "Sábado",
+          "horario": "12:00 – 16:00 h",
+          "nueva": true,
+          "plazas": 8,
+          "estado": "Sept. 2027"
+        },
+        {
+          "nombre": "Sábado tarde",
+          "sede_texto": "La Pava Stadium o Sant Boi (tú eliges)",
+          "dia": "Sábado",
+          "horario": "16:00 – 21:00 h",
+          "nueva": true,
+          "plazas": 10,
+          "estado": "Sept. 2027"
+        }
+      ],
+      "texto": "La competición de siempre: ligas de fútbol 7 los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
+      "precio_desde": 840,
+      "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027."
+    },
+    {
+      "id": "futbol-7-femenino",
+      "nombre": "Fútbol 7 Femenino",
+      "titular": "La nueva liga femenina de fútbol 7",
+      "fichas": 16,
+      "fichajes": 3,
+      "world_cup": true,
+      "formato": "Liga y copa de cierre",
+      "inicio": "Septiembre de 2027 a mayo de 2028",
+      "ligas": [
+        {
+          "nombre": "Femenina Mañana",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "12:00 – 16:00 h",
+          "plazas": 8
+        },
+        {
+          "nombre": "Femenina Tarde",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "16:00 – 21:00 h",
+          "plazas": 10
+        }
+      ],
+      "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
+      "precio_desde": 840,
+      "corto": "Domingos en Sant Boi, desde septiembre de 2027."
+    },
+    {
+      "id": "futbol-5",
+      "nombre": "Fútbol 5",
+      "titular": "Fútbol 5 entre semana",
+      "fichas": 12,
+      "fichajes": 3,
+      "world_cup": false,
+      "formato": "Liga (y copa de cierre los miércoles)",
+      "ligas": [
+        {
+          "nombre": "Fútbol 5 Martes",
+          "sede": "la-pava-stadium",
+          "dia": "Martes",
+          "horario": "19:00 – 23:00 h",
+          "plazas": 8,
+          "estado": "1 liga"
+        },
+        {
+          "nombre": "Fútbol 5 Miércoles",
+          "sede": "la-pava-stadium",
+          "dia": "Miércoles",
+          "horario": "19:00 – 23:00 h",
+          "plazas": 16,
+          "estado": "2 ligas · liga + copa de cierre"
+        }
+      ],
+      "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
+      "precio_desde": 640,
+      "inicio": "Desde septiembre de 2027",
+      "corto": "Martes y miércoles por la noche en La Pava Stadium."
+    }
+  ],
+  "precio": {
+    "unidad": "por equipo y split",
+    "pago": "En un pago o en dos plazos",
+    "iva": "IVA incluido",
+    "plantilla": "El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.",
+    "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos."
+  },
+  "incluye": [
+    [
+      "Árbitros federados",
+      "En cada partido."
+    ],
+    [
+      "Narración en directo",
+      "Todos los partidos, en Twitch y YouTube."
+    ],
+    [
+      "Fotografía profesional",
+      "Álbum de cada jornada en Facebook."
+    ],
+    [
+      "Estadísticas en vivo",
+      "Goles, MVP, 7 ideal y clasificación en Klasifica."
+    ],
+    [
+      "Pack de bienvenida",
+      "Listo para debutar."
+    ],
+    [
+      "Material deportivo",
+      "Todo incluido."
+    ],
+    [
+      "Hidratación",
+      "Siempre incluida."
+    ],
+    [
+      "Premios exclusivos",
+      "Diseñados por MOGALABx y entregados en la gala."
+    ],
+    [
+      "Sorteos",
+      "Durante toda la temporada."
+    ],
+    [
+      "Seguro médico",
+      "Opcional y a medida."
+    ],
+    [
+      "F7 World Cup",
+      "El broche final para los equipos de fútbol 7."
+    ]
+  ],
+  "gala": {
+    "nombre": "Gala Pava",
+    "fecha": "2027-05-08",
+    "fecha_texto": "sábado 8 de mayo de 2027",
+    "hora": "17:00",
+    "lugar": "Hotel SB BCN",
+    "ciudad": "Castelldefels",
+    "dress_code": "Formal o semiformal",
+    "entrada": 3,
+    "entrada_grupo": 2,
+    "grupo_texto": "Equipo completo e invitados: 2 € por persona con pre-reserva a través del staff organizativo.",
+    "venta": "Online: el enlace estará disponible próximamente.",
+    "premios": [
+      "Balón de Oro",
+      "Gol del año",
+      "Fair Play",
+      "Selección Catalana",
+      "Campeones de liga y copa",
+      "Pichichi",
+      "Zamora",
+      "MVP",
+      "7 Ideal",
+      "Mejor entrenador",
+      "Mejor afición",
+      "Mejor contenido en redes"
+    ]
+  },
+  "staff": [
+    [
+      "Joan Mora",
+      "CEO y fundador",
+      "staff-joan-v2.jpg"
+    ],
+    [
+      "Blai Martín",
+      "Narrador deportivo",
+      "staff-blai.jpg"
+    ],
+    [
+      "Cristian García",
+      "Narrador deportivo",
+      "staff-cristian-v2.jpg"
+    ],
+    [
+      "Pau Feliu",
+      "Narrador deportivo",
+      "staff-pau.jpg"
+    ],
+    [
+      "Janna Benito",
+      "Fotógrafa",
+      "staff-janna.jpg"
+    ],
+    [
+      "Jaime Serrano",
+      "Fotógrafo",
+      "staff-jaime.jpg"
+    ]
+  ],
+  "patrocinadores": [
+    "Sports La Pava",
+    "Constantí Miranda",
+    "Klasifica",
+    "Wayposs",
+    "Predestinado",
+    "La Pava Media",
+    "MOGALABx"
+  ],
+  "produccion": "La Pava Media, productora oficial de eventos deportivos",
+  "pendiente": [
+    "Texto de la normativa en HTML (ahora solo el PDF de Drive)."
+  ],
+  "horarios": {
+    "mañana": "12:00 – 16:00 h",
+    "tarde": "16:00 – 21:00 h",
+    "entre_semana": "19:00 – 23:00 h"
+  },
+  "precios": {
+    "_cita": "Presi, 19/12/2026: «los precios son de mañana 840€ cada split (hay 2 en cada temporada) y de tarde lo mismo» y «el fillout es lo correcto» (Fillout: mañana 1.680 €, tarde 1.880 €, F5 1.280 € por temporada).",
+    "splits_por_temporada": 2,
+    "turnos": [
+      {
+        "id": "manana",
+        "nombre": "Fútbol 7 · mañana",
+        "horario": "12:00 – 16:00 h",
+        "split": 840,
+        "temporada": 1680,
+        "fichas": 16,
+        "corto": "F7 mañana"
+      },
+      {
+        "id": "tarde",
+        "nombre": "Fútbol 7 · tarde",
+        "horario": "16:00 – 21:00 h",
+        "split": 940,
+        "temporada": 1880,
+        "fichas": 16,
+        "corto": "F7 tarde"
+      },
+      {
+        "id": "f5",
+        "nombre": "Fútbol 5 · entre semana",
+        "horario": "19:00 – 23:00 h",
+        "split": 640,
+        "temporada": 1280,
+        "fichas": 12,
+        "corto": "Fútbol 5"
+      }
+    ],
+    "abiertas": {
+      "titulo": "Plazas abiertas para enero de 2027",
+      "fuente": "https://laligapava.fillout.com/nuevasplazas",
+      "plazas": [
+        {
+          "liga": "Liga Oro Mañanas",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "12:00 – 16:00 h",
+          "precio": 1440,
+          "detalle": "14 partidos garantizados · liga ida y vuelta",
+          "estado": "Quedan 3 (5/8 ocupadas)"
+        },
+        {
+          "liga": "Liga Oro Tarde",
+          "sede": "constanti-miranda",
+          "dia": "Domingo",
+          "horario": "16:00 – 21:00 h",
+          "precio": 1060,
+          "detalle": "2.º split · mínimo 11 partidos · liga vuelta + copa con repesca",
+          "estado": "Última plaza (7/8 ocupadas)"
+        }
+      ],
+      "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10)."
+    }
+  },
+  "comparativa": {
+    "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
+    "otra": "Otra liga de referencia en Barcelona (precios públicos 2026-27)",
+    "filas": [
+      [
+        "Fútbol 7: precio por split",
+        "840–940 €",
+        "1.500 €"
+      ],
+      [
+        "Fichas incluidas en el precio",
+        "16",
+        "7"
+      ],
+      [
+        "Ficha extra",
+        "0 €: el precio no sube",
+        "29 € por jugador"
+      ],
+      [
+        "Equipo de 16 jugadores, por split",
+        "840–940 €",
+        "1.761 €"
+      ],
+      [
+        "Fútbol 5: precio por split",
+        "640 €",
+        "1.100 €"
+      ],
+      [
+        "Retransmisión",
+        "Todos los partidos, narrados en directo",
+        "Videoresúmenes"
+      ]
+    ]
+  },
+  "propuesta": {
+    "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",
+    "frase": "La única liga de fútbol 7 en directo: todos los partidos narrados en streaming, en varios campos a la vez.",
+    "corta": "La única liga de fútbol 7 en directo con streaming narrado y multicampo.",
+    "puntos": [
+      [
+        "mic",
+        "Streaming narrado",
+        "Cada partido con su narrador, en directo."
+      ],
+      [
+        "multicampo",
+        "Multicampo al unísono",
+        "Los 3 campos se emiten a la vez."
+      ],
+      [
+        "play",
+        "Twitch y YouTube",
+        "Directo en Twitch, repetición en YouTube."
+      ],
+      [
+        "grafica",
+        "Estadísticas en vivo",
+        "Goles y MVP en Klasifica al momento."
+      ]
+    ]
+  }
+}

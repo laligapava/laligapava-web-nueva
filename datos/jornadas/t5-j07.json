@@ -14,7 +14,8 @@
      "gl": 5,
      "gv": 5,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sebastian Silva"
     },
     {
      "local": "UE Rodanois",
@@ -24,7 +25,8 @@
      "gl": 2,
      "gv": 3,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Lluís Gifra"
     },
     {
      "local": "Velika FC",
@@ -34,7 +36,8 @@
      "gl": 7,
      "gv": 1,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Jere"
     },
     {
      "local": "Olimpo FC",
@@ -44,10 +47,73 @@
      "gl": 3,
      "gv": 3,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Hugo Balanza"
     }
    ],
-   "cronica": "29 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-1 a Staff FC. Quillo United FC y Marroni FC se repartieron los puntos (5-5)."
+   "cronica": "29 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-1 a Staff FC. Quillo United FC y Marroni FC se repartieron los puntos (5-5).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Hernan Di Naccio",
+      "equipo": "Velika FC",
+      "nota": 7.8,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Alan Alvarenga",
+      "equipo": "Velika FC",
+      "nota": 7.7,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Adrián Soto",
+      "equipo": "Quillo United FC",
+      "nota": 7.3,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Christian Domínguez",
+      "equipo": "Panzer FC",
+      "nota": 6.6,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sebastian Silva",
+      "equipo": "Marroni FC",
+      "nota": 8.5,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Hugo Balanza",
+      "equipo": "Montau Gavà FC",
+      "nota": 8.4,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Jere",
+      "equipo": "Velika FC",
+      "nota": 9.0,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 6,
      "gv": 2,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Moral"
     },
     {
      "local": "Garchandgo FC",
@@ -70,7 +137,8 @@
      "gl": 0,
      "gv": 0,
      "hora": "17:00",
-     "estado": "aplazado"
+     "estado": "aplazado",
+     "mvp": null
     },
     {
      "local": "Milagritos FC",
@@ -80,7 +148,8 @@
      "gl": 3,
      "gv": 4,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Jhonier Agudelo"
     },
     {
      "local": "West Jamon FC",
@@ -90,7 +159,8 @@
      "gl": 2,
      "gv": 2,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Juan Camilo"
     },
     {
      "local": "Junior do Brasil FC",
@@ -100,10 +170,73 @@
      "gl": 5,
      "gv": 4,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Paniagua"
     }
    ],
-   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamon FC y Los Reyes del Pescaito Frito FC se repartieron los puntos (2-2)."
+   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamon FC y Los Reyes del Pescaito Frito FC se repartieron los puntos (2-2).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marc Rodríguez",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 6.4,
+      "detalle": "2 encajados",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Adrian Bareiro",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 7.2,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Santiago",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 7.2,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Andrés Cevallos",
+      "equipo": "Gente de Zona FC",
+      "nota": 6.5,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Moral",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.6,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "nota": 8.6,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Jhonier Agudelo",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.7,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 0,
      "gv": 8,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Lucas VE"
     },
     {
      "local": "Recreativo de Huevo FC",
@@ -126,7 +260,8 @@
      "gl": 2,
      "gv": 5,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergio Mercado"
     },
     {
      "local": "Yeguas Grises FC",
@@ -136,7 +271,8 @@
      "gl": 3,
      "gv": 2,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Abdelkarim El Khannousi"
     },
     {
      "local": "Betis365 FC",
@@ -146,7 +282,8 @@
      "gl": 14,
      "gv": 1,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Aitor Fernandez"
     },
     {
      "local": "Omiedo FC",
@@ -156,10 +293,73 @@
      "gl": 3,
      "gv": 12,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "David Martín"
     }
    ],
-   "cronica": "50 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 14-1 a Estrella Coja FC. Yeguas Grises FC ganó por la mínima a Payo Vallecano FC, 3-2."
+   "cronica": "50 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 14-1 a Estrella Coja FC. Yeguas Grises FC ganó por la mínima a Payo Vallecano FC, 3-2.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Gonzalo Sousa",
+      "equipo": "Magol FC",
+      "nota": 8.6,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Lucas VE",
+      "equipo": "Magol FC",
+      "nota": 9.6,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "nota": 8.5,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jorge Torres",
+      "equipo": "Magol FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Aitor Fernandez",
+      "equipo": "Betis365 FC",
+      "nota": 9.5,
+      "detalle": "4 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "El Zigui",
+      "equipo": "Pollablava FC",
+      "nota": 8.9,
+      "detalle": "3 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "David Martín",
+      "equipo": "Pollablava FC",
+      "nota": 9.5,
+      "detalle": "5 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -186,7 +386,7 @@
  },
  "instagram": [],
  "youtube": [],
- "version": 1,
- "huella": "65cee801d675",
+ "version": 2,
+ "huella": "a9744e1d23c1",
  "actualizada": "2026-12-19"
 }

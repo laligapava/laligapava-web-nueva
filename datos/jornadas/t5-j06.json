@@ -14,7 +14,8 @@
      "gl": 3,
      "gv": 2,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Lluís Gifra"
     },
     {
      "local": "UE Rodanois",
@@ -24,7 +25,8 @@
      "gl": 1,
      "gv": 1,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Isaac García"
     },
     {
      "local": "Staff FC",
@@ -34,7 +36,8 @@
      "gl": 0,
      "gv": 4,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Pedro Sanchez"
     },
     {
      "local": "Velika FC",
@@ -44,10 +47,73 @@
      "gl": 2,
      "gv": 4,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Máximo Fernández"
     }
    ],
-   "cronica": "17 goles en 4 partidos en la Superliga Mañana. Montau Gavà FC firmó el resultado más contundente de la jornada: 4-0 a Staff FC. UE Rodanois y Quillo United FC se repartieron los puntos (1-1)."
+   "cronica": "17 goles en 4 partidos en la Superliga Mañana. Montau Gavà FC firmó el resultado más contundente de la jornada: 4-0 a Staff FC. UE Rodanois y Quillo United FC se repartieron los puntos (1-1).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Andoni Parra",
+      "equipo": "Montau Gavà FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Gabriel Marquez",
+      "equipo": "Montau Gavà FC",
+      "nota": 8.1,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Adrián Soto",
+      "equipo": "Quillo United FC",
+      "nota": 7.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Isaac García",
+      "equipo": "UE Rodanois",
+      "nota": 7.7,
+      "detalle": "MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Máximo Fernández",
+      "equipo": "Marroni FC",
+      "nota": 8.7,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Benjamin Guanco",
+      "equipo": "Marroni FC",
+      "nota": 8.5,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "Nil García",
+      "equipo": "Olimpo FC",
+      "nota": 8.3,
+      "detalle": "2 goles",
+      "mvp": false
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 1,
      "gv": 6,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Manel Bernaldez"
     },
     {
      "local": "Garchandgo FC",
@@ -70,7 +137,8 @@
      "gl": 0,
      "gv": 3,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Juan Camilo"
     },
     {
      "local": "Junior do Brasil FC",
@@ -80,7 +148,8 @@
      "gl": 2,
      "gv": 3,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Rodrigo Araujo"
     },
     {
      "local": "Milagritos FC",
@@ -90,7 +159,8 @@
      "gl": 1,
      "gv": 2,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Pablito"
     },
     {
      "local": "Recreativo de Hierba FC",
@@ -100,10 +170,73 @@
      "gl": 4,
      "gv": 3,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Pau Fernandez"
     }
    ],
-   "cronica": "25 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 6-1 a Pachanguitas FC. Recreativo de Hierba FC ganó por la mínima a Gente de Zona FC, 4-3."
+   "cronica": "25 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 6-1 a Pachanguitas FC. Recreativo de Hierba FC ganó por la mínima a Gente de Zona FC, 4-3.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marc Rodríguez",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.5,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Aitor Moreno",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.9,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Marc Sule",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.3,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jordi Valverde",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.1,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Pau Fernandez",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Manel Bernaldez",
+      "equipo": "Nakama Lounge FC",
+      "nota": 8.6,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Rodrigo Araujo",
+      "equipo": "West Jamon FC",
+      "nota": 9.1,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 4,
      "gv": 1,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Juan Marin"
     },
     {
      "local": "Omiedo FC",
@@ -126,7 +260,8 @@
      "gl": 3,
      "gv": 5,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Diego Cano"
     },
     {
      "local": "Yeguas Grises FC",
@@ -136,7 +271,8 @@
      "gl": 3,
      "gv": 4,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergio Mercado"
     },
     {
      "local": "Magol FC",
@@ -146,7 +282,8 @@
      "gl": 5,
      "gv": 1,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Gossi"
     },
     {
      "local": "Jagger de Munchen FC",
@@ -156,10 +293,73 @@
      "gl": 3,
      "gv": 9,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "David Martín"
     }
    ],
-   "cronica": "38 goles en 5 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 9-3 a Jagger de Munchen FC. Chiricirco FC ganó por la mínima a Yeguas Grises FC, 4-3."
+   "cronica": "38 goles en 5 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 9-3 a Jagger de Munchen FC. Chiricirco FC ganó por la mínima a Yeguas Grises FC, 4-3.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Angel Valera",
+      "equipo": "Betis365 FC",
+      "nota": 8.0,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Agustin Tinti",
+      "equipo": "Magol FC",
+      "nota": 8.3,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "nota": 7.9,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jorge Torres",
+      "equipo": "Magol FC",
+      "nota": 7.6,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "nota": 9.2,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Juan Marin",
+      "equipo": "Betis365 FC",
+      "nota": 8.3,
+      "detalle": "1 gol · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "David Martín",
+      "equipo": "Pollablava FC",
+      "nota": 9.8,
+      "detalle": "6 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -197,7 +397,7 @@
   }
  ],
  "youtube": [],
- "version": 1,
- "huella": "2c3aae5a6cc3",
+ "version": 2,
+ "huella": "1c9989b624af",
  "actualizada": "2026-12-19"
 }

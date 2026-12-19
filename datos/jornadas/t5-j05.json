@@ -14,7 +14,8 @@
      "gl": 10,
      "gv": 2,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Maxi Alvarenga"
     },
     {
      "local": "UE Rodanois",
@@ -24,7 +25,8 @@
      "gl": 2,
      "gv": 1,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Joel García"
     },
     {
      "local": "Montau Gavà FC",
@@ -34,7 +36,8 @@
      "gl": 1,
      "gv": 4,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Matías Guanco"
     },
     {
      "local": "Staff FC",
@@ -44,10 +47,73 @@
      "gl": 2,
      "gv": 9,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Denis Vera"
     }
    ],
-   "cronica": "31 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Rodanois ganó por la mínima a Olimpo FC, 2-1."
+   "cronica": "31 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Rodanois ganó por la mínima a Olimpo FC, 2-1.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Checho",
+      "equipo": "Marroni FC",
+      "nota": 7.7,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Ricardo Dresti",
+      "equipo": "Marroni FC",
+      "nota": 7.5,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Isaac García",
+      "equipo": "UE Rodanois",
+      "nota": 7.4,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Espí",
+      "equipo": "UE Rodanois",
+      "nota": 7.4,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Denis Vera",
+      "equipo": "Panzer FC",
+      "nota": 9.1,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Matías Guanco",
+      "equipo": "Marroni FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Maxi Alvarenga",
+      "equipo": "Velika FC",
+      "nota": 9.3,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 1,
      "gv": 6,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Esteban Duvan Alvarez"
     },
     {
      "local": "Garchandgo FC",
@@ -70,7 +137,8 @@
      "gl": 3,
      "gv": 1,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Maxi Debiasi"
     },
     {
      "local": "Pachanguitas FC",
@@ -80,7 +148,8 @@
      "gl": 0,
      "gv": 8,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Pogba"
     },
     {
      "local": "Junior do Brasil FC",
@@ -90,7 +159,8 @@
      "gl": 6,
      "gv": 7,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Daniel Paniagua"
     },
     {
      "local": "Recreativo de Hierba FC",
@@ -100,10 +170,73 @@
      "gl": 0,
      "gv": 0,
      "hora": "20:00",
-     "estado": "aplazado"
+     "estado": "aplazado",
+     "mvp": null
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6."
+   "cronica": "32 goles en 4 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Miquel Valles",
+      "equipo": "Garchandgo FC",
+      "nota": 7.7,
+      "detalle": "1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Aitor Moreno",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.7,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Francis",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.6,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Miguel Espinoza",
+      "equipo": "Gente de Zona FC",
+      "nota": 7.7,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "nota": 9.4,
+      "detalle": "5 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Ronald Andrade",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.6,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "forward",
+      "nombre": "Pogba",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 9.0,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 1,
      "gv": 4,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Gerard Parreño"
     },
     {
      "local": "Yeguas Grises FC",
@@ -126,7 +260,8 @@
      "gl": 0,
      "gv": 6,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Edu Lagüens"
     },
     {
      "local": "Jagger de Munchen FC",
@@ -136,7 +271,8 @@
      "gl": 3,
      "gv": 3,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Hugo"
     },
     {
      "local": "Betis365 FC",
@@ -146,7 +282,8 @@
      "gl": 11,
      "gv": 0,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Gamez"
     },
     {
      "local": "Magol FC",
@@ -156,10 +293,73 @@
      "gl": 2,
      "gv": 4,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergio Mercado"
     }
    ],
-   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de Munchen FC y Estrella Coja FC se repartieron los puntos (3-3)."
+   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de Munchen FC y Estrella Coja FC se repartieron los puntos (3-3).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Angel Valera",
+      "equipo": "Betis365 FC",
+      "nota": 8.6,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "nota": 8.8,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Pau Montero",
+      "equipo": "Estrella Coja FC",
+      "nota": 8.2,
+      "detalle": "2 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Marc de la Hinojosa",
+      "equipo": "Pollablava FC",
+      "nota": 7.3,
+      "detalle": "Solo 1 encajado",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Edu Lagüens",
+      "equipo": "Recreativo de Huevo FC",
+      "nota": 8.9,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "nota": 8.8,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Gamez",
+      "equipo": "Betis365 FC",
+      "nota": 9.1,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -207,7 +407,7 @@
   }
  ],
  "youtube": [],
- "version": 1,
- "huella": "421fb95ef4ff",
+ "version": 2,
+ "huella": "a3078969ff7a",
  "actualizada": "2026-12-19"
 }

@@ -14,7 +14,8 @@
      "gl": 4,
      "gv": 4,
      "hora": "12:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Eric Moya"
     },
     {
      "local": "UE Rodanois",
@@ -24,7 +25,8 @@
      "gl": 4,
      "gv": 3,
      "hora": "13:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Carni"
     },
     {
      "local": "Panzer FC",
@@ -34,7 +36,8 @@
      "gl": 2,
      "gv": 3,
      "hora": "14:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Luis Mezquita"
     },
     {
      "local": "Marroni FC",
@@ -44,10 +47,73 @@
      "gl": 4,
      "gv": 0,
      "hora": "15:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Agustín Sena"
     }
    ],
-   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 4-0 a Olimpo FC. Montau Gavà FC y Velika FC se repartieron los puntos (4-4)."
+   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 4-0 a Olimpo FC. Montau Gavà FC y Velika FC se repartieron los puntos (4-4).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Checho",
+      "equipo": "Marroni FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Huevo",
+      "equipo": "Marroni FC",
+      "nota": 8.6,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Ricardo Dresti",
+      "equipo": "Marroni FC",
+      "nota": 8.1,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Isaac García",
+      "equipo": "UE Rodanois",
+      "nota": 6.5,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Carni",
+      "equipo": "UE Rodanois",
+      "nota": 8.5,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "nota": 8.5,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Eric Moya",
+      "equipo": "Montau Gavà FC",
+      "nota": 9.2,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Superliga Tarde": {
    "sede": "la-pava-stadium",
@@ -60,7 +126,8 @@
      "gl": 2,
      "gv": 2,
      "hora": "16:00",
-     "estado": "aplazado"
+     "estado": "aplazado",
+     "mvp": "Ochoa"
     },
     {
      "local": "Gente de Zona FC",
@@ -70,7 +137,8 @@
      "gl": 4,
      "gv": 3,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sebastián Larrea"
     },
     {
      "local": "Nakama Lounge FC",
@@ -80,7 +148,8 @@
      "gl": 5,
      "gv": 4,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Balanza"
     },
     {
      "local": "Los Reyes del Pescaito Frito FC",
@@ -90,7 +159,8 @@
      "gl": 6,
      "gv": 0,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Angel Ramos"
     },
     {
      "local": "Pachanguitas FC",
@@ -100,10 +170,73 @@
      "gl": 0,
      "gv": 0,
      "hora": "20:00",
-     "estado": "aplazado"
+     "estado": "aplazado",
+     "mvp": null
     }
    ],
-   "cronica": "22 goles en 3 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4."
+   "cronica": "22 goles en 3 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4.",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marc Rodríguez",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.6,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Marc Sule",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Camilo Torres",
+      "equipo": "Nakama Lounge FC",
+      "nota": 7.5,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Andrés Cevallos",
+      "equipo": "Gente de Zona FC",
+      "nota": 6.8,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Balanza",
+      "equipo": "Milagritos FC",
+      "nota": 8.7,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Sebastián Larrea",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.3,
+      "detalle": "1 gol · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Angel Ramos",
+      "equipo": "Los Reyes del Pescaito Frito FC",
+      "nota": 9.0,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   },
   "Liga Oro Tarde": {
    "sede": "constanti-miranda",
@@ -116,7 +249,8 @@
      "gl": 3,
      "gv": 3,
      "hora": "16:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Sergi Gómez"
     },
     {
      "local": "Payo Vallecano FC",
@@ -126,7 +260,8 @@
      "gl": 9,
      "gv": 2,
      "hora": "17:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Cristian Vizcaino"
     },
     {
      "local": "Betis365 FC",
@@ -136,7 +271,8 @@
      "gl": 8,
      "gv": 2,
      "hora": "18:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Victor Jimenez"
     },
     {
      "local": "Magol FC",
@@ -146,7 +282,8 @@
      "gl": 5,
      "gv": 3,
      "hora": "19:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Abdelkarim El Khannousi"
     },
     {
      "local": "Pollablava FC",
@@ -156,10 +293,73 @@
      "gl": 2,
      "gv": 0,
      "hora": "20:00",
-     "estado": "jugado"
+     "estado": "jugado",
+     "mvp": "Miquel García-Donas"
     }
    ],
-   "cronica": "37 goles en 5 partidos en la Liga Oro Tarde. Payo Vallecano FC firmó el resultado más contundente de la jornada: 9-2 a Omiedo FC. Chiricirco FC y Estrella Coja FC se repartieron los puntos (3-3)."
+   "cronica": "37 goles en 5 partidos en la Liga Oro Tarde. Payo Vallecano FC firmó el resultado más contundente de la jornada: 9-2 a Omiedo FC. Chiricirco FC y Estrella Coja FC se repartieron los puntos (3-3).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Iker Rodríguez",
+      "equipo": "Pollablava FC",
+      "nota": 8.5,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Juan Carlos",
+      "equipo": "Payo Vallecano FC",
+      "nota": 9.0,
+      "detalle": "3 goles",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Marc de la Hinojosa",
+      "equipo": "Pollablava FC",
+      "nota": 8.4,
+      "detalle": "Portería a cero",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "K. Bernardino",
+      "equipo": "Chiricirco FC",
+      "nota": 7.2,
+      "detalle": "1 gol",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Cristian Vizcaino",
+      "equipo": "Payo Vallecano FC",
+      "nota": 9.0,
+      "detalle": "3 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Miquel García-Donas",
+      "equipo": "Pollablava FC",
+      "nota": 8.4,
+      "detalle": "1 gol · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Victor Jimenez",
+      "equipo": "Betis365 FC",
+      "nota": 8.5,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
   }
  },
  "fotos": {
@@ -202,7 +402,7 @@
   }
  ],
  "youtube": [],
- "version": 1,
- "huella": "8a0b1f91685f",
+ "version": 2,
+ "huella": "daa5868695b7",
  "actualizada": "2026-12-19"
 }
