@@ -683,12 +683,24 @@ def compara(b):
 
 
 def competiciones():
-    tarj = ''.join(f'<a class="tarjeta reveal tl" href="{c["id"]}/">{logo_comp(c, "../", 160)}<span class="k">{e(c["formato"])}</span><h3>{e(c["nombre"])}</h3>'
-                   f'<div class="precio" style="font-size:48px">{c["precio_desde"]} €<small>desde, por split</small></div><p>{e(c["corto"])}</p><span class="flecha">Ligas y horarios</span></a>'
-                   for c in L['competiciones'])
+    # Presi, 19/12/2026: «quiero una distribucion del bloque de precios como esta» (TikiTaka: logo a la izquierda, datos y precio a la derecha).
+    m, t, f = TURNO['manana'], TURNO['tarde'], TURNO['f5']
+    ficha = {
+        'futbol-7': ('Elige día, franja y división', [('Partidos', f"{m['partidos_split']} o {t['partidos_split']} por split"), ('Franja', 'Mañana o tarde'), ('Divisiones', 'Superliga · Liga Oro')], m['split']),
+        'futbol-7-femenino': ('La nueva liga femenina', [('Partidos', f"{m['partidos_split']} o {t['partidos_split']} por split"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
+        'futbol-5': ('Entre semana, por la noche', [('Partidos', f"{f['partidos_split']} por split"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
+    }
+    def tarjeta_comp(c):
+        lema, filas, desde = ficha[c['id']]
+        fs = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(v)}</dd></div>' for a, v in filas)
+        return (f'<article class="ctj reveal">{logo_comp(c, "../", 220, "ctj-logo")}<div class="ctj-cuerpo"><h3>{e(c["nombre"])}</h3><p class="ctj-lema">{e(lema)}</p>'
+                f'<p class="ctj-txt">{e(c["corto"])}</p><dl class="pt-filas">{fs}</dl>'
+                f'<div class="ctj-pie"><span class="ctj-precio"><small>desde</small> <b>{eur(desde)}</b> <small>por split</small></span>'
+                f'<a class="ctj-ver" href="{c["id"]}/">Ver {e(c["nombre"].replace("Fútbol 7 Femenino", "Femenino"))}</a></div></div></article>')
+    tarj = ''.join(tarjeta_comp(c) for c in L['competiciones'])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Temporada 5 · 2026/27', 'Competiciones.', '', 'Fútbol 7, femenino y fútbol 5. Todas con árbitros, estadísticas y producción audiovisual.', h='h1')
-              + f'<div class="tarjetas tres">{tarj}</div><h2 class="mini" style="margin:44px 0 18px">Ligas y horarios</h2>'
+              + f'<div class="ctjs">{tarj}</div><h2 class="mini" style="margin:44px 0 18px">Ligas y horarios</h2>'
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
               + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Incluido en todas", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>')

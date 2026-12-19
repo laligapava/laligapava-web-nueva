@@ -640,3 +640,22 @@ button.ley[aria-pressed=true]{color:var(--txt);border-color:var(--tc,var(--sc));
 .pm-trab img{aspect-ratio:3/2;object-fit:cover;background:none}
 .pm-trab>div{display:flex;flex-direction:column;flex:1}
 .pm-trab>div .btn{margin-top:auto;align-self:flex-start}
+/* tarjetas de competición estilo TikiTaka (presi, 19/12/2026) */
+.ctjs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ctj{display:grid;grid-template-columns:minmax(150px,38%) minmax(0,1fr);gap:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px 22px 10px 10px;align-items:start}
+.ctj-logo{width:100%;height:auto;aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
+.ctj-cuerpo{display:flex;flex-direction:column;height:100%;padding:12px 0 10px;min-width:0}
+.ctj h3{font-family:var(--body);font-size:21px;font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 4px}
+.ctj-lema{color:var(--soft);font-size:14px;margin:0 0 10px}
+.ctj-txt{font-size:14px;color:var(--txt);opacity:.85;margin:0 0 12px;line-height:1.5}
+.ctj .pt-filas{margin:0 0 14px}
+.ctj .pt-filas dd{text-align:right}
+.ctj-pie{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto}
+.ctj-precio b{font-size:24px;font-weight:800}
+.ctj-precio small{color:var(--soft);font-size:13px}
+.ctj-ver{color:var(--nar);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ctj-ver:hover{text-decoration:underline}
+@media(max-width:1100px){.ctjs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ctj{grid-template-columns:minmax(0,1fr);padding:10px 10px 6px}.ctj-logo{max-width:none;aspect-ratio:16/9;object-fit:contain;background:#0b0b0e}.ctj-cuerpo{padding:4px 8px 8px}}
+@media(max-width:600px){.ctj-logo{width:96px;aspect-ratio:1;object-fit:cover;background:none;margin:6px 0 0 8px}}
+@media(min-width:601px){.ctj{grid-template-columns:min(38%,230px) minmax(0,1fr)}}
