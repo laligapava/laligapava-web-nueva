@@ -3,7 +3,7 @@
  "jornada": 7,
  "fecha": "2026-11-08",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Hugo Balanza"
     }
    ],
-   "cronica": "29 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-1 a Staff FC. Quillo United FC y Marroni FC se repartieron los puntos (5-5).",
+   "cronica": "29 goles en 4 partidos en la Superliga Domingo Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-1 a Staff FC. Quillo United FC y Marroni FC se repartieron los puntos (5-5).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Daniel Paniagua"
     }
    ],
-   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamón FC y Reyes del Pescaito FC se repartieron los puntos (2-2).",
+   "cronica": "28 goles en 4 partidos en la Superliga Domingo Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamón FC y Reyes del Pescaito FC se repartieron los puntos (2-2).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "David Martín"
     }
    ],
-   "cronica": "50 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 14-1 a Estrella Coja FC. Yeguas Grises FC ganó por la mínima a Payo Vallecano FC, 3-2.",
+   "cronica": "50 goles en 5 partidos en la Liga Oro Domingo Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 14-1 a Estrella Coja FC. Yeguas Grises FC ganó por la mínima a Payo Vallecano FC, 3-2.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -411,7 +411,7 @@
    "titulo": "Directo La Pava Stadium · parte 2"
   }
  ],
- "version": 4,
- "huella": "424935610c80",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "0a5535ed1301",
+ "actualizada": "2026-12-20"
 }

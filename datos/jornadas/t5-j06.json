@@ -3,7 +3,7 @@
  "jornada": 6,
  "fecha": "2026-10-25",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Máximo Fernández"
     }
    ],
-   "cronica": "17 goles en 4 partidos en la Superliga Mañana. Montau Gavà FC firmó el resultado más contundente de la jornada: 4-0 a Staff FC. UE Roda Nois y Quillo United FC se repartieron los puntos (1-1).",
+   "cronica": "17 goles en 4 partidos en la Superliga Domingo Mañana. Montau Gavà FC firmó el resultado más contundente de la jornada: 4-0 a Staff FC. UE Roda Nois y Quillo United FC se repartieron los puntos (1-1).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Pau Fernandez"
     }
    ],
-   "cronica": "25 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 6-1 a Pachanguitas FC. Recreativo de Hierba FC ganó por la mínima a Gente de Zona FC, 4-3.",
+   "cronica": "25 goles en 5 partidos en la Superliga Domingo Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 6-1 a Pachanguitas FC. Recreativo de Hierba FC ganó por la mínima a Gente de Zona FC, 4-3.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "David Martín"
     }
    ],
-   "cronica": "38 goles en 5 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 9-3 a Jagger de München FC. Chiricirco FC ganó por la mínima a Yeguas Grises FC, 4-3.",
+   "cronica": "38 goles en 5 partidos en la Liga Oro Domingo Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 9-3 a Jagger de München FC. Chiricirco FC ganó por la mínima a Yeguas Grises FC, 4-3.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -422,7 +422,7 @@
    "titulo": "Directo La Pava Stadium · parte 2"
   }
  ],
- "version": 4,
- "huella": "d843514084b4",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "554c899b9988",
+ "actualizada": "2026-12-20"
 }

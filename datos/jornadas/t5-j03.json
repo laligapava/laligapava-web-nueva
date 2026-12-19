@@ -3,7 +3,7 @@
  "jornada": 3,
  "fecha": "2026-09-27",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Agustín Sena"
     }
    ],
-   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 4-0 a Olimpo FC. Montau Gavà FC y Velika FC se repartieron los puntos (4-4).",
+   "cronica": "24 goles en 4 partidos en la Superliga Domingo Mañana. Marroni FC firmó el resultado más contundente de la jornada: 4-0 a Olimpo FC. Montau Gavà FC y Velika FC se repartieron los puntos (4-4).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": null
     }
    ],
-   "cronica": "22 goles en 3 partidos en la Superliga Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4.",
+   "cronica": "22 goles en 3 partidos en la Superliga Domingo Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Miquel García-Donas"
     }
    ],
-   "cronica": "37 goles en 5 partidos en la Liga Oro Tarde. Payo Vallecano FC firmó el resultado más contundente de la jornada: 9-2 a Omiedo FC. Chiricirco FC y Estrella Coja FC se repartieron los puntos (3-3).",
+   "cronica": "37 goles en 5 partidos en la Liga Oro Domingo Tarde. Payo Vallecano FC firmó el resultado más contundente de la jornada: 9-2 a Omiedo FC. Chiricirco FC y Estrella Coja FC se repartieron los puntos (3-3).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -306,7 +306,7 @@
       "pos": "goalkeeper",
       "nombre": "Iker Rodríguez",
       "equipo": "Pollablava FC",
-      "nota": 8.5,
+      "nota": 8.6,
       "detalle": "Portería a cero",
       "mvp": false
      },
@@ -427,7 +427,7 @@
    "titulo": "Directo La Pava Stadium · parte 2"
   }
  ],
- "version": 4,
- "huella": "1f72dde74843",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "e62777539122",
+ "actualizada": "2026-12-20"
 }

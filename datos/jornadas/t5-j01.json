@@ -3,7 +3,7 @@
  "jornada": 1,
  "fecha": "2026-09-13",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Rodrigo Castro"
     }
    ],
-   "cronica": "37 goles en 4 partidos en la Superliga Mañana. Quillo United FC firmó el resultado más contundente de la jornada: 7-3 a Staff FC.",
+   "cronica": "37 goles en 4 partidos en la Superliga Domingo Mañana. Quillo United FC firmó el resultado más contundente de la jornada: 7-3 a Staff FC.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Daniel Moral"
     }
    ],
-   "cronica": "41 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Reyes del Pescaito FC, 4-3.",
+   "cronica": "41 goles en 5 partidos en la Superliga Domingo Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Reyes del Pescaito FC, 4-3.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Alexis La Marca"
     }
    ],
-   "cronica": "48 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de München FC.",
+   "cronica": "48 goles en 5 partidos en la Liga Oro Domingo Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de München FC.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -445,7 +445,7 @@
    "titulo": "Directo La Pava Stadium · parte 3"
   }
  ],
- "version": 4,
- "huella": "8c137b36d7f4",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "39384b719a73",
+ "actualizada": "2026-12-20"
 }

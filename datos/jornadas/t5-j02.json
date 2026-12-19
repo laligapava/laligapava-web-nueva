@@ -3,7 +3,7 @@
  "jornada": 2,
  "fecha": "2026-09-20",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Lautaro Miniño"
     }
    ],
-   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-0 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Roda Nois, 2-1.",
+   "cronica": "24 goles en 4 partidos en la Superliga Domingo Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-0 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Roda Nois, 2-1.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Bessons"
     }
    ],
-   "cronica": "31 goles en 5 partidos en la Superliga Tarde. West Jamón FC firmó el resultado más contundente de la jornada: 6-1 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Recreativo de Hierba FC, 5-4.",
+   "cronica": "31 goles en 5 partidos en la Superliga Domingo Tarde. West Jamón FC firmó el resultado más contundente de la jornada: 6-1 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Recreativo de Hierba FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Joaquín Labbe"
     }
    ],
-   "cronica": "30 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 7-0 a Omiedo FC. Jagger de München FC ganó por la mínima a Payo Vallecano FC, 5-4.",
+   "cronica": "30 goles en 5 partidos en la Liga Oro Domingo Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 7-0 a Omiedo FC. Jagger de München FC ganó por la mínima a Payo Vallecano FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -424,7 +424,7 @@
    "titulo": "Directo La Pava Stadium"
   }
  ],
- "version": 4,
- "huella": "8b3fb0dde07c",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "c6bfd742b1d2",
+ "actualizada": "2026-12-20"
 }

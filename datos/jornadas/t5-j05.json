@@ -3,7 +3,7 @@
  "jornada": 5,
  "fecha": "2026-10-18",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Denis Vera"
     }
    ],
-   "cronica": "31 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Roda Nois ganó por la mínima a Olimpo FC, 2-1.",
+   "cronica": "31 goles en 4 partidos en la Superliga Domingo Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Roda Nois ganó por la mínima a Olimpo FC, 2-1.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": null
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Superliga Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6.",
+   "cronica": "32 goles en 4 partidos en la Superliga Domingo Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Sergio Mercado"
     }
    ],
-   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de München FC y Estrella Coja FC se repartieron los puntos (3-3).",
+   "cronica": "34 goles en 5 partidos en la Liga Oro Domingo Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de München FC y Estrella Coja FC se repartieron los puntos (3-3).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -440,7 +440,7 @@
    "titulo": "Directo La Pava Stadium"
   }
  ],
- "version": 4,
- "huella": "5137a417e92a",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "fb51b4ec07fd",
+ "actualizada": "2026-12-20"
 }

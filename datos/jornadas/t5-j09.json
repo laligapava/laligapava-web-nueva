@@ -3,7 +3,7 @@
  "jornada": 9,
  "fecha": "2026-11-29",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Jere"
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 9-2 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Roda Nois, 2-1.",
+   "cronica": "32 goles en 4 partidos en la Superliga Domingo Mañana. Velika FC firmó el resultado más contundente de la jornada: 9-2 a Panzer FC. Montau Gavà FC ganó por la mínima a UE Roda Nois, 2-1.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Juan Camilo"
     }
    ],
-   "cronica": "29 goles en 5 partidos en la Superliga Tarde. Mamitongas FC firmó el resultado más contundente de la jornada: 7-2 a Pachanguitas FC. Junior do Brasil FC y Gente de Zona FC se repartieron los puntos (5-5).",
+   "cronica": "29 goles en 5 partidos en la Superliga Domingo Tarde. Mamitongas FC firmó el resultado más contundente de la jornada: 7-2 a Pachanguitas FC. Junior do Brasil FC y Gente de Zona FC se repartieron los puntos (5-5).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "David Martín"
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Liga Oro Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 6-1 a Betis365 FC. Estrella Coja FC ganó por la mínima a Magol FC, 5-4.",
+   "cronica": "32 goles en 4 partidos en la Liga Oro Domingo Tarde. Pollablava FC firmó el resultado más contundente de la jornada: 6-1 a Betis365 FC. Estrella Coja FC ganó por la mínima a Magol FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -429,7 +429,7 @@
    "titulo": "Directo La Pava Stadium"
   }
  ],
- "version": 4,
- "huella": "0d78d1a7d872",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "4f451729b53c",
+ "actualizada": "2026-12-20"
 }

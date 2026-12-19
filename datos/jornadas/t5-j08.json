@@ -3,7 +3,7 @@
  "jornada": 8,
  "fecha": "2026-11-22",
  "ligas": {
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -51,7 +51,7 @@
      "mvp": "Eric Moya"
     }
    ],
-   "cronica": "34 goles en 4 partidos en la Superliga Mañana. Marroni FC ganó por la mínima a UE Roda Nois, 5-4.",
+   "cronica": "34 goles en 4 partidos en la Superliga Domingo Mañana. Marroni FC ganó por la mínima a UE Roda Nois, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -115,7 +115,7 @@
     ]
    }
   },
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -174,7 +174,7 @@
      "mvp": "Juan Camilo"
     }
    ],
-   "cronica": "30 goles en 5 partidos en la Superliga Tarde. Garchandgo FC firmó el resultado más contundente de la jornada: 4-1 a Recreativo de Hierba FC. Gente de Zona FC ganó por la mínima a Mamitongas FC, 4-3.",
+   "cronica": "30 goles en 5 partidos en la Superliga Domingo Tarde. Garchandgo FC firmó el resultado más contundente de la jornada: 4-1 a Recreativo de Hierba FC. Gente de Zona FC ganó por la mínima a Mamitongas FC, 4-3.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -238,7 +238,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Gamez"
     }
    ],
-   "cronica": "45 goles en 5 partidos en la Liga Oro Tarde. Magol FC firmó el resultado más contundente de la jornada: 13-1 a Omiedo FC. Recreativo de Huevo FC y Payo Vallecano FC se repartieron los puntos (4-4).",
+   "cronica": "45 goles en 5 partidos en la Liga Oro Domingo Tarde. Magol FC firmó el resultado más contundente de la jornada: 13-1 a Omiedo FC. Recreativo de Huevo FC y Payo Vallecano FC se repartieron los puntos (4-4).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -442,7 +442,7 @@
    "titulo": "Directo La Pava Stadium"
   }
  ],
- "version": 4,
- "huella": "cb0b714ece8b",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "3b1821fb8856",
+ "actualizada": "2026-12-20"
 }

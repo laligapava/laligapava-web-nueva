@@ -15,7 +15,7 @@
   "equipos": "+50",
   "nota": "jugadores y equipos que han pasado por la liga desde 2023"
  },
- "temporada": "De septiembre a mayo, con liga y copa. Parón de invierno en diciembre.",
+ "temporada": "De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre.",
  "lema": "Fútbol 7 en directo",
  "contacto": {
   "whatsapp": "+34638704620",
@@ -86,21 +86,21 @@
    "formato": "Liga y copa",
    "ligas": [
     {
-     "nombre": "Superliga Mañana",
+     "nombre": "Superliga Domingo Mañana",
      "sede": "la-pava-stadium",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
      "estado": "Completo"
     },
     {
-     "nombre": "Superliga Tarde",
+     "nombre": "Superliga Domingo Tarde",
      "sede": "la-pava-stadium",
      "dia": "Domingo",
      "horario": "16:00 – 21:00 h",
      "estado": "Completo"
     },
     {
-     "nombre": "Liga Oro Mañanas",
+     "nombre": "Liga Oro Domingo Mañana",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
@@ -110,7 +110,7 @@
      "nota": "Nueva liga: arranca el 10 de enero de 2027."
     },
     {
-     "nombre": "Liga Oro Tarde",
+     "nombre": "Liga Oro Domingo Tarde",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "16:00 – 21:00 h",
@@ -156,7 +156,30 @@
    "texto": "La competición de siempre: ligas de fútbol 7 en dos divisiones, Superliga y Liga Oro, los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
    "precio_desde": 880,
    "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027.",
-   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)»."
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
+   "niveles": [
+    {
+     "nombre": "Superliga",
+     "nivel": "Nivel alto · competitivo",
+     "puntos": 3,
+     "sede": "la-pava-stadium"
+    },
+    {
+     "nombre": "Liga Oro",
+     "nivel": "Nivel intermedio",
+     "puntos": 2,
+     "sede": "constanti-miranda"
+    }
+   ],
+   "reajustes": "Entre un split y otro se reajusta el nivel: cada equipo juega contra rivales como el suyo.",
+   "_cita_niveles": "Presi, 20/12/2026: «superliga es competitivo y liga oro es intermedio, con reajustes entre splits del nivel … a fin de cuentas es que en la pava es nivel alto y sant boi intermedio».",
+   "basico": [
+    "Sin fuera de juego",
+    "Cesión al portero permitida",
+    "2 × 25 min, tiempo corrido",
+    "Mínimo 5 jugadores para empezar"
+   ],
+   "seleccion": true
   },
   {
    "id": "futbol-7-femenino",
@@ -166,7 +189,7 @@
    "fichajes": 3,
    "world_cup": true,
    "formato": "Liga y copa de cierre",
-   "inicio": "Septiembre de 2027 a mayo de 2028",
+   "inicio": "Septiembre de 2027 a abril de 2028",
    "ligas": [
     {
      "nombre": "Femenina Sábado Mañana",
@@ -209,7 +232,14 @@
    "precio_desde": 880,
    "corto": "Sábados y domingos en Sant Boi, desde septiembre de 2027.",
    "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
-   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027»."
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
+   "basico": [
+    "Sin fuera de juego",
+    "Cesión al portero permitida",
+    "2 × 25 min, tiempo corrido",
+    "Mínimo 5 jugadores para empezar"
+   ],
+   "seleccion": true
   },
   {
    "id": "futbol-5",
@@ -245,7 +275,11 @@
    "precio_desde": 680,
    "inicio": "Desde septiembre de 2027",
    "corto": "Martes y miércoles por la noche en La Pava Stadium.",
-   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027»."
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
+   "basico": [
+    "5 por equipo",
+    "2 × 25 min"
+   ]
   }
  ],
  "precio": {
@@ -472,6 +506,14 @@
    "Medallas": {
     "uds": 128,
     "precio": 4
+   },
+   "Medallas de la nueva liga": {
+    "uds": 16,
+    "precio": 4
+   },
+   "Medallas de campeón de invierno": {
+    "uds": 64,
+    "precio": 4
    }
   },
   "_cita_material": "Presi, 19/12/2026: «cada medalla son 4€ y el trofeo puede rondar los 50€ cada uno». Cantidades del PDF Gala_La_Liga_Pava_2027 (tabla de material: 42 trofeos, 128 medallas).",
@@ -484,9 +526,13 @@
   "incluye": [
    "Parking incluido",
    "Detalle de bienvenida",
-   "Agua"
+   "Agua",
+   "Photocall",
+   "Filmmaker"
   ],
-  "_cita_lugar": "Presi, 19/12/2026: «y en la gala puedes poner la ubicación también con el mapa interactivo y la foto de donde es / añadiria que hay parking incluido, detalle bienvenida, agua...». Coordenadas y dirección: OpenStreetMap (way 181460569, «BCN Events», operador SB Hotels), comprobado el 19/12/2026. Foto: la envió el presi."
+  "_cita_lugar": "Presi, 19/12/2026: «y en la gala puedes poner la ubicación también con el mapa interactivo y la foto de donde es / añadiria que hay parking incluido, detalle bienvenida, agua...». Coordenadas y dirección: OpenStreetMap (way 181460569, «BCN Events», operador SB Hotels), comprobado el 19/12/2026. Foto: la envió el presi.",
+  "_cita_incluye": "Presi, 20/12/2026: «en la gala meteria photocall y filmmaker dentro del boxes de bienvenida etc».",
+  "_cita_medallas": "Presi, 20/12/2026: «los premios estan valorados en mas de 7500 porque faltan medallas de la nueva liga y campeones invierno». Supuesto: 16 medallas por equipo (fichas máximas), 4 ligas con campeón de invierno."
  },
  "staff": [
   [
@@ -579,25 +625,30 @@
    "fuente": "https://laligapava.fillout.com/nuevasplazas",
    "plazas": [
     {
-     "liga": "Liga Oro Mañanas",
+     "liga": "Liga Oro Domingo Mañana",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
      "precio": 1440,
      "detalle": "14 partidos garantizados · liga ida y vuelta",
-     "estado": "Quedan 3 (5/8 ocupadas)"
+     "estado": "Quedan 3 (5/8 ocupadas)",
+     "etiqueta": "Precio exclusivo de apertura",
+     "turno": "man"
     },
     {
-     "liga": "Liga Oro Tarde",
+     "liga": "Liga Oro Domingo Tarde",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "16:00 – 21:00 h",
      "precio": 1060,
      "detalle": "2.º split · mínimo 11 partidos · liga vuelta + copa con repesca",
-     "estado": "Última plaza (7/8 ocupadas)"
+     "estado": "Última plaza (7/8 ocupadas)",
+     "etiqueta": "Última plaza disponible",
+     "turno": "tar"
     }
    ],
-   "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10)."
+   "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10).",
+   "_cita_etiquetas": "Presi, 20/12/2026: «plazas para enero (que puedes poner precio exclusivo, ya que es de apertura nueva liga) y el de liga tarde pues es una plaza disponible ultima hora»."
   },
   "_cita_partidos": "Presi, 19/12/2026: «quiero que indiques que las de fut5 y de mañana son 16 partidos minimo garantizado (en un split son 8) y de fut7 de tarde son 20 partidos garantizados (10 por split), de ahi que el precio sea diferente porque sino parece que de tade sea mas caro porque si y no es asi».",
   "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
@@ -697,6 +748,11 @@
      "mundo",
      "F7 World Cup",
      "El broche final para los equipos de fútbol 7."
+    ],
+    [
+     "escudo",
+     "Ojeador de la Selección Catalana",
+     "Los mejores pueden ir convocados al Mundial de fútbol 7."
     ]
    ]
   },
@@ -946,5 +1002,12 @@
   ],
   "_cita_staff": "Presi, 19/12/2026: «a cristian lo meteria como coordinador audiovisual y hay que quitar a pau»."
  },
- "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar)."
+ "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar).",
+ "_cita_nombres": "Presi, 20/12/2026: «adecuaria los nombres porque no tiene sentido uno llamarlo superliga sabado mañana y otro superliga... o todos igual o no».",
+ "_cita_temporada": "Presi, 20/12/2026: «la liga es septiembre a marzo y abril la copa».",
+ "seleccion": {
+  "titulo": "Ojeador de la Selección Catalana de Fútbol 7",
+  "texto": "Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial.",
+  "_cita": "Presi, 20/12/2026: «es importante lo de ser seleccionado por la seleccion catalana f7 para mundial, el ojeador pasara por el f7 masculino y femenino, para que se sepa lo que te entra y lo que optas en tablas, info...»."
+ }
 }

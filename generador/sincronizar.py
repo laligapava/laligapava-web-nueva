@@ -32,8 +32,8 @@ FOTOS_WEB = os.path.join(RAIZ, 'public', 'fotos')
 FOTOS_POR_SEDE = 4          # fotos que se copian a la web por álbum (el resto, en Facebook)
 ESCALON_FOTOS = 50          # el álbum sólo cuenta como cambio cada 50 fotos
 SEDE_WEB = {'La Pava Stadium': 'la-pava-stadium', 'Constanti Miranda Stadium': 'constanti-miranda', 'Constantí Miranda': 'constanti-miranda'}
-NOMBRE_LIGA = {'SUPERLIGA MAÑANA': 'Superliga Mañana', 'SUPERLIGA TARDE': 'Superliga Tarde', 'LIGA ORO TARDE': 'Liga Oro Tarde',
-               'LIGA ORO MAÑANAS': 'Liga Oro Mañanas'}
+NOMBRE_LIGA = {'SUPERLIGA MAÑANA': 'Superliga Domingo Mañana', 'SUPERLIGA TARDE': 'Superliga Domingo Tarde', 'LIGA ORO TARDE': 'Liga Oro Domingo Tarde',
+               'LIGA ORO MAÑANAS': 'Liga Oro Domingo Mañana'}  # presi, 20/12/2026: nombres uniformes
 
 
 def lee(p, defecto=None):
@@ -215,8 +215,9 @@ def premios_temporada(k, pb, pr, ij=None):
                       for j, e, l, n, g in pr.nominados_balon(k, 7)],
             'invierno': campeones_invierno(k),
             'balon_oro': balon_oro(k, ij),
-            # Presi, 19/12/2026: «que se pueda ver por categorias … o en listado con todos ordenados por nota, independientemente del mvp».
-            'balon_oro_todos': sorted(BALON_FILAS, key=lambda x: (-x['nota'], x['tarjetas']))}
+            # Presi, 20/12/2026: «lo de independientemente del mvp, me referia que aunque ganen trofeo mvp pueden ir balon de oro o no,
+            # segun las estadisticas … no que le quites la puntuacion de mvp». Orden por índice (nota + MVP + 7 ideal).
+            'balon_oro_todos': list(BALON_FILAS)}
 
 
 # Presi, 19/12/2026: «meteria campeon de invierno de cada liga». Es el líder al acabar el primer split (jornada 9), como

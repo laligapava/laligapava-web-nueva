@@ -3,7 +3,7 @@
  "jornada": 4,
  "fecha": "2026-10-04",
  "ligas": {
-  "Superliga Tarde": {
+  "Superliga Domingo Tarde": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -62,7 +62,7 @@
      "mvp": "Angel Ramos"
     }
    ],
-   "cronica": "33 goles en 5 partidos en la Superliga Tarde. West Jamón FC firmó el resultado más contundente de la jornada: 11-4 a Pachanguitas FC. Nakama Lounge FC y Mamitongas FC se repartieron los puntos (2-2).",
+   "cronica": "33 goles en 5 partidos en la Superliga Domingo Tarde. West Jamón FC firmó el resultado más contundente de la jornada: 11-4 a Pachanguitas FC. Nakama Lounge FC y Mamitongas FC se repartieron los puntos (2-2).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -126,7 +126,7 @@
     ]
    }
   },
-  "Liga Oro Tarde": {
+  "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
     {
@@ -185,7 +185,7 @@
      "mvp": "Sergi Gómez"
     }
    ],
-   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 6-0 a Yeguas Grises FC. Payo Vallecano FC ganó por la mínima a Estrella Coja FC, 5-4.",
+   "cronica": "34 goles en 5 partidos en la Liga Oro Domingo Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 6-0 a Yeguas Grises FC. Payo Vallecano FC ganó por la mínima a Estrella Coja FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -249,7 +249,7 @@
     ]
    }
   },
-  "Superliga Mañana": {
+  "Superliga Domingo Mañana": {
    "sede": "la-pava-stadium",
    "partidos": [
     {
@@ -297,7 +297,7 @@
      "mvp": "Luis Mezquita"
     }
    ],
-   "cronica": "24 goles en 4 partidos en la Superliga Mañana. Marroni FC firmó el resultado más contundente de la jornada: 6-2 a Panzer FC. UE Roda Nois y Velika FC se repartieron los puntos (3-3).",
+   "cronica": "24 goles en 4 partidos en la Superliga Domingo Mañana. Marroni FC firmó el resultado más contundente de la jornada: 6-2 a Panzer FC. UE Roda Nois y Velika FC se repartieron los puntos (3-3).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -422,7 +422,7 @@
    "titulo": "Directo La Pava Stadium · mañana"
   }
  ],
- "version": 4,
- "huella": "5111676840bf",
- "actualizada": "2026-12-19"
+ "version": 5,
+ "huella": "3ab41caf8cfc",
+ "actualizada": "2026-12-20"
 }

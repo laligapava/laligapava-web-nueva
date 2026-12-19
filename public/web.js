@@ -68,7 +68,11 @@
     var ss = JSON.parse(el.getAttribute('data-mapa')), caja = el.closest('.mapa-caja');
     var foco = ss.filter(function (s) { return s.f; })[0] || (ss.length === 1 ? ss[0] : null);
     var m = new maplibregl.Map({ container: el, style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
-      center: foco ? [foco.ln, foco.la] : [ss[0].ln, ss[0].la], zoom: foco ? 13 : 11, cooperativeGestures: true, attributionControl: { compact: true } });
+      center: foco ? [foco.ln, foco.la] : [ss[0].ln, ss[0].la], zoom: foco ? 13 : 11, cooperativeGestures: true, attributionControl: false });
+    // Presi, 20/12/2026: el «x»/«i» del crédito se veía raro: crédito fijo, pequeño y discreto (OpenStreetMap y CARTO lo exigen).
+    var cr = document.createElement('div'); cr.className = 'mapa-credito';
+    cr.innerHTML = '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" rel="noopener">CARTO</a>';
+    el.appendChild(cr);
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
     m.addControl(new maplibregl.FullscreenControl({ container: el }), 'top-right');
     ss.forEach(function (s) {
@@ -103,22 +107,26 @@
     });
   });
   // Horario semanal de la sede: filtro por competición
-  // Balón de Oro: filtro por puesto + 25 primeros (botón «Ver todos»).
+  // Balón de Oro: nominados + 20 en cola; filtro por puesto; buscador con la posición de cualquiera.
   document.querySelectorAll('[data-balon]').forEach(function (c) {
-    var f = '', todo = false, mas = c.querySelector('[data-bo-mas]');
+    var f = '', inp = c.querySelector('[data-bo-q]'), vacio = c.querySelector('.bo-vacio'), ol = c.querySelector('.bo-ol');
+    var todos = Array.prototype.slice.call(ol.children);
     function pinta() {
-      var n = 0;
-      c.querySelectorAll('.bo-ol li').forEach(function (li) {
-        var ok = !f || li.getAttribute('data-pos') === f;
-        if (ok) n++;
-        li.hidden = !ok || (!todo && n > 25);
-        li.querySelector('.pos').textContent = ok ? n : '';
+      var q = (inp && inp.value || '').trim().toLowerCase(), n = 0, cola = 0, noms = [], resto = [];
+      todos.forEach(function (li) {
+        li.classList.remove('cola-ini'); li.hidden = true;
+        if (f && li.getAttribute('data-pos') !== f) return;
+        n++; li.querySelector('.pos').textContent = n;
+        if (q) { if (li.getAttribute('data-q').indexOf(q) >= 0) noms.push(li); }
+        else if (li.getAttribute('data-nom') === '1') noms.push(li);
+        else if (++cola <= 20) resto.push(li);
       });
-      if (mas) mas.hidden = todo || n <= 25;
+      noms.concat(resto).forEach(function (li, i) { li.hidden = false; ol.appendChild(li); if (i === noms.length && i > 0) li.classList.add('cola-ini'); });
+      if (vacio) vacio.hidden = noms.length + resto.length > 0;
       c.querySelectorAll('[data-bo]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-bo') === f); });
     }
-    c.querySelectorAll('[data-bo]').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-bo'); todo = false; pinta(); }); });
-    if (mas) mas.addEventListener('click', function () { todo = true; pinta(); });
+    c.querySelectorAll('[data-bo]').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-bo'); pinta(); }); });
+    if (inp) inp.addEventListener('input', pinta);
     pinta();
   });
   // Filtros de color: franja (data-ft) y sede (data-fs), combinables; pulsar otra vez quita el filtro.
@@ -167,6 +175,18 @@
         if (q && ok) d.open = true; else if (!q) d.open = false;
       });
       if (nada) nada.hidden = n > 0;
+    });
+  });
+  // Etiquetas de las preguntas frecuentes
+  document.querySelectorAll('[data-temas-faq]').forEach(function (c) {
+    c.querySelectorAll('[data-tema]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-tema'), inp = document.querySelector('[data-buscar=".faq-it"]');
+        if (inp) inp.value = '';
+        c.querySelectorAll('[data-tema]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        document.querySelectorAll('.faq-it').forEach(function (d) { d.hidden = !!k && (' ' + d.getAttribute('data-temas') + ' ').indexOf(' ' + k + ' ') < 0; d.open = false; });
+        var nada = document.querySelector('.sin-res'); if (nada) nada.hidden = true;
+      });
     });
   });
   if (location.hash) { var dh = document.getElementById(location.hash.slice(1)); if (dh && dh.tagName === 'DETAILS') dh.open = true; }
