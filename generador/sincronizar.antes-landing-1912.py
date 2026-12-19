@@ -1,0 +1,325 @@
+"""Sincroniza la web con lo que ya tiene el bot de La Liga Pava y decide si hay una VERSIÓN SIGNIFICATIVA.
+
+Presi, 19/12/2026: «la web deberia actualizarse cuando se suban las fotos, lo mismo que youtube... que haga versiones digamos
+significativas».
+
+Fuentes (todas locales, las mantiene el bot; este script no llama a ninguna API):
+  · Klasifica  → <bot>/datos-klasifica/<fecha>.json (el más reciente): resultados, clasificación, MVP, goleadores.
+  · Facebook   → <bot>/fotos/facebook/indice.json + rasgos.json: álbum de cada jornada y sede, y sus fotos.
+  · Instagram  → <bot>/datos-instagram/medios.json: publicaciones de la semana de cada jornada.
+  · YouTube    → datos/youtube.json (lo rellena el bot o se edita a mano: [{"jornada": 9, "url": ..., "titulo": ...}]).
+
+Escribe datos/temporada.json y datos/jornadas/t<T>-j<NN>.json. Una jornada cambia de versión sólo cuando cambia algo que
+se ve: resultados nuevos, el álbum de fotos aparece (o crece de 50 en 50), sale el vídeo o una publicación de Instagram.
+Las variaciones pequeñas (una foto más, un like) NO crean versión. Cada versión se apunta en datos/versiones.json y el
+resumen se imprime en la última línea («VERSION: …» o «SIN CAMBIOS»), para que el bot lo mande por Telegram.
+
+Uso: python generador/sincronizar.py --bot "D:/CLAUDE CEREBRO/bot telegram/liga-pava-posts"
+Aborta si falta una fuente obligatoria (Klasifica); las demás son opcionales y se dicen en la salida.
+"""
+import argparse
+import datetime as dt
+import glob
+import hashlib
+import json
+import os
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATOS = os.path.join(RAIZ, 'datos')
+FOTOS_WEB = os.path.join(RAIZ, 'public', 'fotos')
+FOTOS_POR_SEDE = 4          # fotos que se copian a la web por álbum (el resto, en Facebook)
+ESCALON_FOTOS = 50          # el álbum sólo cuenta como cambio cada 50 fotos
+SEDE_WEB = {'La Pava Stadium': 'la-pava-stadium', 'Constanti Miranda Stadium': 'constanti-miranda', 'Constantí Miranda': 'constanti-miranda'}
+NOMBRE_LIGA = {'SUPERLIGA MAÑANA': 'Superliga Mañana', 'SUPERLIGA TARDE': 'Superliga Tarde', 'LIGA ORO TARDE': 'Liga Oro Tarde',
+               'LIGA ORO MAÑANAS': 'Liga Oro Mañanas'}
+
+
+def lee(p, defecto=None):
+    if not os.path.exists(p):
+        if defecto is None:
+            sys.exit(f'ABORTO: falta {p}')
+        return defecto
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def escribe(p, d):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+
+
+SIGLAS = {'FC', 'UE', 'UD', 'AC', 'CF', 'CD', 'SD', 'CE', 'II', 'III'}
+MINUS = {'de', 'del', 'la', 'las', 'los', 'el', 'y', 'do', 'da'}
+
+
+def nombre_equipo(n):
+    """«JUNIOR DO BRASIL FC» → «Junior do Brasil FC». Siglas en mayúscula; artículos en minúscula salvo al principio."""
+    out = []
+    for i, w in enumerate(n.split()):
+        lw = w.lower()
+        out.append(w.upper() if w.upper() in SIGLAS else lw if (i and lw in MINUS) else lw[:1].upper() + lw[1:])
+    return ' '.join(out)
+
+
+def klasifica(bot):
+    fs = sorted(glob.glob(os.path.join(bot, 'datos-klasifica', '20*.json')))
+    if not fs:
+        sys.exit('ABORTO: no hay ninguna descarga de Klasifica en datos-klasifica/')
+    return lee(fs[-1]), os.path.basename(fs[-1])[:10]
+
+
+def fotos_por_jornada(bot):
+    """{jornada: {sede_web: {'album': url, 'n': nº de fotos, 'mejores': [rutas]}}} con las fotos más nítidas con caras."""
+    ind = lee(os.path.join(bot, 'fotos', 'facebook', 'indice.json'), [])
+    ras = lee(os.path.join(bot, 'fotos', 'facebook', 'rasgos.json'), {})
+    ras = dict(ras) if isinstance(ras, list) else ras
+    out = {}
+    for x in ind:
+        j, sede = x.get('jornada'), SEDE_WEB.get(x.get('sede'))
+        if not j or not sede:
+            continue
+        a = out.setdefault(j, {}).setdefault(sede, {'album': f"https://www.facebook.com/media/set/?set=a.{x['album_id']}", 'n': 0, 'cand': [],
+                                                    'dia': x.get('dia')})
+        a['n'] += 1
+        r = ras.get(x['archivo'], {})
+        if r.get('caras') and x.get('ancho', 0) > x.get('alto', 0):  # horizontales con gente: van bien en la página
+            a['cand'].append((r.get('nitidez', 0), x['archivo']))
+    for j in out.values():
+        for a in j.values():
+            a['mejores'] = [f for _, f in sorted(a.pop('cand'), reverse=True)[:FOTOS_POR_SEDE]]
+    return out
+
+
+def instagram(bot):
+    m = lee(os.path.join(bot, 'datos-instagram', 'medios.json'), {})
+    return [{'url': v.get('permalink'), 'fecha': (v.get('timestamp') or '')[:10],
+             'titulo': (v.get('caption') or '').strip().split('\n')[0][:120]} for v in m.values() if v.get('permalink')]
+
+
+def copia_foto(bot, ruta, destino):
+    """Copia reducida (1280 px, JPEG 82) a public/fotos/…; sin recortes: la foto entera, caras incluidas."""
+    if os.path.exists(destino):
+        return
+    from PIL import Image
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    im = Image.open(os.path.join(bot, ruta)).convert('RGB')
+    im.thumbnail((1280, 1280))
+    im.save(destino, 'JPEG', quality=82, optimize=True, progressive=True)
+
+
+def cronica(liga_nombre, partidos):
+    """Storytelling a partir de los datos: el resultado más amplio y el más ajustado. Sin inventar nada que no esté en el dato."""
+    jug = [p for p in partidos if p['estado'] == 'jugado']
+    if not jug:
+        return ''
+    ancho = max(jug, key=lambda p: abs(p['gl'] - p['gv']))
+    justo = min(jug, key=lambda p: (abs(p['gl'] - p['gv']), -(p['gl'] + p['gv'])))
+    goles = sum(p['gl'] + p['gv'] for p in jug)
+    marcador = lambda p: f'{max(p["gl"], p["gv"])}-{min(p["gl"], p["gv"])}'
+    gana = lambda p: (p['local'], p['visitante']) if p['gl'] > p['gv'] else (p['visitante'], p['local'])
+    t = [f'{goles} goles en {len(jug)} partidos en la {liga_nombre}.']
+    if ancho['gl'] != ancho['gv'] and abs(ancho['gl'] - ancho['gv']) >= 3:
+        g, p = gana(ancho)
+        t.append(f'{g} firmó el resultado más contundente de la jornada: {marcador(ancho)} a {p}.')
+    if justo is not ancho:
+        if justo['gl'] == justo['gv']:
+            t.append(f'{justo["local"]} y {justo["visitante"]} se repartieron los puntos ({justo["gl"]}-{justo["gv"]}).')
+        elif abs(justo['gl'] - justo['gv']) == 1:
+            g, p = gana(justo)
+            t.append(f'{g} ganó por la mínima a {p}, {marcador(justo)}.')
+    return ' '.join(t)
+
+
+# ---- Premios de la gala que se pueden seguir durante la temporada ----
+# Presi, 19/12/2026: «la jornada no se actualiza el mvp, sale siempre el mismo … meter también algo del 7 ideal de la
+# jornada para dar más interés, pichichi actualizado, zamora… lo que tenga relación con los premios que se entregan en la gala».
+# Se reutiliza el cálculo del bot (skill-liga-pava/scripts: ideal_jornada.py y pava_base.goleadores_liga), por liga, porque
+# «no vale mezclar las ligas en títulos individuales» (cliente, 26/10/2026).
+PLANTILLAS = {}
+
+
+def herramientas_bot(bot):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(bot)), 'skill-liga-pava', 'scripts')
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
+    try:
+        import ideal_jornada
+        import pava_base
+        import premios
+        global PR
+        PR = premios
+        global PLANTILLAS
+        c = os.path.join(os.path.abspath(bot), 'bot', 'posiciones-klasifica.json')  # caché del bot, sin red
+        PLANTILLAS = {int(x): v for x, v in lee(c, {}).get('p', {}).items()}
+        global PB
+        PB = pava_base
+        return ideal_jornada, pava_base
+    except Exception as ex:  # sin las herramientas del bot la web sigue, sin 7 ideal
+        print('AVISO: sin herramientas del bot (7 ideal):', ex)
+        return None, None
+
+
+PR = None  # premios.py del bot
+PB = None  # pava_base del bot (formato de nombres «Nombre Apellido» corto, igual que en las stories)
+
+
+def nombre_mvp(m):
+    v = m.get('mvp') or {}
+    f = PLANTILLAS.get(v.get('player_id') or -1)
+    if PB and f:
+        return PB.nombre_jugador(f.get('first', ''), f.get('last', ''), f.get('alias', ''))
+    n = (v.get('alias') or v.get('name') or '').replace(' .', '').strip()
+    return n.title() if n.isupper() else n
+
+
+def premios_temporada(k, pb, pr):
+    """Carreras a los premios de la gala con las reglas del bot (skill-liga-pava/scripts/premios.py, Normativa 26-27 art. 17):
+    pichichi, MVP y zamora por liga; fair play (amarilla 1, azul 3, roja 5) y Balón de Oro con todas las competiciones.
+    Nunca se publica quién está a una amarilla de sanción (eso es solo para el presi)."""
+    if not (pb and pr):
+        return {}
+    ligas = {}
+    for liga in k['clasificaciones']:
+        ide = (k.get('ideal') or {}).get(liga)
+        ligas[NOMBRE_LIGA.get(liga, liga.title())] = {
+            'pichichi': [{'jugador': pb.nombre_jugador(g['player__first_name'], g['player__last_name'], g['player__alias']),
+                          'equipo': nombre_equipo(g['team__name']), 'n': g['goals']} for g in pb.goleadores_liga(k, liga)[:5]],
+            'mvp': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'n': n} for j, e, n in pr.mvp_liga(k, liga)[:5]],
+            'zamora': [{'equipo': nombre_equipo(e), 'n': gc, 'pj': pj} for e, gc, pj in pr.zamora(k, liga)[:3]],
+            'ideal': {'formacion': ide.get('formation'), 'jugadores': [
+                {'pos': x['position'], 'nombre': x.get('alias') or x['name'], 'equipo': nombre_equipo(x['team_name']), 'nota': x.get('rating')}
+                for x in ide['players']]} if ide else None}
+    return {'ligas': ligas,
+            'fairplay': [{'equipo': nombre_equipo(e), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': pt, 'am': a, 'az': z, 'ro': r}
+                         for e, l, pt, a, z, r in pr.fair_play(k)[:5]],
+            'balon': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': n, 'goles': g}
+                      for j, e, l, n, g in pr.nominados_balon(k, 7)]}
+
+
+def ideal_de(ij, k, liga, n):
+    if not ij:
+        return None
+    try:  # sólo el cálculo local (Nota Pava); la web no llama a la API de Klasifica
+        r = ij.calcula(k, liga, n, PLANTILLAS)
+    except Exception as ex:
+        print(f'AVISO: 7 ideal {liga} J{n}: {ex}')
+        return None
+    if not r or not r.get('jugadores'):
+        return None
+    return {'formacion': r.get('formacion', '1-3-2-1'), 'fuente': r.get('fuente'), 'jugadores': [
+        {'pos': x['pos'], 'nombre': x['nombre'], 'equipo': nombre_equipo(x['equipo']), 'nota': x.get('nota'), 'detalle': x.get('detalle', ''),
+         'mvp': bool(x.get('mvp'))} for x in r['jugadores']]}
+
+
+def huella(j):
+    """Lo que cuenta como cambio visible de una jornada."""
+    s = {'res': sorted((p['local'], p['gl'], p['gv']) for l in j['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado'),
+         'fotos': {k: v['n'] // ESCALON_FOTOS + 1 for k, v in j['fotos'].items()},
+         'yt': sorted(v['url'] for v in j['youtube']), 'ig': sorted(v['url'] for v in j['instagram']),
+         'mvp': sorted(p.get('mvp') or '' for l in j['ligas'].values() for p in l['partidos']),
+         'ideal': {n: [x['nombre'] for x in (l.get('ideal') or {}).get('jugadores', [])] for n, l in j['ligas'].items()}}
+    return hashlib.sha1(json.dumps(s, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--bot', required=True, help='carpeta liga-pava-posts del bot')
+    ap.add_argument('--temporada', type=int, default=5)
+    a = ap.parse_args()
+    k, fecha_k = klasifica(a.bot)
+    ij, pb = herramientas_bot(a.bot)
+    fotos = fotos_por_jornada(a.bot)
+    ig = instagram(a.bot)
+    yt = lee(os.path.join(DATOS, 'youtube.json'), [])
+    versiones = lee(os.path.join(DATOS, 'versiones.json'), [])
+    avisos = []
+    if not fotos:
+        avisos.append('sin fotos de Facebook')
+
+    # ---- temporada (clasificación y cifras actuales) ----
+    clas = {NOMBRE_LIGA.get(l, l.title()): [{'pos': t['position'], 'equipo': nombre_equipo(t['team_name']), 'escudo': t.get('shield_url'),
+              'pj': t['played'], 'g': t['won'], 'e': t['drawn'], 'p': t['lost'], 'gf': t['goals_for'], 'gc': t['goals_against'],
+              'pts': t['points']} for t in tabla] for l, tabla in k['clasificaciones'].items()}
+    gol = [{'jugador': f"{g['player__first_name']} {g['player__last_name']}".strip(), 'equipo': nombre_equipo(g['team__name']),
+            'goles': g.get('goals') or g.get('total_goals')} for g in k['goleadores'][:10]]
+    r = k['resumen']
+    escribe(os.path.join(DATOS, 'temporada.json'), {'fuente': f'Klasifica, {fecha_k}', 'jugadores': r['players_teams']['players'],
+            'equipos': r['players_teams']['teams'], 'partidos_jugados': r['matches']['played'], 'clasificaciones': clas, 'goleadores': gol,
+            'premios': premios_temporada(k, pb, PR)})
+
+    # ---- jornadas ----
+    rondas = {}
+    for m in k['partidos']:
+        rondas.setdefault(m['round'], []).append(m)
+    cambios = []
+    for n, ms in sorted(rondas.items()):
+        jugados = [m for m in ms if m['status'] == 'played']
+        if not jugados:
+            continue
+        fecha = min(m['date'] for m in jugados)[:10]
+        ligas = {}
+        for m in sorted(ms, key=lambda m: m['date']):
+            if m['status'] not in ('played', 'cancelled'):
+                continue
+            l = ligas.setdefault(NOMBRE_LIGA.get(m['group_name'], m['group_name'].title()),
+                                 {'sede': SEDE_WEB.get(m['venue']['name']), 'partidos': [], '_k': m['group_name']})
+            l['partidos'].append({'local': nombre_equipo(m['home_team']['name']), 'visitante': nombre_equipo(m['away_team']['name']),
+                                  'escudo_l': m['home_team'].get('shield_url'), 'escudo_v': m['away_team'].get('shield_url'),
+                                  'gl': m['home_goals'], 'gv': m['away_goals'], 'hora': m['date'][11:16],
+                                  'estado': 'jugado' if m['status'] == 'played' else 'aplazado', 'mvp': nombre_mvp(m) or None})
+        for nombre, l in ligas.items():
+            l['cronica'] = cronica(nombre, l['partidos'])
+            l['ideal'] = ideal_de(ij, k, l.pop('_k'), n)
+        fj = fotos.get(n, {})
+        fotos_web = {}
+        for sede, al in fj.items():
+            rutas = []
+            for i, f in enumerate(al['mejores']):
+                dest = os.path.join(FOTOS_WEB, f't{a.temporada}-j{n:02d}', f'{sede}-{i + 1}.jpg')
+                copia_foto(a.bot, f, dest)
+                rutas.append(os.path.relpath(dest, os.path.join(RAIZ, 'public')).replace('\\', '/'))
+            fotos_web[sede] = {'album': al['album'], 'n': al['n'], 'fotos': rutas}
+        fin = (dt.date.fromisoformat(fecha) + dt.timedelta(days=6)).isoformat()
+        j = {'temporada': a.temporada, 'jornada': n, 'fecha': fecha, 'ligas': ligas, 'fotos': fotos_web,
+             'instagram': [p for p in ig if fecha <= p['fecha'] <= fin][:6],
+             'youtube': [v for v in yt if v.get('jornada') == n and v.get('temporada', a.temporada) == a.temporada]}
+        # (Antes salía aquí el «jugador de la jornada» de Klasifica, que sólo existe para la última jornada: por eso se veía
+        # siempre el mismo. Ahora cada partido lleva su MVP y cada liga su 7 ideal de esa jornada.)
+        p = os.path.join(DATOS, 'jornadas', f't{a.temporada}-j{n:02d}.json')
+        ant = lee(p, {})
+        h = huella(j)
+        j['version'] = ant.get('version', 0) + (1 if ant.get('huella') != h else 0)
+        j['huella'] = h
+        j['actualizada'] = ant.get('actualizada') if ant.get('huella') == h else dt.date.today().isoformat()
+        if ant.get('huella') != h:
+            que = []
+            if not ant:
+                que.append('página nueva')
+            else:
+                base = lambda x: {'res': sorted((p['local'], p['gl'], p['gv']) for l in x['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado')}
+                if base(j) != base(ant):
+                    que.append('resultados')
+                if [p.get('mvp') for l in j['ligas'].values() for p in l['partidos']] != [p.get('mvp') for l in ant['ligas'].values() for p in l['partidos']] \
+                        or {n2: l.get('ideal') and [x['nombre'] for x in l['ideal']['jugadores']] for n2, l in j['ligas'].items()} != \
+                        {n2: l.get('ideal') and [x['nombre'] for x in l['ideal']['jugadores']] for n2, l in ant['ligas'].items()}:
+                    que.append('MVP y 7 ideal')
+                if {k2: v['n'] // ESCALON_FOTOS for k2, v in j['fotos'].items()} != {k2: v['n'] // ESCALON_FOTOS for k2, v in ant.get('fotos', {}).items()}:
+                    que.append(f"fotos ({sum(v['n'] for v in j['fotos'].values())})")
+                if len(j['youtube']) != len(ant.get('youtube', [])):
+                    que.append('vídeo de YouTube')
+                if len(j['instagram']) != len(ant.get('instagram', [])):
+                    que.append('Instagram')
+            cambios.append(f"J{n} v{j['version']}: {', '.join(que) or 'datos'}")
+        escribe(p, j)
+    if cambios:
+        versiones.append({'fecha': dt.datetime.now().isoformat(timespec='minutes'), 'cambios': cambios, 'fuente': f'Klasifica {fecha_k}'})
+        escribe(os.path.join(DATOS, 'versiones.json'), versiones)
+    for x in avisos:
+        print('AVISO:', x)
+    print('VERSION: ' + ' · '.join(cambios) if cambios else 'SIN CAMBIOS')
+
+
+if __name__ == '__main__':
+    main()

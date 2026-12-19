@@ -356,8 +356,8 @@
    ],
    [
     "copa",
-    "Club Élite",
-    "Banderín a 4 capitanes."
+    "Premios históricos",
+    "Por antigüedad: para los clubes con más temporadas en la liga."
    ],
    [
     "mic",
@@ -396,7 +396,8 @@
     "Medallas",
     "En la Copa Oro y en la Copa Plata."
    ]
-  ]
+  ],
+  "_cita_historicos": "Presi, 19/12/2026: «Lo de premio elite de capitanes no cal ponerlo, sino que hay premios históricos por antigüedad»."
  },
  "staff": [
   [
@@ -512,7 +513,8 @@
    "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10)."
   },
   "_cita_partidos": "Presi, 19/12/2026: «quiero que indiques que las de fut5 y de mañana son 16 partidos minimo garantizado (en un split son 8) y de fut7 de tarde son 20 partidos garantizados (10 por split), de ahi que el precio sea diferente porque sino parece que de tade sea mas caro porque si y no es asi».",
-  "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8. Por partido, la tarde sale más barata."
+  "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
+  "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo»."
  },
  "comparativa": {
   "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",

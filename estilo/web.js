@@ -31,7 +31,6 @@
       // Partidos garantizados (presi, 19/12/2026): 8 por split de mañana y fútbol 5, 10 de tarde
       var pj = +turno.getAttribute(modo === 'split' ? 'data-psplit' : 'data-ptemp');
       c.querySelector('[data-o=partidos]').textContent = pj;
-      c.querySelector('[data-o=ppart]').textContent = fmt(Math.round(precio / pj));
     }
     c.querySelectorAll('[data-g] button').forEach(function (b) {
       b.addEventListener('click', function () {

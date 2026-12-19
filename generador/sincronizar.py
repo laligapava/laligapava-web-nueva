@@ -192,8 +192,9 @@ def premios_temporada(k, pb, pr):
                 {'pos': x['position'], 'nombre': x.get('alias') or x['name'], 'equipo': nombre_equipo(x['team_name']), 'nota': x.get('rating')}
                 for x in ide['players']]} if ide else None}
     return {'ligas': ligas,
-            'fairplay': [{'equipo': nombre_equipo(e), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': pt, 'am': a, 'az': z, 'ro': r}
-                         for e, l, pt, a, z, r in pr.fair_play(k)[:5]],
+            # Fair Play por liga (el PDF de la gala lo entrega en cada liga), con los puntos del art. 17 sexies
+            'fairplay': {NOMBRE_LIGA.get(l2, l2.title()): [{'equipo': nombre_equipo(e), 'n': pt} for e, l, pt, a, z, r in pr.fair_play(k) if l == l2][:3]
+                         for l2 in k['clasificaciones']},
             'balon': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': n, 'goles': g}
                       for j, e, l, n, g in pr.nominados_balon(k, 7)]}
 

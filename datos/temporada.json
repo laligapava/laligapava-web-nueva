@@ -762,48 +762,50 @@
     }
    }
   },
-  "fairplay": [
-   {
-    "equipo": "Pollablava FC",
-    "liga": "Liga Oro Tarde",
-    "n": 1,
-    "am": 1,
-    "az": 0,
-    "ro": 0
-   },
-   {
-    "equipo": "Recreativo de Huevo FC",
-    "liga": "Liga Oro Tarde",
-    "n": 2,
-    "am": 2,
-    "az": 0,
-    "ro": 0
-   },
-   {
-    "equipo": "Betis365 FC",
-    "liga": "Liga Oro Tarde",
-    "n": 3,
-    "am": 3,
-    "az": 0,
-    "ro": 0
-   },
-   {
-    "equipo": "Payo Vallecano FC",
-    "liga": "Liga Oro Tarde",
-    "n": 3,
-    "am": 3,
-    "az": 0,
-    "ro": 0
-   },
-   {
-    "equipo": "UE Rodanois",
-    "liga": "Superliga Mañana",
-    "n": 4,
-    "am": 4,
-    "az": 0,
-    "ro": 0
-   }
-  ],
+  "fairplay": {
+   "Superliga Mañana": [
+    {
+     "equipo": "UE Rodanois",
+     "n": 4
+    },
+    {
+     "equipo": "Olimpo FC",
+     "n": 5
+    },
+    {
+     "equipo": "Panzer FC",
+     "n": 5
+    }
+   ],
+   "Superliga Tarde": [
+    {
+     "equipo": "Nakama Lounge FC",
+     "n": 4
+    },
+    {
+     "equipo": "Pachanguitas FC",
+     "n": 5
+    },
+    {
+     "equipo": "Garchandgo FC",
+     "n": 6
+    }
+   ],
+   "Liga Oro Tarde": [
+    {
+     "equipo": "Pollablava FC",
+     "n": 1
+    },
+    {
+     "equipo": "Recreativo de Huevo FC",
+     "n": 2
+    },
+    {
+     "equipo": "Betis365 FC",
+     "n": 3
+    }
+   ]
+  },
   "balon": [
    {
     "jugador": "Jere",
