@@ -249,7 +249,7 @@
   "dress_code": "Formal o semiformal",
   "entrada": null,
   "entrada_grupo": null,
-  "grupo_texto": "Equipo completo e invitados: 2 € por persona con pre-reserva a través del staff organizativo.",
+  "grupo_texto": "Precio de entrada y de grupos: a definir.",
   "venta": "Online: el enlace estará disponible próximamente.",
   "premios": [
    "Balón de Oro",
@@ -668,11 +668,6 @@
   {
    "titulo": "Premios",
    "items": [
-    [
-     "estrella",
-     "MVP de cada jornada",
-     "Con premio durante la temporada."
-    ],
     [
      "trofeo",
      "Premios exclusivos",
