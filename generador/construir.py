@@ -203,6 +203,13 @@ def tabla_html(t, b='../'):
             f'<th>Pts</th></tr></thead><tbody>{filas}</tbody></table></div>')
 
 
+TITULO_COMP = {
+    'futbol-7': 'Liga de fútbol 7 en Castelldefels y Sant Boi (Baix Llobregat) · La Liga Pava',
+    'futbol-7-femenino': 'Liga de fútbol 7 femenino en Sant Boi (Barcelona) · La Liga Pava',
+    'futbol-5': 'Liga de fútbol 5 entre semana en Castelldefels · La Liga Pava',
+}
+
+
 def faq_items():
     g = L['gala']
     c = {x['id']: x for x in L['competiciones']}
@@ -221,6 +228,8 @@ def faq_items():
         ('¿Se anulan o aplazan partidos?', 'No. El calendario es anual y se hace al empezar la liga con las preferencias horarias de cada equipo: se juegan 3 jornadas al mes y se descansa 1 (3 sábados o 3 domingos, según tu liga; en fútbol 5, 3 martes o 3 miércoles), evitando festivos locales y fechas comprometidas. Un partido solo se suspende por causa mayor, como el mal tiempo, y entonces se recupera en una jornada de descanso.'),
         ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
         ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
+        ('¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?', "La Liga Pava se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), en el Baix Llobregat, al lado de Barcelona: juegan equipos de Castelldefels, Gavà, Viladecans, Sant Boi, El Prat, Cornellà, L'Hospitalet y Barcelona. Es fútbol 7 amateur con árbitros federados y todos los partidos narrados en directo."),
+        ('¿Hay liga de fútbol 5 o de fútbol sala?', f"Hay liga de fútbol 5 (5 por equipo) en La Pava Stadium (Castelldefels), martes o miércoles de 19 a 23 h, {c['futbol-5']['inicio'].lower()}. Partidos de 2 × 25 min, hasta 12 fichas y {eur(TURNO['f5']['split'])} por split. No es fútbol sala de pabellón: se juega en campo de césped artificial, con árbitros, estadísticas y narración en directo como en el fútbol 7."),
         ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en un campo propio del Constantí Miranda los sábados y los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Cada día hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
         ('¿Puedo apuntarme solo, sin equipo?', 'Escríbenos por WhatsApp y te contamos qué equipos buscan jugadores en tu horario.'),
         ('¿Se pueden ver los partidos?', 'Sí. Todos los partidos se narran en directo en Twitch (twitch.tv/laligapava y twitch.tv/laligapava2) y quedan guardados en YouTube. Cada jornada tiene su álbum de fotos en Facebook y sus estadísticas en Klasifica.'),
@@ -626,7 +635,7 @@ def portada():
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar']), ('Premios', 'Más de ' + eur_txt(valor_premios()[1]))])}</div>
 <a class="btn" href="gala/">Ver la gala</a></div></div></section>
 {faq_bloque(items)}"""
-    pagina('', 'La Liga Pava · Liga de fútbol 7 en directo, narrada en streaming · Castelldefels y Sant Boi',
+    pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
            cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'}, faq_schema(items)])
 
@@ -683,19 +692,19 @@ def competiciones():
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
               + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Incluido en todas", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>')
-    pagina('competiciones/', 'Competiciones de fútbol 7 y fútbol 5 · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
+    pagina('competiciones/', 'Ligas de fútbol 7, femenino y fútbol 5 amateur en el Baix Llobregat · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
            cuerpo, activo='competiciones/', migas=[('Competiciones', 'competiciones/')])
     for c in L['competiciones']:
         ruta = f'competiciones/{c["id"]}/'
         b = '../../'
-        cuarta = '¿Qué incluye el fútbol 5?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
+        cuarta = '¿Hay liga de fútbol 5 o de fútbol sala?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
         items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">' + cabeza(c['formato'], c['nombre'] + '.', '', c['corto'], h='h1') + '</div>' + comp_panel(c, b, enlace=False)
                   + f'<details style="margin-top:22px"><summary>Más sobre el {e(c["nombre"])}</summary><p>{e(c["texto"])} {e(L["precio"]["plantilla"])}</p></details></div></section>'
                   + (f'<section><div class="wrap">{cabeza("Los equipos", "Gente", "que juega cada domingo.", "Fotos de equipo de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if c['id'] == 'futbol-7' else '')
                   + f'<section class="claro"><div class="wrap">{cabeza("Incluido", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye(c["world_cup"])}</div></section>'
                   + faq_bloque(items, b))
-        pagina(ruta, f"{c['nombre']} en el Baix Llobregat · La Liga Pava",
+        pagina(ruta, TITULO_COMP.get(c['id'], f"{c['nombre']} en el Baix Llobregat · La Liga Pava"),
                f"{c['titular']}: ligas, horarios y sedes en Castelldefels y Sant Boi. Desde {c['precio_desde']} € por equipo y split, hasta {c['fichas']} fichas.",
                cuerpo, [faq_schema(items), {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"{c['nombre']} · La Liga Pava", 'sport': c['nombre'],
                          'description': c['texto'], 'organizer': {'@id': URL + '/#liga'}, 'offers': {'@type': 'Offer', 'price': c['precio_desde'], 'priceCurrency': 'EUR',
@@ -766,7 +775,7 @@ def precios():
               + '<p class="nota">Precios públicos por equipo, IVA incluido, temporada 2026-27.</p></div></section>'
               + f'<section><div class="wrap">{cabeza("Incluido", "Qué pagas.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>'
               + faq_bloque(items, '../'))
-    pagina('precios/', 'Precios de la liga de fútbol 7 y fútbol 5 · La Liga Pava',
+    pagina('precios/', 'Precio de una liga de fútbol 7 y fútbol 5 en Barcelona · por equipo · La Liga Pava',
            f"Fútbol 7: {eur(_m['temporada'])} la temporada de mañana y {eur(_t['temporada'])} de tarde en un único pago (−200 €), o {eur(_m['split'])} y {eur(_t['split'])} por split. Fútbol 5: {eur(_f['temporada'])} o {eur(_f['split'])} por split. Por equipo, IVA incluido.",
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'Offer', 'name': t['nombre'], 'price': t['split'], 'priceCurrency': 'EUR',
                                            'description': f"Precio por equipo y split ({t['horario']}, {t['partidos_split']} partidos garantizados); temporada completa en un único pago {t['temporada']} € ({t['partidos_temporada']} partidos, {t['ahorro_temporada']} € menos que dos splits), IVA incluido.",
@@ -920,7 +929,7 @@ def sedes():
     tarj = ''.join(tarjeta_sede(s, f'{s["id"]}/', '../' + s['foto'], 'Ligas y cómo llegar') for s in L['sedes'])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Castelldefels y Sant Boi', 'Sedes.', '', '2 sedes y 3 campos, siempre en césped artificial.', h='h1')
               + mapa_sedes('../') + f'<div class="tarjetas" style="margin-top:14px">{tarj}</div></div></section>')
-    pagina('sedes/', 'Sedes: La Pava Stadium y Constantí Miranda · La Liga Pava', 'Dónde se juega La Liga Pava: La Pava Stadium en Castelldefels (1 campo) y el Constantí Miranda en Sant Boi de Llobregat (2 campos).',
+    pagina('sedes/', 'Campos de fútbol 7 en Castelldefels y Sant Boi · Sedes de La Liga Pava', 'Dónde se juega La Liga Pava: La Pava Stadium en Castelldefels (1 campo) y el Constantí Miranda en Sant Boi de Llobregat (2 campos).',
            cuerpo, activo='sedes/', migas=[('Sedes', 'sedes/')])
     norma_formato = '2 × 25 min'
     for s in L['sedes']:
@@ -946,7 +955,7 @@ def sedes():
                   + (f'<section><div class="wrap">{cabeza("En el campo", "Así se juega", "aquí.", "Equipos de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if s['id'] == 'la-pava-stadium' else '')
                   + f'<section{" class=claro" if s["id"] == "la-pava-stadium" else ""}><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
                   + f'<section{"" if s["id"] == "la-pava-stadium" else " class=claro"}><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
-        pagina(ruta, f"{s['nombre']} ({s['ciudad']}) · Sede de La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos} de fútbol 7 de césped artificial. Horario semanal de las ligas, equipos y cómo llegar.",
+        pagina(ruta, f"Liga de fútbol 7 en {s['ciudad']} · {s['nombre']} · La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos} de fútbol 7 de césped artificial. Horario semanal de las ligas, equipos y cómo llegar.",
                cuerpo, [{'@context': 'https://schema.org', '@type': 'SportsActivityLocation', 'name': s.get('nombre_largo', s['nombre']), 'hasMap': s['mapa'], 'description': s['texto'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
                          **({'geo': {'@type': 'GeoCoordinates', 'latitude': s['lat'], 'longitude': s['lng']}} if s.get('lat') else {})}],
@@ -1064,7 +1073,11 @@ def pava_media():
     pagina('pava-media/', 'Pava Media · Productora audiovisual deportiva · La Liga Pava',
            'Pava Media, la productora de La Liga Pava: narración en directo, fotografía, vídeo y resúmenes y cobertura de eventos deportivos (F7 International Cup, CIKUP, FIBA U13-U14, The Golden Boxing Fighters, EPA).',
            cuerpo, [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pava Media', 'url': URL + '/pava-media/', 'sameAs': [pm['instagram'], pm['youtube']],
-                     'description': pm['texto'], 'parentOrganization': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'url': URL + '/'}}],
+                     'description': pm['texto'], 'parentOrganization': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'url': URL + '/'},
+                     'areaServed': ['Castelldefels', 'Baix Llobregat', 'Barcelona', 'Cataluña'], 'telephone': L['contacto']['whatsapp'], 'email': L['contacto']['email'],
+                     'knowsAbout': ['narración deportiva en directo', 'streaming deportivo', 'fotografía deportiva', 'vídeo resumen', 'cobertura audiovisual de eventos deportivos'],
+                     'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': t, 'description': d}} for t, d, _ in pm['servicios']],
+                     'subjectOf': [{'@type': 'CreativeWork', 'name': x['nombre'], 'url': x['url']} for x in pm['trabajos'] if x.get('url')]}],
            activo=None, migas=[('Pava Media', 'pava-media/')])
 
 
@@ -1223,7 +1236,7 @@ def preguntas():
     items = faq_items()
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Ayuda', 'Preguntas', 'frecuentes.', f'¿No está la tuya? Mira la <a href="../normativa/">normativa</a> o <a href="{WA}">escríbenos por WhatsApp</a>.', h='h1') + faq_html(items) + '</div></section>')
-    pagina('preguntas-frecuentes/', 'Preguntas frecuentes · La Liga Pava', 'Precio, fichas, horarios, sedes, liga femenina, retransmisiones y gala: todo lo que se pregunta sobre La Liga Pava.',
+    pagina('preguntas-frecuentes/', 'Preguntas frecuentes sobre la liga de fútbol 7 y fútbol 5 · La Liga Pava', 'Precio, fichas, horarios, sedes, liga femenina, retransmisiones y gala: todo lo que se pregunta sobre La Liga Pava.',
            cuerpo, [faq_schema(items)], activo='preguntas-frecuentes/', migas=[('Preguntas frecuentes', 'preguntas-frecuentes/')])
 
 
@@ -1233,7 +1246,7 @@ def extras():
     sm = ''.join(f'<url><loc>{URL}/{r}</loc><lastmod>{m}</lastmod></url>' for r, m in PAGINAS)
     open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf-8').write(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    open(os.path.join(PUB, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
+    open(os.path.join(PUB, 'robots.txt'), 'w', encoding='utf-8').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ('Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot', '*')) + f'Sitemap: {URL}/sitemap.xml\n')
     c = {x['id']: x for x in L['competiciones']}
     g = L['gala']
     ult = J[-1] if J else None
@@ -1266,6 +1279,11 @@ def extras():
 - [Preguntas frecuentes]({URL}/preguntas-frecuentes/)
 - [Normativa por apartados]({URL}/normativa/) (y el reglamento completo en PDF: {URL}/normativa/reglamento-liga-pava.pdf)
 - [Clasificación en directo (Klasifica)]({L['redes']['klasifica']})
+- [Pava Media]({URL}/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): {', '.join(x['nombre'] for x in L['pava_media']['trabajos'])}.
+- [Nosotros y contacto]({URL}/nosotros/): {'; '.join(a + ' (' + b2 + ')' for a, b2, _ in L['nosotros']['staff'])}. Marcas que confían: {', '.join(m[0] if isinstance(m, list) else m.get('nombre', '') for m in L['nosotros']['marcas'])}.
+
+## Búsquedas a las que responde
+liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol amateur · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.
 """
     open(os.path.join(PUB, 'llms.txt'), 'w', encoding='utf-8').write(llms)
     open(os.path.join(PUB, '404.html'), 'w', encoding='utf-8').write(

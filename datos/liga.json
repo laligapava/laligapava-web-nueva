@@ -217,7 +217,9 @@
    "fichas": 12,
    "fichajes": 3,
    "world_cup": false,
-   "formato": "Liga y copa (miércoles)", "duracion": "2 × 25 min", "_cita_duracion": "Presi, 19/12/2026: «partidos de fut 5 igual de minutos que el resto».",
+   "formato": "Liga y copa (miércoles)",
+   "duracion": "2 × 25 min",
+   "_cita_duracion": "Presi, 19/12/2026: «partidos de fut 5 igual de minutos que el resto».",
    "ligas": [
     {
      "nombre": "Fútbol 5 Martes",
@@ -498,13 +500,8 @@
   ],
   [
    "Cristian García",
-   "Narrador deportivo",
+   "Coordinador audiovisual",
    "staff-cristian-v2.jpg"
-  ],
-  [
-   "Pau Feliu",
-   "Narrador deportivo",
-   "staff-pau.jpg"
   ],
   [
    "Janna Benito",
@@ -807,6 +804,15 @@
   ],
   "trabajos": [
    {
+    "deporte": "Fútbol sala · Evento benéfico",
+    "tipo": "Realización y narración en directo",
+    "nombre": "Partido de las Estrellas",
+    "texto": "Ediciones 2025 y 2026 en el Pabellón Can Vinader (Castelldefels). En 2025, con Deco, Maicon, Capdevila y Marcos Senna por la causa «Cap Nen Sense Joguina»: narradores oficiales y directo.",
+    "url": "https://www.youtube.com/watch?v=kGfvoaT3A1k",
+    "foto": "estrellas-can-vinader.jpg",
+    "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar»."
+   },
+   {
     "deporte": "Fútbol 7",
     "tipo": "Narración en directo",
     "nombre": "La Liga Pava",
@@ -884,18 +890,13 @@
    ],
    [
     "Cristian García",
-    "Responsable de narradores deportivos",
+    "Coordinador audiovisual",
     "assets/staff-cristian-v2.jpg"
    ],
    [
     "Blai Martín",
     "Narrador deportivo",
     "assets/staff-blai.jpg"
-   ],
-   [
-    "Pau Feliu",
-    "Narrador deportivo",
-    "assets/staff-pau.jpg"
    ],
    [
     "Janna Benito",
@@ -939,6 +940,7 @@
     "predestinado.png",
     null
    ]
-  ]
+  ],
+  "_cita_staff": "Presi, 19/12/2026: «a cristian lo meteria como coordinador audiovisual y hay que quitar a pau»."
  }
 }
