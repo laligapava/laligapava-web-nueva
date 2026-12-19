@@ -31,7 +31,8 @@
   "twitch2": "https://www.twitch.tv/laligapava2",
   "youtube": "https://www.youtube.com/@laligapava",
   "facebook": "https://www.facebook.com/laligapava2023",
-  "klasifica": "https://laligapava.klasifica.app/"
+  "klasifica": "https://laligapava.klasifica.app/",
+  "linkedin": "https://www.linkedin.com/company/laligapava"
  },
  "normativa_pdf": "https://drive.google.com/file/d/1ybJq2dJP5VPR5Ss2IitVzS9zRsXO_enX",
  "sedes": [
@@ -879,7 +880,8 @@
     "Entrega",
     "Montaje y color, selección de fotos y videoresumen editado al ritmo del partido, listo para publicar."
    ]
-  ]
+  ],
+  "linkedin": "https://www.linkedin.com/company/lapavamedia"
  },
  "nosotros": {
   "_cita": "Presi, 19/12/2026: «faltaria tambien apartado de contacto o sobre nosotros donde podrias meter a mi como fundador y CEO, cristian como responsable de narradores deportivos (estan en la web original), incluso aqui podrias meter los patrocinadores o marcas que ya confian en nosotros para potenciar los sponsors». Staff y fotos: web original (web-actual/index.html). Marcas: story «Hoy se juega» de patrocinadores y liga-pava-posts/assets/patrocinadores.",
@@ -943,5 +945,6 @@
    ]
   ],
   "_cita_staff": "Presi, 19/12/2026: «a cristian lo meteria como coordinador audiovisual y hay que quitar a pau»."
- }
+ },
+ "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar)."
 }

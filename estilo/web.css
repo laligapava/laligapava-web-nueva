@@ -659,3 +659,42 @@ button.ley[aria-pressed=true]{color:var(--txt);border-color:var(--tc,var(--sc));
 @media(max-width:600px){.ctj{grid-template-columns:minmax(0,1fr);padding:10px 10px 6px}.ctj-logo{max-width:none;aspect-ratio:16/9;object-fit:contain;background:#0b0b0e}.ctj-cuerpo{padding:4px 8px 8px}}
 @media(max-width:600px){.ctj-logo{width:96px;aspect-ratio:1;object-fit:cover;background:none;margin:6px 0 0 8px}}
 @media(min-width:601px){.ctj{grid-template-columns:min(38%,230px) minmax(0,1fr)}}
+/* pie en una fila (presi, 19/12/2026: «debe caber en 1 linea horizontal … dejaria para lo que no aparece en el menu») */
+.pie{padding:44px 0 100px}
+.pie .cols{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:28px}
+.pie h3{font-size:16px;margin-bottom:10px}
+.pie p{font-size:14px;margin:0 0 10px;line-height:1.55}
+.pie li{margin:6px 0;font-size:14.5px}
+.pie-redes{display:grid;grid-template-columns:repeat(2,max-content);gap:0 18px}
+.pie-redes li{margin:6px 0}
+.pie-base{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:#8d887f}
+@media(max-width:900px){.pie .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.pie .cols>div:first-child{grid-column:1/-1}}
+/* tarjetas de competición: 3 en fila en PC (presi, 19/12/2026) */
+.ctj{grid-template-areas:"logo h" "logo lema" "logo txt" "logo dl" "logo pie";grid-template-rows:auto auto auto auto 1fr;column-gap:22px;row-gap:0}
+.ctj-cuerpo{display:contents}
+.ctj-logo{grid-area:logo}.ctj h3{grid-area:h;padding-top:12px}.ctj-lema{grid-area:lema}.ctj-txt{grid-area:txt}.ctj .pt-filas{grid-area:dl}.ctj-pie{grid-area:pie;align-self:end;padding-bottom:10px;margin-top:0}
+@media(min-width:1200px){
+ .ctjs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ctj{grid-template-columns:96px minmax(0,1fr)!important;grid-template-areas:"logo h" "logo lema" "txt txt" "dl dl" "pie pie";padding:16px 20px 10px}
+ .ctj-logo{width:96px;align-self:start}
+ .ctj h3{padding-top:16px}
+ .ctj-txt{margin-top:14px}
+}
+@media(max-width:600px){.ctj{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"logo h" "logo lema" "txt txt" "dl dl" "pie pie";padding:12px 14px 6px}.ctj-logo{margin:0}.ctj h3{padding-top:14px}.ctj-txt{margin-top:12px}}
+/* Balón de Oro en lista (presi, 19/12/2026) */
+.bo-filtro{margin-bottom:14px}
+.bo-ol{list-style:none;margin:0;padding:0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bo-ol li{display:grid;grid-template-columns:36px minmax(0,1fr) 100px 170px 64px;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.bo-ol li:first-child{border-top:0}
+.bo-ol li[hidden]{display:none}
+.bo-ol .pos{color:var(--oro);font-weight:800;font-size:14px}
+.bo-ol .q b{display:block;font-size:15.5px}.bo-ol .q small{color:var(--soft);font-size:13px}
+.bo-ol .q .chip{font-style:normal;font-size:10.5px;margin-left:6px;vertical-align:2px}
+.bo-puesto{font-size:13px;color:var(--soft)}
+.bo-ol .bo-datos{font-size:13px;color:var(--nar)}
+.bo-ol strong{font-family:var(--disp);font-size:26px;text-align:right}
+.bo-mas{margin-top:14px}
+@media(max-width:700px){.bo-ol li{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"p q n" "p d n";row-gap:2px;padding:12px 14px}
+ .bo-ol .pos{grid-area:p}.bo-ol .q{grid-area:q}.bo-ol strong{grid-area:n}.bo-puesto{display:none}.bo-ol .bo-datos{grid-area:d}}
+.bo-pm{display:none;color:var(--soft)}
+@media(max-width:700px){.bo-pm{display:inline}.bo-filtro{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.bo-filtro button{flex:none}}

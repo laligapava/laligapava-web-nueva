@@ -103,6 +103,24 @@
     });
   });
   // Horario semanal de la sede: filtro por competición
+  // Balón de Oro: filtro por puesto + 25 primeros (botón «Ver todos»).
+  document.querySelectorAll('[data-balon]').forEach(function (c) {
+    var f = '', todo = false, mas = c.querySelector('[data-bo-mas]');
+    function pinta() {
+      var n = 0;
+      c.querySelectorAll('.bo-ol li').forEach(function (li) {
+        var ok = !f || li.getAttribute('data-pos') === f;
+        if (ok) n++;
+        li.hidden = !ok || (!todo && n > 25);
+        li.querySelector('.pos').textContent = ok ? n : '';
+      });
+      if (mas) mas.hidden = todo || n <= 25;
+      c.querySelectorAll('[data-bo]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-bo') === f); });
+    }
+    c.querySelectorAll('[data-bo]').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-bo'); todo = false; pinta(); }); });
+    if (mas) mas.addEventListener('click', function () { todo = true; pinta(); });
+    pinta();
+  });
   // Filtros de color: franja (data-ft) y sede (data-fs), combinables; pulsar otra vez quita el filtro.
   document.querySelectorAll('.leyenda').forEach(function (ley) {
     var zona = ley.parentElement, ft = '', fs = '';

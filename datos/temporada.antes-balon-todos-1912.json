@@ -1,0 +1,1053 @@
+{
+ "fuente": "Klasifica, 2026-12-18",
+ "jugadores": 458,
+ "equipos": 34,
+ "partidos_jugados": 121,
+ "clasificaciones": {
+  "Superliga Mañana": [
+   {
+    "pos": 1,
+    "equipo": "Marroni FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+    "pj": 9,
+    "g": 8,
+    "e": 1,
+    "p": 0,
+    "gf": 46,
+    "gc": 22,
+    "pts": 25
+   },
+   {
+    "pos": 2,
+    "equipo": "Velika FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+    "pj": 9,
+    "g": 6,
+    "e": 2,
+    "p": 1,
+    "gf": 56,
+    "gc": 24,
+    "pts": 20
+   },
+   {
+    "pos": 3,
+    "equipo": "Montau Gavà FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+    "pj": 9,
+    "g": 4,
+    "e": 3,
+    "p": 2,
+    "gf": 26,
+    "gc": 23,
+    "pts": 15
+   },
+   {
+    "pos": 4,
+    "equipo": "Olimpo FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+    "pj": 9,
+    "g": 4,
+    "e": 1,
+    "p": 4,
+    "gf": 30,
+    "gc": 29,
+    "pts": 13
+   },
+   {
+    "pos": 5,
+    "equipo": "Panzer FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+    "pj": 9,
+    "g": 3,
+    "e": 0,
+    "p": 6,
+    "gf": 27,
+    "gc": 39,
+    "pts": 9
+   },
+   {
+    "pos": 6,
+    "equipo": "Quillo United FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+    "pj": 9,
+    "g": 2,
+    "e": 3,
+    "p": 4,
+    "gf": 27,
+    "gc": 40,
+    "pts": 9
+   },
+   {
+    "pos": 7,
+    "equipo": "UE Roda Nois",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+    "pj": 9,
+    "g": 2,
+    "e": 2,
+    "p": 5,
+    "gf": 21,
+    "gc": 26,
+    "pts": 8
+   },
+   {
+    "pos": 8,
+    "equipo": "Staff FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+    "pj": 9,
+    "g": 1,
+    "e": 0,
+    "p": 8,
+    "gf": 19,
+    "gc": 49,
+    "pts": 3
+   }
+  ],
+  "Superliga Tarde": [
+   {
+    "pos": 1,
+    "equipo": "Reyes del Pescaito FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+    "pj": 9,
+    "g": 6,
+    "e": 2,
+    "p": 1,
+    "gf": 34,
+    "gc": 11,
+    "pts": 20
+   },
+   {
+    "pos": 2,
+    "equipo": "Nakama Lounge FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+    "pj": 9,
+    "g": 6,
+    "e": 2,
+    "p": 1,
+    "gf": 37,
+    "gc": 25,
+    "pts": 20
+   },
+   {
+    "pos": 3,
+    "equipo": "Gente de Zona FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+    "pj": 9,
+    "g": 6,
+    "e": 1,
+    "p": 2,
+    "gf": 39,
+    "gc": 25,
+    "pts": 19
+   },
+   {
+    "pos": 4,
+    "equipo": "West Jamón FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+    "pj": 9,
+    "g": 5,
+    "e": 1,
+    "p": 3,
+    "gf": 37,
+    "gc": 24,
+    "pts": 16
+   },
+   {
+    "pos": 5,
+    "equipo": "Garchandgo FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+    "pj": 9,
+    "g": 5,
+    "e": 0,
+    "p": 4,
+    "gf": 14,
+    "gc": 10,
+    "pts": 15
+   },
+   {
+    "pos": 6,
+    "equipo": "Recreativo de Hierba FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+    "pj": 9,
+    "g": 5,
+    "e": 0,
+    "p": 4,
+    "gf": 24,
+    "gc": 21,
+    "pts": 15
+   },
+   {
+    "pos": 7,
+    "equipo": "Mamitongas FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+    "pj": 9,
+    "g": 3,
+    "e": 1,
+    "p": 5,
+    "gf": 20,
+    "gc": 29,
+    "pts": 10
+   },
+   {
+    "pos": 8,
+    "equipo": "Milagritos FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+    "pj": 9,
+    "g": 3,
+    "e": 0,
+    "p": 6,
+    "gf": 22,
+    "gc": 30,
+    "pts": 9
+   },
+   {
+    "pos": 9,
+    "equipo": "Junior do Brasil FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+    "pj": 9,
+    "g": 2,
+    "e": 1,
+    "p": 6,
+    "gf": 28,
+    "gc": 40,
+    "pts": 7
+   },
+   {
+    "pos": 10,
+    "equipo": "Pachanguitas FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+    "pj": 9,
+    "g": 0,
+    "e": 0,
+    "p": 9,
+    "gf": 16,
+    "gc": 56,
+    "pts": 0
+   }
+  ],
+  "Liga Oro Tarde": [
+   {
+    "pos": 1,
+    "equipo": "Magol FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+    "pj": 9,
+    "g": 7,
+    "e": 0,
+    "p": 2,
+    "gf": 51,
+    "gc": 17,
+    "pts": 21
+   },
+   {
+    "pos": 2,
+    "equipo": "Pollablava FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+    "pj": 9,
+    "g": 7,
+    "e": 0,
+    "p": 2,
+    "gf": 39,
+    "gc": 20,
+    "pts": 21
+   },
+   {
+    "pos": 3,
+    "equipo": "Betis365 FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+    "pj": 9,
+    "g": 7,
+    "e": 0,
+    "p": 2,
+    "gf": 55,
+    "gc": 19,
+    "pts": 21
+   },
+   {
+    "pos": 4,
+    "equipo": "Chiricirco FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+    "pj": 9,
+    "g": 6,
+    "e": 1,
+    "p": 2,
+    "gf": 43,
+    "gc": 22,
+    "pts": 19
+   },
+   {
+    "pos": 5,
+    "equipo": "Estrella Coja FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+    "pj": 9,
+    "g": 4,
+    "e": 2,
+    "p": 3,
+    "gf": 36,
+    "gc": 43,
+    "pts": 14
+   },
+   {
+    "pos": 6,
+    "equipo": "Recreativo de Huevo FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+    "pj": 9,
+    "g": 4,
+    "e": 1,
+    "p": 4,
+    "gf": 27,
+    "gc": 21,
+    "pts": 13
+   },
+   {
+    "pos": 7,
+    "equipo": "Yeguas Grises FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+    "pj": 9,
+    "g": 3,
+    "e": 0,
+    "p": 6,
+    "gf": 29,
+    "gc": 41,
+    "pts": 9
+   },
+   {
+    "pos": 8,
+    "equipo": "Jagger de München FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+    "pj": 9,
+    "g": 2,
+    "e": 1,
+    "p": 6,
+    "gf": 23,
+    "gc": 53,
+    "pts": 7
+   },
+   {
+    "pos": 9,
+    "equipo": "Payo Vallecano FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+    "pj": 9,
+    "g": 2,
+    "e": 1,
+    "p": 6,
+    "gf": 30,
+    "gc": 38,
+    "pts": 7
+   },
+   {
+    "pos": 10,
+    "equipo": "Omiedo FC",
+    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+    "pj": 9,
+    "g": 0,
+    "e": 0,
+    "p": 9,
+    "gf": 15,
+    "gc": 74,
+    "pts": 0
+   }
+  ]
+ },
+ "goleadores": [
+  {
+   "jugador": "Daniel Paniagua",
+   "equipo": "Junior do Brasil FC",
+   "goles": 18
+  },
+  {
+   "jugador": "David Martín Folch",
+   "equipo": "Pollablava FC",
+   "goles": 18
+  },
+  {
+   "jugador": "Jeremias Rios",
+   "equipo": "Velika FC",
+   "goles": 16
+  },
+  {
+   "jugador": "Ivan Rodríguez",
+   "equipo": "Yeguas Grises FC",
+   "goles": 13
+  },
+  {
+   "jugador": "Antonio Lajara",
+   "equipo": "Nakama Lounge FC",
+   "goles": 13
+  },
+  {
+   "jugador": "Daniel Gossi",
+   "equipo": "Magol FC",
+   "goles": 12
+  },
+  {
+   "jugador": "Aitor Fernandez",
+   "equipo": "Betis365 FC",
+   "goles": 12
+  },
+  {
+   "jugador": "RODRIGO ARAUJO",
+   "equipo": "West Jamón FC",
+   "goles": 11
+  },
+  {
+   "jugador": "Sergio Mercado Dávila",
+   "equipo": "Chiricirco FC",
+   "goles": 11
+  },
+  {
+   "jugador": "OLEG BORREGO",
+   "equipo": "West Jamón FC",
+   "goles": 11
+  }
+ ],
+ "premios": {
+  "ligas": {
+   "Superliga Mañana": {
+    "pichichi": [
+     {
+      "jugador": "Jere",
+      "equipo": "Velika FC",
+      "n": 16
+     },
+     {
+      "jugador": "Agustín Sena",
+      "equipo": "Marroni FC",
+      "n": 11
+     },
+     {
+      "jugador": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "n": 11
+     },
+     {
+      "jugador": "Matías Guanco",
+      "equipo": "Marroni FC",
+      "n": 8
+     },
+     {
+      "jugador": "Nil García",
+      "equipo": "Olimpo FC",
+      "n": 8
+     }
+    ],
+    "mvp": [
+     {
+      "jugador": "Agustín Sena",
+      "equipo": "Marroni FC",
+      "n": 4
+     },
+     {
+      "jugador": "Jere",
+      "equipo": "Velika FC",
+      "n": 4
+     },
+     {
+      "jugador": "Eric Moya",
+      "equipo": "Montau Gavà FC",
+      "n": 2
+     },
+     {
+      "jugador": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "n": 2
+     },
+     {
+      "jugador": "Matías Guanco",
+      "equipo": "Marroni FC",
+      "n": 2
+     }
+    ],
+    "zamora": [
+     {
+      "equipo": "Marroni FC",
+      "n": 22,
+      "pj": 9
+     },
+     {
+      "equipo": "Montau Gavà FC",
+      "n": 23,
+      "pj": 9
+     },
+     {
+      "equipo": "Velika FC",
+      "n": 24,
+      "pj": 9
+     }
+    ],
+    "ideal": {
+     "formacion": "1-3-2-1",
+     "jugadores": [
+      {
+       "pos": "goalkeeper",
+       "nombre": "Cristian Alonso",
+       "equipo": "Marroni FC",
+       "nota": 5.9
+      },
+      {
+       "pos": "defender",
+       "nombre": "Adrián Soto",
+       "equipo": "Quillo United FC",
+       "nota": 6.5
+      },
+      {
+       "pos": "defender",
+       "nombre": "Huevo",
+       "equipo": "Marroni FC",
+       "nota": 6.4
+      },
+      {
+       "pos": "defender",
+       "nombre": "Claudio Caballero",
+       "equipo": "Velika FC",
+       "nota": 6.1
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "Luis Mezquita Garcia",
+       "equipo": "Quillo United FC",
+       "nota": 8.3
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "Matías Guanco",
+       "equipo": "Marroni FC",
+       "nota": 7.6
+      },
+      {
+       "pos": "forward",
+       "nombre": "JERE",
+       "equipo": "Velika FC",
+       "nota": 8.7
+      }
+     ]
+    }
+   },
+   "Superliga Tarde": {
+    "pichichi": [
+     {
+      "jugador": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "n": 18
+     },
+     {
+      "jugador": "Antonio Lajara",
+      "equipo": "Nakama Lounge FC",
+      "n": 13
+     },
+     {
+      "jugador": "Oleg Borrego",
+      "equipo": "West Jamón FC",
+      "n": 11
+     },
+     {
+      "jugador": "Rodrigo Araujo",
+      "equipo": "West Jamón FC",
+      "n": 11
+     },
+     {
+      "jugador": "Angel Ramos",
+      "equipo": "Reyes del Pescaito FC",
+      "n": 10
+     }
+    ],
+    "mvp": [
+     {
+      "jugador": "Juan Camilo",
+      "equipo": "Reyes del Pescaito FC",
+      "n": 4
+     },
+     {
+      "jugador": "Esteban Duvan",
+      "equipo": "Gente de Zona FC",
+      "n": 3
+     },
+     {
+      "jugador": "Rodrigo Araujo",
+      "equipo": "West Jamón FC",
+      "n": 3
+     },
+     {
+      "jugador": "Balanza",
+      "equipo": "Milagritos FC",
+      "n": 3
+     },
+     {
+      "jugador": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "n": 3
+     }
+    ],
+    "zamora": [
+     {
+      "equipo": "Garchandgo FC",
+      "n": 10,
+      "pj": 9
+     },
+     {
+      "equipo": "Reyes del Pescaito FC",
+      "n": 11,
+      "pj": 9
+     },
+     {
+      "equipo": "Recreativo de Hierba FC",
+      "n": 21,
+      "pj": 9
+     }
+    ],
+    "ideal": {
+     "formacion": "1-3-2-1",
+     "jugadores": [
+      {
+       "pos": "goalkeeper",
+       "nombre": "Marc Rodríguez",
+       "equipo": "Reyes del Pescaito FC",
+       "nota": 6.1
+      },
+      {
+       "pos": "defender",
+       "nombre": "FRANCIS",
+       "equipo": "Reyes del Pescaito FC",
+       "nota": 7.4
+      },
+      {
+       "pos": "defender",
+       "nombre": "Aitor Moreno  Javier",
+       "equipo": "Reyes del Pescaito FC",
+       "nota": 7.2
+      },
+      {
+       "pos": "defender",
+       "nombre": "Cristian Guarneri",
+       "equipo": "Garchandgo FC",
+       "nota": 6.4
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "Daniel Paniagua",
+       "equipo": "Junior do Brasil FC",
+       "nota": 8.4
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "Nabil Ahallat",
+       "equipo": "Mamitongas FC",
+       "nota": 7.4
+      },
+      {
+       "pos": "forward",
+       "nombre": "Antonio Lajara",
+       "equipo": "Nakama Lounge FC",
+       "nota": 8.3
+      }
+     ]
+    }
+   },
+   "Liga Oro Tarde": {
+    "pichichi": [
+     {
+      "jugador": "David Martín",
+      "equipo": "Pollablava FC",
+      "n": 18
+     },
+     {
+      "jugador": "Ivan Rodríguez",
+      "equipo": "Yeguas Grises FC",
+      "n": 13
+     },
+     {
+      "jugador": "Aitor Fernandez",
+      "equipo": "Betis365 FC",
+      "n": 12
+     },
+     {
+      "jugador": "Daniel Gossi",
+      "equipo": "Magol FC",
+      "n": 12
+     },
+     {
+      "jugador": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "n": 11
+     }
+    ],
+    "mvp": [
+     {
+      "jugador": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "n": 4
+     },
+     {
+      "jugador": "David Martín",
+      "equipo": "Pollablava FC",
+      "n": 3
+     },
+     {
+      "jugador": "Gabriel Durán",
+      "equipo": "Estrella Coja FC",
+      "n": 2
+     },
+     {
+      "jugador": "Lucas Angulo",
+      "equipo": "Magol FC",
+      "n": 2
+     },
+     {
+      "jugador": "Alexis La Marca",
+      "equipo": "Recreativo de Huevo FC",
+      "n": 2
+     }
+    ],
+    "zamora": [
+     {
+      "equipo": "Magol FC",
+      "n": 17,
+      "pj": 9
+     },
+     {
+      "equipo": "Betis365 FC",
+      "n": 19,
+      "pj": 9
+     },
+     {
+      "equipo": "Pollablava FC",
+      "n": 20,
+      "pj": 9
+     }
+    ],
+    "ideal": {
+     "formacion": "1-3-2-1",
+     "jugadores": [
+      {
+       "pos": "goalkeeper",
+       "nombre": "Marcel Culla",
+       "equipo": "Recreativo de Huevo FC",
+       "nota": 6.1
+      },
+      {
+       "pos": "defender",
+       "nombre": "K. Bernardino",
+       "equipo": "Chiricirco FC",
+       "nota": 7.1
+      },
+      {
+       "pos": "defender",
+       "nombre": "Pau Montero Andreu",
+       "equipo": "Estrella Coja FC",
+       "nota": 6.4
+      },
+      {
+       "pos": "defender",
+       "nombre": "Jairo Lopez",
+       "equipo": "Betis365 FC",
+       "nota": 6.4
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "Sergio Mercado Dávila",
+       "equipo": "Chiricirco FC",
+       "nota": 7.8
+      },
+      {
+       "pos": "midfielder",
+       "nombre": "David Zhou",
+       "equipo": "Chiricirco FC",
+       "nota": 7.0
+      },
+      {
+       "pos": "forward",
+       "nombre": "David Martín Folch",
+       "equipo": "Pollablava FC",
+       "nota": 7.9
+      }
+     ]
+    }
+   }
+  },
+  "fairplay": {
+   "Superliga Mañana": [
+    {
+     "equipo": "UE Roda Nois",
+     "n": 4
+    },
+    {
+     "equipo": "Olimpo FC",
+     "n": 5
+    },
+    {
+     "equipo": "Panzer FC",
+     "n": 5
+    }
+   ],
+   "Superliga Tarde": [
+    {
+     "equipo": "Nakama Lounge FC",
+     "n": 4
+    },
+    {
+     "equipo": "Pachanguitas FC",
+     "n": 5
+    },
+    {
+     "equipo": "Garchandgo FC",
+     "n": 6
+    }
+   ],
+   "Liga Oro Tarde": [
+    {
+     "equipo": "Pollablava FC",
+     "n": 1
+    },
+    {
+     "equipo": "Recreativo de Huevo FC",
+     "n": 2
+    },
+    {
+     "equipo": "Betis365 FC",
+     "n": 3
+    }
+   ]
+  },
+  "balon": [
+   {
+    "jugador": "Jere",
+    "equipo": "Velika FC",
+    "liga": "Superliga Mañana",
+    "n": 4,
+    "goles": 16
+   },
+   {
+    "jugador": "Agustín Sena",
+    "equipo": "Marroni FC",
+    "liga": "Superliga Mañana",
+    "n": 4,
+    "goles": 11
+   },
+   {
+    "jugador": "Sergio Mercado",
+    "equipo": "Chiricirco FC",
+    "liga": "Liga Oro Tarde",
+    "n": 4,
+    "goles": 11
+   },
+   {
+    "jugador": "Juan Camilo",
+    "equipo": "Reyes del Pescaito FC",
+    "liga": "Superliga Tarde",
+    "n": 4,
+    "goles": 6
+   },
+   {
+    "jugador": "Daniel Paniagua",
+    "equipo": "Junior do Brasil FC",
+    "liga": "Superliga Tarde",
+    "n": 3,
+    "goles": 18
+   },
+   {
+    "jugador": "David Martín",
+    "equipo": "Pollablava FC",
+    "liga": "Liga Oro Tarde",
+    "n": 3,
+    "goles": 18
+   },
+   {
+    "jugador": "Rodrigo Araujo",
+    "equipo": "West Jamón FC",
+    "liga": "Superliga Tarde",
+    "n": 3,
+    "goles": 11
+   },
+   {
+    "jugador": "Balanza",
+    "equipo": "Milagritos FC",
+    "liga": "Superliga Tarde",
+    "n": 3,
+    "goles": 8
+   },
+   {
+    "jugador": "Esteban Duvan",
+    "equipo": "Gente de Zona FC",
+    "liga": "Superliga Tarde",
+    "n": 3,
+    "goles": 7
+   }
+  ],
+  "invierno": {
+   "Superliga Mañana": {
+    "equipo": "Marroni FC",
+    "pts": 25,
+    "pj": 9,
+    "dg": 24,
+    "cerrado": true,
+    "jornada": 9
+   },
+   "Superliga Tarde": {
+    "equipo": "Reyes del Pescaito FC",
+    "pts": 20,
+    "pj": 9,
+    "dg": 23,
+    "cerrado": true,
+    "jornada": 9
+   },
+   "Liga Oro Tarde": {
+    "equipo": "Magol FC",
+    "pts": 21,
+    "pj": 9,
+    "dg": 34,
+    "cerrado": true,
+    "jornada": 9
+   }
+  },
+  "balon_oro": [
+   {
+    "puesto": "Porteros",
+    "jugadores": [
+     {
+      "jugador": "Marc Rodríguez",
+      "equipo": "Reyes del Pescaito FC",
+      "liga": "Superliga Tarde",
+      "pos": "goalkeeper",
+      "indice": 8.2,
+      "nota": 7.2,
+      "mvp": 0,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 7
+     },
+     {
+      "jugador": "Miquel Valles",
+      "equipo": "Garchandgo FC",
+      "liga": "Superliga Tarde",
+      "pos": "goalkeeper",
+      "indice": 7.39,
+      "nota": 6.64,
+      "mvp": 0,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 100,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Defensas",
+    "jugadores": [
+     {
+      "jugador": "K. Bernardino",
+      "equipo": "Chiricirco FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "defender",
+      "indice": 9.03,
+      "nota": 7.28,
+      "mvp": 2,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 9
+     },
+     {
+      "jugador": "Jairo Lopez",
+      "equipo": "Betis365 FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "defender",
+      "indice": 8.46,
+      "nota": 7.46,
+      "mvp": 0,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 89,
+      "pj": 8
+     },
+     {
+      "jugador": "Aitor Moreno",
+      "equipo": "Reyes del Pescaito FC",
+      "liga": "Superliga Tarde",
+      "pos": "defender",
+      "indice": 8.29,
+      "nota": 7.54,
+      "mvp": 0,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 86,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Medios",
+    "jugadores": [
+     {
+      "jugador": "Sergio Mercado",
+      "equipo": "Chiricirco FC",
+      "liga": "Liga Oro Tarde",
+      "pos": "midfielder",
+      "indice": 10.63,
+      "nota": 7.88,
+      "mvp": 4,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 100,
+      "pj": 9
+     },
+     {
+      "jugador": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "liga": "Superliga Tarde",
+      "pos": "midfielder",
+      "indice": 10.59,
+      "nota": 8.09,
+      "mvp": 3,
+      "ideal": 4,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 5
+     },
+     {
+      "jugador": "Luis Mezquita",
+      "equipo": "Quillo United FC",
+      "liga": "Superliga Mañana",
+      "pos": "midfielder",
+      "indice": 9.22,
+      "nota": 7.47,
+      "mvp": 2,
+      "ideal": 3,
+      "tarjetas": 1,
+      "asistencia": 86,
+      "pj": 6
+     }
+    ]
+   },
+   {
+    "puesto": "Delanteros",
+    "jugadores": [
+     {
+      "jugador": "Jere",
+      "equipo": "Velika FC",
+      "liga": "Superliga Mañana",
+      "pos": "forward",
+      "indice": 10.99,
+      "nota": 8.24,
+      "mvp": 4,
+      "ideal": 3,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 8
+     },
+     {
+      "jugador": "Agustín Sena",
+      "equipo": "Marroni FC",
+      "liga": "Superliga Mañana",
+      "pos": "forward",
+      "indice": 10.04,
+      "nota": 7.79,
+      "mvp": 4,
+      "ideal": 1,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 9
+     }
+    ]
+   }
+  ]
+ }
+}

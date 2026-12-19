@@ -214,7 +214,9 @@ def premios_temporada(k, pb, pr, ij=None):
             'balon': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': n, 'goles': g}
                       for j, e, l, n, g in pr.nominados_balon(k, 7)],
             'invierno': campeones_invierno(k),
-            'balon_oro': balon_oro(k, ij)}
+            'balon_oro': balon_oro(k, ij),
+            # Presi, 19/12/2026: «que se pueda ver por categorias … o en listado con todos ordenados por nota, independientemente del mvp».
+            'balon_oro_todos': sorted(BALON_FILAS, key=lambda x: (-x['nota'], x['tarjetas']))}
 
 
 # Presi, 19/12/2026: «meteria campeon de invierno de cada liga». Es el líder al acabar el primer split (jornada 9), como
@@ -268,6 +270,7 @@ def campeones_invierno(k):
 BALON_PESOS = {'mvp': .5, 'ideal': .25, 'asistencia': .6}
 BALON_CUPOS = [('goalkeeper', 'Porteros', 2), ('defender', 'Defensas', 3), ('midfielder', 'Medios', 3), ('forward', 'Delanteros', 2)]
 PUNTOS_TARJETA = {'yellow': 1, 'blue': 3, 'red': 5}
+BALON_FILAS = []
 
 
 def balon_oro(k, ij):
@@ -322,6 +325,7 @@ def balon_oro(k, ij):
                       'indice': round(media + BALON_PESOS['mvp'] * mvp[pid] + BALON_PESOS['ideal'] * ide[pid], 2), 'nota': round(media, 2),
                       'mvp': mvp[pid], 'ideal': ide[pid], 'tarjetas': tar[pid], 'asistencia': round(100 * conv[pid] / tpj[t]), 'pj': conv[pid]})
     filas.sort(key=lambda x: (-x['indice'], x['tarjetas'], -x['pj']))
+    BALON_FILAS[:] = filas
     return [{'puesto': nombre, 'jugadores': [x for x in filas if x['pos'] == clave][:n]} for clave, nombre, n in BALON_CUPOS]
 
 

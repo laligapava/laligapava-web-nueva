@@ -140,13 +140,13 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 </div></header>
 <main>{('<div class="wrap pagina-cab">' + mig + '</div>') if mig else ''}{cuerpo}</main>
 <footer class="pie"><div class="wrap cols">
-<div><h3>La Liga Pava</h3><p>{e(L['propuesta']['corta'])} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Sedes en Castelldefels (La Pava Stadium) y Sant Boi de Llobregat (Constantí Miranda). {e(L['lema'])}.</p>
-<p>WhatsApp <a href="{WA}">{L['contacto']['whatsapp_texto']}</a> · <a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
-<div><h3>La liga</h3><ul>{''.join(f'<li><a href="{b}{u}">{n}</a></li>' for n, u in MENU)}<li><a href="{b}normativa/">Normativa</a></li></ul></div>
+<div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
+<p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Pava Media</h3><p>Productora audiovisual deportiva: narración en directo, fotografía, vídeo y cobertura de eventos.</p><ul><li><a href="{b}pava-media/">Lo que hacemos</a></li><li><a href="{L['pava_media']['instagram']}">@lapavamedia</a></li></ul></div>
-<div><h3>Síguenos</h3><ul><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['klasifica']}">Klasifica</a></li></ul></div>
-</div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: <a href="{b}pava-media/">{e(L['produccion'])}</a> · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
+<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li><li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies.html">Privacidad y cookies</a></li></ul></div>
+<div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
+<div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li></ul></div>
+</div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])}</div></footer>
 <div class="barra"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
 <script src="{b}web.js?v={VER}" defer></script>
 </body></html>"""
@@ -439,21 +439,27 @@ def balon_html():
     """Nominados provisionales al Balón de Oro, repartidos por puestos (cálculo en sincronizar.balon_oro). Presi, 19/12/2026:
     «deberia repartirse no solo en goleadores sino tambien porteros o cualquier posicion del campo y lo pondria aparte en el
     apartado de jornadas»."""
+    # Presi, 19/12/2026: «que se pueda ver por categorias pero en un panel horizontal de linea o en listado con todos ordenados
+    # por nota, independientemente del mvp».
     g = (T.get('premios') or {}).get('balon_oro') or []
-    if not g:
+    todos = (T.get('premios') or {}).get('balon_oro_todos') or []
+    if not todos:
         return ''
-    nota = lambda x: f"{x['nota']:.2f}".replace('.', ',')
-    def fila(i, x):
-        return (f'<li><span class="pos">{i + 1}</span><span class="q"><b>{e(x["jugador"])}</b><small>{e(x["equipo"])}<br>'
-                f'<span class="bo-datos">{x["mvp"]} MVP · {x["ideal"]}× 7 ideal · nota {nota(x)}</span></small></span><em>{x["indice"]:.2f}</em></li>').replace('.', ',', 0)
-    ranks = ''.join(f'<div class="rank reveal"><div class="rank-cab">{ico(PUESTO_ICO.get(p["puesto"], "estrella"))}<span class="k">{e(p["puesto"])}</span><small>índice</small></div>'
-                    '<ol>' + ''.join(fila(i, x).replace(f'<em>{x["indice"]:.2f}</em>', f'<em>{x["indice"]:.2f}</em>'.replace('.', ',')) for i, x in enumerate(p['jugadores'])) + '</ol></div>'
-                    for p in g if p['jugadores'])
-    return ('<div class="ranks">' + ranks + '</div>'
-            '<p class="nota">Nominados provisionales de todas las ligas, por puestos: 2 porteros, 3 defensas, 3 medios y 2 delanteros. '
-            'Índice = nota media de la temporada (con porterías a cero y ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal de la jornada. '
-            'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo; si hay empate, gana quien tiene menos tarjetas. '
-            'Datos de Klasifica. El ganador se vota en la gala.</p>')
+    PUESTO = {'goalkeeper': 'Portero', 'defender': 'Defensa', 'midfielder': 'Medio', 'forward': 'Delantero'}
+    nominados = {(x['jugador'], x['equipo']) for p in g for x in p['jugadores']}
+    coma = lambda v: f"{v:.2f}".replace('.', ',')
+    filtro = ('<div class="tabs filtro bo-filtro" role="group" aria-label="Filtrar por puesto"><button type="button" aria-pressed="true" data-bo="">Todos</button>'
+              + ''.join(f'<button type="button" aria-pressed="false" data-bo="{k}">{v}s</button>' for k, v in PUESTO.items()) + '</div>')
+    filas = ''.join(
+        f'<li data-pos="{x["pos"]}"><span class="pos"></span><span class="q"><b>{e(x["jugador"])}'
+        + (' <em class="chip oro">Nominado</em>' if (x['jugador'], x['equipo']) in nominados else '')
+        + f'</b><small>{e(x["equipo"])} · {e(x["liga"])}</small></span><span class="bo-puesto">{PUESTO.get(x["pos"], "")}</span>'
+        f'<span class="bo-datos"><span class="bo-pm">{PUESTO.get(x["pos"], "")} · </span>{x["mvp"]} MVP · {x["ideal"]}× 7 ideal</span><strong>{coma(x["nota"])}</strong></li>' for x in todos)
+    return (f'<div class="bo-lista" data-balon>{filtro}<ol class="bo-ol">{filas}</ol>'
+            '<button type="button" class="btn sec bo-mas" data-bo-mas>Ver todos</button></div>'
+            '<p class="nota">Jugadores de todas las ligas ordenados por nota media de la temporada (con porterías a cero y ausencias). '
+            'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo. «Nominado»: los 2 porteros, 3 defensas, 3 medios y 2 delanteros '
+            'con mejor índice (nota + 0,5 por MVP + 0,25 por cada 7 ideal; si hay empate, menos tarjetas). Datos de Klasifica. El ganador se vota en la gala.</p>')
 
 
 def cabeza(eyebrow, t1, t2='', lead='', h='h2'):
@@ -1084,7 +1090,7 @@ def pava_media():
               + f'<div class="medios" style="margin-top:22px"><a class="btn" href="{wa}" rel="noopener">¿Tienes un evento? Escríbenos</a></div></div></section>')
     pagina('pava-media/', 'Pava Media · Productora audiovisual deportiva · La Liga Pava',
            'Pava Media, la productora de La Liga Pava: narración en directo, fotografía, vídeo y resúmenes y cobertura de eventos deportivos (F7 International Cup, CIKUP, FIBA U13-U14, The Golden Boxing Fighters, EPA).',
-           cuerpo, [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pava Media', 'url': URL + '/pava-media/', 'sameAs': [pm['instagram'], pm['youtube']],
+           cuerpo, [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pava Media', 'url': URL + '/pava-media/', 'sameAs': [pm['instagram'], pm['youtube'], pm['linkedin']],
                      'description': pm['texto'], 'parentOrganization': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'url': URL + '/'},
                      'areaServed': ['Castelldefels', 'Baix Llobregat', 'Barcelona', 'Cataluña'], 'telephone': L['contacto']['whatsapp'], 'email': L['contacto']['email'],
                      'knowsAbout': ['narración deportiva en directo', 'streaming deportivo', 'fotografía deportiva', 'vídeo resumen', 'cobertura audiovisual de eventos deportivos'],
