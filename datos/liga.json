@@ -153,7 +153,7 @@
      "estado": "Sept. 2027"
     }
    ],
-   "texto": "La competición de siempre: ligas de fútbol 7 en dos divisiones, Superliga y Liga Oro, los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
+   "texto": "La competición de siempre: ligas de fútbol 7 en dos niveles, Superliga (alto, en Castelldefels) y Liga Oro (intermedio, en Sant Boi), los domingos y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
    "precio_desde": 880,
    "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027.",
    "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
@@ -277,9 +277,12 @@
    "corto": "Martes y miércoles por la noche en La Pava Stadium.",
    "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
    "basico": [
-    "5 por equipo",
-    "2 × 25 min"
-   ]
+    "Mismas reglas que el fútbol 7, adaptadas",
+    "Sin fuera de juego",
+    "Cesión al portero permitida",
+    "2 × 25 min, tiempo corrido: no se para en fueras"
+   ],
+   "_cita_basico": "Presi, 20/12/2026: «las reglas de f5 se puede adaptar de f7, teniendo en cuenta que es amateur no se para tiempo en fueras ni nada de eso»."
   }
  ],
  "precio": {
@@ -648,7 +651,8 @@
     }
    ],
    "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10).",
-   "_cita_etiquetas": "Presi, 20/12/2026: «plazas para enero (que puedes poner precio exclusivo, ya que es de apertura nueva liga) y el de liga tarde pues es una plaza disponible ultima hora»."
+   "_cita_etiquetas": "Presi, 20/12/2026: «plazas para enero (que puedes poner precio exclusivo, ya que es de apertura nueva liga) y el de liga tarde pues es una plaza disponible ultima hora».",
+   "_cita_precios": "Presi, 20/12/2026: «mantenemos los precios esos» (1.440 € y 1.060 €). Fillout: «de momento no lo toco»."
   },
   "_cita_partidos": "Presi, 19/12/2026: «quiero que indiques que las de fut5 y de mañana son 16 partidos minimo garantizado (en un split son 8) y de fut7 de tarde son 20 partidos garantizados (10 por split), de ahi que el precio sea diferente porque sino parece que de tade sea mas caro porque si y no es asi».",
   "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
@@ -865,10 +869,11 @@
     "deporte": "Fútbol sala · Evento benéfico",
     "tipo": "Realización y narración en directo",
     "nombre": "Partido de las Estrellas",
-    "texto": "Ediciones 2025 y 2026 en el Pabellón Can Vinader (Castelldefels). En 2025, con Deco, Maicon, Capdevila y Marcos Senna por la causa «Cap Nen Sense Joguina»: narradores oficiales y directo.",
+    "texto": "Ediciones 2025 y 2026 en el Pabellón Can Vinader (Castelldefels). En 2025, con Deco, Maicon, Capdevila y Marcos Senna por la causa «Cap Nen Sense Joguina». En 2026 (4 de diciembre) repitieron y se sumaron Montoya y Mazinho. Narradores oficiales y directo.",
     "url": "https://www.youtube.com/watch?v=kGfvoaT3A1k",
     "foto": "estrellas-can-vinader.jpg",
-    "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar»."
+    "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar».",
+    "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio»."
    },
    {
     "deporte": "Fútbol 7",

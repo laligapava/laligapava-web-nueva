@@ -782,3 +782,16 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .hs-no{color:var(--soft);opacity:.5}
 .vs-x{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,75,62,.15);color:#FF4B3E;font-size:11px;font-weight:800;margin-right:8px;vertical-align:1px}
 .hechos b{white-space:normal;overflow-wrap:break-word;display:block}.hechos>div{min-width:0;padding-right:14px}
+/* crónica de la última jornada en portada, estilo blog/newsletter */
+.cronica-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;text-decoration:none;color:var(--txt);background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--nar);border-radius:var(--r);padding:24px;transition:border-color .2s,transform .2s}
+.cronica-card:hover{border-color:var(--nar);transform:translateY(-2px)}
+.cr-ico{position:relative;display:grid;place-items:center;width:120px;height:120px;border-radius:18px;background:color-mix(in srgb,var(--nar) 14%,transparent);color:var(--nar)}
+.cr-ico svg{width:58px;height:58px;stroke-width:1.5}
+.cr-ico em{position:absolute;top:-8px;right:-8px;background:var(--nar);color:#fff;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;padding:4px 8px;border-radius:999px}
+.cr-txt h3{margin:6px 0 8px;font-size:clamp(22px,2.6vw,30px)}
+.cr-txt p{color:var(--soft);margin:0 0 10px}
+.cr-mvp{display:flex;align-items:center;gap:8px;color:var(--oro)!important}.cr-mvp svg{width:18px;height:18px}
+.cronica-card .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.cr-leer{color:#ff9a5c;font-weight:700}
+@media(max-width:640px){.cronica-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}.cr-ico{width:64px;height:64px;border-radius:14px}.cr-ico svg{width:32px;height:32px}}
+.chip.basico{white-space:normal;max-width:100%}.basico .chips{min-width:0;max-width:100%}
