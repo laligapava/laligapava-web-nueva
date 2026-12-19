@@ -43,19 +43,73 @@
     pinta();
   });
 
-  // Carga diferida: Google Maps, Instagram (iframes con data-src) al acercarse a la pantalla
+  // Carga diferida: Instagram (iframes con data-src) al acercarse a la pantalla
   var dif = document.querySelectorAll('iframe[data-src]');
   function abre(f) { if (!f.src) f.src = f.getAttribute('data-src'); }
   if ('IntersectionObserver' in window) {
     var od = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { abre(x.target); od.unobserve(x.target); } }); }, { rootMargin: '400px' });
     dif.forEach(function (f) { od.observe(f); });
   } else dif.forEach(abre);
-  document.querySelectorAll('.mapa-caja').forEach(function (c) {
-    var f = c.querySelector('iframe');
-    c.querySelectorAll('.mapa-lista button').forEach(function (b) {
+  // Mapa de sedes: MapLibre + estilo oscuro vectorial de CARTO (sin clave, como TikiTaka) con tinte naranja (presi, 19/12/2026).
+  var mapas = document.querySelectorAll('[data-mapa]');
+  function cargaML(cb) {
+    if (window.maplibregl) return cb();
+    if (window._mlCola) return window._mlCola.push(cb);
+    window._mlCola = [cb];
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+    css.integrity = 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V'; css.crossOrigin = 'anonymous';
+    document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+    js.integrity = 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj'; js.crossOrigin = 'anonymous';
+    js.onload = function () { window._mlCola.forEach(function (f) { f(); }); };
+    document.head.appendChild(js);
+  }
+  function montaMapa(el) {
+    var ss = JSON.parse(el.getAttribute('data-mapa')), caja = el.closest('.mapa-caja');
+    var foco = ss.filter(function (s) { return s.f; })[0] || (ss.length === 1 ? ss[0] : null);
+    var m = new maplibregl.Map({ container: el, style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: foco ? [foco.ln, foco.la] : [ss[0].ln, ss[0].la], zoom: foco ? 13 : 11, cooperativeGestures: true, attributionControl: { compact: true } });
+    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+    m.addControl(new maplibregl.FullscreenControl({ container: el }), 'top-right');
+    ss.forEach(function (s) {
+      var d = document.createElement('a'); d.className = 'pin-pava'; d.href = s.u; d.innerHTML = '<i></i><b></b>'; d.querySelector('b').textContent = s.n;
+      new maplibregl.Marker({ element: d, anchor: 'left', offset: [-9, 0] }).setLngLat([s.ln, s.la]).addTo(m);
+    });
+    if (!foco && ss.length > 1) {
+      var bb = new maplibregl.LngLatBounds(); ss.forEach(function (s) { bb.extend([s.ln, s.la]); });
+      m.fitBounds(bb, { padding: { top: 70, bottom: 70, left: 60, right: 180 }, maxZoom: 14, duration: 0 });
+    }
+    caja.querySelectorAll('.mapa-lista button').forEach(function (b) {
       b.addEventListener('click', function () {
-        c.querySelectorAll('.mapa-lista button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        f.src = b.getAttribute('data-src');
+        caja.querySelectorAll('.mapa-lista button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        var s = ss[+b.getAttribute('data-i')]; m.flyTo({ center: [s.ln, s.la], zoom: 15, speed: 1.4 });
+      });
+    });
+  }
+  if (mapas.length) {
+    var om = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { om.unobserve(x.target); cargaML(function () { montaMapa(x.target); }); } });
+    }, { rootMargin: '300px' }) : null;
+    mapas.forEach(function (el) { if (om) om.observe(el); else cargaML(function () { montaMapa(el); }); });
+  }
+  // Precios: un split / toda la temporada
+  document.querySelectorAll('[data-precios]').forEach(function (c) {
+    c.querySelectorAll('[data-periodo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = b.getAttribute('data-periodo');
+        c.querySelectorAll('[data-periodo]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        c.querySelectorAll('[data-p-split]').forEach(function (x) { x.textContent = x.getAttribute('data-p-' + p); });
+      });
+    });
+  });
+  // Horario semanal de la sede: filtro por competición
+  document.querySelectorAll('[data-horario]').forEach(function (c) {
+    c.querySelectorAll('[data-f]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        c.querySelectorAll('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        c.querySelectorAll('.hs-liga').forEach(function (x) { x.hidden = !!f && x.getAttribute('data-comp') !== f; });
+        c.querySelectorAll('.hs-dia').forEach(function (d) { d.classList.toggle('vacio', !d.querySelector('.hs-liga:not([hidden])')); });
       });
     });
   });

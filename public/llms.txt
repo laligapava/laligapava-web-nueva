@@ -18,6 +18,7 @@
 
 ## Páginas
 - [Competiciones](https://laligapava.com/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
+- [Eventos](https://laligapava.com/eventos/): Liga Pava, Copa Pava (Oro y Plata) y F7 World Cup de Barcelona.
 - [Precios](https://laligapava.com/precios/)
 - [Sedes](https://laligapava.com/sedes/)
 - [Equipos](https://laligapava.com/equipos/): los 28 equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
