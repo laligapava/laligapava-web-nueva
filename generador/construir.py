@@ -144,7 +144,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <p>WhatsApp <a href="{WA}">{L['contacto']['whatsapp_texto']}</a> · <a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>La liga</h3><ul>{''.join(f'<li><a href="{b}{u}">{n}</a></li>' for n, u in MENU)}<li><a href="{b}normativa/">Normativa</a></li></ul></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Pava Media</h3><p>Productora audiovisual deportiva: narración en directo, fotografía, vídeo y cobertura de eventos.</p><ul><li><a href="{b}pava-media/">Lo que hacemos</a></li><li><a href="{L['pava_media']['instagram']}">@lapavamedia</a></li><li><a href="{b}nosotros/">Sobre nosotros y contacto</a></li></ul></div>
+<div><h3>Pava Media</h3><p>Productora audiovisual deportiva: narración en directo, fotografía, vídeo y cobertura de eventos.</p><ul><li><a href="{b}pava-media/">Lo que hacemos</a></li><li><a href="{L['pava_media']['instagram']}">@lapavamedia</a></li></ul></div>
 <div><h3>Síguenos</h3><ul><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['klasifica']}">Klasifica</a></li></ul></div>
 </div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: <a href="{b}pava-media/">{e(L['produccion'])}</a> · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
 <div class="barra"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
@@ -1043,11 +1043,14 @@ def vp_valor(premio):
     return f'<em>{"Hasta " if len(set(v)) > 1 else ""}{eur_txt(max(v))} por equipo</em>'
 
 
+PM_POS = {'cikup.jpg': 28, 'epa-padel.jpg': 40, 'liga-pava.jpg': 22}
+
+
 def pava_media():
     """Presi, 19/12/2026: la página de la productora con el diseño nuevo (fuente: laligapava.com/pava-media.html) + EPA."""
     pm = L['pava_media']
     srv = iconos([(i, t, d) for t, d, i in pm['servicios']])
-    trab = ''.join(f'<article class="pm-trab reveal"><img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy">'
+    trab = ''.join(f'<article class="pm-trab reveal"><img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy" style="object-position:50% {PM_POS.get(x['foto'], 50)}%">'
                    f'<div><span class="k">{e(x["deporte"])}</span><h3>{e(x["nombre"])}</h3><small class="pm-tipo">{e(x["tipo"])}</small><p>{e(x["texto"])}</p>'
                    + (f'<a class="btn sec" href="{x["url"]}" rel="noopener">Ver el trabajo</a>' if x.get('url') else '') + '</div></article>' for x in pm['trabajos'])
     proc = '<ol class="pm-proc">' + ''.join(f'<li class="reveal"><b>{i + 1:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(pm['proceso'])) + '</ol>'

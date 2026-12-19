@@ -634,3 +634,9 @@ button.ley:hover{border-color:var(--tc,var(--sc));color:var(--txt)}
 button.ley[aria-pressed=true]{color:var(--txt);border-color:var(--tc,var(--sc));background:color-mix(in srgb,var(--tc,var(--sc)) 18%,var(--bg2))}
 .leyenda.activa button.ley[aria-pressed=false]{opacity:.55}
 .fuera{display:none!important}
+/* fotos de trabajos a sangre y tarjetas iguales (presi, 19/12/2026) */
+.pm-trabs{align-items:stretch}
+.pm-trab{display:flex;flex-direction:column}
+.pm-trab img{aspect-ratio:3/2;object-fit:cover;background:none}
+.pm-trab>div{display:flex;flex-direction:column;flex:1}
+.pm-trab>div .btn{margin-top:auto;align-self:flex-start}
