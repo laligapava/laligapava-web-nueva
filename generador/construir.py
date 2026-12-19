@@ -114,8 +114,12 @@ def tabs(ident, pestañas):
     return f'<div data-tabs><div class="tabs" role="tablist">{bt}</div>{ps}</div>'
 
 
+def sede_de(x):
+    return x.get('sede_texto') or (SEDES[x['sede']]['nombre'] if x.get('sede') else '')
+
+
 def tarjeta_comp(c, b, link=True):
-    ligas = ''.join(f"<li>{e(x['nombre'])} · {e(x['dia'])} {e(x['horario'])}{(' · ' + SEDES[x['sede']]['nombre']) if x.get('sede') else ''}</li>" for x in c['ligas'])
+    ligas = ''.join(f"<li>{e(x['nombre'])} · {e(x['dia'])} {e(x['horario'])}{(' · ' + e(sede_de(x))) if sede_de(x) else ''}</li>" for x in c['ligas'])
     tag = 'a' if link else 'div'
     href = f' href="{b}competiciones/{c["id"]}/"' if link else ''
     extra = f'<span class="chip">{e(c["inicio"])}</span>' if c.get('inicio') else ''
@@ -150,11 +154,12 @@ def faq_items():
     c = {x['id']: x for x in L['competiciones']}
     return [
         ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Desde {L['fundacion']} han pasado por la liga {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos; esta temporada compiten {T['jugadores']} jugadores en {T['equipos']} equipos."),
-        ('¿Cuánto cuesta inscribir a un equipo?', f"Desde {eur(c['futbol-7']['precio_desde'])} por equipo y split en fútbol 7 (masculino o femenino) y desde {eur(c['futbol-5']['precio_desde'])} en fútbol 5, {L['precio']['iva']}. Se paga en un pago o en dos plazos. {L['precio']['plantilla']}"),
+        ('¿Cuánto cuesta inscribir a un equipo?', f"En fútbol 7 (masculino o femenino), 840 € por equipo y split en horario de mañana y 940 € de tarde: 1.680 € y 1.880 € la temporada completa, que tiene dos splits. En fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}"),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
         ('¿Cuántos jugadores puede tener un equipo?', 'Hasta 16 fichas en fútbol 7 y hasta 12 en fútbol 5, con 3 fichajes incluidos durante la temporada. El precio es el mismo tengas los jugadores que tengas.'),
-        ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos (mañana y tarde) y el fútbol 5, martes y miércoles de 19 a 23 h. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
-        ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial.'),
+        ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados. El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
+        ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
+        ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
         ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en el Constantí Miranda los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
         ('¿Puedo apuntarme solo, sin equipo?', 'Escríbenos por WhatsApp y te contamos qué equipos buscan jugadores en tu horario.'),
         ('¿Se pueden ver los partidos?', 'Sí. Todos los partidos se narran en directo en Twitch (twitch.tv/laligapava y twitch.tv/laligapava2) y quedan guardados en YouTube. Cada jornada tiene su álbum de fotos en Facebook y sus estadísticas en Klasifica.'),
@@ -210,7 +215,7 @@ def portada():
 <div><b>{T['equipos']}</b><span>equipos esta temporada</span></div><div><b>3</b><span>campos en 2 sedes</span></div></div></div></section>
 
 <section><div class="wrap"><span class="eyebrow">Competiciones</span><h2>Elige tu liga</h2>
-<p class="lead">Tres maneras de jugar. Precio por equipo y split, {L['precio']['iva']}, en un pago o en dos plazos.</p>
+<p class="lead">Tres maneras de jugar. Precio por equipo y split (dos por temporada), {L['precio']['iva']}, en un pago o en dos plazos.</p>
 <div class="tarjetas" style="margin-top:30px">{comp}</div></div></section>
 
 <section class="oscuro"><div class="wrap"><span class="eyebrow">Qué incluye</span><h2>Tú juegas. <span class="nar">Nosotros, todo lo demás.</span></h2>
@@ -227,7 +232,7 @@ def portada():
 <section><div class="wrap"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2><div style="margin-top:20px">{faq_html(items)}</div>
 <p style="margin-top:22px"><a class="btn sec" href="preguntas-frecuentes/">Todas las preguntas</a></p></div></section>"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en Castelldefels y Sant Boi (Baix Llobregat)',
-           f"Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Domingos en Castelldefels y Sant Boi, desde 940 € por equipo y split, árbitros federados y partidos narrados en directo.",
+           f"Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Domingos en Castelldefels y Sant Boi, desde 840 € por equipo y split, árbitros federados y partidos narrados en directo.",
            cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'}, faq_schema(items)])
 
 
@@ -241,12 +246,11 @@ def competiciones():
     for c in L['competiciones']:
         ruta = f'competiciones/{c["id"]}/'
         b = '../../'
+        plazas_col = any(x.get('plazas') or x.get('estado') for x in c['ligas'])
         filas = ''.join(f"<tr><td>{e(x['nombre'])}{' <span class=chip>Nueva</span>' if x.get('nueva') else ''}</td><td>{e(x['dia'])}</td><td>{e(x['horario'])}</td>"
-                        f"<td>{(SEDES[x['sede']]['nombre'] + ', ' + SEDES[x['sede']]['ciudad']) if x.get('sede') else 'Consultar'}</td>"
-                        f"<td>{x.get('plazas', '')}</td></tr>" for x in c['ligas'])
-        plazas_col = any(x.get('plazas') for x in c['ligas'])
-        if not plazas_col:
-            filas = filas.replace('<td></td></tr>', '</tr>')
+                        f"<td>{e(x.get('sede_texto') or (SEDES[x['sede']]['nombre'] + ', ' + SEDES[x['sede']]['ciudad']))}</td>"
+                        + (f"<td>{e(x.get('estado', ''))}{(' · ' + str(x['plazas']) + ' plazas') if x.get('plazas') else ''}</td>" if plazas_col else '')
+                        + '</tr>' for x in c['ligas'])
         notas = ''.join(f"<p>{e(x['nota'])}</p>" for x in c['ligas'] if x.get('nota'))
         inc = ''.join(f'<li><b>{e(a)}</b><span>{e(b2)}</span></li>' for a, b2 in L['incluye'] if c['world_cup'] or a != 'F7 World Cup')
         cuerpo = f"""<section style="padding-top:20px"><div class="wrap dos" style="align-items:start">
@@ -256,7 +260,7 @@ def competiciones():
 <div class="tarjeta"><span class="k">Precio</span><div class="precio">{c['precio_desde']} €<small>desde, por equipo y split</small></div>
 <ul><li>{e(L['precio']['iva'])}</li><li>{e(L['precio']['pago'])}</li><li>Hasta {c['fichas']} fichas y {c['fichajes']} fichajes incluidos</li><li>El precio no cambia con la plantilla</li></ul></div></div></section>
 <section class="gris"><div class="wrap"><span class="eyebrow">Dónde y cuándo</span><h2>Ligas y horarios</h2>
-<div style="overflow-x:auto;margin-top:24px"><table class="tabla"><thead><tr><th style="text-align:left">Liga</th><th style="text-align:left">Día</th><th style="text-align:left">Horario</th><th style="text-align:left">Sede</th>{'<th>Plazas</th>' if plazas_col else ''}</tr></thead>
+<div style="overflow-x:auto;margin-top:24px"><table class="tabla"><thead><tr><th style="text-align:left">Liga</th><th style="text-align:left">Día</th><th style="text-align:left">Horario</th><th style="text-align:left">Sede</th>{'<th style="text-align:left">Plazas</th>' if plazas_col else ''}</tr></thead>
 <tbody>{filas.replace('<td>', '<td style="text-align:left">')}</tbody></table></div>{notas}</div></section>
 <section class="oscuro"><div class="wrap"><span class="eyebrow">Incluido</span><h2>Qué incluye</h2><ul class="lista-check" style="margin-top:28px">{inc}</ul>
 <p class="lead" style="margin-top:24px">{e(L['precio']['equipacion'])}</p></div></section>"""
@@ -271,25 +275,40 @@ def competiciones():
 
 
 def precios():
-    pest = []
-    for c in L['competiciones']:
-        pest.append((c['nombre'], f"""<div class="dos" style="align-items:start"><div class="tarjeta"><span class="k">{e(c['nombre'])}</span>
-<div class="precio">{c['precio_desde']} €<small>desde, por equipo y split</small></div>
-<ul><li>{e(L['precio']['iva'])}</li><li>{e(L['precio']['pago'])}</li><li>Hasta {c['fichas']} fichas en la plantilla</li><li>{c['fichajes']} fichajes incluidos durante la temporada</li>{'<li>F7 World Cup incluida</li>' if c['world_cup'] else ''}</ul>
-<a class="btn" href="{L['contacto']['prereserva']}" style="margin-top:10px">Pre-reservar {e(c['nombre'])}</a></div>
-<div><h3>Ejemplo</h3><p style="margin-top:12px">Un equipo de {c['fichas']} jugadores paga lo mismo que uno de 10: el precio es por equipo, no por ficha. Dividido entre {c['fichas']}, sale a menos de {-(-c['precio_desde'] // c['fichas'])} € por jugador y split.</p>
-<p>La pre-reserva no cuesta nada: te escribimos por WhatsApp para confirmar la plaza y el pago.</p></div></div>"""))
+    P = L['precios']
+    filas = ''.join(f'<tr><td style="text-align:left"><b style="font-family:var(--body);font-weight:700;font-size:16px">{e(t["nombre"])}</b><br><span style="color:var(--soft)">{e(t["horario"])} · {t["fichas"]} fichas</span></td>'
+                    f'<td><b data-split>{eur(t["split"])}</b><b data-temp hidden>{eur(t["temporada"])}</b></td></tr>' for t in P['turnos'])
+    selector = ('<div class="tabs" data-modo role="group" aria-label="Ver precio"><button type="button" aria-pressed="true" data-ver="split">Por split</button>'
+                '<button type="button" aria-pressed="false" data-ver="temp">Temporada completa</button></div>')
+    abiertas = ''.join(f"""<div class="tarjeta"><span class="k">{e(x['estado'])}</span><h3>{e(x['liga'])}</h3>
+<p style="margin:0;color:var(--soft)">{e(x['dia'])} {e(x['horario'])} · {e(SEDES[x['sede']]['nombre'])}</p><div class="precio">{eur(x['precio'])}<small>por equipo</small></div>
+<p style="margin:0;color:var(--soft);font-size:15px">{e(x['detalle'])} · {e(L['precio']['iva'])}</p></div>""" for x in P['abiertas']['plazas'])
+    C = L['comparativa']
+    comp = ''.join(f'<tr><td style="text-align:left">{e(a)}</td><td style="text-align:left"><b class="gana{" corto" if len(n) <= 12 else ""}">{e(n)}</b></td>'
+                   f'<td style="text-align:left;color:var(--soft)">{e(o)}</td></tr>' for a, n, o in C['filas'])
     items = [q for q in faq_items() if q[0] in ('¿Cuánto cuesta inscribir a un equipo?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')]
     cuerpo = f"""<section style="padding-top:20px"><div class="wrap"><span class="eyebrow">{e(L['temporada_actual']['nombre'])} · {e(L['precio']['iva'])}</span><h1>Precios</h1>
-<p class="lead" style="margin-top:18px">Una cuota por equipo y split, con todas las fichas incluidas. {e(L['precio']['pago'])}.</p>
-{tabs('precio', pest)}</div></section>
+<p class="lead" style="margin-top:18px">Una cuota por equipo, con todas las fichas incluidas: no aumenta por jugador. La temporada tiene {P['splits_por_temporada']} splits y se paga en un pago o en dos plazos.</p>
+{selector}
+<div class="tarjeta" style="padding:8px 22px"><table class="tabla precios"><thead><tr><th style="text-align:left">Turno</th><th><span data-split>Por split</span><span data-temp hidden>Temporada</span></th></tr></thead><tbody>{filas}</tbody></table></div>
+<p style="margin-top:16px;color:var(--soft)">Fútbol 7 masculino y femenino tienen el mismo precio. {e(L['precio']['plantilla'])}</p>
+<div class="acciones" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="{L['contacto']['prereserva']}">Pre-reservar plaza</a><a class="btn sec" href="{WA}">Preguntar por WhatsApp</a></div></div></section>
+<section class="gris"><div class="wrap"><span class="eyebrow">Ahora mismo</span><h2>{e(P['abiertas']['titulo'])}</h2>
+<p class="lead">Para entrar en la segunda parte de la temporada, desde el {e(L['temporada_actual']['vuelta_texto'])}. {e(P['abiertas']['completo'])}</p>
+<div class="tarjetas" style="margin-top:26px">{abiertas}</div></div></section>
+<section><div class="wrap"><span class="eyebrow">Compara</span><h2>Más liga por menos</h2>
+<p class="lead">Lo que cuesta un equipo de fútbol 7 aquí y en {e(C['otra'][0].lower() + C['otra'][1:])}.</p>
+<div class="tarjeta" style="padding:8px 22px;margin-top:24px;overflow-x:auto"><table class="tabla"><thead><tr><th style="text-align:left"></th><th style="text-align:left">La Liga Pava</th><th style="text-align:left">Otra liga</th></tr></thead><tbody>{comp}</tbody></table></div>
+<p style="margin-top:12px;font-size:14px;color:var(--soft)">Precios por equipo con IVA incluido de la temporada 2026-27.</p></div></section>
 <section class="oscuro"><div class="wrap"><span class="eyebrow">Incluido en todas las ligas</span><h2>Qué pagas</h2>
 <ul class="lista-check" style="margin-top:28px">{''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in L['incluye'])}</ul>
-<p class="lead" style="margin-top:24px">{e(L['precio']['equipacion'])}</p></div></section>
+<p class="lead" style="margin-top:24px">{e(L['precio']['equipacion'])} La F7 World Cup es para los equipos de fútbol 7.</p></div></section>
 <section><div class="wrap"><span class="eyebrow">Sobre el pago</span><h2>Preguntas sobre el precio</h2><div style="margin-top:20px">{faq_html(items)}</div></div></section>"""
     pagina('precios/', 'Precios de la liga de fútbol 7 y fútbol 5 · La Liga Pava',
-           'Desde 940 € por equipo y split en fútbol 7 (masculino y femenino) y desde 640 € en fútbol 5, IVA incluido. Hasta 16 fichas, 3 fichajes, en uno o dos plazos.',
-           cuerpo, [faq_schema(items)], activo='precios/', migas=[('Precios', 'precios/')])
+           'Fútbol 7: 840 € por split de mañana y 940 € de tarde (1.680 € y 1.880 € la temporada). Fútbol 5: 640 € por split. Por equipo, IVA incluido, hasta 16 fichas.',
+           cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'Offer', 'name': t['nombre'], 'price': t['split'], 'priceCurrency': 'EUR',
+                                           'description': f"Precio por equipo y split ({t['horario']}); temporada completa {t['temporada']} €, IVA incluido.",
+                                           'offeredBy': {'@id': URL + '/#liga'}} for t in P['turnos']], activo='precios/', migas=[('Precios', 'precios/')])
 
 
 def sedes():
@@ -404,11 +423,12 @@ def extras():
 
 ## Datos clave
 - Temporada: {L['temporada']} La segunda parte de la {L['temporada_actual']['nombre']} empieza el {L['temporada_actual']['vuelta_texto']}.
-- Precio: desde {eur(c['futbol-7']['precio_desde'])} por equipo y split en fútbol 7 (masculino o femenino) y desde {eur(c['futbol-5']['precio_desde'])} en fútbol 5, {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}
+- Precio por equipo (la temporada tiene 2 splits): fútbol 7 masculino o femenino, 840 € por split de mañana (12–16 h) y 940 € de tarde (16–21 h), es decir 1.680 € y 1.880 € la temporada; fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}
 - {L['precio']['equipacion']}
-- Fútbol 7: domingos. Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.
+- Fútbol 7: domingos de 12 a 16 h y de 16 a 21 h (y sábados desde septiembre de 2027). Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.
 - Fútbol 7 Femenino: Constantí Miranda, domingos 12–16 h y 16–21 h, {c['futbol-7-femenino']['inicio'].lower()}.
-- Fútbol 5: martes y miércoles, 19–23 h.
+- Fútbol 5: La Pava Stadium, martes y miércoles de 19 a 23 h (desde septiembre de 2027), con todo lo del fútbol 7 menos la F7 World Cup.
+- Plazas abiertas para enero de 2027: Liga Oro Mañanas (Constantí Miranda, domingo 12–16 h, 1.440 €) y Liga Oro Tarde (domingo 16–21 h, 1.060 €). La Pava Stadium está completo los domingos.
 - Todos los partidos narrados en directo en Twitch y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Entrada {g['entrada']} €, grupos {g['entrada_grupo']} € por persona.
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.

@@ -1,0 +1,33 @@
+# Vista previa pública en GitHub Pages (https://laligapava.github.io/laligapava-web-nueva/).
+# Presi, 19/12/2026: «podemos mirar una pagina publica desde el mismo github porque tiene formato publico aunque no se monte en vercel».
+# Se marca noindex para que Google no la confunda con laligapava.com (la web real la servirá Vercel sin este paso).
+name: Vista previa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Marcar como vista previa (noindex)
+        run: |
+          find public -name '*.html' -exec sed -i 's/content="index, follow, max-image-preview:large"/content="noindex, nofollow"/' {} +
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: despliegue
+        uses: actions/deploy-pages@v4

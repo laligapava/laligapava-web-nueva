@@ -12,6 +12,17 @@
     bs.forEach(function (b) { b.addEventListener('click', function () { abre(b.getAttribute('aria-controls')); }); });
     abre(bs[0].getAttribute('aria-controls'));
   });
+  // Precio por split / temporada completa (sin JS se ve por split; la temporada también está en el HTML)
+  document.querySelectorAll('[data-modo]').forEach(function (g) {
+    g.querySelectorAll('[data-ver]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-ver') === 'temp';
+        g.querySelectorAll('[data-ver]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        document.querySelectorAll('[data-split]').forEach(function (x) { x.hidden = t; });
+        document.querySelectorAll('[data-temp]').forEach(function (x) { x.hidden = !t; });
+      });
+    });
+  });
   var h = document.querySelector('.hamb'), m = document.querySelector('.menu');
   if (h) h.addEventListener('click', function () { var a = m.classList.toggle('abierto'); h.setAttribute('aria-expanded', a); });
   if ('IntersectionObserver' in window) {
