@@ -776,7 +776,7 @@ def precios():
               + f'<section><div class="wrap">{cabeza("Incluido", "Qué pagas.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>'
               + faq_bloque(items, '../'))
     pagina('precios/', 'Precio de una liga de fútbol 7 y fútbol 5 en Barcelona · por equipo · La Liga Pava',
-           f"Fútbol 7: {eur(_m['temporada'])} la temporada de mañana y {eur(_t['temporada'])} de tarde en un único pago (−200 €), o {eur(_m['split'])} y {eur(_t['split'])} por split. Fútbol 5: {eur(_f['temporada'])} o {eur(_f['split'])} por split. Por equipo, IVA incluido.",
+           f"Fútbol 7: {eur(_m['temporada'])} la temporada de mañana y {eur(_t['temporada'])} de tarde en un único pago (−{eur(_m['ahorro_temporada'])}), o {eur(_m['split'])} y {eur(_t['split'])} por split. Fútbol 5: {eur(_f['temporada'])} o {eur(_f['split'])} por split. Por equipo, IVA incluido.",
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'Offer', 'name': t['nombre'], 'price': t['split'], 'priceCurrency': 'EUR',
                                            'description': f"Precio por equipo y split ({t['horario']}, {t['partidos_split']} partidos garantizados); temporada completa en un único pago {t['temporada']} € ({t['partidos_temporada']} partidos, {t['ahorro_temporada']} € menos que dos splits), IVA incluido.",
                                            'offeredBy': {'@id': URL + '/#liga'}} for t in P['turnos']], activo='precios/', migas=[('Precios', 'precios/')])
