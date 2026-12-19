@@ -36,7 +36,7 @@ e = html.escape
 PAGINAS = []  # (ruta, lastmod)
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
 MENU = [('Competiciones', 'competiciones/'), ('Eventos', 'eventos/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
-        ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/')]
+        ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Nosotros', 'nosotros/')]
 
 
 def eur(n):
@@ -66,6 +66,21 @@ ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': U
 KLASIFICA = 'https://laligapava.klasifica.app/'
 
 
+def enlaza_texto(h, palabra, url, externo=True):
+    out, dentro = [], 0
+    for trozo in re.split(r'(<[^>]+>)', h):
+        if trozo.startswith('<'):
+            t = trozo.lower()
+            if re.match(r'<(a|script|style|button|title|h1|h2)[\s>]', t):
+                dentro += 1
+            elif re.match(r'</(a|script|style|button|title|h1|h2)>', t):
+                dentro = max(0, dentro - 1)
+            out.append(trozo)
+        else:
+            out.append(trozo if dentro else trozo.replace(palabra, f'<a href="{url}"{" rel=noopener" if externo else ""}>{palabra}</a>'))
+    return ''.join(out)
+
+
 def enlaza_klasifica(h):
     """Presi, 19/12/2026: «cuando se referencia a klasifica, enlazalo a la web donde se sacan todos los datos». Solo en el texto
     visible y fuera de enlaces y scripts."""
@@ -86,6 +101,8 @@ def enlaza_klasifica(h):
 def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None):
     """ruta '' = portada; 'precios/' → public/precios/index.html."""
     cuerpo = enlaza_klasifica(cuerpo)
+    if ruta != 'pava-media/':  # presi, 19/12/2026: «cuando se habla de productora pava media…»
+        cuerpo = enlaza_texto(cuerpo, 'Pava Media', '../' * ruta.count('/') + 'pava-media/', externo=False)
     prof = ruta.count('/')
     b = '../' * prof
     can = URL + '/' + ruta
@@ -127,8 +144,9 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <p>WhatsApp <a href="{WA}">{L['contacto']['whatsapp_texto']}</a> · <a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>La liga</h3><ul>{''.join(f'<li><a href="{b}{u}">{n}</a></li>' for n, u in MENU)}<li><a href="{b}normativa/">Normativa</a></li></ul></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Pre-reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
+<div><h3>Pava Media</h3><p>Productora audiovisual deportiva: narración en directo, fotografía, vídeo y cobertura de eventos.</p><ul><li><a href="{b}pava-media/">Lo que hacemos</a></li><li><a href="{L['pava_media']['instagram']}">@lapavamedia</a></li><li><a href="{b}nosotros/">Sobre nosotros y contacto</a></li></ul></div>
 <div><h3>Síguenos</h3><ul><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['klasifica']}">Klasifica</a></li></ul></div>
-</div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: {e(L['produccion'])} · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
+</div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: <a href="{b}pava-media/">{e(L['produccion'])}</a> · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
 <div class="barra"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
 <script src="{b}web.js?v={VER}" defer></script>
 </body></html>"""
@@ -284,6 +302,10 @@ def ico(n, cls='ic'):
             f'stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>')
 
 
+ICO_INCLUYE = {'Parking incluido': 'pin', 'Detalle de bienvenida': 'regalo', 'Agua': 'gota',
+               'Vestuarios con duchas': 'camiseta', 'Parking de fácil acceso': 'pin', 'Restauración': 'copa'}
+
+
 def iconos(items):
     """items: [(icono, título, línea)]"""
     fila = all(not s for _, _, s in items)  # solo títulos (premios): icono y nombre en una fila
@@ -332,6 +354,14 @@ def mapa_sedes(b, ids=None, foco=None):
     return (f'<div class="mapa-caja"><div class="mapa" data-mapa="{e(datos)}" role="region" aria-label="Mapa de las sedes de La Liga Pava">'
             f'</div>'
             f'<div class="mapa-lista">{botones}</div></div>')
+
+
+def mapa_punto(nombre, sub, la, ln, como_llegar, aria):
+    """El mismo mapa oscuro con un solo punto (la gala)."""
+    datos = json.dumps([{'n': nombre, 'c': sub, 'la': la, 'ln': ln, 'u': como_llegar, 'f': True}], ensure_ascii=False)
+    return (f'<div class="mapa-caja uno"><div class="mapa" data-mapa="{e(datos)}" role="region" aria-label="{e(aria)}"></div>'
+            f'<div class="mapa-lista"><div class="sede-b"><button type="button" data-i="0" aria-pressed=true>{ico("pin")}<span><b>{e(nombre)}</b><small>{e(sub)}</small></span></button>'
+            f'<span class="sede-acc"><a href="{como_llegar}" rel="noopener">Cómo llegar</a></span></div></div></div>')
 
 
 # ---------- 7 ideal en el campo y carreras a los premios de la gala ----------
@@ -817,6 +847,7 @@ def sedes():
                   f'<img src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" width="1100" height="619"></div>'
                   + '<dl class="datos-sede">' + ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in [('Instalación', s.get('nombre_largo', s['nombre'])), ('Superficie', s['superficie'].capitalize()),
                             ('Campos', campos), ('Partido', norma_formato), ('Competiciones', ' · '.join(comps))]) + '</dl>'
+                  + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in s['servicios']]) if s.get('servicios') else '')
                   + '</div></section>'
                   + f'<section class="claro"><div class="wrap">{cabeza("Horario semanal", "Qué se juega", "cada día.", "Las ligas de esta sede, por día y franja. Filtra por competición.")}{horario_semanal(s)}</div></section>'
                   + (f'<section><div class="wrap">{cabeza("La liga de aquí", "Equipos", "que juegan aquí.", "Temporada 5, datos de Klasifica.")}{eqs}'
@@ -922,6 +953,53 @@ def vp_valor(premio):
     return f'<em>{"Hasta " if len(set(v)) > 1 else ""}{eur_txt(max(v))} por equipo</em>'
 
 
+def pava_media():
+    """Presi, 19/12/2026: la página de la productora con el diseño nuevo (fuente: laligapava.com/pava-media.html) + EPA."""
+    pm = L['pava_media']
+    srv = iconos([(i, t, d) for t, d, i in pm['servicios']])
+    trab = ''.join(f'<article class="pm-trab reveal"><img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy">'
+                   f'<div><span class="k">{e(x["deporte"])}</span><h3>{e(x["nombre"])}</h3><small class="pm-tipo">{e(x["tipo"])}</small><p>{e(x["texto"])}</p>'
+                   + (f'<a class="btn sec" href="{x["url"]}" rel="noopener">Ver el trabajo</a>' if x.get('url') else '') + '</div></article>' for x in pm['trabajos'])
+    proc = '<ol class="pm-proc">' + ''.join(f'<li class="reveal"><b>{i + 1:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(pm['proceso'])) + '</ol>'
+    wa = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=Hola%2C%20he%20visto%20la%20web%20de%20Pava%20Media%20y%20me%20interesa"
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Productora audiovisual deportiva', 'Pava Media.', '', e(pm['lema']) + ' ' + e(pm['texto']), h='h1')
+              + f'<div class="medios"><a class="btn" href="{wa}" rel="noopener">Escríbenos por WhatsApp</a><a class="btn sec" href="{pm["instagram"]}" rel="noopener">Instagram</a><a class="btn sec" href="{pm["youtube"]}" rel="noopener">YouTube</a></div></div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Servicios", "Lo que", "hacemos.", "Producción audiovisual deportiva de principio a fin.")}{srv}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Producción propia", "Trabajos", "destacados.", "Una muestra de los eventos que hemos cubierto.")}<div class="pm-trabs">{trab}</div></div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Cómo trabajamos", "De la primera llamada", "a la entrega.")}{proc}'
+              + f'<div class="medios" style="margin-top:22px"><a class="btn" href="{wa}" rel="noopener">¿Tienes un evento? Escríbenos</a></div></div></section>')
+    pagina('pava-media/', 'Pava Media · Productora audiovisual deportiva · La Liga Pava',
+           'Pava Media, la productora de La Liga Pava: narración en directo, fotografía, vídeo y resúmenes y cobertura de eventos deportivos (F7 International Cup, CIKUP, FIBA U13-U14, The Golden Boxing Fighters, EPA).',
+           cuerpo, [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pava Media', 'url': URL + '/pava-media/', 'sameAs': [pm['instagram'], pm['youtube']],
+                     'description': pm['texto'], 'parentOrganization': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'url': URL + '/'}}],
+           activo=None, migas=[('Pava Media', 'pava-media/')])
+
+
+def nosotros():
+    """Presi, 19/12/2026: sobre nosotros y contacto, con el fundador y CEO, el responsable de narradores y las marcas."""
+    n = L['nosotros']
+    staff = ''.join(f'<figure class="persona reveal"><img src="../{f}" alt="{e(a)}" width="320" height="320" loading="lazy"{" class=flip-x" if "janna" in f else ""}>'
+                    f'<figcaption><b>{e(a)}</b><span>{e(c)}</span></figcaption></figure>' for a, c, f in n['staff'])
+    marcas = ''.join((f'<a href="{u}" rel="noopener" title="{e(a)}">' if u else f'<span title="{e(a)}">') + f'<img src="../assets/marcas/{f}" alt="{e(a)}" loading="lazy">' + ('</a>' if u else '</span>')
+                     for a, f, u in n['marcas'])
+    c = L['contacto']
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f'Desde {L["fundacion"]}', 'Nosotros.', '', f'{e(L["propuesta"]["corta"])} La organiza un equipo pequeño que vive el fútbol amateur del Baix Llobregat, con su propia productora, Pava Media.', h='h1')
+              + f'<div class="equipo-staff">{staff}</div>'
+              + f'<div class="medios" style="margin-top:20px"><a class="btn sec" href="{c["staff"]}" rel="noopener">Unirme al staff</a></div></div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Marcas", "Confían", "en nosotros.", "Patrocinadores y colaboradores de La Liga Pava.")}<div class="marcas">{marcas}</div>'
+              + f'<div class="medios" style="margin-top:22px"><a class="btn" href="{c["patrocinio"]}" rel="noopener">Quiero patrocinar</a></div></div></section>'
+              + f'<section><div class="wrap">{cabeza("Contacto", "Hablamos.", "", "Te respondemos por WhatsApp o por correo.")}'
+              + hechos([('WhatsApp', c['whatsapp_texto']), ('Correo', c['email']), ('Instagram', '@laligapava'), ('Productora', '@lapavamedia')])
+              + f'<div class="medios" style="margin-top:20px"><a class="btn" href="{WA}" rel="noopener">WhatsApp</a><a class="btn sec" href="mailto:{c["email"]}">Correo</a>'
+              f'<a class="btn sec" href="{L["redes"]["instagram"]}" rel="noopener">Instagram</a><a class="btn sec" href="{c["prereserva"]}" rel="noopener">Pre-reservar plaza</a></div></div></section>')
+    pagina('nosotros/', 'Sobre nosotros y contacto · La Liga Pava',
+           f'Quién hay detrás de La Liga Pava: Joan Mora (fundador y CEO), Cristian García (responsable de narradores) y el staff. Marcas que confían en nosotros y contacto por WhatsApp ({c["whatsapp_texto"]}).',
+           cuerpo, [{'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Sobre nosotros', 'url': URL + '/nosotros/',
+                     'mainEntity': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'founder': {'@type': 'Person', 'name': 'Joan Mora', 'jobTitle': 'Fundador y CEO'},
+                                    'employee': [{'@type': 'Person', 'name': a, 'jobTitle': b2} for a, b2, _ in n['staff'][1:]]}}],
+           activo='nosotros/', migas=[('Nosotros', 'nosotros/')])
+
+
 def gala():
     g = L['gala']
     items = faq_de('¿Qué es la Gala Pava?')
@@ -934,10 +1012,14 @@ def gala():
               + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", f"Más de {eur_txt(valor_premios()[1])} en descuentos, equipación y la invitación al Mundial de Barcelona.")}'
               + '<div class="valor">' + ''.join(f'<div class="vp reveal"><span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
               + f'</div><div class="total-premios reveal"><small>En total</small><b>Más de {eur_txt(valor_premios()[1])}</b><span>en premios: los descuentos de todas las ligas, el Mundial, la equipación, {L["gala"]["material"]["Trofeos"]["uds"]} trofeos y {L["gala"]["material"]["Medallas"]["uds"]} medallas.</span></div></div></section>'
-              + f'<section><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
-              + f'<section><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Dónde es", g.get("lugar_largo", g["lugar"]) + ".", "", e(g.get("direccion", g["ciudad"])) + ".")}'
+              + '<div class="lugar-gala">' + (f'<img class="reveal" src="../{g["foto"]}" alt="{e(g.get("lugar_largo", g["lugar"]))}, {e(g["ciudad"])}" width="1024" height="683" loading="lazy">' if g.get('foto') else '')
+              + (mapa_punto(g.get('lugar_largo', g['lugar']), g['ciudad'], g['lat'], g['lng'], g['mapa'], 'Mapa del lugar de la Gala Pava') if g.get('lat') else '') + '</div>'
+              + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in g.get('incluye', [])]) if g.get('incluye') else '') + '</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'
+              + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
+              + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
               + faq_bloque(items, '../'))
     pagina('gala/', 'Gala Pava 2027 · 8 de mayo · Hotel SB BCN Castelldefels · La Liga Pava',
            f"Gala de fin de temporada de La Liga Pava: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Premios valorados en más de {eur_txt(valor_premios()[1])}: Balón de Oro, Gol Puskas, Fair Play y más.",
@@ -997,13 +1079,15 @@ def equipos():
         ranks = (ranking('Goleadores', [(g['jugador'], '', g['n']) for g in x['goleadores']], 'goles', 'balon')
                  + ranking('MVP del partido', [(g['jugador'], '', g['n']) for g in x['mvps']], 'veces', 'estrella'))
         ig = f'<a class="btn sec" href="https://www.instagram.com/{x["instagram"]}/" rel="noopener">Instagram del equipo</a>' if x.get('instagram') else ''
+        # Presi, 19/12/2026: «añadiria tambien algun boton en cada equipo en ver más estadisticas en klasifica»
+        kl = f'<a class="btn" href="{KLASIFICA}team/{x["klasifica_id"]}" rel="noopener">Más estadísticas en Klasifica</a>' if x.get('klasifica_id') else ''
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="eq-cab">{escudo(x["escudo"], 120)}<div>'
                   f'<span class="eyebrow">{e(x["liga"])} · {e(L["temporada_actual"]["nombre"].split(" · ")[0])}</span><h1>{e(x["nombre"])}</h1>'
                   f'<div class="chips">{chips}</div></div></div>'
                   + hechos([('Posición', f'{x["pos"]}.º de {x["equipos_liga"]}'), ('Puntos', x['pts']), ('Partidos', x['pj']),
                             ('G · E · P', f'{x["g"]} · {x["e"]} · {x["p"]}'), ('Goles', f'{x["gf"]} : {x["gc"]}')])
                   + f'<div class="forma-l"><small>Últimos partidos</small>{forma_html(x["forma"])}</div>{prox}'
-                  + f'<div class="medios">{ig}<a class="btn sec" href="{b}jornadas/">Clasificación completa</a></div></div></section>'
+                  + f'<div class="medios">{kl}{ig}<a class="btn sec" href="{b}jornadas/">Clasificación completa</a></div></div></section>'
                   + (f'<section class="claro"><div class="wrap">{cabeza("Temporada", "Resultados.", "", "Con el MVP de cada partido.")}{res}</div></section>' if res else '')
                   + (f'<section><div class="wrap">{cabeza("Jugadores", "Quién marca", "la diferencia.")}<div class="ranks">{ranks}</div></div></section>' if ranks else '')
                   + f'<section class="claro"><div class="wrap"><p class="nota">Datos de {e(EQ["fuente"])}. Se actualizan con cada jornada.</p></div></section>')
@@ -1097,5 +1181,5 @@ def extras():
 
 
 if __name__ == '__main__':
-    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); extras()
+    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); extras()
     print(f'OK {len(PAGINAS)} páginas en public/')

@@ -45,7 +45,13 @@
    "lng": 2.0005095,
    "mapa": "https://maps.app.goo.gl/w8k7oJUGnKEdoWYb9",
    "foto": "assets/st-la-pava.jpg",
-   "texto": "El estadio de casa en Castelldefels: aquí se juega la Superliga, los domingos y, desde septiembre de 2027, también los sábados, además del fútbol 5 entre semana."
+   "texto": "El estadio de casa en Castelldefels: aquí se juega la Superliga, los domingos y, desde septiembre de 2027, también los sábados, además del fútbol 5 entre semana.",
+   "servicios": [
+    "Vestuarios con duchas",
+    "Parking de fácil acceso",
+    "Restauración"
+   ],
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
   },
   {
    "id": "constanti-miranda",
@@ -59,7 +65,13 @@
    "texto": "Dos campos de fútbol 7 en Sant Boi de Llobregat: en uno se juega la Liga Oro y en el otro, desde septiembre de 2027, el Fútbol 7 Femenino, sábados y domingos.",
    "lat": 41.3353958,
    "lng": 2.0251834,
-   "_coords": "Pin del enlace de Google Maps de la propia liga (maps.app.goo.gl/BoBrGZhjnXJQdW6YA), comprobado con OpenStreetMap el 19/12/2026."
+   "_coords": "Pin del enlace de Google Maps de la propia liga (maps.app.goo.gl/BoBrGZhjnXJQdW6YA), comprobado con OpenStreetMap el 19/12/2026.",
+   "servicios": [
+    "Vestuarios con duchas",
+    "Parking de fácil acceso",
+    "Restauración"
+   ],
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
   }
  ],
  "competiciones": [
@@ -177,20 +189,25 @@
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
-     "plazas": 8
+     "plazas": 8,
+     "estado": "Sept. 2027",
+     "nueva": true
     },
     {
      "nombre": "Femenina Domingo Tarde",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "16:00 – 21:00 h",
-     "plazas": 10
+     "plazas": 10,
+     "estado": "Sept. 2027",
+     "nueva": true
     }
    ],
    "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
    "precio_desde": 940,
    "corto": "Sábados y domingos en Sant Boi, desde septiembre de 2027.",
-   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)»."
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027»."
   },
   {
    "id": "futbol-5",
@@ -207,7 +224,8 @@
      "dia": "Martes",
      "horario": "19:00 – 23:00 h",
      "plazas": 8,
-     "estado": "1 liga"
+     "estado": "Sept. 2027",
+     "nueva": true
     },
     {
      "nombre": "Fútbol 5 Miércoles",
@@ -215,13 +233,15 @@
      "dia": "Miércoles",
      "horario": "19:00 – 23:00 h",
      "plazas": 16,
-     "estado": "2 ligas · liga + copa de cierre"
+     "estado": "Sept. 2027",
+     "nueva": true
     }
    ],
    "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
    "precio_desde": 740,
    "inicio": "Desde septiembre de 2027",
-   "corto": "Martes y miércoles por la noche en La Pava Stadium."
+   "corto": "Martes y miércoles por la noche en La Pava Stadium.",
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027»."
   }
  ],
  "precio": {
@@ -450,7 +470,19 @@
     "precio": 4
    }
   },
-  "_cita_material": "Presi, 19/12/2026: «cada medalla son 4€ y el trofeo puede rondar los 50€ cada uno». Cantidades del PDF Gala_La_Liga_Pava_2027 (tabla de material: 42 trofeos, 128 medallas)."
+  "_cita_material": "Presi, 19/12/2026: «cada medalla son 4€ y el trofeo puede rondar los 50€ cada uno». Cantidades del PDF Gala_La_Liga_Pava_2027 (tabla de material: 42 trofeos, 128 medallas).",
+  "lugar_largo": "Hotel SB BCN Events",
+  "direccion": "Ronda de Can Rabadà, 22-24, 08860 Castelldefels",
+  "lat": 41.2813296,
+  "lng": 1.9896732,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=41.2813296,1.9896732",
+  "foto": "assets/gala-hotel-sb-bcn.jpg",
+  "incluye": [
+   "Parking incluido",
+   "Detalle de bienvenida",
+   "Agua"
+  ],
+  "_cita_lugar": "Presi, 19/12/2026: «y en la gala puedes poner la ubicación también con el mapa interactivo y la foto de donde es / añadiria que hay parking incluido, detalle bienvenida, agua...». Coordenadas y dirección: OpenStreetMap (way 181460569, «BCN Events», operador SB Hotels), comprobado el 19/12/2026. Foto: la envió el presi."
  },
  "staff": [
   [
@@ -743,5 +775,169 @@
   "copa_cuando": "Al cierre de la liga, en abril",
   "mundial_cuando": "Del 27 al 29 de agosto",
   "_cita": "Presi, 19/12/2026: «mundial del 27 al 29 agosto» · «los fichajes estan incluidos hasta 3» · «la copa es al cierre de liga, en abril»."
+ },
+ "pava_media": {
+  "_cita": "Presi, 19/12/2026: «cuando se habla de productora pava media, se metiera tambien en pie de pagina siguiendo el diseño nuevo pero lo que hacemos como productora … https://www.laligapava.com/pava-media.html , aunque faltaria meter la colaboracion con EPA (esports padel adaptat) cobertura audiovisual y videoresumen, torneig torro torro». Textos de la página original y del dosier comercial (dosier-pava-media/dosier.html).",
+  "lema": "Del campo a la pantalla. Contamos tu evento como se merece.",
+  "texto": "La productora audiovisual de La Liga Pava: producción deportiva de principio a fin, del deporte local a torneos internacionales.",
+  "instagram": "https://instagram.com/lapavamedia",
+  "youtube": "https://www.youtube.com/@lapavamedia",
+  "servicios": [
+   [
+    "Narración en directo",
+    "Comentaristas y transmisión en streaming para que cada partido se viva como un evento.",
+    "mic"
+   ],
+   [
+    "Fotografía",
+    "Cobertura fotográfica profesional de cada jornada, gol a gol y momento a momento.",
+    "camara"
+   ],
+   [
+    "Vídeo y resúmenes",
+    "Videoresúmenes y piezas de highlights listas para redes, con el ritmo de un partido real.",
+    "play"
+   ],
+   [
+    "Cobertura de eventos",
+    "De torneos de fútbol a veladas de boxeo: producción completa para eventos deportivos de cualquier formato.",
+    "trofeo"
+   ]
+  ],
+  "trabajos": [
+   {
+    "deporte": "Fútbol 7",
+    "tipo": "Narración en directo",
+    "nombre": "La Liga Pava",
+    "texto": "Narración, streaming y fotografía cada domingo, temporada tras temporada.",
+    "url": "https://www.youtube.com/@laligapava/videos",
+    "foto": "liga-pava.jpg"
+   },
+   {
+    "deporte": "Fútbol 7",
+    "tipo": "Torneo internacional",
+    "nombre": "F7 International Cup",
+    "texto": "Cobertura internacional en directo del torneo de fútbol 7 semiprofesional más importante de los últimos años.",
+    "url": "https://www.youtube.com/@lapavamedia",
+    "foto": "f7-cup.jpg"
+   },
+   {
+    "deporte": "Fútbol base",
+    "tipo": "Torneo internacional",
+    "nombre": "CIKUP · Castelldefels International Kup",
+    "texto": "29–31 de mayo de 2026: streaming, narración y entrevistas a pie de campo. 22 h de directo y más de 30 equipos, entre ellos las canteras de FC Barcelona, Real Madrid y PSG.",
+    "url": "https://www.youtube.com/live/lwybAEVHNfo?si=dRZLAchEvrnhex35",
+    "foto": "cikup.jpg"
+   },
+   {
+    "deporte": "Baloncesto",
+    "tipo": "Torneo internacional",
+    "nombre": "FIBA U13-U14",
+    "texto": "Cobertura audiovisual del torneo internacional de baloncesto formativo.",
+    "url": "https://www.youtube.com/watch?v=To068-Gjrk4",
+    "foto": "fiba.jpg"
+   },
+   {
+    "deporte": "Boxeo",
+    "tipo": "Velada en directo",
+    "nombre": "The Golden Boxing Fighters",
+    "texto": "Producción completa de la velada de boxeo: narración, cámaras y ambiente de ring.",
+    "url": "https://www.twitch.tv/videos/2793326987",
+    "foto": "golden-boxing.jpg"
+   },
+   {
+    "deporte": "Pádel adaptado",
+    "tipo": "Cobertura audiovisual y videoresumen",
+    "nombre": "EPA · Torneig Torro Torro",
+    "texto": "Con Esports Pàdel Adaptat (EPA), diciembre de 2026 en el Club de Tennis Andrés Gimeno (Castelldefels): pádel en silla de ruedas e inclusivo, con entrevistas a pie de pista. El deporte adaptado también merece ser visto.",
+    "foto": "epa-padel.jpg",
+    "logo": "epa-logo.png"
+   }
+  ],
+  "proceso": [
+   [
+    "Brief",
+    "Formato del evento, sede, aforo y objetivo de la pieza final (directo, resumen, redes)."
+   ],
+   [
+    "Planificación",
+    "Número de cámaras y ángulos, guion de narración, audio y hoja de ruta del día."
+   ],
+   [
+    "Grabación",
+    "Multicámara en directo, narración en vivo y fotografía a la vez, sin cortes ni segundas tomas."
+   ],
+   [
+    "Entrega",
+    "Montaje y color, selección de fotos y videoresumen editado al ritmo del partido, listo para publicar."
+   ]
+  ]
+ },
+ "nosotros": {
+  "_cita": "Presi, 19/12/2026: «faltaria tambien apartado de contacto o sobre nosotros donde podrias meter a mi como fundador y CEO, cristian como responsable de narradores deportivos (estan en la web original), incluso aqui podrias meter los patrocinadores o marcas que ya confian en nosotros para potenciar los sponsors». Staff y fotos: web original (web-actual/index.html). Marcas: story «Hoy se juega» de patrocinadores y liga-pava-posts/assets/patrocinadores.",
+  "staff": [
+   [
+    "Joan Mora",
+    "Fundador y CEO",
+    "assets/staff-joan-v2.jpg"
+   ],
+   [
+    "Cristian García",
+    "Responsable de narradores deportivos",
+    "assets/staff-cristian-v2.jpg"
+   ],
+   [
+    "Blai Martín",
+    "Narrador deportivo",
+    "assets/staff-blai.jpg"
+   ],
+   [
+    "Pau Feliu",
+    "Narrador deportivo",
+    "assets/staff-pau.jpg"
+   ],
+   [
+    "Janna Benito",
+    "Fotógrafa",
+    "assets/staff-janna.jpg"
+   ],
+   [
+    "Jaime Serrano",
+    "Fotógrafo",
+    "assets/staff-jaime.jpg"
+   ]
+  ],
+  "marcas": [
+   [
+    "Sports La Pava",
+    "sports-la-pava.png",
+    null
+   ],
+   [
+    "Estadi Municipal Constantí Miranda",
+    "constanti-miranda.png",
+    null
+   ],
+   [
+    "Klasifica",
+    "klasifica-real.png",
+    "https://laligapava.klasifica.app/"
+   ],
+   [
+    "Wayposs · Equipaciones personalizadas",
+    "wayposs.png",
+    null
+   ],
+   [
+    "MOGALABx",
+    "mogalabx.png",
+    null
+   ],
+   [
+    "Predestinado",
+    "predestinado.png",
+    null
+   ]
+  ]
  }
 }

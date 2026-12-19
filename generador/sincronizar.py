@@ -390,7 +390,7 @@ def equipos(k, pr):
                     nom.setdefault(v['player_id'], v.get('name', ''))
             plantilla = {x['id'] for m in jug for x in (k.get('titulares', {}).get(str(m['id']), {}).get(n) or []) if x.get('convocado')}
             c = tarj.get(n, Counter())
-            out.append({'nombre': nombre_equipo(n), 'slug': slug_equipo(n), 'liga': NOMBRE_LIGA.get(liga, liga.title()),
+            out.append({'nombre': nombre_equipo(n), 'slug': slug_equipo(n), 'liga': NOMBRE_LIGA.get(liga, liga.title()), 'klasifica_id': t.get('team_id'),
                         'sede': SEDE_WEB.get(ms[0]['venue']['name']) if ms else None, 'escudo': t.get('shield_url'),
                         'colores': [t.get('primary_color'), t.get('secondary_color')], 'instagram': IG_EQ.get(n),
                         'pos': t['position'], 'pj': t['played'], 'g': t['won'], 'e': t['drawn'], 'p': t['lost'], 'gf': t['goals_for'],

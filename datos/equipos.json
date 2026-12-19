@@ -5,6 +5,7 @@
    "nombre": "Marroni FC",
    "slug": "marroni",
    "liga": "Superliga Mañana",
+   "klasifica_id": 73,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
    "colores": [
@@ -185,6 +186,7 @@
    "nombre": "Velika FC",
    "slug": "velika",
    "liga": "Superliga Mañana",
+   "klasifica_id": 80,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
    "colores": [
@@ -361,6 +363,7 @@
    "nombre": "Montau Gavà FC",
    "slug": "montau-gava",
    "liga": "Superliga Mañana",
+   "klasifica_id": 97,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
    "colores": [
@@ -533,6 +536,7 @@
    "nombre": "Olimpo FC",
    "slug": "olimpo",
    "liga": "Superliga Mañana",
+   "klasifica_id": 88,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
    "colores": [
@@ -705,6 +709,7 @@
    "nombre": "Panzer FC",
    "slug": "panzer",
    "liga": "Superliga Mañana",
+   "klasifica_id": 72,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
    "colores": [
@@ -873,6 +878,7 @@
    "nombre": "Quillo United FC",
    "slug": "quillo-united",
    "liga": "Superliga Mañana",
+   "klasifica_id": 79,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
    "colores": [
@@ -1037,6 +1043,7 @@
    "nombre": "UE Roda Nois",
    "slug": "roda-nois",
    "liga": "Superliga Mañana",
+   "klasifica_id": 100,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
    "colores": [
@@ -1213,6 +1220,7 @@
    "nombre": "Staff FC",
    "slug": "staff-fc",
    "liga": "Superliga Mañana",
+   "klasifica_id": 74,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
    "colores": [
@@ -1381,6 +1389,7 @@
    "nombre": "Reyes del Pescaito FC",
    "slug": "pescaito",
    "liga": "Superliga Tarde",
+   "klasifica_id": 86,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
    "colores": [
@@ -1549,6 +1558,7 @@
    "nombre": "Nakama Lounge FC",
    "slug": "nakama",
    "liga": "Superliga Tarde",
+   "klasifica_id": 90,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
    "colores": [
@@ -1706,6 +1716,7 @@
    "nombre": "Gente de Zona FC",
    "slug": "gente-de-zona",
    "liga": "Superliga Tarde",
+   "klasifica_id": 81,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
    "colores": [
@@ -1878,6 +1889,7 @@
    "nombre": "West Jamón FC",
    "slug": "west-jamon",
    "liga": "Superliga Tarde",
+   "klasifica_id": 84,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
    "colores": [
@@ -2050,6 +2062,7 @@
    "nombre": "Garchandgo FC",
    "slug": "garchandgo",
    "liga": "Superliga Tarde",
+   "klasifica_id": 77,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
    "colores": [
@@ -2192,6 +2205,7 @@
    "nombre": "Recreativo de Hierba FC",
    "slug": "recreativo-hierba",
    "liga": "Superliga Tarde",
+   "klasifica_id": 76,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
    "colores": [
@@ -2342,6 +2356,7 @@
    "nombre": "Mamitongas FC",
    "slug": "mamitongas",
    "liga": "Superliga Tarde",
+   "klasifica_id": 83,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
    "colores": [
@@ -2491,6 +2506,7 @@
    "nombre": "Milagritos FC",
    "slug": "milagritos",
    "liga": "Superliga Tarde",
+   "klasifica_id": 94,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
    "colores": [
@@ -2659,6 +2675,7 @@
    "nombre": "Junior do Brasil FC",
    "slug": "junior",
    "liga": "Superliga Tarde",
+   "klasifica_id": 89,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
    "colores": [
@@ -2812,6 +2829,7 @@
    "nombre": "Pachanguitas FC",
    "slug": "pachanguitas",
    "liga": "Superliga Tarde",
+   "klasifica_id": 93,
    "sede": "la-pava-stadium",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
    "colores": [
@@ -2956,6 +2974,7 @@
    "nombre": "Magol FC",
    "slug": "magol",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 95,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
    "colores": [
@@ -3128,6 +3147,7 @@
    "nombre": "Pollablava FC",
    "slug": "pollablava",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 99,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
    "colores": [
@@ -3300,6 +3320,7 @@
    "nombre": "Betis365 FC",
    "slug": "betis365",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 85,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
    "colores": [
@@ -3476,6 +3497,7 @@
    "nombre": "Chiricirco FC",
    "slug": "chiricirco",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 91,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
    "colores": [
@@ -3644,6 +3666,7 @@
    "nombre": "Estrella Coja FC",
    "slug": "estrella-coja",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 87,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
    "colores": [
@@ -3816,6 +3839,7 @@
    "nombre": "Recreativo de Huevo FC",
    "slug": "recreativo-huevo",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 82,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
    "colores": [
@@ -3969,6 +3993,7 @@
    "nombre": "Yeguas Grises FC",
    "slug": "yeguas-grises",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 75,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
    "colores": [
@@ -4133,6 +4158,7 @@
    "nombre": "Jagger de München FC",
    "slug": "jagger-munchen",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 98,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
    "colores": [
@@ -4286,6 +4312,7 @@
    "nombre": "Payo Vallecano FC",
    "slug": "payo-vallecano",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 78,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
    "colores": [
@@ -4450,6 +4477,7 @@
    "nombre": "Omiedo FC",
    "slug": "omiedo",
    "liga": "Liga Oro Tarde",
+   "klasifica_id": 96,
    "sede": "constanti-miranda",
    "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
    "colores": [
