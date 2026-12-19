@@ -122,7 +122,7 @@
     }
    ],
    "texto": "La competición de siempre: ligas de fútbol 7 los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
-   "precio_desde": 840,
+   "precio_desde": 940,
    "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027."
   },
   {
@@ -151,7 +151,7 @@
     }
    ],
    "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
-   "precio_desde": 840,
+   "precio_desde": 940,
    "corto": "Domingos en Sant Boi, desde septiembre de 2027."
   },
   {
@@ -181,14 +181,14 @@
     }
    ],
    "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
-   "precio_desde": 640,
+   "precio_desde": 740,
    "inicio": "Desde septiembre de 2027",
    "corto": "Martes y miércoles por la noche en La Pava Stadium."
   }
  ],
  "precio": {
   "unidad": "por equipo y split",
-  "pago": "En un pago o en dos plazos",
+  "pago": "Por split, o la temporada completa en un único pago con 200 € de descuento",
   "iva": "IVA incluido",
   "plantilla": "El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.",
   "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos."
@@ -472,34 +472,37 @@
     "id": "manana",
     "nombre": "Fútbol 7 · mañana",
     "horario": "12:00 – 16:00 h",
-    "split": 840,
+    "split": 940,
     "temporada": 1680,
     "fichas": 16,
     "corto": "F7 mañana",
     "partidos_split": 8,
-    "partidos_temporada": 16
+    "partidos_temporada": 16,
+    "ahorro_temporada": 200
    },
    {
     "id": "tarde",
     "nombre": "Fútbol 7 · tarde",
     "horario": "16:00 – 21:00 h",
-    "split": 940,
+    "split": 1040,
     "temporada": 1880,
     "fichas": 16,
     "corto": "F7 tarde",
     "partidos_split": 10,
-    "partidos_temporada": 20
+    "partidos_temporada": 20,
+    "ahorro_temporada": 200
    },
    {
     "id": "f5",
     "nombre": "Fútbol 5 · entre semana",
     "horario": "19:00 – 23:00 h",
-    "split": 640,
+    "split": 740,
     "temporada": 1280,
     "fichas": 12,
     "corto": "Fútbol 5",
     "partidos_split": 8,
-    "partidos_temporada": 16
+    "partidos_temporada": 16,
+    "ahorro_temporada": 200
    }
   ],
   "abiertas": {
@@ -529,7 +532,8 @@
   },
   "_cita_partidos": "Presi, 19/12/2026: «quiero que indiques que las de fut5 y de mañana son 16 partidos minimo garantizado (en un split son 8) y de fut7 de tarde son 20 partidos garantizados (10 por split), de ahi que el precio sea diferente porque sino parece que de tade sea mas caro porque si y no es asi».",
   "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
-  "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo»."
+  "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo».",
+  "_cita_split_suelto": "Presi, 19/12/2026: «quitaria la pregunta de porque la tarde paga mas, no tiene sentido y añade 100€ a los splits por separado, asi la temporada completa puedes poner -200€ si pagan en 1 unico pago». Split suelto = (temporada/2) + 100; temporada completa en un único pago = 200 € menos que dos splits sueltos."
  },
  "comparativa": {
   "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
@@ -537,7 +541,7 @@
   "filas": [
    [
     "Fútbol 7: precio por split",
-    "840–940 €",
+    "940–1.040 €",
     "1.500 €"
    ],
    [
@@ -552,12 +556,12 @@
    ],
    [
     "Equipo de 16 jugadores, por split",
-    "840–940 €",
+    "940–1.040 €",
     "1.761 €"
    ],
    [
     "Fútbol 5: precio por split",
-    "640 €",
+    "740 €",
     "1.100 €"
    ],
    [
