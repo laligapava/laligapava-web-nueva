@@ -523,6 +523,7 @@ def competiciones():
         items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">{logo_comp(c, b, 180)}' + cabeza(c['formato'], c['nombre'] + '.', c['corto'], h='h1') + '</div>' + comp_panel(c, b, enlace=False)
                   + f'<details style="margin-top:22px"><summary>Más sobre el {e(c["nombre"])}</summary><p>{e(c["texto"])} {e(L["precio"]["plantilla"])}</p></details></div></section>'
+                  + (f'<section><div class="wrap">{cabeza("Los equipos", "Gente", "que juega cada domingo.", "Fotos de equipo de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if c['id'] == 'futbol-7' else '')
                   + f'<section class="claro"><div class="wrap">{cabeza("Incluido", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye(c["world_cup"])}</div></section>'
                   + faq_bloque(items, b))
         pagina(ruta, f"{c['nombre']} en el Baix Llobregat · La Liga Pava",
@@ -604,12 +605,21 @@ def precios():
 # liga, copa pava y f7cup world internacional (puedes coger fotos reales como hace tiki taka de premios y demas y del mundial,
 # esta todo en nuestro facebook)»). Fotos de los álbumes de la página de Facebook (solo lectura), sin recortar caras.
 EV_FOTOS = {
-    'copa': [('final-copa-t4-153.jpg', 1600, 1066, 'Celebración del campeón en la final de la Copa Pava T4, 17/05/2026'),
-             ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón de la final de la Copa Pava T4'),
-             ('final-copa-t4-018.jpg', 1600, 1066, 'Un equipo celebra en la final de la Copa Pava T4'),
-             ('final-recopa-t4-114.jpg', 1600, 1066, 'Entrega del trofeo de la Recopa Pava T4, 12/07/2026'),
-             ('final-recopa-t4-112.jpg', 1066, 1600, 'Trofeos y medallas de La Liga Pava en la final de la Recopa T4'),
+    # Sin la marca de agua de la liga (rellenada, sin recortar) y sin la foto del presi con la bengala (presi, 19/12/2026:
+    # «de las fotos intenta que no salga la marca de agua de la liga pava, quita tambien la mia del presi levantando la vengala»)
+    'copa': [('final-copa-t4-018.jpg', 1600, 1066, 'Un equipo levanta la Copa Pava en la final de la T4, 17/05/2026'),
+             ('final-recopa-t4-052.jpg', 1600, 1066, 'Reyes del Pescaíto con sus medallas y su bandera en la final de la Recopa Pava T4'),
+             ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón con el trofeo en la final de la Copa Pava T4'),
+             ('final-recopa-t4-113.jpg', 1280, 1600, 'Jugador con el trofeo de la Recopa Pava T4, 12/07/2026'),
+             ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
              ('final-recopa-t4-116.jpg', 1600, 1066, 'Campeones de la Recopa Pava T4 con sus medallas')],
+    'premios': [('final-copa-t4-020.jpg', 1600, 1066, 'Equipo campeón con la Copa Pava T4'),
+                ('final-recopa-t4-052.jpg', 1600, 1066, 'Reyes del Pescaíto con sus medallas en la final de la Recopa Pava T4'),
+                ('final-recopa-t4-114.jpg', 1600, 1066, 'Entrega del trofeo de la Recopa Pava T4'),
+                ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
+                ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón con el trofeo en la final de la Copa Pava T4'),
+                ('final-recopa-t4-116.jpg', 1600, 1066, 'Campeones de la Recopa Pava T4 con sus medallas')],
+    'equipos': [(f't4-dom-29marzo-{n:03d}.jpg', 1600, 1066, 'Foto de equipo en La Pava Stadium, Temporada 4') for n in (21, 23, 25, 22, 24, 26, 27, 28, 20)],
     'mundial': [('mundial-016.jpg', 1200, 1600, 'Dos medallas de la F7 World Cup Barcelona 2026 sobre el césped'),
                 ('mundial-013.jpg', 1200, 1600, 'Trofeo de campeones de la F7 World Cup Barcelona, Mundial de Selecciones 2026'),
                 ('mundial-032.jpg', 1200, 1600, 'Jugador con el trofeo de la F7 World Cup Barcelona 2026'),
@@ -619,8 +629,9 @@ EV_FOTOS = {
 }
 
 
-def galeria(clave, b):
-    return '<div class="ev-galeria">' + ''.join(f'<img src="{b}assets/eventos/{f}" alt="{e(a)}" width="{w}" height="{h}" loading="lazy">' for f, w, h, a in EV_FOTOS[clave]) + '</div>'
+def galeria(clave, b, cls='ev-galeria', n=None):
+    car = 'equipos-t4' if clave == 'equipos' else 'eventos'
+    return f'<div class="{cls}">' + ''.join(f'<img src="{b}assets/{car}/{f}" alt="{e(a)}" width="{w}" height="{h}" loading="lazy">' for f, w, h, a in EV_FOTOS[clave][:n]) + '</div>'
 
 
 def eventos():
@@ -744,8 +755,9 @@ def sedes():
                   + f'<section class="claro"><div class="wrap">{cabeza("Horario semanal", "Qué se juega", "cada día.", "Las ligas de esta sede, por día y franja. Filtra por competición.")}{horario_semanal(s)}</div></section>'
                   + (f'<section><div class="wrap">{cabeza("La liga de aquí", "Equipos", "que juegan aquí.", "Temporada 5, datos de Klasifica.")}{eqs}'
                      f'<div class="medios"><a class="btn sec" href="{b}jornadas/">Clasificación y resultados</a></div></div></section>' if eqs else '')
-                  + f'<section class="claro"><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
-                  + f'<section><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
+                  + (f'<section class="claro"><div class="wrap">{cabeza("En el campo", "Así se juega", "aquí.", "Equipos de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if s['id'] == 'la-pava-stadium' else '')
+                  + f'<section{"" if s["id"] == "la-pava-stadium" else " class=claro"}><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
+                  + f'<section{" class=claro" if s["id"] == "la-pava-stadium" else ""}><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
         pagina(ruta, f"{s['nombre']} ({s['ciudad']}) · Sede de La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos} de fútbol 7 de césped artificial. Horario semanal de las ligas, equipos y cómo llegar.",
                cuerpo, [{'@context': 'https://schema.org', '@type': 'SportsActivityLocation', 'name': s.get('nombre_largo', s['nombre']), 'hasMap': s['mapa'], 'description': s['texto'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
@@ -857,9 +869,10 @@ def gala():
               + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", f"Más de {eur_txt(valor_premios()[1])} en descuentos, equipación y la invitación al Mundial de Barcelona.")}'
               + '<div class="valor">' + ''.join(f'<div class="vp reveal"><span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
               + f'</div><div class="total-premios reveal"><small>En total</small><b>Más de {eur_txt(valor_premios()[1])}</b><span>en premios: los descuentos de todas las ligas, el Mundial, la equipación, {L["gala"]["material"]["Trofeos"]["uds"]} trofeos y {L["gala"]["material"]["Medallas"]["uds"]} medallas.</span></div></div></section>'
-              + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
-              + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
+              + f'<section><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
+              + f'<section><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
+              + f'<section class="claro"><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
               + faq_bloque(items, '../'))
     pagina('gala/', 'Gala Pava 2027 · 8 de mayo · Hotel SB BCN Castelldefels · La Liga Pava',
            f"Gala de fin de temporada de La Liga Pava: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Premios valorados en más de {eur_txt(valor_premios()[1])}: Balón de Oro, Gol Puskas, Fair Play y más.",
