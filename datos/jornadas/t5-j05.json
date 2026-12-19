@@ -406,8 +406,41 @@
    "titulo": "JORNADA 5 · HORARIOS ⚽"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "f7a282e9a207",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 5,
+   "id": "WVWr7w96drM",
+   "url": "https://www.youtube.com/watch?v=WVWr7w96drM",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 5,
+   "id": "y22Z-YWCqHE",
+   "url": "https://www.youtube.com/watch?v=y22Z-YWCqHE",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda · parte 2"
+  },
+  {
+   "temporada": 5,
+   "jornada": 5,
+   "id": "ScBSdzs3Xb0",
+   "url": "https://www.youtube.com/watch?v=ScBSdzs3Xb0",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda · parte 3"
+  },
+  {
+   "temporada": 5,
+   "jornada": 5,
+   "id": "AE2Hif2oQDI",
+   "url": "https://www.youtube.com/watch?v=AE2Hif2oQDI",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium"
+  }
+ ],
+ "version": 4,
+ "huella": "5137a417e92a",
  "actualizada": "2026-12-19"
 }

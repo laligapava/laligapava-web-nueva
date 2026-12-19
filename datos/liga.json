@@ -247,8 +247,8 @@
   "lugar": "Hotel SB BCN",
   "ciudad": "Castelldefels",
   "dress_code": "Formal o semiformal",
-  "entrada": 3,
-  "entrada_grupo": 2,
+  "entrada": null,
+  "entrada_grupo": null,
   "grupo_texto": "Equipo completo e invitados: 2 € por persona con pre-reserva a través del staff organizativo.",
   "venta": "Online: el enlace estará disponible próximamente.",
   "premios": [
@@ -310,17 +310,12 @@
    [
     "mic",
     "Mejor afición",
-    ""
+    "La afición que más anima, en la grada y en el directo."
    ],
    [
     "play",
     "Mejor cuenta en redes",
     "La mejor cuenta de equipo en redes sociales."
-   ],
-   [
-    "ticket",
-    "MVP de cada jornada",
-    "Un vale cada jornada."
    ]
   ],
   "premios_globales": [
@@ -342,7 +337,7 @@
    [
     "escudo",
     "Mejor parada",
-    ""
+    "La mejor parada de la temporada."
    ],
    [
     "mundo",
@@ -352,7 +347,7 @@
    [
     "estrella",
     "Premio honorífico",
-    ""
+    "Un reconocimiento especial de la organización."
    ],
    [
     "copa",
@@ -397,7 +392,16 @@
     "En la Copa Oro y en la Copa Plata."
    ]
   ],
-  "_cita_historicos": "Presi, 19/12/2026: «Lo de premio elite de capitanes no cal ponerlo, sino que hay premios históricos por antigüedad»."
+  "_cita_historicos": "Presi, 19/12/2026: «Lo de premio elite de capitanes no cal ponerlo, sino que hay premios históricos por antigüedad».",
+  "_cita_sin_mvp_jornada": "Presi, 19/12/2026: «quitaria el apartado de mvp de jornada porque eso de momento no está decidido».",
+  "_cita_descripciones": "Presi, 19/12/2026: «todos los premios que tengan una pequeña descripcion».",
+  "entrada_texto": "A definir",
+  "_cita_entrada": "Presi, 19/12/2026: «de momento la gala no pongas precio ni por grupo, a definir».",
+  "valores": {
+   "Campeón de la Copa Oro": 1500,
+   "Campeón de la Copa Plata": 500
+  },
+  "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores)."
  },
  "staff": [
   [

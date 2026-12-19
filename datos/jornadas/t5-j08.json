@@ -416,8 +416,33 @@
    "titulo": "TOP 5 GOLES · Jornada 8 🔥"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "39541373e775",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 8,
+   "id": "unD3W8s1qSk",
+   "url": "https://www.youtube.com/watch?v=unD3W8s1qSk",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 8,
+   "id": "kzIJ1HD5IeE",
+   "url": "https://www.youtube.com/watch?v=kzIJ1HD5IeE",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda · parte 2"
+  },
+  {
+   "temporada": 5,
+   "jornada": 8,
+   "id": "0PgnS9Bz39g",
+   "url": "https://www.youtube.com/watch?v=0PgnS9Bz39g",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium"
+  }
+ ],
+ "version": 4,
+ "huella": "cb0b714ece8b",
  "actualizada": "2026-12-19"
 }

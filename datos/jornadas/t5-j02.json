@@ -406,8 +406,25 @@
    "titulo": "JORNADA 2 · RESULTADOS ⚽"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "9c197c40b236",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 2,
+   "id": "TojZVGu9ImY",
+   "url": "https://www.youtube.com/watch?v=TojZVGu9ImY",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 2,
+   "id": "EopYQ27xeAY",
+   "url": "https://www.youtube.com/watch?v=EopYQ27xeAY",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium"
+  }
+ ],
+ "version": 4,
+ "huella": "8b3fb0dde07c",
  "actualizada": "2026-12-19"
 }

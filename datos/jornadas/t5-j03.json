@@ -306,7 +306,7 @@
       "pos": "goalkeeper",
       "nombre": "Iker Rodríguez",
       "equipo": "Pollablava FC",
-      "nota": 8.6,
+      "nota": 8.5,
       "detalle": "Portería a cero",
       "mvp": false
      },
@@ -401,8 +401,33 @@
    "titulo": "JORNADA 3 · HORARIOS ⚽"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "49e3dcef1809",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 3,
+   "id": "hVlaQThetFc",
+   "url": "https://www.youtube.com/watch?v=hVlaQThetFc",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 3,
+   "id": "SSHTKzHLxU8",
+   "url": "https://www.youtube.com/watch?v=SSHTKzHLxU8",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 3,
+   "id": "gWfsPpg7e3I",
+   "url": "https://www.youtube.com/watch?v=gWfsPpg7e3I",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 2"
+  }
+ ],
+ "version": 4,
+ "huella": "1f72dde74843",
  "actualizada": "2026-12-19"
 }

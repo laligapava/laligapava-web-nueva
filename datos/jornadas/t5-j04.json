@@ -396,8 +396,33 @@
    "titulo": "📢 COMUNICADO OFICIAL – LIGA PAVA"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "b0104ec64391",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 4,
+   "id": "L3nU7Bmtb3c",
+   "url": "https://www.youtube.com/watch?v=L3nU7Bmtb3c",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 4,
+   "id": "ReKjgmrfXdM",
+   "url": "https://www.youtube.com/watch?v=ReKjgmrfXdM",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium"
+  },
+  {
+   "temporada": 5,
+   "jornada": 4,
+   "id": "FjxkkCyqA04",
+   "url": "https://www.youtube.com/watch?v=FjxkkCyqA04",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · mañana"
+  }
+ ],
+ "version": 4,
+ "huella": "5111676840bf",
  "actualizada": "2026-12-19"
 }

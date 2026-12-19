@@ -385,8 +385,33 @@
   }
  },
  "instagram": [],
- "youtube": [],
- "version": 3,
- "huella": "5d5912edf372",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 7,
+   "id": "GVjT1qtJgzk",
+   "url": "https://www.youtube.com/watch?v=GVjT1qtJgzk",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 7,
+   "id": "M3vBYZg9Aq0",
+   "url": "https://www.youtube.com/watch?v=M3vBYZg9Aq0",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 7,
+   "id": "kEMpPVbSdx0",
+   "url": "https://www.youtube.com/watch?v=kEMpPVbSdx0",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 2"
+  }
+ ],
+ "version": 4,
+ "huella": "424935610c80",
  "actualizada": "2026-12-19"
 }

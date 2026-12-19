@@ -43,43 +43,46 @@
     pinta();
   });
 
-  // Mapa de sedes: Leaflet + OpenStreetMap, se descarga solo cuando el mapa entra en pantalla
-  var mapas = document.querySelectorAll('[data-mapa]');
-  function carga(cb) {
-    if (window.L) return cb();
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.appendChild(css);
-    var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = ''; js.onload = cb; document.head.appendChild(js);
-  }
-  function pinta_mapa(el) {
-    var d = JSON.parse(el.getAttribute('data-mapa')); el.innerHTML = '';
-    var m = L.map(el, { scrollWheelZoom: false, attributionControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
-    var icono = L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 22], popupAnchor: [0, -24] });
-    var ms = d.map(function (s) {
-      return L.marker([s.lat, s.lng], { icon: icono, title: s.n }).addTo(m)
-        .bindPopup('<b>' + s.n + '</b><br>' + s.c + ' · ' + s.k + '<br><a href="' + s.v + '">Ver la sede</a> · <a href="' + s.m + '" rel="noopener">Cómo llegar</a>');
-    });
-    if (d.length > 1) m.fitBounds(L.latLngBounds(d.map(function (s) { return [s.lat, s.lng]; })), { padding: [50, 50] });
-    else m.setView([d[0].lat, d[0].lng], 15);
-    m.on('click', function () { m.scrollWheelZoom.enable(); });
-    var lista = el.parentNode.querySelector('.mapa-lista');
-    if (lista) lista.querySelectorAll('button').forEach(function (b) {
+  // Carga diferida: Google Maps, Instagram (iframes con data-src) al acercarse a la pantalla
+  var dif = document.querySelectorAll('iframe[data-src]');
+  function abre(f) { if (!f.src) f.src = f.getAttribute('data-src'); }
+  if ('IntersectionObserver' in window) {
+    var od = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { abre(x.target); od.unobserve(x.target); } }); }, { rootMargin: '400px' });
+    dif.forEach(function (f) { od.observe(f); });
+  } else dif.forEach(abre);
+  document.querySelectorAll('.mapa-caja').forEach(function (c) {
+    var f = c.querySelector('iframe');
+    c.querySelectorAll('.mapa-lista button').forEach(function (b) {
       b.addEventListener('click', function () {
-        var i = +b.getAttribute('data-i');
-        lista.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        m.flyTo([d[i].lat, d[i].lng], 15, { duration: .8 }); ms[i].openPopup();
+        c.querySelectorAll('.mapa-lista button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        f.src = b.getAttribute('data-src');
       });
     });
-  }
-  if (mapas.length) {
-    var abre_mapas = function () { carga(function () { mapas.forEach(pinta_mapa); }); };
-    if ('IntersectionObserver' in window) {
-      var om = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { om.disconnect(); abre_mapas(); } }, { rootMargin: '300px' });
-      mapas.forEach(function (x) { om.observe(x); });
-    } else abre_mapas();
-  }
+  });
+  // YouTube: miniatura hasta que se pulsa (sin cookies, youtube-nocookie)
+  document.querySelectorAll('[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      var cont = document.createElement('div'); cont.className = 'yt yt-on'; cont.appendChild(f); b.replaceWith(cont);
+    });
+  });
+  // Buscador de la normativa
+  document.querySelectorAll('[data-buscar]').forEach(function (inp) {
+    var items = document.querySelectorAll(inp.getAttribute('data-buscar')), nada = document.querySelector('.sin-res');
+    var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    inp.addEventListener('input', function () {
+      var q = norm(inp.value.trim()), n = 0;
+      items.forEach(function (d) {
+        var ok = !q || norm(d.textContent).indexOf(q) > -1;
+        d.hidden = !ok; if (ok) n++;
+        if (q && ok) d.open = true; else if (!q) d.open = false;
+      });
+      if (nada) nada.hidden = n > 0;
+    });
+  });
+  if (location.hash) { var dh = document.getElementById(location.hash.slice(1)); if (dh && dh.tagName === 'DETAILS') dh.open = true; }
 
   var h = document.querySelector('.hamb'), m = document.querySelector('.menu');
   if (h) h.addEventListener('click', function () { var a = m.classList.toggle('abierto'); h.setAttribute('aria-expanded', a); });

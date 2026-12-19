@@ -411,8 +411,41 @@
    "titulo": "Arranca la Temporada 5 y la Jornada 1 no ha dejado a nadie indiferente: 14 partidos, 133 goles y varios avisos de los qu"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "ae1e791e680f",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 1,
+   "id": "4AN7azHQMMI",
+   "url": "https://www.youtube.com/watch?v=4AN7azHQMMI",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 1,
+   "id": "XUKfWyQCZio",
+   "url": "https://www.youtube.com/watch?v=XUKfWyQCZio",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 1,
+   "id": "XrLQbSVJJVo",
+   "url": "https://www.youtube.com/watch?v=XrLQbSVJJVo",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 2"
+  },
+  {
+   "temporada": 5,
+   "jornada": 1,
+   "id": "Rx4WtunnJMk",
+   "url": "https://www.youtube.com/watch?v=Rx4WtunnJMk",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 3"
+  }
+ ],
+ "version": 4,
+ "huella": "8c137b36d7f4",
  "actualizada": "2026-12-19"
 }

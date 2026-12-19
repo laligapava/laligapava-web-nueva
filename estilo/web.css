@@ -343,14 +343,6 @@ h1,h2{line-height:1.07;padding-top:.06em}h3{line-height:1.08}
 /* Mapa de sedes */
 .mapa-caja{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
 .mapa{height:380px;border-radius:var(--r);overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
-.mapa-sin{padding:20px;color:var(--soft)}
-.mapa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.5)}
-.mapa .leaflet-container{background:#101014;font-family:var(--body)}
-.mapa .leaflet-control-attribution{background:rgba(11,11,14,.75);color:var(--soft)}.mapa .leaflet-control-attribution a{color:var(--txt)}
-.mapa .leaflet-popup-content-wrapper,.mapa .leaflet-popup-tip{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
-.mapa .leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.45}
-.mapa .leaflet-popup-content b{font-size:16px}
-.mapa .leaflet-popup-content a{color:var(--nar);font-weight:700}
 .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--nar);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .mapa-lista{display:grid;gap:10px;align-content:start}
 .mapa-lista button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--txt);cursor:pointer;font:inherit}
@@ -411,3 +403,47 @@ a.chip{text-decoration:none}.chip.ok{background:rgba(61,220,132,.14);color:#5FE3
 .escudos .mas{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff9a5c;text-decoration:none;margin-left:6px;white-space:nowrap}
 .tabla .eq a{color:inherit;text-decoration:none}.tabla .eq a:hover{color:#ff9a5c}
 @media(max-width:600px){.eq-cab{flex-direction:column;align-items:flex-start}.escudos img{width:34px;height:34px}.eqs{grid-template-columns:minmax(0,1fr)}}
+
+/* Google Maps (presi, 19/12/2026) */
+.mapa iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.15) contrast(1.02)}
+.sede-b{display:grid;gap:6px}.mapa-lista .sede-b button{width:100%}
+.sede-acc{display:flex;gap:16px;padding:0 6px;font-size:13px;font-weight:700}.sede-acc a{color:#ff9a5c;text-decoration:none}.sede-acc a:hover{text-decoration:underline}
+/* Directos de YouTube integrados */
+.yts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.yt{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;padding:0;cursor:pointer;color:#fff;font:inherit;text-align:left;width:100%}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .2s,transform .3s}.yt:hover img{opacity:.9;transform:scale(1.03)}
+.yt-play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#E5322D;display:grid;place-items:center}
+.yt-play svg{width:30px;height:30px}
+.yt-t{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column}
+.yt-t b{font-size:15px}.yt-t small{font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:.8}
+.yt-on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Instagram integrado */
+.igs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.ig{flex:0 0 min(340px,86vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.ig iframe{width:100%;height:540px;border:0;border-radius:14px;background:#fff}
+.ig a{font-size:13px;font-weight:700;color:#ff9a5c;text-decoration:none}
+/* Premios: valor */
+.vp em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#F5C451;margin-top:10px;display:block}
+.total-premios{margin-top:16px;padding:22px 24px;border-radius:var(--r);border:1px solid rgba(245,196,81,.45);background:linear-gradient(120deg,rgba(245,196,81,.12),transparent);display:grid;gap:4px}
+.total-premios small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.total-premios b{font-family:var(--disp,Anton),sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.05;color:#F5C451;text-transform:uppercase}
+.total-premios span{color:var(--soft)}
+/* Normativa */
+h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
+.buscar{margin:34px 0 14px}.buscar input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font:inherit;font-size:16px}
+.buscar input:focus{outline:none;border-color:#F26B1F}
+.norma-chips{margin-bottom:22px}.norma-chips .chip{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}.norma-chips .chip:hover{border-color:#F26B1F}
+.normas{display:grid;gap:10px}
+.norma{border:1px solid var(--line);border-radius:16px;background:var(--bg2);scroll-margin-top:90px}
+.norma[open]{border-color:rgba(242,107,31,.55)}
+.norma summary{display:flex;gap:14px;align-items:center;padding:18px 20px;cursor:pointer;list-style:none}.norma summary::-webkit-details-marker{display:none}
+.norma summary svg{color:#F26B1F;flex:none}.norma summary span{display:flex;flex-direction:column}.norma summary b{font-size:17px}.norma summary small{color:var(--soft);font-size:14px}
+.norma ul{margin:0;padding:0 22px 8px 56px;display:grid;gap:9px;color:var(--soft);line-height:1.55}
+.norma-link{display:inline-block;margin:6px 0 18px 56px;font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ff9a5c;text-decoration:none}
+@media(max-width:600px){.norma ul{padding:0 16px 8px 34px}.norma-link{margin-left:34px}.ig iframe{height:500px}.yts{grid-template-columns:minmax(0,1fr)}}
+.esencial{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.esencial div{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.esencial small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ff9a5c}
+.esencial b{font-size:17px;line-height:1.3}
+@media(max-width:900px){.esencial{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.esencial small{letter-spacing:.05em}.esencial div{padding:14px}}

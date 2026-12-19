@@ -411,8 +411,25 @@
    "titulo": "EL 7 IDEAL DE LA J9 · SUPERLIGA MAÑANA ⚽"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "ad486ef8df09",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 9,
+   "id": "EuBKIAzYMhM",
+   "url": "https://www.youtube.com/watch?v=EuBKIAzYMhM",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 9,
+   "id": "Xd3F0yUiBnU",
+   "url": "https://www.youtube.com/watch?v=Xd3F0yUiBnU",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium"
+  }
+ ],
+ "version": 4,
+ "huella": "0d78d1a7d872",
  "actualizada": "2026-12-19"
 }

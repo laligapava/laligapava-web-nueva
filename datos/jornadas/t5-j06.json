@@ -396,8 +396,33 @@
    "titulo": "TOP 5 GOLES · Jornada 6 🔥"
   }
  ],
- "youtube": [],
- "version": 3,
- "huella": "52a6ad406dd0",
+ "youtube": [
+  {
+   "temporada": 5,
+   "jornada": 6,
+   "id": "xnTRijvrtS8",
+   "url": "https://www.youtube.com/watch?v=xnTRijvrtS8",
+   "sede": "Constantí Miranda",
+   "titulo": "Directo Constantí Miranda"
+  },
+  {
+   "temporada": 5,
+   "jornada": 6,
+   "id": "npvIeZbyyWw",
+   "url": "https://www.youtube.com/watch?v=npvIeZbyyWw",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 1"
+  },
+  {
+   "temporada": 5,
+   "jornada": 6,
+   "id": "6AaRDQrfoAU",
+   "url": "https://www.youtube.com/watch?v=6AaRDQrfoAU",
+   "sede": "La Pava Stadium",
+   "titulo": "Directo La Pava Stadium · parte 2"
+  }
+ ],
+ "version": 4,
+ "huella": "d843514084b4",
  "actualizada": "2026-12-19"
 }
