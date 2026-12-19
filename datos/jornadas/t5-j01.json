@@ -18,7 +18,7 @@
      "mvp": "Albert Moreno"
     },
     {
-     "local": "UE Rodanois",
+     "local": "UE Roda Nois",
      "visitante": "Marroni FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
@@ -152,7 +152,7 @@
      "mvp": "Mateo Longone"
     },
     {
-     "local": "West Jamon FC",
+     "local": "West Jamón FC",
      "visitante": "Milagritos FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
@@ -163,7 +163,7 @@
      "mvp": "Gabriel Medina"
     },
     {
-     "local": "Los Reyes del Pescaito Frito FC",
+     "local": "Reyes del Pescaito FC",
      "visitante": "Recreativo de Hierba FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
@@ -174,7 +174,7 @@
      "mvp": "Daniel Moral"
     }
    ],
-   "cronica": "41 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Los Reyes del Pescaito Frito FC, 4-3.",
+   "cronica": "41 goles en 5 partidos en la Superliga Tarde. Nakama Lounge FC firmó el resultado más contundente de la jornada: 11-3 a Junior do Brasil FC. Recreativo de Hierba FC ganó por la mínima a Reyes del Pescaito FC, 4-3.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -254,7 +254,7 @@
     },
     {
      "local": "Chiricirco FC",
-     "visitante": "Jagger de Munchen FC",
+     "visitante": "Jagger de München FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
      "gl": 10,
@@ -297,7 +297,7 @@
      "mvp": "Alexis La Marca"
     }
    ],
-   "cronica": "48 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de Munchen FC.",
+   "cronica": "48 goles en 5 partidos en la Liga Oro Tarde. Chiricirco FC firmó el resultado más contundente de la jornada: 10-3 a Jagger de München FC.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -412,7 +412,7 @@
   }
  ],
  "youtube": [],
- "version": 2,
- "huella": "0113f773a552",
+ "version": 3,
+ "huella": "ae1e791e680f",
  "actualizada": "2026-12-19"
 }

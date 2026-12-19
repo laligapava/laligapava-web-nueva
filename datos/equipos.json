@@ -1,0 +1,4610 @@
+{
+ "fuente": "Klasifica, 2026-12-19",
+ "equipos": [
+  {
+   "nombre": "Marroni FC",
+   "slug": "marroni",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+   "colores": [
+    "#200000",
+    "#602000"
+   ],
+   "instagram": "marroni_fc",
+   "pos": 1,
+   "pj": 9,
+   "g": 8,
+   "e": 1,
+   "p": 0,
+   "gf": 46,
+   "gc": 22,
+   "pts": 25,
+   "equipos_liga": 8,
+   "forma": [
+    "G",
+    "G",
+    "E",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Sergio Chacon"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Matías Guanco"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Máximo Fernández"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 5,
+     "r": "E",
+     "mvp": "Sebastian Silva"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Matías Guanco"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "15:00",
+    "rival": "Olimpo FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Agustín Sena",
+     "n": 11
+    },
+    {
+     "jugador": "Matías Guanco",
+     "n": 8
+    },
+    {
+     "jugador": "Benjamin Guanco",
+     "n": 6
+    },
+    {
+     "jugador": "Máximo Fernández",
+     "n": 5
+    },
+    {
+     "jugador": "Sebastian Silva",
+     "n": 4
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Agustín Sena",
+     "n": 4
+    },
+    {
+     "jugador": "Matías Guanco",
+     "n": 2
+    },
+    {
+     "jugador": "Sergio Chacon",
+     "n": 1
+    },
+    {
+     "jugador": "Máximo Fernández",
+     "n": 1
+    },
+    {
+     "jugador": "Sebastian Silva",
+     "n": 1
+    }
+   ],
+   "jugadores": 14,
+   "fairplay": 14
+  },
+  {
+   "nombre": "Velika FC",
+   "slug": "velika",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+   "colores": [
+    "#201000",
+    "#d0a020"
+   ],
+   "instagram": "velika.fc",
+   "pos": 2,
+   "pj": 9,
+   "g": 6,
+   "e": 2,
+   "p": 1,
+   "gf": 56,
+   "gc": 24,
+   "pts": 20,
+   "equipos_liga": 8,
+   "forma": [
+    "G",
+    "P",
+    "G",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": false,
+     "gf": 8,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Rodrigo Castro"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": false,
+     "gf": 7,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 4,
+     "r": "E",
+     "mvp": "Eric Moya"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 10,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Maxi Alvarenga"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Máximo Fernández"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Roman Acuña"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 9,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Jere"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "12:00",
+    "rival": "Montau Gavà FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Jere",
+     "n": 16
+    },
+    {
+     "jugador": "Alexis Alvarenga",
+     "n": 7
+    },
+    {
+     "jugador": "Maxi Alvarenga",
+     "n": 6
+    },
+    {
+     "jugador": "Rodrigo Castro",
+     "n": 5
+    },
+    {
+     "jugador": "Cesar Veron",
+     "n": 5
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Jere",
+     "n": 4
+    },
+    {
+     "jugador": "Rodrigo Castro",
+     "n": 1
+    },
+    {
+     "jugador": "Maxi Alvarenga",
+     "n": 1
+    },
+    {
+     "jugador": "Roman Acuña",
+     "n": 1
+    }
+   ],
+   "jugadores": 15,
+   "fairplay": 13
+  },
+  {
+   "nombre": "Montau Gavà FC",
+   "slug": "montau-gava",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+   "colores": [
+    "#102030",
+    "#c0a060"
+   ],
+   "instagram": "montaugavafc",
+   "pos": 3,
+   "pj": 9,
+   "g": 4,
+   "e": 3,
+   "p": 2,
+   "gf": 26,
+   "gc": 23,
+   "pts": 15,
+   "equipos_liga": 8,
+   "forma": [
+    "P",
+    "G",
+    "E",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Albert Moreno"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Víctor González"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 4,
+     "r": "E",
+     "mvp": "Eric Moya"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Luis Mezquita"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Matías Guanco"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Pedro Sanchez"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Hugo Balanza"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Eric Moya"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Hugo Balanza"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "12:00",
+    "rival": "Velika FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Eric Moya",
+     "n": 7
+    },
+    {
+     "jugador": "Hugo Balanza",
+     "n": 5
+    },
+    {
+     "jugador": "Jaime Ramos",
+     "n": 4
+    },
+    {
+     "jugador": "Nachete",
+     "n": 3
+    },
+    {
+     "jugador": "Pedro Sanchez",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Eric Moya",
+     "n": 2
+    },
+    {
+     "jugador": "Hugo Balanza",
+     "n": 2
+    },
+    {
+     "jugador": "Pedro Sanchez",
+     "n": 1
+    }
+   ],
+   "jugadores": 18,
+   "fairplay": 20
+  },
+  {
+   "nombre": "Olimpo FC",
+   "slug": "olimpo",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+   "colores": [
+    "#202020",
+    "#404040"
+   ],
+   "instagram": "olimpofc27",
+   "pos": 4,
+   "pj": 9,
+   "g": 4,
+   "e": 1,
+   "p": 4,
+   "gf": 30,
+   "gc": 29,
+   "pts": 13,
+   "equipos_liga": 8,
+   "forma": [
+    "P",
+    "G",
+    "E",
+    "P",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Rodrigo Castro"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Lautaro Miniño"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Toro"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Joel García"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Lluís Gifra"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Hugo Balanza"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Roman Acuña"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 8,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Nil García"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "15:00",
+    "rival": "Marroni FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Nil García",
+     "n": 8
+    },
+    {
+     "jugador": "Toro",
+     "n": 6
+    },
+    {
+     "jugador": "Aa9",
+     "n": 5
+    },
+    {
+     "jugador": "Neymar Jr",
+     "n": 3
+    },
+    {
+     "jugador": "Lautaro Miniño",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Lautaro Miniño",
+     "n": 1
+    },
+    {
+     "jugador": "Toro",
+     "n": 1
+    },
+    {
+     "jugador": "Nil García",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 5
+  },
+  {
+   "nombre": "Panzer FC",
+   "slug": "panzer",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+   "colores": [
+    "#202010",
+    "#908060"
+   ],
+   "instagram": "fc_panzer",
+   "pos": 5,
+   "pj": 9,
+   "g": 3,
+   "e": 0,
+   "p": 6,
+   "gf": 27,
+   "gc": 39,
+   "pts": 9,
+   "equipos_liga": 8,
+   "forma": [
+    "G",
+    "P",
+    "G",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Albert Moreno"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Luis Mezquita"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Sergio Chacon"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": false,
+     "gf": 9,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Denis Vera"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Lluís Gifra"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Lluís Gifra"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Eric Moya"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 9,
+     "r": "P",
+     "mvp": "Jere"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "14:00",
+    "rival": "Quillo United FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Pau Balliu",
+     "n": 5
+    },
+    {
+     "jugador": "Albert Cruz",
+     "n": 5
+    },
+    {
+     "jugador": "Lluís Gifra",
+     "n": 5
+    },
+    {
+     "jugador": "Denis Vera",
+     "n": 3
+    },
+    {
+     "jugador": "Adrian Jorge Sánchez",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Lluís Gifra",
+     "n": 2
+    },
+    {
+     "jugador": "Denis Vera",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 5
+  },
+  {
+   "nombre": "Quillo United FC",
+   "slug": "quillo-united",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+   "colores": [
+    "#101020",
+    "#d0c0b0"
+   ],
+   "instagram": "quillo.united",
+   "pos": 6,
+   "pj": 9,
+   "g": 2,
+   "e": 3,
+   "p": 4,
+   "gf": 27,
+   "gc": 40,
+   "pts": 9,
+   "equipos_liga": 8,
+   "forma": [
+    "P",
+    "E",
+    "E",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Charly"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Lautaro Miniño"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Luis Mezquita"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Luis Mezquita"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 10,
+     "r": "P",
+     "mvp": "Maxi Alvarenga"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 1,
+     "r": "E",
+     "mvp": "Isaac García"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 5,
+     "r": "E",
+     "mvp": "Sebastian Silva"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Marc Tejeda"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Nil García"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "14:00",
+    "rival": "Panzer FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Luis Mezquita",
+     "n": 11
+    },
+    {
+     "jugador": "Franco Alarcón",
+     "n": 4
+    },
+    {
+     "jugador": "Adrián Soto",
+     "n": 4
+    },
+    {
+     "jugador": "Adrián Mena",
+     "n": 2
+    },
+    {
+     "jugador": "Cristian Robles",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Luis Mezquita",
+     "n": 2
+    }
+   ],
+   "jugadores": 17,
+   "fairplay": 6
+  },
+  {
+   "nombre": "UE Roda Nois",
+   "slug": "roda-nois",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+   "colores": [
+    "#e0e0e0",
+    "#202020"
+   ],
+   "instagram": "u.e.rodanois",
+   "pos": 7,
+   "pj": 9,
+   "g": 2,
+   "e": 2,
+   "p": 5,
+   "gf": 21,
+   "gc": 26,
+   "pts": 8,
+   "equipos_liga": 8,
+   "forma": [
+    "G",
+    "E",
+    "P",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Víctor González"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Staff FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Carni"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Joel García"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 1,
+     "r": "E",
+     "mvp": "Isaac García"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Lluís Gifra"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Hugo Balanza"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "13:00",
+    "rival": "Staff FC"
+   },
+   "goleadores": [
+    {
+     "jugador": "Carni",
+     "n": 6
+    },
+    {
+     "jugador": "Carlos González",
+     "n": 4
+    },
+    {
+     "jugador": "Víctor González",
+     "n": 4
+    },
+    {
+     "jugador": "Unai Gallego",
+     "n": 2
+    },
+    {
+     "jugador": "Joel García",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Víctor González",
+     "n": 1
+    },
+    {
+     "jugador": "Carni",
+     "n": 1
+    },
+    {
+     "jugador": "Joel García",
+     "n": 1
+    },
+    {
+     "jugador": "Isaac García",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 4
+  },
+  {
+   "nombre": "Staff FC",
+   "slug": "staff-fc",
+   "liga": "Superliga Mañana",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+   "colores": [
+    "#f06000",
+    "#e0e0e0"
+   ],
+   "instagram": "staff.fc2026",
+   "pos": 8,
+   "pj": 9,
+   "g": 1,
+   "e": 0,
+   "p": 8,
+   "gf": 19,
+   "gc": 49,
+   "pts": 3,
+   "equipos_liga": 8,
+   "forma": [
+    "P",
+    "P",
+    "P",
+    "G",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Charly"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Agustín Sena"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "UE Roda Nois",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Carni"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-11",
+     "rival": "Olimpo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Toro"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Panzer FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 9,
+     "r": "P",
+     "mvp": "Denis Vera"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Montau Gavà FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Pedro Sanchez"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Velika FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Jere"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Quillo United FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Marc Tejeda"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Marroni FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Matías Guanco"
+    }
+   ],
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "13:00",
+    "rival": "UE Roda Nois"
+   },
+   "goleadores": [
+    {
+     "jugador": "Marc Tejeda",
+     "n": 4
+    },
+    {
+     "jugador": "Miguel Galeano",
+     "n": 3
+    },
+    {
+     "jugador": "Marc Carrillo",
+     "n": 3
+    },
+    {
+     "jugador": "Charly",
+     "n": 3
+    },
+    {
+     "jugador": "Jean Pierre",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Charly",
+     "n": 1
+    },
+    {
+     "jugador": "Marc Tejeda",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 8
+  },
+  {
+   "nombre": "Reyes del Pescaito FC",
+   "slug": "pescaito",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+   "colores": [
+    "#404040",
+    "#f00010"
+   ],
+   "instagram": "losreyesdelpescaitofrito",
+   "pos": 1,
+   "pj": 9,
+   "g": 6,
+   "e": 2,
+   "p": 1,
+   "gf": 34,
+   "gc": 11,
+   "pts": 20,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "E",
+    "G",
+    "E"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Daniel Moral"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Bessons"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Angel Ramos"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Angel Ramos"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": false,
+     "gf": 8,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Pogba"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Juan Camilo"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Angel Ramos",
+     "n": 10
+    },
+    {
+     "jugador": "Pogba",
+     "n": 8
+    },
+    {
+     "jugador": "Juan Camilo",
+     "n": 6
+    },
+    {
+     "jugador": "Aitor Moreno",
+     "n": 3
+    },
+    {
+     "jugador": "Francis",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Juan Camilo",
+     "n": 4
+    },
+    {
+     "jugador": "Angel Ramos",
+     "n": 2
+    },
+    {
+     "jugador": "Pogba",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 9
+  },
+  {
+   "nombre": "Nakama Lounge FC",
+   "slug": "nakama",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+   "colores": [
+    "#b02080",
+    "#603070"
+   ],
+   "instagram": "nakama_lounge_f.c",
+   "pos": 2,
+   "pj": 9,
+   "g": 6,
+   "e": 2,
+   "p": 1,
+   "gf": 37,
+   "gc": 25,
+   "pts": 20,
+   "equipos_liga": 10,
+   "forma": [
+    "E",
+    "P",
+    "G",
+    "G",
+    "E"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 11,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Antonio Lajara"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Ahmed Ben Omar"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Balanza"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Antonio Lajara"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Manel Bernaldez"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Oleg Borrego"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Juan Camilo"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Antonio Lajara",
+     "n": 13
+    },
+    {
+     "jugador": "Le Petit",
+     "n": 7
+    },
+    {
+     "jugador": "Alejandro Arnedo",
+     "n": 4
+    },
+    {
+     "jugador": "Mateo Giró",
+     "n": 3
+    },
+    {
+     "jugador": "Manel Bernaldez",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Antonio Lajara",
+     "n": 2
+    },
+    {
+     "jugador": "Ahmed Ben Omar",
+     "n": 1
+    },
+    {
+     "jugador": "Manel Bernaldez",
+     "n": 1
+    }
+   ],
+   "jugadores": 15,
+   "fairplay": 4
+  },
+  {
+   "nombre": "Gente de Zona FC",
+   "slug": "gente-de-zona",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+   "colores": [
+    "#f0b000",
+    "#103000"
+   ],
+   "instagram": "_gente_de_zona.fc",
+   "pos": 3,
+   "pj": 9,
+   "g": 6,
+   "e": 1,
+   "p": 2,
+   "gf": 39,
+   "gc": 25,
+   "pts": 19,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "P",
+    "G",
+    "G",
+    "E"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": true,
+     "gf": 9,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Sebastián Larrea"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Angel Ramos"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Pau Fernandez"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Jhonier Agudelo"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Emil Madariaga"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 5,
+     "r": "E",
+     "mvp": "Daniel Paniagua"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Emil Madariaga",
+     "n": 10
+    },
+    {
+     "jugador": "Esteban Duvan Alvarez",
+     "n": 7
+    },
+    {
+     "jugador": "Ronald Andrade",
+     "n": 5
+    },
+    {
+     "jugador": "Sebastián Larrea",
+     "n": 4
+    },
+    {
+     "jugador": "Jordan Sandoval",
+     "n": 4
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Esteban Duvan Alvarez",
+     "n": 3
+    },
+    {
+     "jugador": "Sebastián Larrea",
+     "n": 1
+    },
+    {
+     "jugador": "Jhonier Agudelo",
+     "n": 1
+    },
+    {
+     "jugador": "Emil Madariaga",
+     "n": 1
+    }
+   ],
+   "jugadores": 14,
+   "fairplay": 19
+  },
+  {
+   "nombre": "West Jamón FC",
+   "slug": "west-jamon",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+   "colores": [
+    "#f0c0b0",
+    "#d09080"
+   ],
+   "instagram": "lajamonetafutbolclub",
+   "pos": 4,
+   "pj": 9,
+   "g": 5,
+   "e": 1,
+   "p": 3,
+   "gf": 37,
+   "gc": 24,
+   "pts": 16,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "G",
+    "E",
+    "P",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Gabriel Medina"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Sebastián Larrea"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": false,
+     "gf": 11,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Maxi Debiasi"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Oleg Borrego"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Razzvan Valentin"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Oleg Borrego",
+     "n": 11
+    },
+    {
+     "jugador": "Rodrigo Araujo",
+     "n": 11
+    },
+    {
+     "jugador": "Gabriel Medina",
+     "n": 7
+    },
+    {
+     "jugador": "Razzvan Valentin",
+     "n": 5
+    },
+    {
+     "jugador": "Ivan Egea",
+     "n": 1
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Rodrigo Araujo",
+     "n": 3
+    },
+    {
+     "jugador": "Gabriel Medina",
+     "n": 1
+    },
+    {
+     "jugador": "Oleg Borrego",
+     "n": 1
+    },
+    {
+     "jugador": "Razzvan Valentin",
+     "n": 1
+    }
+   ],
+   "jugadores": 14,
+   "fairplay": 11
+  },
+  {
+   "nombre": "Garchandgo FC",
+   "slug": "garchandgo",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+   "colores": [
+    "#50b0f0",
+    "#000020"
+   ],
+   "instagram": "garchandgo_fc",
+   "pos": 5,
+   "pj": 9,
+   "g": 5,
+   "e": 0,
+   "p": 4,
+   "gf": 14,
+   "gc": 10,
+   "pts": 15,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "P",
+    "G",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Mateo Longone"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Maxi Debiasi"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Maxi Debiasi"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Santiago -"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 1,
+     "r": "P",
+     "mvp": "Balanza"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Mateo Longone",
+     "n": 4
+    },
+    {
+     "jugador": "Maxi Debiasi",
+     "n": 3
+    },
+    {
+     "jugador": "Anderson Silva",
+     "n": 2
+    },
+    {
+     "jugador": "Cristian Guarneri",
+     "n": 2
+    },
+    {
+     "jugador": "ElParasito",
+     "n": 1
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Maxi Debiasi",
+     "n": 2
+    },
+    {
+     "jugador": "Mateo Longone",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 6
+  },
+  {
+   "nombre": "Recreativo de Hierba FC",
+   "slug": "recreativo-hierba",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+   "colores": [
+    "#b09030",
+    "#407030"
+   ],
+   "instagram": "recredehierba",
+   "pos": 6,
+   "pj": 9,
+   "g": 5,
+   "e": 0,
+   "p": 4,
+   "gf": 24,
+   "gc": 21,
+   "pts": 15,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "G",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Daniel Moral"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Ahmed Ben Omar"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Pol Castelar"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Pau Fernandez"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Daniel Moral"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Santiago -"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Razzvan Valentin"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Fallagoles",
+     "n": 3
+    },
+    {
+     "jugador": "Daniel Moral",
+     "n": 3
+    },
+    {
+     "jugador": "Cold",
+     "n": 3
+    },
+    {
+     "jugador": "Pol Castelar",
+     "n": 3
+    },
+    {
+     "jugador": "Pau Fernandez",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Daniel Moral",
+     "n": 2
+    },
+    {
+     "jugador": "Pol Castelar",
+     "n": 1
+    },
+    {
+     "jugador": "Pau Fernandez",
+     "n": 1
+    },
+    {
+     "jugador": "Santiago -",
+     "n": 1
+    }
+   ],
+   "jugadores": 18,
+   "fairplay": 14
+  },
+  {
+   "nombre": "Mamitongas FC",
+   "slug": "mamitongas",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+   "colores": [
+    "#f0d060",
+    "#b06050"
+   ],
+   "instagram": "mamitongas_fc",
+   "pos": 7,
+   "pj": 9,
+   "g": 3,
+   "e": 1,
+   "p": 5,
+   "gf": 20,
+   "gc": 29,
+   "pts": 10,
+   "equipos_liga": 10,
+   "forma": [
+    "E",
+    "G",
+    "P",
+    "P",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Mateo Longone"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Angel Ramos"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 2,
+     "r": "E",
+     "mvp": "Antonio Lajara"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Pablito"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Daniel Paniagua"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Emil Madariaga"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Nabil Ahallat"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Nabil Ahallat",
+     "n": 7
+    },
+    {
+     "jugador": "Eric Soto",
+     "n": 4
+    },
+    {
+     "jugador": "Tomás Blesio",
+     "n": 3
+    },
+    {
+     "jugador": "Adrian Diaz",
+     "n": 2
+    },
+    {
+     "jugador": "Christian Gascón",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Nabil Ahallat",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 6
+  },
+  {
+   "nombre": "Milagritos FC",
+   "slug": "milagritos",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+   "colores": [
+    "#105040",
+    "#e0d0c0"
+   ],
+   "instagram": "milagritosfc",
+   "pos": 8,
+   "pj": 9,
+   "g": 3,
+   "e": 0,
+   "p": 6,
+   "gf": 22,
+   "gc": 30,
+   "pts": 9,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "P",
+    "P",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Gabriel Medina"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Bessons"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Balanza"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Pol Castelar"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 7,
+     "gc": 6,
+     "r": "G",
+     "mvp": "Daniel Paniagua"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Pablito"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Jhonier Agudelo"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Balanza"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Balanza"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Balanza",
+     "n": 8
+    },
+    {
+     "jugador": "Bessons",
+     "n": 3
+    },
+    {
+     "jugador": "Carlos",
+     "n": 3
+    },
+    {
+     "jugador": "Pablito",
+     "n": 2
+    },
+    {
+     "jugador": "Alpe",
+     "n": 1
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Balanza",
+     "n": 3
+    },
+    {
+     "jugador": "Bessons",
+     "n": 1
+    },
+    {
+     "jugador": "Pablito",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 6
+  },
+  {
+   "nombre": "Junior do Brasil FC",
+   "slug": "junior",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+   "colores": [
+    "#a03010",
+    "#e0c0a0"
+   ],
+   "instagram": "junior_do_brasil",
+   "pos": 9,
+   "pj": 9,
+   "g": 2,
+   "e": 1,
+   "p": 6,
+   "gf": 28,
+   "gc": 40,
+   "pts": 7,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "P",
+    "G",
+    "P",
+    "E"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 11,
+     "r": "P",
+     "mvp": "Antonio Lajara"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Pachanguitas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Castillo"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Garchandgo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Maxi Debiasi"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Daniel Paniagua"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Daniel Paniagua"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 5,
+     "r": "E",
+     "mvp": "Daniel Paniagua"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Daniel Paniagua",
+     "n": 18
+    },
+    {
+     "jugador": "Josué",
+     "n": 2
+    },
+    {
+     "jugador": "Juan M",
+     "n": 2
+    },
+    {
+     "jugador": "Jorgito",
+     "n": 1
+    },
+    {
+     "jugador": "Andres",
+     "n": 1
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Daniel Paniagua",
+     "n": 3
+    },
+    {
+     "jugador": "Castillo",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 10
+  },
+  {
+   "nombre": "Pachanguitas FC",
+   "slug": "pachanguitas",
+   "liga": "Superliga Tarde",
+   "sede": "la-pava-stadium",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+   "colores": [
+    "#f00010",
+    "#e0e0e0"
+   ],
+   "instagram": "pachanguitas.f.c",
+   "pos": 10,
+   "pj": 9,
+   "g": 0,
+   "e": 0,
+   "p": 9,
+   "gf": 16,
+   "gc": 56,
+   "pts": 0,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "P",
+    "P",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Gente de Zona FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 9,
+     "r": "P",
+     "mvp": "Esteban Duvan Alvarez"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Junior do Brasil FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Castillo"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "West Jamón FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 11,
+     "r": "P",
+     "mvp": "Rodrigo Araujo"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Reyes del Pescaito FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Pogba"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Nakama Lounge FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Manel Bernaldez"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Recreativo de Hierba FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Daniel Moral"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Milagritos FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Balanza"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Mamitongas FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Nabil Ahallat"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "David Clavellina",
+     "n": 5
+    },
+    {
+     "jugador": "Emi Buendia",
+     "n": 3
+    },
+    {
+     "jugador": "Guilllem Pujadas",
+     "n": 2
+    },
+    {
+     "jugador": "Nacho Bcn",
+     "n": 2
+    },
+    {
+     "jugador": "Xavi Guasch",
+     "n": 2
+    }
+   ],
+   "mvps": [],
+   "jugadores": 16,
+   "fairplay": 5
+  },
+  {
+   "nombre": "Magol FC",
+   "slug": "magol",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+   "colores": [
+    "#e0e0f0",
+    "#907040"
+   ],
+   "instagram": "magolfootballclub",
+   "pos": 1,
+   "pj": 9,
+   "g": 7,
+   "e": 0,
+   "p": 2,
+   "gf": 51,
+   "gc": 17,
+   "pts": 21,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "G",
+    "G",
+    "G",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Lucas Angulo"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Joaquín Labbe"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Abdelkarim El Khannousi"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Lucas Angulo"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Daniel Gossi"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": false,
+     "gf": 8,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Lucas VE"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": false,
+     "gf": 13,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Daniel Gossi"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Gabriel Durán"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Daniel Gossi",
+     "n": 12
+    },
+    {
+     "jugador": "Lucas Angulo",
+     "n": 8
+    },
+    {
+     "jugador": "Bruno Calvi",
+     "n": 8
+    },
+    {
+     "jugador": "Joaquín Labbe",
+     "n": 7
+    },
+    {
+     "jugador": "Jorge Torres",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Lucas Angulo",
+     "n": 2
+    },
+    {
+     "jugador": "Daniel Gossi",
+     "n": 2
+    },
+    {
+     "jugador": "Joaquín Labbe",
+     "n": 1
+    },
+    {
+     "jugador": "Lucas VE",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 9
+  },
+  {
+   "nombre": "Pollablava FC",
+   "slug": "pollablava",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+   "colores": [
+    "#f0f0e0",
+    "#001030"
+   ],
+   "instagram": "fcpollablava",
+   "pos": 2,
+   "pj": 9,
+   "g": 7,
+   "e": 0,
+   "p": 2,
+   "gf": 39,
+   "gc": 20,
+   "pts": 21,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "G",
+    "P",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Lucas Angulo"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 1,
+     "r": "G",
+     "mvp": "El Zigui"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Miquel García-Donas"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Gerard Parreño"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": false,
+     "gf": 9,
+     "gc": 3,
+     "r": "G",
+     "mvp": "David Martín"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": false,
+     "gf": 12,
+     "gc": 3,
+     "r": "G",
+     "mvp": "David Martín"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Antonio Cano"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 1,
+     "r": "G",
+     "mvp": "David Martín"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "David Martín",
+     "n": 18
+    },
+    {
+     "jugador": "El Zigui",
+     "n": 7
+    },
+    {
+     "jugador": "Daniel Pacheco",
+     "n": 3
+    },
+    {
+     "jugador": "Izan Cordón",
+     "n": 3
+    },
+    {
+     "jugador": "Miquel García-Donas",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "David Martín",
+     "n": 3
+    },
+    {
+     "jugador": "El Zigui",
+     "n": 1
+    },
+    {
+     "jugador": "Miquel García-Donas",
+     "n": 1
+    },
+    {
+     "jugador": "Gerard Parreño",
+     "n": 1
+    }
+   ],
+   "jugadores": 15,
+   "fairplay": 1
+  },
+  {
+   "nombre": "Betis365 FC",
+   "slug": "betis365",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+   "colores": [
+    "#f0f0e0",
+    "#004010"
+   ],
+   "instagram": "betis365fc",
+   "pos": 3,
+   "pj": 9,
+   "g": 7,
+   "e": 0,
+   "p": 2,
+   "gf": 55,
+   "gc": 19,
+   "pts": 21,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "G",
+    "G",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Edu Ayvens"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Joaquín Labbe"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": true,
+     "gf": 8,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Victor Jimenez"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": true,
+     "gf": 6,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Aitor Fernandez"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": true,
+     "gf": 11,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Gamez"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Juan Marin"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": true,
+     "gf": 14,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Aitor Fernandez"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Gamez"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 6,
+     "r": "P",
+     "mvp": "David Martín"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Aitor Fernandez",
+     "n": 12
+    },
+    {
+     "jugador": "Gamez",
+     "n": 10
+    },
+    {
+     "jugador": "Alex",
+     "n": 6
+    },
+    {
+     "jugador": "Victor Jimenez",
+     "n": 6
+    },
+    {
+     "jugador": "Juan Marin",
+     "n": 5
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Aitor Fernandez",
+     "n": 2
+    },
+    {
+     "jugador": "Gamez",
+     "n": 2
+    },
+    {
+     "jugador": "Edu Ayvens",
+     "n": 1
+    },
+    {
+     "jugador": "Victor Jimenez",
+     "n": 1
+    },
+    {
+     "jugador": "Juan Marin",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 3
+  },
+  {
+   "nombre": "Chiricirco FC",
+   "slug": "chiricirco",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+   "colores": [
+    "#f0d0b0",
+    "#201000"
+   ],
+   "instagram": "chiricircofc",
+   "pos": 4,
+   "pj": 9,
+   "g": 6,
+   "e": 1,
+   "p": 2,
+   "gf": 43,
+   "gc": 22,
+   "pts": 19,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "G",
+    "G",
+    "P",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": true,
+     "gf": 10,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Alejandro Mercado"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 0,
+     "r": "G",
+     "mvp": "K. Bernardino"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Sergi Gómez"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Gamez"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 2,
+     "r": "G",
+     "mvp": "K. Bernardino"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Sergio Mercado",
+     "n": 11
+    },
+    {
+     "jugador": "David Zhou",
+     "n": 10
+    },
+    {
+     "jugador": "K. Bernardino",
+     "n": 8
+    },
+    {
+     "jugador": "Alejandro Mercado",
+     "n": 7
+    },
+    {
+     "jugador": "Daniel González",
+     "n": 4
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Sergio Mercado",
+     "n": 4
+    },
+    {
+     "jugador": "K. Bernardino",
+     "n": 2
+    },
+    {
+     "jugador": "Alejandro Mercado",
+     "n": 1
+    }
+   ],
+   "jugadores": 14,
+   "fairplay": 9
+  },
+  {
+   "nombre": "Estrella Coja FC",
+   "slug": "estrella-coja",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+   "colores": [
+    "#005070",
+    "#001020"
+   ],
+   "instagram": "estrella_coja_castelldefels",
+   "pos": 5,
+   "pj": 9,
+   "g": 4,
+   "e": 2,
+   "p": 3,
+   "gf": 36,
+   "gc": 43,
+   "pts": 14,
+   "equipos_liga": 10,
+   "forma": [
+    "E",
+    "G",
+    "P",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": true,
+     "gf": 10,
+     "gc": 5,
+     "r": "G",
+     "mvp": "Gabriel Durán"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Alexis La Marca"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Sergi Gómez"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Sergi Gómez"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Hugo"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Diego Cano"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 14,
+     "r": "P",
+     "mvp": "Aitor Fernandez"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Antonio Cano"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Gabriel Durán"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Sergi Gómez",
+     "n": 7
+    },
+    {
+     "jugador": "Gabriel Durán",
+     "n": 6
+    },
+    {
+     "jugador": "Diego Cano",
+     "n": 6
+    },
+    {
+     "jugador": "Pau Montero",
+     "n": 6
+    },
+    {
+     "jugador": "Antonio Cano",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Gabriel Durán",
+     "n": 2
+    },
+    {
+     "jugador": "Sergi Gómez",
+     "n": 2
+    },
+    {
+     "jugador": "Diego Cano",
+     "n": 1
+    },
+    {
+     "jugador": "Antonio Cano",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 15
+  },
+  {
+   "nombre": "Recreativo de Huevo FC",
+   "slug": "recreativo-huevo",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+   "colores": [
+    "#f0c020",
+    "#104070"
+   ],
+   "instagram": "recreativo.de.huevo",
+   "pos": 6,
+   "pj": 9,
+   "g": 4,
+   "e": 1,
+   "p": 4,
+   "gf": 27,
+   "gc": 21,
+   "pts": 13,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "G",
+    "P",
+    "P",
+    "E"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": true,
+     "gf": 7,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Alexis La Marca"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 1,
+     "r": "G",
+     "mvp": "Alexis La Marca"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 2,
+     "r": "P",
+     "mvp": "Miquel García-Donas"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Lucas Angulo"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 0,
+     "r": "G",
+     "mvp": "Edu Lagüens"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Juan Marin"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": true,
+     "gf": 2,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 4,
+     "r": "E",
+     "mvp": "Andres Gonzalez"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Jan Grilló",
+     "n": 6
+    },
+    {
+     "jugador": "Edu Lagüens",
+     "n": 5
+    },
+    {
+     "jugador": "Alexis La Marca",
+     "n": 4
+    },
+    {
+     "jugador": "David Novellas",
+     "n": 3
+    },
+    {
+     "jugador": "Marcel Culla",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Alexis La Marca",
+     "n": 2
+    },
+    {
+     "jugador": "Edu Lagüens",
+     "n": 1
+    }
+   ],
+   "jugadores": 13,
+   "fairplay": 2
+  },
+  {
+   "nombre": "Yeguas Grises FC",
+   "slug": "yeguas-grises",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+   "colores": [
+    "#f0f0e0",
+    "#202020"
+   ],
+   "instagram": "yeguas_grises",
+   "pos": 7,
+   "pj": 9,
+   "g": 3,
+   "e": 0,
+   "p": 6,
+   "gf": 29,
+   "gc": 41,
+   "pts": 9,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "P",
+    "G",
+    "G",
+    "G"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 10,
+     "r": "P",
+     "mvp": "Gabriel Durán"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 2,
+     "r": "P",
+     "mvp": "El Zigui"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Abdelkarim El Khannousi"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Aitor Fernandez"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Edu Lagüens"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Sergio Mercado"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Abdelkarim El Khannousi"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": true,
+     "gf": 8,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Ivan Rodríguez"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": false,
+     "gf": 6,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Ivan Rodríguez"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Ivan Rodríguez",
+     "n": 13
+    },
+    {
+     "jugador": "Abdelkarim El Khannousi",
+     "n": 5
+    },
+    {
+     "jugador": "Alex Ruiz",
+     "n": 3
+    },
+    {
+     "jugador": "Enzo Riolo",
+     "n": 2
+    },
+    {
+     "jugador": "Kevin Tejedera",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Abdelkarim El Khannousi",
+     "n": 2
+    },
+    {
+     "jugador": "Ivan Rodríguez",
+     "n": 2
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 8
+  },
+  {
+   "nombre": "Jagger de München FC",
+   "slug": "jagger-munchen",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+   "colores": [
+    "#400000",
+    "#a00000"
+   ],
+   "instagram": "munchenjaggerde",
+   "pos": 8,
+   "pj": 9,
+   "g": 2,
+   "e": 1,
+   "p": 6,
+   "gf": 23,
+   "gc": 53,
+   "pts": 7,
+   "equipos_liga": 10,
+   "forma": [
+    "G",
+    "E",
+    "P",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 10,
+     "r": "P",
+     "mvp": "Alejandro Mercado"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": false,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Mauro Garcia"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Victor Jimenez"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 3,
+     "r": "G",
+     "mvp": "Leo Matos"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 3,
+     "r": "E",
+     "mvp": "Hugo"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 9,
+     "r": "P",
+     "mvp": "David Martín"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": true,
+     "gf": 0,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Lucas VE"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 8,
+     "r": "P",
+     "mvp": "Ivan Rodríguez"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Mauro Garcia",
+     "n": 5
+    },
+    {
+     "jugador": "Izan Rodriguez",
+     "n": 4
+    },
+    {
+     "jugador": "Rafa Aguilera",
+     "n": 4
+    },
+    {
+     "jugador": "Dídac Gejo",
+     "n": 4
+    },
+    {
+     "jugador": "Hugo Gil",
+     "n": 3
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Mauro Garcia",
+     "n": 1
+    },
+    {
+     "jugador": "Hugo Gil",
+     "n": 1
+    }
+   ],
+   "jugadores": 15,
+   "fairplay": 7
+  },
+  {
+   "nombre": "Payo Vallecano FC",
+   "slug": "payo-vallecano",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+   "colores": [
+    "#101020",
+    "#f0f0e0"
+   ],
+   "instagram": "elpayovallecanofc",
+   "pos": 9,
+   "pj": 9,
+   "g": 2,
+   "e": 1,
+   "p": 6,
+   "gf": 30,
+   "gc": 38,
+   "pts": 7,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "P",
+    "P",
+    "E",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Edu Ayvens"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": true,
+     "gf": 4,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Mauro Garcia"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Omiedo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "casa": true,
+     "gf": 9,
+     "gc": 2,
+     "r": "G",
+     "mvp": "Cristian Vizcaino"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": true,
+     "gf": 5,
+     "gc": 4,
+     "r": "G",
+     "mvp": "Sergi Gómez"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Gerard Parreño"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": false,
+     "gf": 1,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Daniel Gossi"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 3,
+     "r": "P",
+     "mvp": "Abdelkarim El Khannousi"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": false,
+     "gf": 4,
+     "gc": 4,
+     "r": "E",
+     "mvp": "Andres Gonzalez"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 5,
+     "r": "P",
+     "mvp": "K. Bernardino"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Andres Gonzalez",
+     "n": 10
+    },
+    {
+     "jugador": "Cristian Vizcaino",
+     "n": 7
+    },
+    {
+     "jugador": "Brandon Andres",
+     "n": 4
+    },
+    {
+     "jugador": "Juan Carlos Castilla",
+     "n": 4
+    },
+    {
+     "jugador": "Jan Guallar",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Cristian Vizcaino",
+     "n": 1
+    },
+    {
+     "jugador": "Andres Gonzalez",
+     "n": 1
+    }
+   ],
+   "jugadores": 16,
+   "fairplay": 3
+  },
+  {
+   "nombre": "Omiedo FC",
+   "slug": "omiedo",
+   "liga": "Liga Oro Tarde",
+   "sede": "constanti-miranda",
+   "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+   "colores": [
+    "#d0d0d0",
+    "#b08030"
+   ],
+   "instagram": "omiedofc",
+   "pos": 10,
+   "pj": 9,
+   "g": 0,
+   "e": 0,
+   "p": 9,
+   "gf": 15,
+   "gc": 74,
+   "pts": 0,
+   "equipos_liga": 10,
+   "forma": [
+    "P",
+    "P",
+    "P",
+    "P",
+    "P"
+   ],
+   "resultados": [
+    {
+     "jornada": 1,
+     "fecha": "2026-09-13",
+     "rival": "Recreativo de Huevo FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 7,
+     "r": "P",
+     "mvp": "Alexis La Marca"
+    },
+    {
+     "jornada": 2,
+     "fecha": "2026-09-20",
+     "rival": "Chiricirco FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 7,
+     "r": "P",
+     "mvp": "K. Bernardino"
+    },
+    {
+     "jornada": 3,
+     "fecha": "2026-09-27",
+     "rival": "Payo Vallecano FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "casa": false,
+     "gf": 2,
+     "gc": 9,
+     "r": "P",
+     "mvp": "Cristian Vizcaino"
+    },
+    {
+     "jornada": 4,
+     "fecha": "2026-10-04",
+     "rival": "Jagger de München FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "casa": false,
+     "gf": 3,
+     "gc": 4,
+     "r": "P",
+     "mvp": "Leo Matos"
+    },
+    {
+     "jornada": 5,
+     "fecha": "2026-10-18",
+     "rival": "Betis365 FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "casa": false,
+     "gf": 0,
+     "gc": 11,
+     "r": "P",
+     "mvp": "Gamez"
+    },
+    {
+     "jornada": 6,
+     "fecha": "2026-10-25",
+     "rival": "Estrella Coja FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 5,
+     "r": "P",
+     "mvp": "Diego Cano"
+    },
+    {
+     "jornada": 7,
+     "fecha": "2026-11-08",
+     "rival": "Pollablava FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 12,
+     "r": "P",
+     "mvp": "David Martín"
+    },
+    {
+     "jornada": 8,
+     "fecha": "2026-11-22",
+     "rival": "Magol FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "casa": true,
+     "gf": 1,
+     "gc": 13,
+     "r": "P",
+     "mvp": "Daniel Gossi"
+    },
+    {
+     "jornada": 9,
+     "fecha": "2026-11-29",
+     "rival": "Yeguas Grises FC",
+     "escudo_r": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "casa": true,
+     "gf": 3,
+     "gc": 6,
+     "r": "P",
+     "mvp": "Ivan Rodríguez"
+    }
+   ],
+   "proximo": null,
+   "goleadores": [
+    {
+     "jugador": "Kevin Oliva",
+     "n": 5
+    },
+    {
+     "jugador": "Joel Hernandez",
+     "n": 3
+    },
+    {
+     "jugador": "Sergi Bausá",
+     "n": 2
+    },
+    {
+     "jugador": "David Requena",
+     "n": 2
+    },
+    {
+     "jugador": "Leo Matos",
+     "n": 2
+    }
+   ],
+   "mvps": [
+    {
+     "jugador": "Leo Matos",
+     "n": 1
+    }
+   ],
+   "jugadores": 14,
+   "fairplay": 5
+  }
+ ]
+}

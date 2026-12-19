@@ -20,6 +20,7 @@
 - [Competiciones](https://laligapava.com/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
 - [Precios](https://laligapava.com/precios/)
 - [Sedes](https://laligapava.com/sedes/)
+- [Equipos](https://laligapava.com/equipos/): los 28 equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
 - [Jornadas y clasificación](https://laligapava.com/jornadas/): la última es la jornada 9 (29 de noviembre de 2026).
 - [Gala Pava](https://laligapava.com/gala/)
 - [Preguntas frecuentes](https://laligapava.com/preguntas-frecuentes/)

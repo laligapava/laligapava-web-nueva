@@ -389,3 +389,25 @@ h1,h2{line-height:1.07;padding-top:.06em}h3{line-height:1.08}
 /* Portada como resumen: secciones más compactas */
 main:has(.hero)>section:not(.hero){padding:clamp(44px,6vw,80px) 0}
 main:has(.hero) .cabeza{margin-bottom:clamp(20px,3vw,34px)}
+/* Equipos activos (presi, 19/12/2026) */
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.eqc .forma{margin-top:8px}
+.eqc{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card,#141418);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.eqc:hover{border-color:#F26B1F;transform:translateY(-2px)}
+.eqc img{width:56px;height:56px;object-fit:contain}
+.eqc .q{display:flex;flex-direction:column;min-width:0}.eqc .q b{font-size:16px;line-height:1.2}
+.eqc .q small{font-family:var(--mono);font-size:11px;color:var(--soft);letter-spacing:.06em;margin-top:3px}
+.forma{display:inline-flex;gap:3px}.forma i{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;width:18px;height:18px;display:grid;place-items:center;border-radius:5px;color:#0B0B0E}
+.forma .g{background:#3DDC84}.forma .e{background:#9A9AA2}.forma .p{background:#FF4B3E;color:#fff}
+.eq-cab{display:flex;align-items:center;gap:clamp(16px,3vw,34px);margin-bottom:26px}.eq-cab img{width:clamp(76px,12vw,128px);height:auto;flex:none}
+.eq-cab h1{margin:6px 0 12px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+a.chip{text-decoration:none}.chip.ok{background:rgba(61,220,132,.14);color:#5FE39A;display:inline-flex;align-items:center;gap:6px}.chip.ok svg{width:13px;height:13px}
+.forma-l{display:flex;align-items:center;gap:12px;margin:22px 0 4px}.forma-l small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.forma-l .forma i{width:24px;height:24px;font-size:12px}
+.partido .jn{color:var(--soft)}
+.partido.res-g{box-shadow:inset 3px 0 0 #3DDC84}.partido.res-p{box-shadow:inset 3px 0 0 #FF4B3E}.partido.res-e{box-shadow:inset 3px 0 0 #9A9AA2}
+.escudos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.escudos img{width:44px;height:44px;object-fit:contain;opacity:.85;transition:opacity .2s,transform .2s}.escudos a:hover img{opacity:1;transform:scale(1.08)}
+.escudos .mas{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff9a5c;text-decoration:none;margin-left:6px;white-space:nowrap}
+.tabla .eq a{color:inherit;text-decoration:none}.tabla .eq a:hover{color:#ff9a5c}
+@media(max-width:600px){.eq-cab{flex-direction:column;align-items:flex-start}.escudos img{width:34px;height:34px}.eqs{grid-template-columns:minmax(0,1fr)}}

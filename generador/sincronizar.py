@@ -54,8 +54,15 @@ SIGLAS = {'FC', 'UE', 'UD', 'AC', 'CF', 'CD', 'SD', 'CE', 'II', 'III'}
 MINUS = {'de', 'del', 'la', 'las', 'los', 'el', 'y', 'do', 'da'}
 
 
+MARCA = {}   # nombre Klasifica → [nombre exacto de marca, slug] (skill-liga-pava/reference/equipos-klasifica.json)
+IG_EQ = {}   # nombre Klasifica → cuenta de Instagram (reference/equipos-instagram.json)
+
+
 def nombre_equipo(n):
-    """«JUNIOR DO BRASIL FC» → «Junior do Brasil FC». Siglas en mayúscula; artículos en minúscula salvo al principio."""
+    """Nombre de marca del equipo (reference/equipos.md manda: p. ej. «UE Roda Nois», nunca «UE Rodanois»). Si no está en la
+    tabla del bot: «JUNIOR DO BRASIL FC» → «Junior do Brasil FC» (siglas en mayúscula, artículos en minúscula)."""
+    if n in MARCA:
+        return MARCA[n][0]
     out = []
     for i, w in enumerate(n.split()):
         lw = w.lower()
@@ -214,6 +221,69 @@ def ideal_de(ij, k, liga, n):
          'mvp': bool(x.get('mvp'))} for x in r['jugadores']]}
 
 
+def slug_equipo(n):
+    if n in MARCA:
+        return MARCA[n][1]
+    import re
+    import unicodedata
+    t = unicodedata.normalize('NFD', n.lower())
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]+', '-', re.sub(r'\bfc\b', '', t)).strip('-')
+
+
+def equipos(k, pr):
+    """Ficha de cada equipo activo (presi, 19/12/2026: «un apartado donde verifique los equipos que tenemos activos en la misma
+    web, al tener klasifica podemos meter todos esos datos»): clasificación, forma, resultados, próximo partido, goleadores,
+    MVPs y fair play. Solo datos de Klasifica; nunca quién está a una amarilla de sanción."""
+    from collections import Counter
+    from historia import equipo_de_jugador
+    hoy = dt.date.today().isoformat()
+    tarj = pr.tarjetas(k)[0] if pr else {}
+    out = []
+    for liga, tabla in k['clasificaciones'].items():
+        for t in tabla:
+            n = t['team_name']
+            ms = sorted((m for m in k['partidos'] if m['group_name'] == liga and n in (m['home_team']['name'], m['away_team']['name'])), key=lambda m: m['date'])
+            jug, forma, res = [m for m in ms if m['status'] == 'played'], [], []
+            for m in jug:
+                loc = m['home_team']['name'] == n
+                gf, gc = (m['home_goals'], m['away_goals']) if loc else (m['away_goals'], m['home_goals'])
+                r = 'G' if gf > gc else 'E' if gf == gc else 'P'
+                forma.append(r)
+                riv = m['away_team'] if loc else m['home_team']
+                res.append({'jornada': m['round'], 'fecha': m['date'][:10], 'rival': nombre_equipo(riv['name']), 'escudo_r': riv.get('shield_url'),
+                            'casa': loc, 'gf': gf, 'gc': gc, 'r': r, 'mvp': nombre_mvp(m) or None})
+            prox = next((m for m in ms if m['status'] == 'pending' and m['date'][:10] >= hoy), None)
+            gol, nom = Counter(), {}
+            for m in jug:
+                for x in k['eventos'].get(str(m['id']), []):
+                    if x['tipo'] == 'goal' and x['jugador'] and x['gol_tipo'] != 'own_goal' and x['equipo'] == n:
+                        gol[x['jugador']] += 1
+                        nom[x['jugador']] = x['jugador_nombre']
+            def jn(pid):
+                f = PLANTILLAS.get(pid)
+                return PB.nombre_jugador(f.get('first', ''), f.get('last', ''), f.get('alias', '')) if (PB and f) else (PB.nombre_jugador(nom.get(pid, '')) if PB else nom.get(pid, ''))
+            mv = Counter()
+            for m in jug:
+                v = m.get('mvp') or {}
+                if v.get('player_id') and equipo_de_jugador(k, v['player_id']) == n:
+                    mv[v['player_id']] += 1
+                    nom.setdefault(v['player_id'], v.get('name', ''))
+            plantilla = {x['id'] for m in jug for x in (k.get('titulares', {}).get(str(m['id']), {}).get(n) or []) if x.get('convocado')}
+            c = tarj.get(n, Counter())
+            out.append({'nombre': nombre_equipo(n), 'slug': slug_equipo(n), 'liga': NOMBRE_LIGA.get(liga, liga.title()),
+                        'sede': SEDE_WEB.get(ms[0]['venue']['name']) if ms else None, 'escudo': t.get('shield_url'),
+                        'colores': [t.get('primary_color'), t.get('secondary_color')], 'instagram': IG_EQ.get(n),
+                        'pos': t['position'], 'pj': t['played'], 'g': t['won'], 'e': t['drawn'], 'p': t['lost'], 'gf': t['goals_for'],
+                        'gc': t['goals_against'], 'pts': t['points'], 'equipos_liga': len(tabla), 'forma': forma[-5:], 'resultados': res,
+                        'proximo': {'fecha': prox['date'][:10], 'hora': prox['date'][11:16], 'rival': nombre_equipo(
+                            (prox['away_team'] if prox['home_team']['name'] == n else prox['home_team'])['name'])} if prox else None,
+                        'goleadores': [{'jugador': jn(pid), 'n': v} for pid, v in gol.most_common(5)],
+                        'mvps': [{'jugador': jn(pid), 'n': v} for pid, v in mv.most_common(5)],
+                        'jugadores': len(plantilla), 'fairplay': sum({'yellow': 1, 'blue': 3, 'red': 5}[x] * v for x, v in c.items())})
+    return out
+
+
 def huella(j):
     """Lo que cuenta como cambio visible de una jornada."""
     s = {'res': sorted((p['local'], p['gl'], p['gv']) for l in j['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado'),
@@ -230,6 +300,9 @@ def main():
     ap.add_argument('--temporada', type=int, default=5)
     a = ap.parse_args()
     k, fecha_k = klasifica(a.bot)
+    ref = os.path.join(os.path.dirname(os.path.abspath(a.bot)), 'skill-liga-pava', 'reference')
+    MARCA.update({x: v for x, v in lee(os.path.join(ref, 'equipos-klasifica.json'), {}).items() if not x.startswith('_')})
+    IG_EQ.update({x: v for x, v in lee(os.path.join(ref, 'equipos-instagram.json'), {}).items() if not x.startswith('_')})
     ij, pb = herramientas_bot(a.bot)
     fotos = fotos_por_jornada(a.bot)
     ig = instagram(a.bot)
@@ -249,6 +322,7 @@ def main():
     escribe(os.path.join(DATOS, 'temporada.json'), {'fuente': f'Klasifica, {fecha_k}', 'jugadores': r['players_teams']['players'],
             'equipos': r['players_teams']['teams'], 'partidos_jugados': r['matches']['played'], 'clasificaciones': clas, 'goleadores': gol,
             'premios': premios_temporada(k, pb, PR)})
+    escribe(os.path.join(DATOS, 'equipos.json'), {'fuente': f'Klasifica, {fecha_k}', 'equipos': equipos(k, PR)})
 
     # ---- jornadas ----
     rondas = {}

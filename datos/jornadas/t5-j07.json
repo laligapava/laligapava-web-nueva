@@ -18,7 +18,7 @@
      "mvp": "Sebastian Silva"
     },
     {
-     "local": "UE Rodanois",
+     "local": "UE Roda Nois",
      "visitante": "Panzer FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
@@ -152,8 +152,8 @@
      "mvp": "Jhonier Agudelo"
     },
     {
-     "local": "West Jamon FC",
-     "visitante": "Los Reyes del Pescaito Frito FC",
+     "local": "West Jamón FC",
+     "visitante": "Reyes del Pescaito FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
      "gl": 2,
@@ -174,7 +174,7 @@
      "mvp": "Daniel Paniagua"
     }
    ],
-   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamon FC y Los Reyes del Pescaito Frito FC se repartieron los puntos (2-2).",
+   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamón FC y Reyes del Pescaito FC se repartieron los puntos (2-2).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -182,7 +182,7 @@
      {
       "pos": "goalkeeper",
       "nombre": "Marc Rodríguez",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 6.4,
       "detalle": "2 encajados",
       "mvp": false
@@ -242,7 +242,7 @@
    "sede": "constanti-miranda",
    "partidos": [
     {
-     "local": "Jagger de Munchen FC",
+     "local": "Jagger de München FC",
      "visitante": "Magol FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
@@ -386,7 +386,7 @@
  },
  "instagram": [],
  "youtube": [],
- "version": 2,
- "huella": "a9744e1d23c1",
+ "version": 3,
+ "huella": "5d5912edf372",
  "actualizada": "2026-12-19"
 }

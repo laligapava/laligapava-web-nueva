@@ -18,7 +18,7 @@
      "mvp": "Eric Moya"
     },
     {
-     "local": "UE Rodanois",
+     "local": "UE Roda Nois",
      "visitante": "Staff FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
@@ -83,7 +83,7 @@
      {
       "pos": "defender",
       "nombre": "Isaac García",
-      "equipo": "UE Rodanois",
+      "equipo": "UE Roda Nois",
       "nota": 6.5,
       "detalle": "Titular · victoria",
       "mvp": false
@@ -91,7 +91,7 @@
      {
       "pos": "midfielder",
       "nombre": "Carni",
-      "equipo": "UE Rodanois",
+      "equipo": "UE Roda Nois",
       "nota": 8.5,
       "detalle": "2 goles · MVP",
       "mvp": true
@@ -131,7 +131,7 @@
     },
     {
      "local": "Gente de Zona FC",
-     "visitante": "West Jamon FC",
+     "visitante": "West Jamón FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
      "gl": 4,
@@ -152,7 +152,7 @@
      "mvp": "Balanza"
     },
     {
-     "local": "Los Reyes del Pescaito Frito FC",
+     "local": "Reyes del Pescaito FC",
      "visitante": "Mamitongas FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
@@ -174,7 +174,7 @@
      "mvp": null
     }
    ],
-   "cronica": "22 goles en 3 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4.",
+   "cronica": "22 goles en 3 partidos en la Superliga Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 6-0 a Mamitongas FC. Nakama Lounge FC ganó por la mínima a Milagritos FC, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -182,7 +182,7 @@
      {
       "pos": "goalkeeper",
       "nombre": "Marc Rodríguez",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 8.6,
       "detalle": "Portería a cero",
       "mvp": false
@@ -190,7 +190,7 @@
      {
       "pos": "defender",
       "nombre": "Marc Sule",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 8.4,
       "detalle": "Portería a cero",
       "mvp": false
@@ -230,7 +230,7 @@
      {
       "pos": "forward",
       "nombre": "Angel Ramos",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 9.0,
       "detalle": "3 goles · MVP",
       "mvp": true
@@ -265,7 +265,7 @@
     },
     {
      "local": "Betis365 FC",
-     "visitante": "Jagger de Munchen FC",
+     "visitante": "Jagger de München FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
      "gl": 8,
@@ -402,7 +402,7 @@
   }
  ],
  "youtube": [],
- "version": 2,
- "huella": "daa5868695b7",
+ "version": 3,
+ "huella": "49e3dcef1809",
  "actualizada": "2026-12-19"
 }

@@ -18,7 +18,7 @@
      "mvp": "Maxi Alvarenga"
     },
     {
-     "local": "UE Rodanois",
+     "local": "UE Roda Nois",
      "visitante": "Olimpo FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
@@ -51,7 +51,7 @@
      "mvp": "Denis Vera"
     }
    ],
-   "cronica": "31 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Rodanois ganó por la mínima a Olimpo FC, 2-1.",
+   "cronica": "31 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 10-2 a Quillo United FC. UE Roda Nois ganó por la mínima a Olimpo FC, 2-1.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -75,7 +75,7 @@
      {
       "pos": "defender",
       "nombre": "Isaac García",
-      "equipo": "UE Rodanois",
+      "equipo": "UE Roda Nois",
       "nota": 7.4,
       "detalle": "Solo 1 encajado",
       "mvp": false
@@ -83,7 +83,7 @@
      {
       "pos": "defender",
       "nombre": "Espí",
-      "equipo": "UE Rodanois",
+      "equipo": "UE Roda Nois",
       "nota": 7.4,
       "detalle": "Solo 1 encajado",
       "mvp": false
@@ -131,7 +131,7 @@
     },
     {
      "local": "Garchandgo FC",
-     "visitante": "West Jamon FC",
+     "visitante": "West Jamón FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
      "gl": 3,
@@ -142,7 +142,7 @@
     },
     {
      "local": "Pachanguitas FC",
-     "visitante": "Los Reyes del Pescaito Frito FC",
+     "visitante": "Reyes del Pescaito FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
      "gl": 0,
@@ -174,7 +174,7 @@
      "mvp": null
     }
    ],
-   "cronica": "32 goles en 4 partidos en la Superliga Tarde. Los Reyes del Pescaito Frito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6.",
+   "cronica": "32 goles en 4 partidos en la Superliga Tarde. Reyes del Pescaito FC firmó el resultado más contundente de la jornada: 8-0 a Pachanguitas FC. Milagritos FC ganó por la mínima a Junior do Brasil FC, 7-6.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -190,7 +190,7 @@
      {
       "pos": "defender",
       "nombre": "Aitor Moreno",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 8.7,
       "detalle": "1 gol",
       "mvp": false
@@ -198,7 +198,7 @@
      {
       "pos": "defender",
       "nombre": "Francis",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 8.6,
       "detalle": "1 gol",
       "mvp": false
@@ -230,7 +230,7 @@
      {
       "pos": "forward",
       "nombre": "Pogba",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 9.0,
       "detalle": "3 goles · MVP",
       "mvp": true
@@ -264,7 +264,7 @@
      "mvp": "Edu Lagüens"
     },
     {
-     "local": "Jagger de Munchen FC",
+     "local": "Jagger de München FC",
      "visitante": "Estrella Coja FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
@@ -297,7 +297,7 @@
      "mvp": "Sergio Mercado"
     }
    ],
-   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de Munchen FC y Estrella Coja FC se repartieron los puntos (3-3).",
+   "cronica": "34 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 11-0 a Omiedo FC. Jagger de München FC y Estrella Coja FC se repartieron los puntos (3-3).",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -407,7 +407,7 @@
   }
  ],
  "youtube": [],
- "version": 2,
- "huella": "a3078969ff7a",
+ "version": 3,
+ "huella": "f7a282e9a207",
  "actualizada": "2026-12-19"
 }

@@ -79,7 +79,7 @@
    },
    {
     "pos": 7,
-    "equipo": "UE Rodanois",
+    "equipo": "UE Roda Nois",
     "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
     "pj": 9,
     "g": 2,
@@ -105,7 +105,7 @@
   "Superliga Tarde": [
    {
     "pos": 1,
-    "equipo": "Los Reyes del Pescaito Frito FC",
+    "equipo": "Reyes del Pescaito FC",
     "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
     "pj": 9,
     "g": 6,
@@ -141,7 +141,7 @@
    },
    {
     "pos": 4,
-    "equipo": "West Jamon FC",
+    "equipo": "West Jamón FC",
     "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
     "pj": 9,
     "g": 5,
@@ -311,7 +311,7 @@
    },
    {
     "pos": 8,
-    "equipo": "Jagger de Munchen FC",
+    "equipo": "Jagger de München FC",
     "escudo": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
     "pj": 9,
     "g": 2,
@@ -385,7 +385,7 @@
   },
   {
    "jugador": "RODRIGO ARAUJO",
-   "equipo": "West Jamon FC",
+   "equipo": "West Jamón FC",
    "goles": 11
   },
   {
@@ -395,7 +395,7 @@
   },
   {
    "jugador": "OLEG BORREGO",
-   "equipo": "West Jamon FC",
+   "equipo": "West Jamón FC",
    "goles": 11
   }
  ],
@@ -535,24 +535,24 @@
      },
      {
       "jugador": "Oleg Borrego",
-      "equipo": "West Jamon FC",
+      "equipo": "West Jamón FC",
       "n": 11
      },
      {
       "jugador": "Rodrigo Araujo",
-      "equipo": "West Jamon FC",
+      "equipo": "West Jamón FC",
       "n": 11
      },
      {
       "jugador": "Angel Ramos",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "n": 10
      }
     ],
     "mvp": [
      {
       "jugador": "Juan Camilo",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "n": 4
      },
      {
@@ -562,7 +562,7 @@
      },
      {
       "jugador": "Rodrigo Araujo",
-      "equipo": "West Jamon FC",
+      "equipo": "West Jamón FC",
       "n": 3
      },
      {
@@ -583,7 +583,7 @@
       "pj": 9
      },
      {
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "n": 11,
       "pj": 9
      },
@@ -599,19 +599,19 @@
       {
        "pos": "goalkeeper",
        "nombre": "Marc Rodríguez",
-       "equipo": "Los Reyes del Pescaito Frito FC",
+       "equipo": "Reyes del Pescaito FC",
        "nota": 6.1
       },
       {
        "pos": "defender",
        "nombre": "FRANCIS",
-       "equipo": "Los Reyes del Pescaito Frito FC",
+       "equipo": "Reyes del Pescaito FC",
        "nota": 7.4
       },
       {
        "pos": "defender",
        "nombre": "Aitor Moreno  Javier",
-       "equipo": "Los Reyes del Pescaito Frito FC",
+       "equipo": "Reyes del Pescaito FC",
        "nota": 7.2
       },
       {
@@ -765,7 +765,7 @@
   "fairplay": {
    "Superliga Mañana": [
     {
-     "equipo": "UE Rodanois",
+     "equipo": "UE Roda Nois",
      "n": 4
     },
     {
@@ -830,7 +830,7 @@
    },
    {
     "jugador": "Juan Camilo",
-    "equipo": "Los Reyes del Pescaito Frito FC",
+    "equipo": "Reyes del Pescaito FC",
     "liga": "Superliga Tarde",
     "n": 4,
     "goles": 6
@@ -851,7 +851,7 @@
    },
    {
     "jugador": "Rodrigo Araujo",
-    "equipo": "West Jamon FC",
+    "equipo": "West Jamón FC",
     "liga": "Superliga Tarde",
     "n": 3,
     "goles": 11

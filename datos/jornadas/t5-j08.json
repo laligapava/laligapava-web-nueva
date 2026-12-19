@@ -8,7 +8,7 @@
    "partidos": [
     {
      "local": "Marroni FC",
-     "visitante": "UE Rodanois",
+     "visitante": "UE Roda Nois",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
      "gl": 5,
@@ -51,7 +51,7 @@
      "mvp": "Eric Moya"
     }
    ],
-   "cronica": "34 goles en 4 partidos en la Superliga Mañana. Marroni FC ganó por la mínima a UE Rodanois, 5-4.",
+   "cronica": "34 goles en 4 partidos en la Superliga Mañana. Marroni FC ganó por la mínima a UE Roda Nois, 5-4.",
    "ideal": {
     "formacion": "1-3-2-1",
     "fuente": "datos",
@@ -152,7 +152,7 @@
      "mvp": "Emil Madariaga"
     },
     {
-     "local": "West Jamon FC",
+     "local": "West Jamón FC",
      "visitante": "Nakama Lounge FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
@@ -164,7 +164,7 @@
     },
     {
      "local": "Junior do Brasil FC",
-     "visitante": "Los Reyes del Pescaito Frito FC",
+     "visitante": "Reyes del Pescaito FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
      "gl": 1,
@@ -206,7 +206,7 @@
      {
       "pos": "defender",
       "nombre": "Francis",
-      "equipo": "Los Reyes del Pescaito Frito FC",
+      "equipo": "Reyes del Pescaito FC",
       "nota": 8.1,
       "detalle": "1 gol",
       "mvp": false
@@ -254,7 +254,7 @@
     },
     {
      "local": "Yeguas Grises FC",
-     "visitante": "Jagger de Munchen FC",
+     "visitante": "Jagger de München FC",
      "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
      "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
      "gl": 8,
@@ -417,7 +417,7 @@
   }
  ],
  "youtube": [],
- "version": 2,
- "huella": "127b8baf864d",
+ "version": 3,
+ "huella": "39541373e775",
  "actualizada": "2026-12-19"
 }
