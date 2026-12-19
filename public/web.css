@@ -552,3 +552,5 @@ h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
 .fotos-mosaico img{width:100%;height:auto;border-radius:14px}
 @media(max-width:900px){.fotos-mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fotos-mosaico{grid-template-columns:minmax(0,1fr)}}
+.fotos-mosaico.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.fotos-mosaico.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}

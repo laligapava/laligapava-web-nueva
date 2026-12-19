@@ -174,10 +174,10 @@ def faq_items():
         ('¿Cuántos partidos se juegan?', f"Como mínimo, garantizados: {TURNO['manana']['partidos_temporada']} partidos por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split) y {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split)."),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
         ('¿Cuántos jugadores puede tener un equipo?', 'Hasta 16 fichas en fútbol 7 y hasta 12 en fútbol 5, con 3 fichajes incluidos durante la temporada. El precio es el mismo tengas los jugadores que tengas.'),
-        ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados. El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
+        ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados. Hay dos divisiones, Superliga y Liga Oro. El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
         ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
         ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
-        ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en el Constantí Miranda los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
+        ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en un campo propio del Constantí Miranda los sábados y los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Cada día hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
         ('¿Puedo apuntarme solo, sin equipo?', 'Escríbenos por WhatsApp y te contamos qué equipos buscan jugadores en tu horario.'),
         ('¿Se pueden ver los partidos?', 'Sí. Todos los partidos se narran en directo en Twitch (twitch.tv/laligapava y twitch.tv/laligapava2) y quedan guardados en YouTube. Cada jornada tiene su álbum de fotos en Facebook y sus estadísticas en Klasifica.'),
         ('¿Cómo se reserva una plaza?', f"Con el formulario de pre-reserva: no se paga nada al rellenarlo y te escribimos por WhatsApp para confirmarla. También puedes escribir al {L['contacto']['whatsapp_texto']}."),
@@ -693,6 +693,20 @@ def en_sede(x, s):
     return x.get('sede') == s['id'] or s['nombre'] in txt or s['ciudad'].split(' de ')[0] in txt
 
 
+def fotos_recientes(s, b):
+    """4 fotos de la última jornada con fotos de esta sede (presi, 19/12/2026: «de cada campo tambien podrias poner 4 fotos de las
+    jornadas de esta temporada, las ultimas que asi queda más reciente todo»). Se renueva sola con cada sincronización."""
+    for j in reversed(J):
+        f = (j.get('fotos') or {}).get(s['id'])
+        if f and f.get('fotos'):
+            fecha = '/'.join(reversed(j['fecha'].split('-')))
+            return (cabeza(f'Temporada {j["temporada"]} · jornada {j["jornada"]}', 'Lo último', 'en este campo.', f'Fotos del {fecha}.')
+                    + '<div class="fotos-mosaico cuatro">' + ''.join(f'<img src="{b}{x}" alt="Jornada {j["jornada"]} en {e(s["nombre"])}" loading="lazy">' for x in f['fotos'][:4]) + '</div>'
+                    + f'<div class="medios"><a class="btn sec" href="{b}jornadas/t{j["temporada"]}-jornada-{j["jornada"]}/">Ver la jornada</a>'
+                    f'<a class="btn sec" href="{f["album"]}" rel="noopener">Álbum completo ({f["n"]} fotos)</a></div>')
+    return ''
+
+
 def horario_semanal(s):
     """Rejilla L–D con las ligas de la sede (como «Horario semanal» de TikiTaka; presi, 19/12/2026: «tambien como distribuyen
     la liga de cada campo con su situacion»). Filtro por competición."""
@@ -755,9 +769,10 @@ def sedes():
                   + f'<section class="claro"><div class="wrap">{cabeza("Horario semanal", "Qué se juega", "cada día.", "Las ligas de esta sede, por día y franja. Filtra por competición.")}{horario_semanal(s)}</div></section>'
                   + (f'<section><div class="wrap">{cabeza("La liga de aquí", "Equipos", "que juegan aquí.", "Temporada 5, datos de Klasifica.")}{eqs}'
                      f'<div class="medios"><a class="btn sec" href="{b}jornadas/">Clasificación y resultados</a></div></div></section>' if eqs else '')
-                  + (f'<section class="claro"><div class="wrap">{cabeza("En el campo", "Así se juega", "aquí.", "Equipos de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if s['id'] == 'la-pava-stadium' else '')
-                  + f'<section{"" if s["id"] == "la-pava-stadium" else " class=claro"}><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
-                  + f'<section{" class=claro" if s["id"] == "la-pava-stadium" else ""}><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
+                  + (f'<section class="claro"><div class="wrap">{fotos_recientes(s, b)}</div></section>' if fotos_recientes(s, b) else '')
+                  + (f'<section><div class="wrap">{cabeza("En el campo", "Así se juega", "aquí.", "Equipos de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if s['id'] == 'la-pava-stadium' else '')
+                  + f'<section{" class=claro" if s["id"] == "la-pava-stadium" else ""}><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
+                  + f'<section{"" if s["id"] == "la-pava-stadium" else " class=claro"}><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
         pagina(ruta, f"{s['nombre']} ({s['ciudad']}) · Sede de La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos} de fútbol 7 de césped artificial. Horario semanal de las ligas, equipos y cómo llegar.",
                cuerpo, [{'@context': 'https://schema.org', '@type': 'SportsActivityLocation', 'name': s.get('nombre_largo', s['nombre']), 'hasMap': s['mapa'], 'description': s['texto'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
@@ -1004,8 +1019,8 @@ def extras():
 - Precio por equipo (la temporada tiene 2 splits): {PRECIO_TXT} {L['precio']['iva']}. {L['precio']['plantilla']}
 - Partidos garantizados: {TURNO['manana']['partidos_temporada']} por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split), {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split).
 - {L['precio']['equipacion']}
-- Fútbol 7: domingos de 12 a 16 h y de 16 a 21 h (y sábados desde septiembre de 2027). Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.
-- Fútbol 7 Femenino: Constantí Miranda, domingos 12–16 h y 16–21 h, {c['futbol-7-femenino']['inicio'].lower()}.
+- Fútbol 7 masculino: dos divisiones, Superliga (La Pava Stadium) y Liga Oro (Constantí Miranda); domingos de 12 a 16 h y de 16 a 21 h, y desde septiembre de 2027 también sábados (16 plazas de mañana y 20 de tarde). Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.
+- Fútbol 7 Femenino: Constantí Miranda (campo propio), sábados y domingos 12–16 h (8 plazas) y 16–21 h (10 plazas), {c['futbol-7-femenino']['inicio'].lower()}.
 - Fútbol 5: La Pava Stadium, martes y miércoles de 19 a 23 h (desde septiembre de 2027), con todo lo del fútbol 7 menos la F7 World Cup.
 - Plazas abiertas para enero de 2027: Liga Oro Mañanas (Constantí Miranda, domingo 12–16 h, 1.440 €) y Liga Oro Tarde (domingo 16–21 h, 1.060 €). La Pava Stadium está completo los domingos.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.

@@ -45,7 +45,7 @@
    "lng": 2.0005095,
    "mapa": "https://maps.app.goo.gl/w8k7oJUGnKEdoWYb9",
    "foto": "assets/st-la-pava.jpg",
-   "texto": "El estadio de casa en Castelldefels: aquí se juegan la Superliga Mañana y la Superliga Tarde los domingos y, desde septiembre de 2027, el fútbol 5 entre semana y el fútbol 7 de los sábados."
+   "texto": "El estadio de casa en Castelldefels: aquí se juega la Superliga, los domingos y, desde septiembre de 2027, también los sábados, además del fútbol 5 entre semana."
   },
   {
    "id": "constanti-miranda",
@@ -56,7 +56,7 @@
    "superficie": "césped artificial",
    "mapa": "https://maps.app.goo.gl/BoBrGZhjnXJQdW6YA",
    "foto": "assets/st-constanti-opt.jpg",
-   "texto": "Dos campos de fútbol 7 en Sant Boi de Llobregat: Liga Oro Mañanas, Liga Oro Tarde, el Fútbol 7 Femenino (desde septiembre de 2027) y los sábados.",
+   "texto": "Dos campos de fútbol 7 en Sant Boi de Llobregat: en uno se juega la Liga Oro y en el otro, desde septiembre de 2027, el Fútbol 7 Femenino, sábados y domingos.",
    "lat": 41.3353958,
    "lng": 2.0251834,
    "_coords": "Pin del enlace de Google Maps de la propia liga (maps.app.goo.gl/BoBrGZhjnXJQdW6YA), comprobado con OpenStreetMap el 19/12/2026."
@@ -103,8 +103,8 @@
      "estado": "Última plaza"
     },
     {
-     "nombre": "Sábado mañana",
-     "sede_texto": "La Pava Stadium o Sant Boi (tú eliges)",
+     "nombre": "Superliga Sábado Mañana",
+     "sede": "la-pava-stadium",
      "dia": "Sábado",
      "horario": "12:00 – 16:00 h",
      "nueva": true,
@@ -112,8 +112,26 @@
      "estado": "Sept. 2027"
     },
     {
-     "nombre": "Sábado tarde",
-     "sede_texto": "La Pava Stadium o Sant Boi (tú eliges)",
+     "nombre": "Liga Oro Sábado Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "12:00 – 16:00 h",
+     "nueva": true,
+     "plazas": 8,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Superliga Sábado Tarde",
+     "sede": "la-pava-stadium",
+     "dia": "Sábado",
+     "horario": "16:00 – 21:00 h",
+     "nueva": true,
+     "plazas": 10,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Liga Oro Sábado Tarde",
+     "sede": "constanti-miranda",
      "dia": "Sábado",
      "horario": "16:00 – 21:00 h",
      "nueva": true,
@@ -121,9 +139,10 @@
      "estado": "Sept. 2027"
     }
    ],
-   "texto": "La competición de siempre: ligas de fútbol 7 los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
+   "texto": "La competición de siempre: ligas de fútbol 7 en dos divisiones, Superliga y Liga Oro, los domingos entre Castelldefels y Sant Boi y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
    "precio_desde": 940,
-   "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027."
+   "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027.",
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)»."
   },
   {
    "id": "futbol-7-femenino",
@@ -136,14 +155,32 @@
    "inicio": "Septiembre de 2027 a mayo de 2028",
    "ligas": [
     {
-     "nombre": "Femenina Mañana",
+     "nombre": "Femenina Sábado Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "12:00 – 16:00 h",
+     "nueva": true,
+     "plazas": 8,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Femenina Sábado Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "16:00 – 21:00 h",
+     "nueva": true,
+     "plazas": 10,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Femenina Domingo Mañana",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
      "plazas": 8
     },
     {
-     "nombre": "Femenina Tarde",
+     "nombre": "Femenina Domingo Tarde",
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "16:00 – 21:00 h",
@@ -152,7 +189,8 @@
    ],
    "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
    "precio_desde": 940,
-   "corto": "Domingos en Sant Boi, desde septiembre de 2027."
+   "corto": "Sábados y domingos en Sant Boi, desde septiembre de 2027.",
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)»."
   },
   {
    "id": "futbol-5",
