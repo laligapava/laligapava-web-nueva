@@ -406,5 +406,32 @@
         "Videoresúmenes"
       ]
     ]
+  },
+  "propuesta": {
+    "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",
+    "frase": "La única liga de fútbol 7 en directo: todos los partidos narrados en streaming, en varios campos a la vez.",
+    "corta": "La única liga de fútbol 7 en directo con streaming narrado y multicampo.",
+    "puntos": [
+      [
+        "mic",
+        "Streaming narrado",
+        "Cada partido con su narrador, en directo."
+      ],
+      [
+        "multicampo",
+        "Multicampo al unísono",
+        "Los 3 campos se emiten a la vez."
+      ],
+      [
+        "play",
+        "Twitch y YouTube",
+        "Directo en Twitch, repetición en YouTube."
+      ],
+      [
+        "grafica",
+        "Estadísticas en vivo",
+        "Goles y MVP en Klasifica al momento."
+      ]
+    ]
   }
 }

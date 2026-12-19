@@ -22,6 +22,10 @@ J = sorted((json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join
            key=lambda j: (j['temporada'], j['jornada']))
 URL = L['url']
 HOY = dt.date.today().isoformat()
+import hashlib
+# Versión de CSS/JS por contenido: si cambia el estilo, cambia la URL y ningún móvil se queda con el antiguo en caché
+# (presi, 19/12/2026, capturas del iPhone con la plantilla sin estilo).
+VER = hashlib.md5(b''.join(open(os.path.join(RAIZ, 'estilo', f), 'rb').read() for f in ('web.css', 'web.js'))).hexdigest()[:10]
 SEDES = {s['id']: s for s in L['sedes']}
 e = html.escape
 PAGINAS = []  # (ruta, lastmod)
@@ -41,7 +45,8 @@ def ld(obj):
 ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': URL + '/#liga', 'name': L['nombre'], 'url': URL + '/',
        'logo': URL + '/assets/logo-halcon.png', 'sport': 'Fútbol 7', 'foundingDate': str(L['fundacion']),
        'founder': {'@type': 'Person', 'name': L['fundador']}, 'slogan': L['lema'],
-       'description': f"Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
+       'description': f"{L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
+       'knowsAbout': ['Fútbol 7', 'Fútbol 5', 'Retransmisión deportiva en directo', 'Streaming narrado', 'Multicampo'],
        'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Baix Llobregat', 'Barcelona'],
        'email': L['contacto']['email'], 'telephone': L['contacto']['whatsapp'],
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'inscripciones', 'telephone': L['contacto']['whatsapp'],
@@ -80,7 +85,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <link rel="icon" href="{b}assets/logo-halcon-opt.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="{b}web.css?v={HOY}">
+<link rel="stylesheet" href="{b}web.css?v={VER}">
 <script>document.documentElement.className='js'</script>
 {ld(ORG)}{''.join(ld(s) for s in schema)}
 </head><body>
@@ -92,14 +97,14 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 </div></header>
 <main>{('<div class="wrap pagina-cab">' + mig + '</div>') if mig else ''}{cuerpo}</main>
 <footer class="pie"><div class="wrap cols">
-<div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Sedes en Castelldefels (La Pava Stadium) y Sant Boi de Llobregat (Constantí Miranda). {e(L['lema'])}.</p>
+<div><h3>La Liga Pava</h3><p>{e(L['propuesta']['corta'])} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Sedes en Castelldefels (La Pava Stadium) y Sant Boi de Llobregat (Constantí Miranda). {e(L['lema'])}.</p>
 <p>WhatsApp <a href="{WA}">{L['contacto']['whatsapp_texto']}</a> · <a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>La liga</h3><ul>{''.join(f'<li><a href="{b}{u}">{n}</a></li>' for n, u in MENU)}<li><a href="{L['normativa_pdf']}" rel="noopener">Normativa (PDF)</a></li></ul></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Pre-reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
 <div><h3>Síguenos</h3><ul><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['klasifica']}">Klasifica</a></li></ul></div>
 </div><div class="wrap" style="margin-top:34px;font-size:13px;color:#8d887f">© {dt.date.today().year} La Liga Pava · Producción audiovisual: {e(L['produccion'])} · <a href="{b}privacidad-cookies.html">Privacidad y cookies</a></div></footer>
 <div class="barra"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
-<script src="{b}web.js?v={HOY}" defer></script>
+<script src="{b}web.js?v={VER}" defer></script>
 </body></html>"""
     dest = os.path.join(PUB, ruta, 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -153,6 +158,7 @@ def faq_items():
     g = L['gala']
     c = {x['id']: x for x in L['competiciones']}
     return [
+        ('¿Qué hace diferente a La Liga Pava?', f"Es la única liga de fútbol 7 en directo: todos los partidos se narran en streaming y se emiten varios campos a la vez (multicampo), en La Pava Stadium y en el Constantí Miranda, por Twitch (twitch.tv/laligapava y twitch.tv/laligapava2), con la repetición en YouTube y las estadísticas al momento en Klasifica."),
         ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Desde {L['fundacion']} han pasado por la liga {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos; esta temporada compiten {T['jugadores']} jugadores en {T['equipos']} equipos."),
         ('¿Cuánto cuesta inscribir a un equipo?', f"En fútbol 7 (masculino o femenino), 840 € por equipo y split en horario de mañana y 940 € de tarde: 1.680 € y 1.880 € la temporada completa, que tiene dos splits. En fútbol 5, 640 € por split (1.280 € la temporada). {L['precio']['iva']}, en un pago o en dos plazos. {L['precio']['plantilla']}"),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
@@ -203,22 +209,24 @@ ICON = {
     'escudo': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/>',
     'mundo': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    'multicampo': '<rect x="2" y="4" width="9" height="7" rx="1"/><rect x="13" y="4" width="9" height="7" rx="1"/><rect x="7.5" y="13" width="9" height="7" rx="1"/><path d="M6.5 4v7M17.5 4v7M12 13v7"/>',
     'estrella': '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     'play': '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
 }
-ICONO_INCLUYE = {'Árbitros federados': 'silbato', 'Narración en directo': 'mic', 'Fotografía profesional': 'camara', 'Estadísticas en vivo': 'grafica',
+ICONO_INCLUYE = {'Árbitros federados': 'silbato', 'Narración en directo': 'mic', 'Streaming multicampo': 'multicampo', 'Fotografía profesional': 'camara', 'Estadísticas en vivo': 'grafica',
                  'Pack de bienvenida': 'regalo', 'Material deportivo': 'balon', 'Hidratación': 'gota', 'Premios exclusivos': 'trofeo',
                  'Sorteos': 'ticket', 'Seguro médico': 'escudo', 'F7 World Cup': 'mundo'}
 
 
 def ico(n, cls='ic'):
-    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+    return (f'<svg class="{cls}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
             f'stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>')
 
 
 def iconos(items):
     """items: [(icono, título, línea)]"""
-    return '<div class="iconos">' + ''.join(
+    fila = all(not s for _, _, s in items)  # solo títulos (premios): icono y nombre en una fila
+    return f'<div class="iconos{" fila" if fila else ""}">' + ''.join(
         f'<div class="icono reveal">{ico(i)}<b>{e(t)}</b>' + (f'<span>{e(s)}</span>' if s else '') + '</div>' for i, t, s in items) + '</div>'
 
 
@@ -254,7 +262,7 @@ def liga_html(x, extra=''):
     nueva = ' <em class="chip oro" style="font-style:normal">Nueva</em>' if x.get('nueva') else ''
     pre = e(extra) + ' · ' if extra else ''
     return (f'<div class="liga"><b>{e(x["nombre"])}{nueva}</b>{chip}'
-            f'<span>{pre}{e(x["dia"])} {e(x["horario"])} · {e(sede_de(x))}</span></div>')
+            f'<span>{pre}<span class="nb">{e(x["dia"])} {e(x["horario"])}</span> · <span class="nb">{e(sede_de(x))}</span></span></div>')
 
 
 def comp_panel(c, b, enlace=True):
@@ -315,14 +323,18 @@ def portada():
     items = faq_items()[:5]
     cuerpo = f"""
 <section class="hero"><div class="wrap"><div class="hero-g">
-<div><span class="eyebrow">{e(L['temporada_actual']['nombre'])} · vuelve el 10 de enero</span>
-<h1>Liga de fútbol 7 amateur <span class="nar">en el Baix Llobregat</span></h1>
-<p class="lead">Domingos en Castelldefels y Sant Boi. Árbitros, narración y estadísticas en cada partido.</p>
+<div><span class="vivo">En directo</span><span class="eyebrow">{e(L['temporada_actual']['nombre'])} · vuelve el 10 de enero</span>
+<h1>Liga de fútbol 7 en directo <span class="nar">en el Baix Llobregat</span></h1>
+<p class="lead">{e(L['propuesta']['frase'])}</p>
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Pre-reservar plaza</a><a class="btn sec" href="precios/">Calcula tu precio</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
 </div>
 <div class="cifras"><div><b>{L['acumulado']['jugadores']}</b><span>jugadores desde {L['fundacion']}</span></div><div><b>{L['acumulado']['equipos']}</b><span>equipos desde {L['fundacion']}</span></div>
 <div><b>{T['equipos']}</b><span>equipos esta temporada</span></div><div><b>3</b><span>campos en 2 sedes</span></div></div></div></section>
+
+<section class="directo"><div class="wrap">{cabeza('Lo que nos hace únicos', 'La única liga en directo.', 'Todos los campos a la vez.', 'Cada partido narrado en streaming, en las dos sedes y los tres campos al mismo tiempo.')}
+{iconos([tuple(x) for x in L['propuesta']['puntos']])}
+<div class="medios"><a class="btn" href="{L['redes']['twitch']}" rel="noopener">{ico('play')} Ver en Twitch</a><a class="btn sec" href="{L['redes']['twitch2']}" rel="noopener">Segundo canal</a><a class="btn sec" href="{L['redes']['youtube']}" rel="noopener">YouTube</a></div></div></section>
 
 <section class="claro"><div class="wrap">{cabeza('Competiciones', 'Elige tu liga.', 'Tres formas de jugar.', 'Precio por equipo, no por jugador. IVA incluido.')}
 {tabs('comp', [(c['nombre'], comp_panel(c, '')) for c in L['competiciones']])}</div></section>
@@ -335,8 +347,8 @@ def portada():
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar']), ('Entrada', f"{g['entrada']} €")])}</div>
 <a class="btn" href="gala/">Ver la gala</a></div></div></section>
 {faq_bloque(items)}"""
-    pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en Castelldefels y Sant Boi (Baix Llobregat)',
-           f"Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}. Domingos en Castelldefels y Sant Boi, desde 840 € por equipo y split, árbitros federados y partidos narrados en directo.",
+    pagina('', 'La Liga Pava · Liga de fútbol 7 en directo, narrada en streaming · Castelldefels y Sant Boi',
+           f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde 840 € por equipo y split.",
            cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'}, faq_schema(items)])
 
 
@@ -493,7 +505,7 @@ def gala():
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="banda" style="grid-template-columns:minmax(0,1fr)"><div>'
               f'<span class="eyebrow">Fin de la Temporada 5 · jugadores e invitados</span><h1>Gala <span class="oro">Pava</span></h1>'
               f'<p class="lead" style="margin-top:16px">La noche de los premios de la temporada.</p>{datos}'
-              f'<p style="margin-top:22px"><span class="chip oro">{e(g["venta"])}</span></p></div></div></div></section>'
+              f'<p style="margin-top:22px"><span class="chip oro">Venta online: próximamente</span></p></div></div></div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Premios", "Todos", "los premios.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([("trofeo", p, "") for p in g["premios"]])}</div></section>'
               + faq_bloque(items, '../'))
     pagina('gala/', 'Gala Pava 2027 · 8 de mayo · Hotel SB BCN Castelldefels · La Liga Pava',
@@ -521,7 +533,7 @@ def extras():
     ult = J[-1] if J else None
     llms = f"""# La Liga Pava
 
-> Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat (Barcelona) desde {L['fundacion']}. Sedes: La Pava Stadium (Castelldefels, 1 campo) y Constantí Miranda (Sant Boi de Llobregat, 2 campos). {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos desde {L['fundacion']}; en la {L['temporada_actual']['nombre']} compiten {T['jugadores']} jugadores en {T['equipos']} equipos.
+> {L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat (Barcelona) desde {L['fundacion']}. Sedes: La Pava Stadium (Castelldefels, 1 campo) y Constantí Miranda (Sant Boi de Llobregat, 2 campos). {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos desde {L['fundacion']}; en la {L['temporada_actual']['nombre']} compiten {T['jugadores']} jugadores en {T['equipos']} equipos.
 
 ## Datos clave
 - Temporada: {L['temporada']} La segunda parte de la {L['temporada_actual']['nombre']} empieza el {L['temporada_actual']['vuelta_texto']}.
@@ -531,7 +543,7 @@ def extras():
 - Fútbol 7 Femenino: Constantí Miranda, domingos 12–16 h y 16–21 h, {c['futbol-7-femenino']['inicio'].lower()}.
 - Fútbol 5: La Pava Stadium, martes y miércoles de 19 a 23 h (desde septiembre de 2027), con todo lo del fútbol 7 menos la F7 World Cup.
 - Plazas abiertas para enero de 2027: Liga Oro Mañanas (Constantí Miranda, domingo 12–16 h, 1.440 €) y Liga Oro Tarde (domingo 16–21 h, 1.060 €). La Pava Stadium está completo los domingos.
-- Todos los partidos narrados en directo en Twitch y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
+- Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Entrada {g['entrada']} €, grupos {g['entrada_grupo']} € por persona.
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 

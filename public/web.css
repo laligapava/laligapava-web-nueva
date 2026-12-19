@@ -207,3 +207,45 @@ details p{color:var(--soft);padding-bottom:16px;max-width:820px;margin:0}
 .eyebrow{flex-wrap:wrap;max-width:100%}.liga b,.liga span{min-width:0;overflow-wrap:anywhere}
 .liga{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:600px){.liga{grid-template-columns:minmax(0,1fr)}.chip{white-space:normal}}
+/* «En directo»: lo que nos diferencia (presi, 19/12/2026) */
+.vivo{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#E5322D;border-radius:6px;padding:5px 10px;margin:0 12px 18px 0;vertical-align:middle}
+.vivo:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:late 1.4s infinite}
+@keyframes late{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.vivo:before{animation:none}}
+.directo{background:radial-gradient(90% 120% at 100% 0%,rgba(229,50,45,.16),transparent 60%),var(--bg)}
+.directo .icono svg{color:#ff5a4f}
+/* Móvil sin líneas partidas (presi, 19/12/2026: «que se eviten las líneas en móvil que queden saltadas en 2 si es la misma,
+   el encuadre adaptado a cada móvil»): titulares equilibrados, piezas cortas en una línea, pestañas deslizables y foto
+   entera ajustada a la altura de cada pantalla. */
+h1,h2,h3{text-wrap:balance}
+.nb{white-space:nowrap}
+.wrap{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+.tabs button,.chip,.k,.hechos b,.liga b,.btn,.flecha,.eyebrow{white-space:nowrap}
+.btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;padding:10px 12px;font-size:clamp(12px,3.6vw,14px)}
+  .medios .btn,.pagina-j .btn{white-space:nowrap}
+  .hero-foto{max-width:none;width:auto;justify-self:center;background:none}
+  .hero-foto img{width:auto;max-width:100%;max-height:min(62svh,560px);margin:0 auto;border-radius:var(--r)}
+  .eyebrow{white-space:normal;font-size:clamp(10px,3vw,12px);letter-spacing:.1em}
+  .hechos b{font-size:clamp(13px,3.9vw,15px)}
+  .liga b{font-size:clamp(14px,4.2vw,16px)}
+  .partido{font-size:clamp(11px,3.4vw,13px)}
+  .cifras span{font-size:clamp(11px,3.4vw,13px)}
+  .chip{font-size:clamp(9px,2.7vw,11px)}
+}
+@media(max-width:600px) and (max-height:700px){.hero-foto img{max-height:52svh}}
+.iconos.fila .icono{display:flex;align-items:center;gap:12px}.iconos.fila .icono svg{margin:0}
+.liga b{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+@media(max-width:600px){
+  .icono b{font-size:clamp(12.5px,3.5vw,15px)}.icono{padding:13px 12px}
+  .iconos.fila{grid-template-columns:1fr}
+  .liga b .chip{padding:3px 7px}
+  .partido{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start}
+  .partido .l,.partido .v{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:5px;text-wrap:balance}
+  .partido .l img{order:-1}
+  .partido .m{align-self:center}
+}
+@media(max-width:600px){[data-tabs]>.tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}
