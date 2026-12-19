@@ -103,7 +103,8 @@
      "sede": "constanti-miranda",
      "dia": "Domingo",
      "horario": "12:00 – 16:00 h",
-     "nueva": true,
+     "nueva": "Próximamente",
+     "_cita_nueva": "Presi, 19/12/2026: «y la de liga oro mañana en vez de nueva, por proximamente».",
      "estado": "Quedan 3",
      "nota": "Nueva liga: arranca el 10 de enero de 2027."
     },
@@ -216,7 +217,7 @@
    "fichas": 12,
    "fichajes": 3,
    "world_cup": false,
-   "formato": "Liga y copa (miércoles)",
+   "formato": "Liga y copa (miércoles)", "duracion": "2 × 25 min", "_cita_duracion": "Presi, 19/12/2026: «partidos de fut 5 igual de minutos que el resto».",
    "ligas": [
     {
      "nombre": "Fútbol 5 Martes",

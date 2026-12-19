@@ -489,10 +489,13 @@ def sede_tag(x):
 
 
 def leyenda(turnos=('man', 'tar', 'f5'), sedes=True):
-    out = ''.join(f'<span class="ley t-{t}"><i></i>{TURNO_TXT[t] if t != "f5" else "Fútbol 5 · entre semana"}</span>' for t in turnos)
+    # Presi, 19/12/2026: «los botones de colores estaria bien que fueran interactivos y filtraran, de mañanas, de tarde, por estadio...»
+    if len(turnos) < 2 and not sedes:
+        return ''
+    out = ''.join(f'<button type="button" class="ley t-{t}" data-ft="{t}" aria-pressed="false"><i></i>{TURNO_TXT[t] if t != "f5" else "Fútbol 5 · entre semana"}</button>' for t in turnos) if len(turnos) > 1 else ''
     if sedes:
-        out += ''.join(f'<span class="ley s-{s["id"]}"><i></i>{e(s["nombre"])}</span>' for s in L['sedes'])
-    return f'<div class="leyenda" aria-label="Leyenda de colores">{out}</div>'
+        out += ''.join(f'<button type="button" class="ley s-{s["id"]}" data-fs="{s["id"]}" aria-pressed="false"><i></i>{e(s["nombre"])}</button>' for s in L['sedes'])
+    return f'<div class="leyenda" role="group" aria-label="Filtrar por franja y sede">{out}</div>'
 
 
 def liga_html(x, extra=''):
@@ -501,10 +504,11 @@ def liga_html(x, extra=''):
         est = (est + ' · ' if est else '') + f"{x['plazas']} plazas"
     cls = 'chip lleno' if est == 'Completo' else 'chip'
     chip = f'<em class="{cls}" style="font-style:normal">{e(est)}</em>' if est else ''
-    nueva = ' <em class="chip oro" style="font-style:normal">Nueva</em>' if x.get('nueva') else ''
+    etiqueta = x['nueva'] if isinstance(x.get('nueva'), str) else 'Nueva'
+    nueva = f' <em class="chip oro" style="font-style:normal">{e(etiqueta)}</em>' if x.get('nueva') else ''
     pre = e(extra) + ' · ' if extra else ''
     t = turno_de(x)
-    return (f'<div class="liga t-{t}"><b>{e(x["nombre"])}{nueva}</b>{chip}'
+    return (f'<div class="liga t-{t}" data-t="{t}" data-s="{x.get("sede", "")}"><b>{e(x["nombre"])}{nueva}</b>{chip}'
             f'<span>{pre}<span class="nb turno-tag">{e(x["dia"])} · {TURNO_TXT[t] if t != "f5" else "noche"}</span> <span class="nb">{e(x["horario"])}</span> {sede_tag(x)}</span></div>')
 
 
@@ -686,7 +690,7 @@ def competiciones():
         b = '../../'
         cuarta = '¿Qué incluye el fútbol 5?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
         items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
-        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">{logo_comp(c, b, 180)}' + cabeza(c['formato'], c['nombre'] + '.', '', c['corto'], h='h1') + '</div>' + comp_panel(c, b, enlace=False)
+        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">' + cabeza(c['formato'], c['nombre'] + '.', '', c['corto'], h='h1') + '</div>' + comp_panel(c, b, enlace=False)
                   + f'<details style="margin-top:22px"><summary>Más sobre el {e(c["nombre"])}</summary><p>{e(c["texto"])} {e(L["precio"]["plantilla"])}</p></details></div></section>'
                   + (f'<section><div class="wrap">{cabeza("Los equipos", "Gente", "que juega cada domingo.", "Fotos de equipo de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if c['id'] == 'futbol-7' else '')
                   + f'<section class="claro"><div class="wrap">{cabeza("Incluido", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye(c["world_cup"])}</div></section>'
@@ -723,7 +727,7 @@ def precios():
         dias = dias_o(c['ligas'])
         tt = {'manana': 'man', 'tarde': 'tar', 'f5': 'f5'}[t['id']]
         inc = [x for x in inc_f7 if t['id'] != 'f5' or x != 'F7 World Cup']
-        tarjetas += (f'<div class="pt reveal t-{tt}{" dest" if t["id"] == "tarde" else ""}">'
+        tarjetas += (f'<div class="pt reveal t-{tt}{" dest" if t["id"] == "tarde" else ""}" data-t="{tt}">'
                      + f'<div class="pt-cab">{logo_comp(c, "../", 64, "pt-logo")}<div><span class="k">{e(c["nombre"])}</span><h3>{e(t["nombre"].split(" · ")[1].capitalize())}</h3></div></div>'
                      f'<div class="pt-precio"><b data-p-split="{eur(t["split"])}" data-p-temp="{eur(t["temporada"])}">{eur(t["split"])}</b>'
                      f'<small data-p-split="por split" data-p-temp="toda la temporada, en un único pago">por split</small></div>'
@@ -891,7 +895,7 @@ def horario_semanal(s):
     cols = ''
     for d in DIAS:
         xs = sorted(por_dia[d], key=lambda cx: cx[1]['horario'])
-        cel = ''.join(f'<div class="hs-liga t-{turno_de(x)}" data-comp="{c["id"]}"><span class="k">{e(c["nombre"])}</span><b>{e(x["nombre"])}</b>'
+        cel = ''.join(f'<div class="hs-liga t-{turno_de(x)}" data-t="{turno_de(x)}" data-comp="{c["id"]}"><span class="k">{e(c["nombre"])}</span><b>{e(x["nombre"])}</b>'
                       f'<span class="hs-h">{e(x["horario"].replace(":00", "").replace(" h", " h"))}</span>'
                       + (f'<em class="chip{" lleno" if x.get("estado") == "Completo" else ""}">{e(x.get("estado") or (str(x["plazas"]) + " plazas"))}</em>' if x.get('estado') or x.get('plazas') else '')
                       + '</div>' for c, x in xs)

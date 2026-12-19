@@ -103,6 +103,21 @@
     });
   });
   // Horario semanal de la sede: filtro por competición
+  // Filtros de color: franja (data-ft) y sede (data-fs), combinables; pulsar otra vez quita el filtro.
+  document.querySelectorAll('.leyenda').forEach(function (ley) {
+    var zona = ley.parentElement, ft = '', fs = '';
+    function aplica() {
+      ley.querySelectorAll('[data-ft]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ft') === ft); });
+      ley.querySelectorAll('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-fs') === fs); });
+      zona.querySelectorAll('[data-t]').forEach(function (x) {
+        var ok = (!ft || x.getAttribute('data-t') === ft) && (!fs || x.getAttribute('data-s') === fs);
+        x.classList.toggle('fuera', !ok);
+      });
+      ley.classList.toggle('activa', !!(ft || fs));
+    }
+    ley.querySelectorAll('[data-ft]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-ft'); ft = ft === v ? '' : v; aplica(); }); });
+    ley.querySelectorAll('[data-fs]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-fs'); fs = fs === v ? '' : v; aplica(); }); });
+  });
   document.querySelectorAll('[data-horario]').forEach(function (c) {
     c.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () {
