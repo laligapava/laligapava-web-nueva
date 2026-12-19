@@ -625,7 +625,7 @@ def eventos():
     val = g['valores']
     f7 = next(c for c in L['competiciones'] if c['id'] == 'futbol-7')
     filas = [('Qué es', 'La liga regular: un partido a la semana', 'El torneo del KO, en dos categorías: Oro y Plata', 'El mundial de fútbol 7 en Barcelona, con clubes y selecciones'),
-             ('Cuándo', 'De septiembre a mayo, en 2 splits', 'Al final de la temporada', 'Al acabar la temporada · edición 2026'),
+             ('Cuándo', 'De septiembre a mayo, en 2 splits', L['eventos']['copa_cuando'], L['eventos']['mundial_cuando'] + ', en Barcelona'),
              ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana Amateur F7'),
              ('Formato', 'Todos contra todos · 3 puntos por victoria', 'Eliminatorias con faltas acumuladas y shootout', 'Torneo internacional, retransmitido por La Pava Media'),
              ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({eur_txt(val["Campeón de la Copa Oro"])}) · Copa Plata: equipación ({eur_txt(val["Campeón de la Copa Plata"])})', 'Trofeo y medallas de campeón del mundo'),
@@ -639,22 +639,22 @@ def eventos():
             + hechos([('Cuándo', 'Sept. – mayo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Partidos', f'Hasta {TURNO["tarde"]["partidos_temporada"]} garantizados')])
             + f'<div class="medios"><a class="btn" href="{b}competiciones/">Ver las competiciones</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
-    copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Final de temporada · Oro y Plata</span><h2>Copa <span class="nar">Pava</span></h2>'
+    copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
-            + hechos([('Categorías', 'Oro y Plata'), ('Formato', 'Eliminatorias'), ('Copa Oro', pv['Campeón de la Copa Oro'][1]), ('Copa Plata', pv['Campeón de la Copa Plata'][1])])
+            + hechos([('Cuándo', 'Abril'), ('Categorías', 'Oro y Plata'), ('Copa Oro', pv['Campeón de la Copa Oro'][1]), ('Copa Plata', pv['Campeón de la Copa Plata'][1])])
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
             f'{galeria("copa", b)}</article>')
     mundial = (f'<article class="ev reveal" id="f7-world-cup"><div class="ev-txt"><div class="ev-cab"><img class="ev-escudo" src="{b}assets/logos/f7-cup.jpg" alt="Logo F7 Cup Internacional" width="100" height="100" loading="lazy">'
-               f'<div><span class="k">Barcelona · edición 2026</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
+               f'<div><span class="k">Barcelona · 27 al 29 de agosto</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
-               + hechos([('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Selección', 'Catalana Amateur F7'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
+               + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
                f'<div class="medios"><a class="btn" href="https://www.instagram.com/p/DZvREtjDqKN/" rel="noopener">Ver en Instagram</a><a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Vídeos en YouTube</a></div></div>'
                f'{galeria("mundial", b)}</article>')
     items = faq_de('¿Qué es la Gala Pava?', '¿Cuántos partidos se juegan?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza('Temporada 5 · 2026/27', 'Tres eventos,', 'una sola temporada.', 'La liga cada domingo, la Copa Pava para cerrar y la F7 World Cup como premio final.', h='h1')
+              + cabeza('Temporada 5 · 2026/27', 'Tres eventos,', 'una sola temporada.', 'La liga cada domingo, la Copa Pava en abril para cerrar y la F7 World Cup a finales de agosto como premio final.', h='h1')
               + f'<div class="ev-salto"><a href="#liga">Liga Pava</a><a href="#copa-pava">Copa Pava</a><a href="#f7-world-cup">F7 World Cup</a></div>'
               + caja_tabla(tabla) + '</div></section>'
               + f'<section class="claro"><div class="wrap">{liga}</div></section><section><div class="wrap">{copa}</div></section>'
@@ -665,7 +665,7 @@ def eventos():
                                             'location': {'@type': 'Place', 'name': lugar, 'address': {'@type': 'PostalAddress', 'addressRegion': 'Barcelona', 'addressCountry': 'ES'}}}
                                            for n, d, lugar in [('Liga Pava · Temporada 5', 'Liga de fútbol 7 y fútbol 5 de septiembre a mayo, en dos splits.', 'Castelldefels y Sant Boi de Llobregat'),
                                                                ('Copa Pava', 'Torneo de copa de La Liga Pava en categorías Oro y Plata.', 'Castelldefels y Sant Boi de Llobregat'),
-                                                               ('F7 World Cup Barcelona', 'Mundial de fútbol 7 en Barcelona; el campeón de la Copa Oro de La Liga Pava está invitado.', 'Barcelona')]],
+                                                               ('F7 World Cup Barcelona', 'Mundial de fútbol 7 en Barcelona, del 27 al 29 de agosto; el campeón de la Copa Oro de La Liga Pava está invitado.', 'Barcelona')]],
            activo='eventos/', migas=[('Eventos', 'eventos/')])
 
 
@@ -997,7 +997,7 @@ def extras():
 
 ## Páginas
 - [Competiciones]({URL}/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Eventos]({URL}/eventos/): Liga Pava, Copa Pava (Oro y Plata) y F7 World Cup de Barcelona.
+- [Eventos]({URL}/eventos/): Liga Pava (septiembre a mayo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto).
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Equipos]({URL}/equipos/): los {len(EQ['equipos'])} equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).

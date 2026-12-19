@@ -696,5 +696,10 @@
     ]
    ]
   }
- ]
+ ],
+ "eventos": {
+  "copa_cuando": "Al cierre de la liga, en abril",
+  "mundial_cuando": "Del 27 al 29 de agosto",
+  "_cita": "Presi, 19/12/2026: «mundial del 27 al 29 agosto» · «los fichajes estan incluidos hasta 3» · «la copa es al cierre de liga, en abril»."
+ }
 }
