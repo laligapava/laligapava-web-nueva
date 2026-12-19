@@ -1,0 +1,223 @@
+{
+ "temporada": 5,
+ "jornada": 8,
+ "fecha": "2026-11-22",
+ "ligas": {
+  "Superliga Mañana": {
+   "sede": "la-pava-stadium",
+   "partidos": [
+    {
+     "local": "Marroni FC",
+     "visitante": "UE Rodanois",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "gl": 5,
+     "gv": 4,
+     "hora": "12:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Staff FC",
+     "visitante": "Quillo United FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "gl": 4,
+     "gv": 3,
+     "hora": "13:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Velika FC",
+     "visitante": "Olimpo FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "gl": 6,
+     "gv": 4,
+     "hora": "14:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Montau Gavà FC",
+     "visitante": "Panzer FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "gl": 5,
+     "gv": 3,
+     "hora": "15:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "34 goles en 4 partidos en la Superliga Mañana. Marroni FC ganó por la mínima a UE Rodanois, 5-4."
+  },
+  "Superliga Tarde": {
+   "sede": "la-pava-stadium",
+   "partidos": [
+    {
+     "local": "Garchandgo FC",
+     "visitante": "Recreativo de Hierba FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "gl": 4,
+     "gv": 1,
+     "hora": "16:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Milagritos FC",
+     "visitante": "Pachanguitas FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "gl": 4,
+     "gv": 2,
+     "hora": "17:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Mamitongas FC",
+     "visitante": "Gente de Zona FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "gl": 3,
+     "gv": 4,
+     "hora": "18:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "West Jamon FC",
+     "visitante": "Nakama Lounge FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "gl": 3,
+     "gv": 5,
+     "hora": "19:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Junior do Brasil FC",
+     "visitante": "Los Reyes del Pescaito Frito FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "gl": 1,
+     "gv": 3,
+     "hora": "20:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "30 goles en 5 partidos en la Superliga Tarde. Garchandgo FC firmó el resultado más contundente de la jornada: 4-1 a Recreativo de Hierba FC. Gente de Zona FC ganó por la mínima a Mamitongas FC, 4-3."
+  },
+  "Liga Oro Tarde": {
+   "sede": "constanti-miranda",
+   "partidos": [
+    {
+     "local": "Omiedo FC",
+     "visitante": "Magol FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "gl": 1,
+     "gv": 13,
+     "hora": "16:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Yeguas Grises FC",
+     "visitante": "Jagger de Munchen FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "gl": 8,
+     "gv": 3,
+     "hora": "17:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Recreativo de Huevo FC",
+     "visitante": "Payo Vallecano FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "gl": 4,
+     "gv": 4,
+     "hora": "18:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Estrella Coja FC",
+     "visitante": "Pollablava FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "gl": 4,
+     "gv": 1,
+     "hora": "19:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Betis365 FC",
+     "visitante": "Chiricirco FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "gl": 4,
+     "gv": 3,
+     "hora": "20:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "45 goles en 5 partidos en la Liga Oro Tarde. Magol FC firmó el resultado más contundente de la jornada: 13-1 a Omiedo FC. Recreativo de Huevo FC y Payo Vallecano FC se repartieron los puntos (4-4)."
+  }
+ },
+ "fotos": {
+  "constanti-miranda": {
+   "album": "https://www.facebook.com/media/set/?set=a.122149752711039233",
+   "n": 232,
+   "fotos": [
+    "fotos/t5-j08/constanti-miranda-1.jpg",
+    "fotos/t5-j08/constanti-miranda-2.jpg",
+    "fotos/t5-j08/constanti-miranda-3.jpg",
+    "fotos/t5-j08/constanti-miranda-4.jpg"
+   ]
+  },
+  "la-pava-stadium": {
+   "album": "https://www.facebook.com/media/set/?set=a.122149724187039233",
+   "n": 558,
+   "fotos": [
+    "fotos/t5-j08/la-pava-stadium-1.jpg",
+    "fotos/t5-j08/la-pava-stadium-2.jpg",
+    "fotos/t5-j08/la-pava-stadium-3.jpg",
+    "fotos/t5-j08/la-pava-stadium-4.jpg"
+   ]
+  }
+ },
+ "instagram": [
+  {
+   "url": "https://www.instagram.com/p/DgCXF67DrRN/",
+   "fecha": "2026-11-22",
+   "titulo": "JORNADA 8 · HORARIOS ⚽"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgDxQxYDp0e/",
+   "fecha": "2026-11-22",
+   "titulo": "JORNADA 8 · RESULTADOS ⚽"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgF64n_ukYy/",
+   "fecha": "2026-11-23",
+   "titulo": "🎮 ¡SORTEAMOS GTA VI junto a @klasifica! 🌴🔥"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgIcRDdy6kY/",
+   "fecha": "2026-11-24",
+   "titulo": "TOP 5 GOLES · Jornada 8 🟡"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgLBDnoS5Ty/",
+   "fecha": "2026-11-25",
+   "titulo": "TOP 5 GOLES · Jornada 8 🔥"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgOL9gno9yB/",
+   "fecha": "2026-11-26",
+   "titulo": "TOP 5 GOLES · Jornada 8 🔥"
+  }
+ ],
+ "youtube": [],
+ "version": 1,
+ "huella": "cc605efac709",
+ "actualizada": "2026-12-19"
+}

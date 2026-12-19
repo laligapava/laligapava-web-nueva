@@ -1,0 +1,192 @@
+{
+ "temporada": 5,
+ "jornada": 7,
+ "fecha": "2026-11-08",
+ "ligas": {
+  "Superliga Mañana": {
+   "sede": "la-pava-stadium",
+   "partidos": [
+    {
+     "local": "Quillo United FC",
+     "visitante": "Marroni FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11bb100c1c094e2bbc10a3c95dd57143.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/0b618e99c5d64a96bcaf86d97df564c0.webp",
+     "gl": 5,
+     "gv": 5,
+     "hora": "12:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "UE Rodanois",
+     "visitante": "Panzer FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1f9160a48bb64b438a10644ef9c22731.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6520e25804044d4e87f83356eb878a20.webp",
+     "gl": 2,
+     "gv": 3,
+     "hora": "13:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Velika FC",
+     "visitante": "Staff FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/2015f0a5e1a646d7ab1b15b910d186d8.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/df8fd30404ad4aa1a7f0a9b8f36452b6.webp",
+     "gl": 7,
+     "gv": 1,
+     "hora": "14:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Olimpo FC",
+     "visitante": "Montau Gavà FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2ef2d950b44befb34a1be960d672b2.webp",
+     "gl": 3,
+     "gv": 3,
+     "hora": "15:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "29 goles en 4 partidos en la Superliga Mañana. Velika FC firmó el resultado más contundente de la jornada: 7-1 a Staff FC. Quillo United FC y Marroni FC se repartieron los puntos (5-5)."
+  },
+  "Superliga Tarde": {
+   "sede": "la-pava-stadium",
+   "partidos": [
+    {
+     "local": "Recreativo de Hierba FC",
+     "visitante": "Pachanguitas FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "gl": 6,
+     "gv": 2,
+     "hora": "16:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Garchandgo FC",
+     "visitante": "Nakama Lounge FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "gl": 0,
+     "gv": 0,
+     "hora": "17:00",
+     "estado": "aplazado"
+    },
+    {
+     "local": "Milagritos FC",
+     "visitante": "Gente de Zona FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "gl": 3,
+     "gv": 4,
+     "hora": "18:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "West Jamon FC",
+     "visitante": "Los Reyes del Pescaito Frito FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "gl": 2,
+     "gv": 2,
+     "hora": "19:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Junior do Brasil FC",
+     "visitante": "Mamitongas FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "gl": 5,
+     "gv": 4,
+     "hora": "20:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "28 goles en 4 partidos en la Superliga Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamon FC y Los Reyes del Pescaito Frito FC se repartieron los puntos (2-2)."
+  },
+  "Liga Oro Tarde": {
+   "sede": "constanti-miranda",
+   "partidos": [
+    {
+     "local": "Jagger de Munchen FC",
+     "visitante": "Magol FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5fd50502095244d49edde6b6ab3d9f69.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/5f6964e38d254e65956a2aadfd013df3.webp",
+     "gl": 0,
+     "gv": 8,
+     "hora": "16:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Recreativo de Huevo FC",
+     "visitante": "Chiricirco FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf385986808f470683cb5508cf484a4e.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ddb6407a4f2a4b3bbb8604f9d39e5727.webp",
+     "gl": 2,
+     "gv": 5,
+     "hora": "17:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Yeguas Grises FC",
+     "visitante": "Payo Vallecano FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/11d5fdb26e3d41a2a78882d893b6f514.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/cf7c1094b41247549f98c2d21e4769b7.webp",
+     "gl": 3,
+     "gv": 2,
+     "hora": "18:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Betis365 FC",
+     "visitante": "Estrella Coja FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/edceb5ef182d44e9b290b07d599947e3.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/e4afaeb5376946dbb25f163ebc2a2d04.webp",
+     "gl": 14,
+     "gv": 1,
+     "hora": "19:00",
+     "estado": "jugado"
+    },
+    {
+     "local": "Omiedo FC",
+     "visitante": "Pollablava FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/afb5386bafc84bce8d6f98ec5f593ba5.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ca2523db9daf4a41b24f5b3b84959585.webp",
+     "gl": 3,
+     "gv": 12,
+     "hora": "20:00",
+     "estado": "jugado"
+    }
+   ],
+   "cronica": "50 goles en 5 partidos en la Liga Oro Tarde. Betis365 FC firmó el resultado más contundente de la jornada: 14-1 a Estrella Coja FC. Yeguas Grises FC ganó por la mínima a Payo Vallecano FC, 3-2."
+  }
+ },
+ "fotos": {
+  "constanti-miranda": {
+   "album": "https://www.facebook.com/media/set/?set=a.122148205965039233",
+   "n": 267,
+   "fotos": [
+    "fotos/t5-j07/constanti-miranda-1.jpg",
+    "fotos/t5-j07/constanti-miranda-2.jpg",
+    "fotos/t5-j07/constanti-miranda-3.jpg",
+    "fotos/t5-j07/constanti-miranda-4.jpg"
+   ]
+  },
+  "la-pava-stadium": {
+   "album": "https://www.facebook.com/media/set/?set=a.122148180381039233",
+   "n": 453,
+   "fotos": [
+    "fotos/t5-j07/la-pava-stadium-1.jpg",
+    "fotos/t5-j07/la-pava-stadium-2.jpg",
+    "fotos/t5-j07/la-pava-stadium-3.jpg",
+    "fotos/t5-j07/la-pava-stadium-4.jpg"
+   ]
+  }
+ },
+ "instagram": [],
+ "youtube": [],
+ "version": 1,
+ "huella": "65cee801d675",
+ "actualizada": "2026-12-19"
+}
