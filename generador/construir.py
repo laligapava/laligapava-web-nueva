@@ -876,7 +876,7 @@ def precios():
                        f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».
-    LIMITADO = {'Retransmisión'}
+    LIMITADO = {'Directo'}
     def otra(a, o):
         if a in LIMITADO:
             return f'<span class="vs-lim">Limitado</span><small>{e(o)}</small>'
@@ -884,8 +884,8 @@ def precios():
         return f'{x}<span class="vs-otra">{e(o)}</span>'
     NO = {'Ficha extra'}
     comp = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></td><td>{otra(a, o)}</td></tr>' for a, n, o in C['filas'])
-    comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="" width="28" height="28">La Liga Pava</th>'
-            f'<th>Otra liga de Barcelona</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
+    comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="La Liga Pava" width="40" height="40"></th>'
+            f'<th>Otra liga</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
             f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table></div>')
     items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'

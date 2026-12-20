@@ -666,36 +666,37 @@
   "otra": "Otra liga de referencia en Barcelona (precios públicos 2026-27)",
   "filas": [
    [
-    "Fútbol 7: precio por split",
+    "Split F7",
     "880–980 €",
     "1.500 €"
    ],
    [
-    "Fichas incluidas en el precio",
+    "Fichas",
     "16",
     "7"
    ],
    [
     "Ficha extra",
-    "0 €: el precio no sube",
+    "Gratis",
     "29 € por jugador"
    ],
    [
-    "Equipo de 16 jugadores, por split",
+    "Equipo de 16",
     "880–980 €",
     "1.761 €"
    ],
    [
-    "Fútbol 5: precio por split",
+    "Split F5",
     "680 €",
     "1.100 €"
    ],
    [
-    "Retransmisión",
-    "Todos los partidos, narrados en directo",
+    "Directo",
+    "Todos, narrados",
     "Videoresúmenes"
    ]
-  ]
+  ],
+  "_cita_minimal": "Presi, 20/12/2026: «La comparativa también debería ser más minimalista, si no pones liga pava, poner solo el logo … y acortar la primera columna a lo básico»."
  },
  "propuesta": {
   "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",

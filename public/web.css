@@ -815,3 +815,11 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .pt{container-type:inline-size}.pt-garant,.pt-garant{font-size:clamp(11px,5.4cqi,15px)}@media(min-width:901px){.pt-garant{font-size:clamp(11px,5.4cqi,15px)}}
 @media(max-width:340px){.pt-garant{padding:9px 8px;gap:6px}.pt-garant svg{width:16px;height:16px}.pt-garant{font-size:clamp(10.5px,5.2cqi,15px)}}
 .pt-garant{align-self:flex-start;width:fit-content;max-width:100%}
+/* comparativa minimalista (presi, 20/12/2026) */
+.vs{min-width:0}
+.vs thead .vs-cab{padding:14px 10px}.vs thead .vs-cab img{width:40px;height:40px;margin:0;vertical-align:middle}
+.vs tbody th,.vs tfoot th{white-space:nowrap;color:var(--soft);font-weight:600}
+.vs td b{white-space:nowrap}
+@media(max-width:600px){.vs th,.vs td{padding:11px 8px;font-size:13.5px}.vs-ok{width:20px;height:20px;margin-right:5px}.vs-ok svg{width:12px;height:12px}.vs-lim{padding:3px 8px;font-size:11px}.vs td small{display:block}}
+@media(max-width:600px){.vs th,.vs td{padding:11px 6px;font-size:13px}.vs thead .vs-cab img{width:34px;height:34px}}
+@media(max-width:600px){.vs td b{white-space:normal}.vs tbody th,.vs tfoot th{white-space:normal;width:22%}.vs{min-width:0!important;width:100%}}
