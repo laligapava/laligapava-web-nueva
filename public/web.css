@@ -836,3 +836,11 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .vs td b.vs-tot{font-size:32px;white-space:nowrap}.vs td b.vs-tot small{font-size:15px}.vs-caja{max-width:780px;margin-inline:auto}
 .vs thead .vs-cab{padding:16px 8px 14px}.vs thead .vs-cab img{display:block;width:56px;height:56px;margin:0 auto 8px}.vs-marca{display:block;font-family:var(--disp);font-size:19px;letter-spacing:.04em;line-height:1;color:#fff;white-space:nowrap}@media(max-width:600px){.vs thead .vs-cab img{width:46px;height:46px}.vs-marca{font-size:16px}}
 @media(min-width:601px){.vs thead .vs-cab img{width:68px;height:68px}.vs-marca{font-size:22px}}
+/* paneles de competición acordes a precios (presi, 20/12/2026) */
+.caja .precio,.tarjeta .precio{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:nowrap;white-space:nowrap}
+.caja .precio small,.tarjeta .precio small{margin:0;white-space:normal;max-width:13ch;line-height:1.25;font-size:15px}
+.caja .precio{font-size:clamp(50px,6vw,76px)}
+.garant-comp{--tc:var(--nar);font-weight:400;color:var(--txt);font-size:15px!important}
+@media(max-width:360px){.caja .precio{font-size:46px}}
+.caja{container-type:inline-size}.garant-comp{font-size:clamp(11px,5.2cqi,15px)!important;align-self:flex-start;width:fit-content;max-width:100%}
+.garant-comp{font-size:clamp(10.5px,4.6cqi,15px)!important}@media(max-width:400px){.garant-comp{gap:7px;padding:9px 9px}.garant-comp svg{width:17px;height:17px}}

@@ -207,7 +207,7 @@ def tarjeta_comp(c, b, link=True):
     href = f' href="{b}competiciones/{c["id"]}/"' if link else ''
     extra = f'<span class="chip">{e(c["inicio"])}</span>' if c.get('inicio') else ''
     return (f'<{tag} class="tarjeta"{href}><span class="k">{e(c["formato"])}</span><h3>{e(c["nombre"])}</h3>{extra}'
-            f'<div class="precio">{c["precio_desde"]} €<small>desde, por split</small></div>'
+            f'<div class="precio">{c["precio_desde"]} €<small>desde, por split, IVA incluido</small></div>'
             f'<p style="margin:0;color:var(--soft)">{e(c["texto"])}</p><ul>{ligas}</ul></{tag}>')
 
 
@@ -390,8 +390,8 @@ PRECIO_TXT = (f"Fútbol 7 (masculino o femenino): temporada completa en un únic
 def garantizados(c):
     """Línea de partidos garantizados de una competición."""
     if c['id'] == 'futbol-5':
-        return f"Mínimo {TURNO['f5']['partidos_temporada']} partidos garantizados por temporada"
-    return f"Mínimo {TURNO['manana']['partidos_temporada']} partidos garantizados por temporada de mañana · {TURNO['tarde']['partidos_temporada']} de tarde"
+        return f"Mín. {TURNO['f5']['partidos_temporada']} partidos por temporada"
+    return f"Mín. {TURNO['manana']['partidos_temporada']}–{TURNO['tarde']['partidos_temporada']} partidos por temporada"
 
 
 # ---------- Mapa de sedes (MapLibre + estilo oscuro de CARTO, gratis; se carga solo al llegar al mapa) ----------
@@ -579,12 +579,12 @@ def liga_html(x, extra=''):
 
 def comp_panel(c, b, enlace=True):
     dias = dias_o(c['ligas'])
-    horas = ' · '.join(unicos(x['horario'].replace(':00', '') for x in c['ligas']))
+    horas = ' · '.join(unicos(x['horario'].replace(':00', '').replace(' ', '\u00a0').replace('–', '\u2060–\u2060').replace('-', '\u2060-\u2060') for x in c['ligas']))
     boton = (f'<a class="btn" href="{b}competiciones/{c["id"]}/">Ver {e(c["nombre"])}</a>' if enlace
              else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>')
     caja = (f'<div class="caja"><span class="k">{e(c["formato"])}</span>'
-            f'<div class="precio">{c["precio_desde"]} €<small>desde, por split</small></div>'
-            f'<p class="garant">{ico("calendario")}<span>{e(garantizados(c))}</span></p>'
+            f'<div class="precio">{c["precio_desde"]} €<small>desde, por split, IVA incluido</small></div>'
+            f'<p class="pt-garant garant-comp" title="Partidos mínimos garantizados por temporada">{ico("calendario")}<span><b>{e(garantizados(c).split(" partidos")[0])} partidos</b> por temporada</span></p>'
             f'<p class="lead" style="font-size:16px">{e(c["corto"])}</p>'
             + hechos([('Día', dias), ('Horario', horas), ('Plantilla', f'{c["fichas"]} fichas'), ('Empieza', re.sub(r'^(Desde )?[Ss]eptiembre de (\d{4}).*$', r'Sept. \2', c.get('inicio') or 'Vuelve el 10/01/2027'))])
             + f'<div style="display:flex;gap:8px;flex-wrap:wrap">{boton}<a class="btn sec" href="{b}precios/">Ver precios</a></div></div>')
