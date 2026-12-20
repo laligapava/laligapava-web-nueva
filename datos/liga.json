@@ -489,9 +489,9 @@
     "Para todo el equipo."
    ],
    [
-    "Subcampeones de copa",
-    "Medallas",
-    "En la Copa Oro y en la Copa Plata."
+    "Campeones y subcampeones",
+    "Medallas y trofeos",
+    "Totalmente personalizados por MOGALABx, en la Copa Oro, la Copa Plata y todas las competiciones activas."
    ]
   ],
   "_cita_historicos": "Presi, 19/12/2026: «Lo de premio elite de capitanes no cal ponerlo, sino que hay premios históricos por antigüedad».",
@@ -560,7 +560,7 @@
     "premios/campeones-copa-2026-zoom.jpg",
     50
    ],
-   "Subcampeones de copa": [
+   "Campeones y subcampeones": [
     "premios/medallas-copa.jpg",
     65
    ]
@@ -585,7 +585,9 @@
   "_cita_fotos_zoom": "Presi, 20/12/2026: «Las fotos de equipo en los premios de dinero, hazle zoom a las que están más lejos que queden encuadradas y bien». Recortes encuadrados al grupo, sin cortar ninguna cara.",
   "_cita_titulares_1linea": "Presi, 20/12/2026: «Intenta los titulares que quepan en una línea 10% descuento, 50% descuento.. sobretodo los de descuento de premios».",
   "valor_no_listado": 2000,
-  "_cita_valor_no_listado": "Presi, 20/12/2026: «Faltaría añadir que los premios valorados en más de 9000€ (porque no hemos contado que la ubicación de la gala exclusiva ya tiene un precio de 2000€... no cal nombrarlo pero si tenerlo en cuenta)». Suma al total, nunca se nombra en la web."
+  "_cita_valor_no_listado": "Presi, 20/12/2026: «Faltaría añadir que los premios valorados en más de 9000€ (porque no hemos contado que la ubicación de la gala exclusiva ya tiene un precio de 2000€... no cal nombrarlo pero si tenerlo en cuenta)». Suma al total, nunca se nombra en la web.",
+  "_cita_mogalabx": "Presi, 20/12/2026: «En las medallas de premios pondría también y trofeos y en descripciones que ponga totalmente personalizados por MOGALABx para la copa oro y plata (en realidad hay para todas competiciones activas)».",
+  "_cita_total_resumen": "Presi, 20/12/2026: «Y el total de 9600€ pondría algo resumen de suma total de premios, detalles de bienvenida y gala celebración»."
  },
  "staff": [
   [
