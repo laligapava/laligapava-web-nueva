@@ -811,3 +811,6 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .pt-precio small{display:inline;margin:0;font-size:15px;max-width:15ch;line-height:1.25}
 .pt-precio small{max-width:18ch}
 .pt-precio{flex-wrap:nowrap}.pt-precio b{font-size:clamp(44px,4.2vw,56px);white-space:nowrap}.pt-precio small{max-width:13ch}
+.pt-garant{white-space:nowrap;font-size:clamp(11.5px,3.4vw,14px);gap:8px;padding:10px 11px}.pt-garant span{overflow:hidden;text-overflow:ellipsis}@media(min-width:901px){.pt-garant{font-size:clamp(11.5px,1.05vw,14px)}}
+.pt{container-type:inline-size}.pt-garant,.pt-garant{font-size:clamp(11px,5.4cqi,15px)}@media(min-width:901px){.pt-garant{font-size:clamp(11px,5.4cqi,15px)}}
+@media(max-width:340px){.pt-garant{padding:9px 8px;gap:6px}.pt-garant svg{width:16px;height:16px}.pt-garant{font-size:clamp(10.5px,5.2cqi,15px)}}
