@@ -915,3 +915,6 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 .eyebrow.apila>.ey-p{grid-column:2}
 .eyebrow.apila:before{grid-row:1}
 .eyebrow.apila{row-gap:4px;line-height:1.35}
+.mvv-c{text-align:left}
+.mvv-t{display:flex;align-items:center;gap:10px}
+.mvv-t .ic{width:24px;height:24px;color:var(--nar)}

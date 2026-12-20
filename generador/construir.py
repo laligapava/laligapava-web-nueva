@@ -1354,7 +1354,7 @@ def nosotros():
               + f'<div class="equipo-staff">{staff}</div>'
               + f'<div class="medios" style="margin-top:20px"><a class="btn sec" href="{c["staff"]}" rel="noopener">Unirme al staff</a></div></div></section>'
               + (f'<section class="claro"><div class="wrap">{cabeza("Lo que nos mueve", "Misión, visión", "y valores.")}<div class="mvv">'
-                 + ''.join(f'<div class="mvv-c reveal"><span class="mvv-e" aria-hidden="true">{ico}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for ico, t, d in n.get('mvv', []))
+                 + ''.join(f'<div class="mvv-c reveal"><h3 class="mvv-t">{ico(i_)}{e(t)}</h3><p>{e(d)}</p></div>' for i_, t, d in n.get('mvv', []))
                  + '</div></div></section>' if n.get('mvv') else '')
               + f'<section><div class="wrap">{cabeza("Marcas", "Confían", "en nosotros.", "Patrocinadores y colaboradores de La Liga Pava.")}<div class="marcas">{marcas}</div>'
               + f'<div class="medios" style="margin-top:22px"><a class="btn" href="{c["patrocinio"]}" rel="noopener">Quiero patrocinar</a></div></div></section>'
