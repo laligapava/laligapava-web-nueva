@@ -847,11 +847,10 @@ def precios():
         tt = {'manana': 'man', 'tarde': 'tar', 'f5': 'f5'}[t['id']]
         inc = [x for x in inc_f7 if t['id'] != 'f5' or x != 'F7 World Cup']
         tarjetas += (f'<div class="pt reveal t-{tt}{" dest" if t["id"] == "tarde" else ""}" data-t="{tt}">'
-                     + f'<div class="pt-cab">{logo_comp(c, "../", 64, "pt-logo")}<div><span class="k">{e(c["nombre"])}</span><h3>{e(t["nombre"].split(" · ")[1].capitalize())}</h3></div></div>'
+                     + f'<div class="pt-cab"><h3><span class="pt-comp">{e(c["nombre"])}</span><span class="pt-sep">·</span><span class="pt-franja">{e(t["nombre"].split(" · ")[1].capitalize())}</span></h3></div>'
                      f'<div class="pt-precio"><b data-p-split="{eur(t["split"])}" data-p-temp="{eur(t["temporada"])}">{eur(t["split"])}</b>'
-                     f'<small data-p-split="por split" data-p-temp="toda la temporada, en un único pago">por split</small></div>'
+                     f'<small data-p-split="por split, IVA incluido" data-p-temp="la temporada, IVA incluido">por split, IVA incluido</small></div>'
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
-                     f'<p class="pt-iva">IVA incluido · por equipo</p>'
                      f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>'
                      f'<p class="pt-garant">{ico("calendario")}<span>Mínimo <b>{t["partidos_temporada"]} partidos</b> garantizados por temporada</span></p>'
                      f'<dl class="pt-filas">'
