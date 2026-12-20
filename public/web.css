@@ -554,7 +554,6 @@ h2.mini{font-size:clamp(22px,2.6vw,30px);margin:34px 0 4px}
 @media(max-width:560px){.fotos-mosaico{grid-template-columns:minmax(0,1fr)}}
 .fotos-mosaico.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.fotos-mosaico.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bo-datos{color:var(--nar);opacity:.9}
 /* gala: dónde es */
 .lugar-gala{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:stretch;margin-bottom:18px}
 .lugar-gala>img{width:100%;height:100%;object-fit:cover;border-radius:18px;min-height:260px}
@@ -683,21 +682,7 @@ button.ley[aria-pressed=true]{color:var(--txt);border-color:var(--tc,var(--sc));
 @media(max-width:600px){.ctj{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"logo h" "logo lema" "txt txt" "dl dl" "pie pie";padding:12px 14px 6px}.ctj-logo{margin:0}.ctj h3{padding-top:14px}.ctj-txt{margin-top:12px}}
 /* Balón de Oro en lista (presi, 19/12/2026) */
 .bo-filtro{margin-bottom:14px}
-.bo-ol{list-style:none;margin:0;padding:0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.bo-ol li{display:grid;grid-template-columns:36px minmax(0,1fr) 100px 170px 64px;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
-.bo-ol li:first-child{border-top:0}
-.bo-ol li[hidden]{display:none}
-.bo-ol .pos{color:var(--oro);font-weight:800;font-size:14px}
-.bo-ol .q b{display:block;font-size:15.5px}.bo-ol .q small{color:var(--soft);font-size:13px}
-.bo-ol .q .chip{font-style:normal;font-size:10.5px;margin-left:6px;vertical-align:2px}
-.bo-puesto{font-size:13px;color:var(--soft)}
-.bo-ol .bo-datos{font-size:13px;color:var(--nar)}
-.bo-ol strong{font-family:var(--disp);font-size:26px;text-align:right}
 .bo-mas{margin-top:14px}
-@media(max-width:700px){.bo-ol li{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"p q n" "p d n";row-gap:2px;padding:12px 14px}
- .bo-ol .pos{grid-area:p}.bo-ol .q{grid-area:q}.bo-ol strong{grid-area:n}.bo-puesto{display:none}.bo-ol .bo-datos{grid-area:d}}
-.bo-pm{display:none;color:var(--soft)}
-@media(max-width:700px){.bo-pm{display:inline}.bo-filtro{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.bo-filtro button{flex:none}}
 /* cajas en parejas (presi, 20/12/2026) */
 .iconos.par{grid-template-columns:repeat(var(--c),minmax(0,1fr))}
 @media(max-width:900px){.iconos.par{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -750,12 +735,7 @@ button.ley[aria-pressed=true]{color:var(--txt);border-color:var(--tc,var(--sc));
 .bo-busca input:focus{outline:2px solid var(--nar);outline-offset:1px}
 .bo-busca{flex:0 1 320px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.bo-ol li.cola-ini{border-top:0;position:relative;margin-top:34px}
-.bo-ol li.cola-ini::before{content:"En cola";position:absolute;left:0;right:0;top:-30px;padding:6px 18px;font:700 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bo-ol{overflow:visible}
-.bo-ol li[data-nom="1"] strong{color:var(--oro)}
 .bo-vacio{color:var(--soft);padding:14px 0}
-.bo-ol li{grid-template-columns:36px minmax(0,1fr) 100px 250px 64px}
 @media(max-width:700px){.bo-busca{flex:1 1 100%}.bo-busca input{width:100%}}
 .td-forma .forma{white-space:nowrap}.td-forma .forma i{width:20px;height:20px;font-size:10.5px}
 /* barra superior fija en toda la web, también en móvil (presi, 20/12/2026) */
@@ -795,3 +775,29 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .cr-leer{color:#ff9a5c;font-weight:700}
 @media(max-width:640px){.cronica-card{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}.cr-ico{width:64px;height:64px;border-radius:14px}.cr-ico svg{width:32px;height:32px}}
 .chip.basico{white-space:normal;max-width:100%}.basico .chips{min-width:0;max-width:100%}
+
+/* Balón de Oro (presi, 20/12/2026: en móvil se desbordaba todo) */
+.bo-ol{list-style:none;margin:0;padding:0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r)}
+.bo-ol li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--line);min-width:0}
+.bo-ol li[hidden]{display:none}
+.bo-ol li:first-child,.bo-ol li[data-grupo]{border-top:0}
+.bo-ol li[data-grupo]{position:relative;margin-top:36px}
+.bo-ol li[data-grupo]::before{content:attr(data-grupo);position:absolute;left:0;right:0;top:-32px;padding:8px 18px;font:700 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--oro);background:var(--bg);border-bottom:1px solid var(--line)}
+.bo-ol li[data-grupo]:first-child{margin-top:34px}
+.bo-ol .pos{color:var(--oro);font-weight:800;font-size:14px}
+.bo-ol .q{min-width:0}
+.bo-ol .q b{display:block;font-size:15.5px;overflow-wrap:anywhere}
+.bo-ol .q small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.bo-ol .q .chip{font-style:normal;font-size:10px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.bo-datos{display:block;font-size:12.5px;color:var(--nar);margin-top:2px;overflow-wrap:anywhere}
+.bo-pm{display:none;color:var(--soft)}
+.bo-busqueda .bo-pm{display:inline}
+.bo-ol strong{font-family:var(--disp);font-size:26px;text-align:right}
+.bo-ol li[data-nom="1"] strong{color:var(--oro)}
+@media(max-width:700px){
+ .bo-ol li{grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:12px}
+ .bo-ol strong{font-size:22px}
+ .bo-filtro{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.bo-filtro button{flex:none}
+ .bo-barra{flex-direction:column;align-items:stretch}.bo-busca{flex:1 1 auto}.bo-busca input{width:100%}
+}
+.bo-busqueda .bo-ol .pos::after{content:".º"}.bo-busqueda .bo-pm::before{content:"en "}

@@ -494,18 +494,21 @@ def balon_html():
     PUESTO = {'goalkeeper': 'Portero', 'defender': 'Defensa', 'midfielder': 'Medio', 'forward': 'Delantero'}
     nominados = {(x['jugador'], x['equipo']) for p in g for x in p['jugadores']}
     coma = lambda v: f"{v:.2f}".replace('.', ',')
-    filtro = ('<div class="tabs filtro bo-filtro" role="group" aria-label="Filtrar por puesto"><button type="button" aria-pressed="true" data-bo="">Todos</button>'
+    # Presi, 20/12/2026: «haría un apartado de nominados exclusiva y luego por posición, quitaría el todos y dejaría el buscador».
+    filtro = ('<div class="tabs filtro bo-filtro" role="group" aria-label="Ver nominados o por puesto"><button type="button" aria-pressed="true" data-bo="nom">Nominados</button>'
               + ''.join(f'<button type="button" aria-pressed="false" data-bo="{k}">{v}s</button>' for k, v in PUESTO.items()) + '</div>')
-    busca = '<label class="bo-busca"><span class="sr">Buscar jugador</span><input type="search" placeholder="Busca a un jugador o equipo…" data-bo-q autocomplete="off"></label>'
-    filas = ''.join(
-        f'<li data-pos="{x["pos"]}" data-nom="{1 if (x["jugador"], x["equipo"]) in nominados else 0}" data-q="{e((x["jugador"] + " " + x["equipo"]).lower())}" hidden>'
-        f'<span class="pos"></span><span class="q"><b>{e(x["jugador"])}'
-        + (' <em class="chip oro">Nominado</em>' if (x['jugador'], x['equipo']) in nominados else '')
-        + f'</b><small>{e(x["equipo"])} · {e(x["liga"])}</small></span><span class="bo-puesto">{PUESTO.get(x["pos"], "")}</span>'
-        f'<span class="bo-datos"><span class="bo-pm">{PUESTO.get(x["pos"], "")} · </span>{x["mvp"]} MVP · {x["ideal"]}× 7 ideal · nota {coma(x["nota"])}</span><strong>{coma(x["indice"])}</strong></li>' for x in todos)
+    busca = '<label class="bo-busca"><span class="sr">Buscar jugador</span><input type="search" placeholder="Busca tu nombre o tu equipo…" data-bo-q autocomplete="off"></label>'
+    rk, filas = {}, ''
+    for x in todos:
+        rk[x['pos']] = rk.get(x['pos'], 0) + 1
+        nom = (x['jugador'], x['equipo']) in nominados
+        filas += (f'<li data-pos="{x["pos"]}" data-rk="{rk[x["pos"]]}" data-nom="{1 if nom else 0}" data-q="{e((x["jugador"] + " " + x["equipo"]).lower())}" hidden>'
+                  f'<span class="pos">{rk[x["pos"]]}</span><span class="q"><b>{e(x["jugador"])}{" <em class=\"chip oro\">Nominado</em>" if nom else ""}</b>'
+                  f'<small>{e(x["equipo"])} · {e(x["liga"])}</small><span class="bo-datos"><span class="bo-pm">{PUESTO.get(x["pos"], "").lower()}s · </span>{x["mvp"]} MVP · {x["ideal"]}× 7 ideal · nota {coma(x["nota"])}</span></span>'
+                  f'<strong>{coma(x["indice"])}</strong></li>')
     return (f'<div class="bo-lista" data-balon><div class="bo-barra">{filtro}{busca}</div><ol class="bo-ol">{filas}</ol><p class="bo-vacio" hidden>No hay ningún jugador con ese nombre entre los que cumplen el 60 % de asistencia.</p></div>'
-            '<p class="nota">Nominados provisionales hasta la última jornada: 2 porteros, 3 defensas, 3 medios y 2 delanteros con mejor índice, y debajo los 20 siguientes en cola. '
-            'Índice = nota media de la temporada (con porterías a cero y ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal; ganar MVP suma, pero no asegura la nominación. '
+            '<p class="nota">Nominados provisionales hasta la última jornada: 2 porteros, 3 defensas, 3 medios y 2 delanteros con mejor índice. En cada puesto se ven los 20 primeros; '
+            'con el buscador encuentras tu posición. Índice = nota media de la temporada (con porterías a cero y ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal: ganar MVP suma, pero no asegura la nominación. '
             'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo; si hay empate, gana quien tiene menos tarjetas. Datos de Klasifica. El ganador se vota en la gala.</p>')
 
 

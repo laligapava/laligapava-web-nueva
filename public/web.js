@@ -109,23 +109,24 @@
   // Horario semanal de la sede: filtro por competición
   // Balón de Oro: nominados + 20 en cola; filtro por puesto; buscador con la posición de cualquiera.
   document.querySelectorAll('[data-balon]').forEach(function (c) {
-    var f = '', inp = c.querySelector('[data-bo-q]'), vacio = c.querySelector('.bo-vacio'), ol = c.querySelector('.bo-ol');
-    var todos = Array.prototype.slice.call(ol.children);
+    var f = 'nom', inp = c.querySelector('[data-bo-q]'), vacio = c.querySelector('.bo-vacio'), ol = c.querySelector('.bo-ol');
+    var todos = Array.prototype.slice.call(ol.children), ORDEN = ['goalkeeper', 'defender', 'midfielder', 'forward'];
+    var NOM = { goalkeeper: 'Porteros', defender: 'Defensas', midfielder: 'Medios', forward: 'Delanteros' };
     function pinta() {
-      var q = (inp && inp.value || '').trim().toLowerCase(), n = 0, cola = 0, noms = [], resto = [];
-      todos.forEach(function (li) {
-        li.classList.remove('cola-ini'); li.hidden = true;
-        if (f && li.getAttribute('data-pos') !== f) return;
-        n++; li.querySelector('.pos').textContent = n;
-        if (q) { if (li.getAttribute('data-q').indexOf(q) >= 0) noms.push(li); }
-        else if (li.getAttribute('data-nom') === '1') noms.push(li);
-        else if (++cola <= 20) resto.push(li);
+      var q = (inp && inp.value || '').trim().toLowerCase(), ver = [];
+      todos.forEach(function (li) { li.hidden = true; li.removeAttribute('data-grupo'); });
+      if (q) ver = todos.filter(function (li) { return li.getAttribute('data-q').indexOf(q) >= 0; }).slice(0, 30);
+      else if (f === 'nom') ORDEN.forEach(function (p) {
+        todos.filter(function (li) { return li.getAttribute('data-nom') === '1' && li.getAttribute('data-pos') === p; })
+          .forEach(function (li, i) { if (i === 0) li.setAttribute('data-grupo', NOM[p]); ver.push(li); });
       });
-      noms.concat(resto).forEach(function (li, i) { li.hidden = false; ol.appendChild(li); if (i === noms.length && i > 0) li.classList.add('cola-ini'); });
-      if (vacio) vacio.hidden = noms.length + resto.length > 0;
-      c.querySelectorAll('[data-bo]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-bo') === f); });
+      else ver = todos.filter(function (li) { return li.getAttribute('data-pos') === f; }).slice(0, 20);
+      c.classList.toggle('bo-busqueda', !!q);
+      ver.forEach(function (li) { li.hidden = false; ol.appendChild(li); });
+      if (vacio) vacio.hidden = ver.length > 0;
+      c.querySelectorAll('[data-bo]').forEach(function (b) { b.setAttribute('aria-pressed', !q && b.getAttribute('data-bo') === f); });
     }
-    c.querySelectorAll('[data-bo]').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-bo'); pinta(); }); });
+    c.querySelectorAll('[data-bo]').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-bo'); if (inp) inp.value = ''; pinta(); }); });
     if (inp) inp.addEventListener('input', pinta);
     pinta();
   });
