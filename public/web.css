@@ -814,3 +814,4 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .pt-garant{white-space:nowrap;font-size:clamp(11.5px,3.4vw,14px);gap:8px;padding:10px 11px}.pt-garant span{overflow:hidden;text-overflow:ellipsis}@media(min-width:901px){.pt-garant{font-size:clamp(11.5px,1.05vw,14px)}}
 .pt{container-type:inline-size}.pt-garant,.pt-garant{font-size:clamp(11px,5.4cqi,15px)}@media(min-width:901px){.pt-garant{font-size:clamp(11px,5.4cqi,15px)}}
 @media(max-width:340px){.pt-garant{padding:9px 8px;gap:6px}.pt-garant svg{width:16px;height:16px}.pt-garant{font-size:clamp(10.5px,5.2cqi,15px)}}
+.pt-garant{align-self:flex-start;width:fit-content;max-width:100%}
