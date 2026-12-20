@@ -535,7 +535,48 @@
   ],
   "_cita_lugar": "Presi, 19/12/2026: «y en la gala puedes poner la ubicación también con el mapa interactivo y la foto de donde es / añadiria que hay parking incluido, detalle bienvenida, agua...». Coordenadas y dirección: OpenStreetMap (way 181460569, «BCN Events», operador SB Hotels), comprobado el 19/12/2026. Foto: la envió el presi.",
   "_cita_incluye": "Presi, 20/12/2026: «en la gala meteria photocall y filmmaker dentro del boxes de bienvenida etc».",
-  "_cita_medallas": "Presi, 20/12/2026: «los premios estan valorados en mas de 7500 porque faltan medallas de la nueva liga y campeones invierno». Supuesto: 16 medallas por equipo (fichas máximas), 4 ligas con campeón de invierno."
+  "_cita_medallas": "Presi, 20/12/2026: «los premios estan valorados en mas de 7500 porque faltan medallas de la nueva liga y campeones invierno». Supuesto: 16 medallas por equipo (fichas máximas), 4 ligas con campeón de invierno.",
+  "fotos_premios": {
+   "Campeón de invierno": [
+    "premios/campeon-liga-medalla.jpg",
+    40
+   ],
+   "Campeón de la Superliga": [
+    "premios/campeones-equipo.jpg",
+    45
+   ],
+   "Campeón de las ligas de Sant Boi": [
+    "premios/mesa-premios.jpg",
+    60
+   ],
+   "Campeón de la Copa Oro": [
+    "eventos/mundial-catalunya-equipo.jpg",
+    35
+   ],
+   "Campeón de la Copa Plata": [
+    "premios/cheque-equipacion.jpg",
+    22
+   ],
+   "Subcampeones de copa": [
+    "premios/medallas-copa.jpg",
+    65
+   ]
+  },
+  "fotos_trofeos": [
+   [
+    "premios/trofeo-pichichi.jpg",
+    "Trofeo Pichichi",
+    "Para el máximo goleador de cada liga.",
+    30
+   ],
+   [
+    "premios/trofeo-zamora.jpg",
+    "Trofeo Zamora",
+    "Para el equipo menos goleado.",
+    30
+   ]
+  ],
+  "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día)."
  },
  "staff": [
   [

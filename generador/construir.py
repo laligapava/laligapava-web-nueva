@@ -898,7 +898,7 @@ def tarjeta_ctj(c, b, href):
     """Foto/logo a la izquierda y texto a la derecha: la misma tarjeta en portada y competiciones (presi, 20/12/2026)."""
     lema, filas, desde = ficha_comp()[c['id']]
     fs = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(v)}</dd></div>' for a, v in filas)
-    return (f'<article class="ctj reveal">{logo_comp(c, b, 220, "ctj-logo")}<div class="ctj-cuerpo"><h3>{e(c["nombre"])}</h3><p class="ctj-lema">{e(lema)}</p>'
+    return (f'<article class="ctj reveal"><picture><source media="(max-width:600px)" srcset="{b}{LOGO_COMP.get(c["id"], "").replace("logos/", "logos/ancho/")}" width="1200" height="600">{logo_comp(c, b, 220, "ctj-logo")}</picture><div class="ctj-cuerpo"><h3>{e(c["nombre"])}</h3><p class="ctj-lema">{e(lema)}</p>'
             f'<p class="ctj-txt">{e(c["corto"])}</p><dl class="pt-filas">{fs}</dl>'
             f'<div class="ctj-pie"><span class="ctj-precio"><small>desde</small> <b>{eur(desde)}</b> <small>por split</small></span>'
             f'<a class="ctj-ver" href="{href}">Ver {e(c["nombre"].replace("Fútbol 7 Femenino", "Femenino"))}</a></div></div></article>')
@@ -1303,6 +1303,18 @@ def jornadas():
         PAGINAS[-1] = (ruta, j['actualizada'])
 
 
+def vp_foto(premio):
+    """Foto real del premio, arriba de la tarjeta (presi, 20/12/2026). El segundo valor es la altura del encuadre, para no cortar caras."""
+    f = L['gala'].get('fotos_premios', {}).get(premio)
+    return f'<img class="vp-foto" src="../assets/{f[0]}" alt="{e(premio)}" loading="lazy" width="600" height="400" style="object-position:50% {f[1]}%">' if f else ''
+
+
+def trofeos_fotos():
+    fs = L['gala'].get('fotos_trofeos', [])
+    return ('<div class="trofeos-f">' + ''.join(f'<figure class="reveal"><img src="../assets/{f}" alt="{e(t)}" loading="lazy" width="480" height="600" style="object-position:50% {y}%">'
+            f'<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f, t, d, y in fs) + '</div>') if fs else ''
+
+
 def vp_valor(premio):
     v = valor_premios()[0].get(premio)
     if not v:
@@ -1380,14 +1392,14 @@ def gala():
               f'<p class="lead" style="margin-top:16px">La noche de los premios de la temporada.</p>{datos}'
               f'<p style="margin-top:22px"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span></p></div></div></div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", f"Más de {eur_txt(valor_premios()[1])} en descuentos, equipación y la invitación al Mundial de Barcelona.")}'
-              + '<div class="valor">' + ''.join(f'<div class="vp reveal"><span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
+              + '<div class="valor">' + ''.join(f'<div class="vp reveal">' + vp_foto(a) + f'<span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
               + f'</div><div class="total-premios reveal"><small>En total</small><b>Más de {eur_txt(valor_premios()[1])}</b><span>en premios: los descuentos de todas las ligas, el Mundial, la equipación, {L["gala"]["material"]["Trofeos"]["uds"]} trofeos y {L["gala"]["material"]["Medallas"]["uds"]} medallas.</span></div></div></section>'
               + f'<section><div class="wrap">{cabeza("Dónde es", g.get("lugar_largo", g["lugar"]) + ".", "", e(g.get("direccion", g["ciudad"])) + ".")}'
               + '<div class="lugar-gala">' + (f'<img class="reveal" src="../{g["foto"]}" alt="{e(g.get("lugar_largo", g["lugar"]))}, {e(g["ciudad"])}" width="1024" height="683" loading="lazy">' if g.get('foto') else '')
               + (mapa_punto(g.get('lugar_largo', g['lugar']), g['ciudad'], g['lat'], g['lng'], g['mapa'], 'Mapa del lugar de la Gala Pava') if g.get('lat') else '') + '</div>'
               + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in g.get('incluye', [])]) if g.get('incluye') else '') + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'
-              + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}</div></section>'
+              + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}' + trofeos_fotos() + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
               + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
               + faq_bloque(items, '../'))
