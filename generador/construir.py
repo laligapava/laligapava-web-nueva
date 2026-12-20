@@ -355,7 +355,7 @@ def valor_premios():
          'Campeón de las ligas de Sant Boi': [round(temp(x) * .20) for x in santboi]}
     v.update({k: [n] for k, n in L['gala']['valores'].items()})
     v.update({k: [m['uds'] * m['precio']] for k, m in L['gala'].get('material', {}).items()})
-    total = sum(sum(x) for x in v.values())
+    total = sum(sum(x) for x in v.values()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
     return v, total // 100 * 100  # «más de» + cifra redonda
 
 
