@@ -844,3 +844,33 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 @media(max-width:360px){.caja .precio{font-size:46px}}
 .caja{container-type:inline-size}.garant-comp{font-size:clamp(11px,5.2cqi,15px)!important;align-self:flex-start;width:fit-content;max-width:100%}
 .garant-comp{font-size:clamp(10.5px,4.6cqi,15px)!important}@media(max-width:400px){.garant-comp{gap:7px;padding:9px 9px}.garant-comp svg{width:17px;height:17px}}
+/* crónica minimalista (presi, 20/12/2026) */
+.cr-lab{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.cr-top{margin:14px 0 4px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cr-marc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.cr-eq{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.cr-eq img{width:40px;height:40px;object-fit:contain}
+.cr-eq b{font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.cr-res{font-family:var(--disp);font-size:40px;line-height:1;color:var(--txt);white-space:nowrap}.cr-res i{font-style:normal;color:var(--nar);margin:0 6px}
+.cr-mvps{margin:14px 0 4px}
+.cr-mvp-lista{display:flex;flex-wrap:wrap;gap:8px}
+.cr-mvp1{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(233,185,74,.12);border:1px solid rgba(233,185,74,.35)}
+.cr-mvp1 img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.06)}
+.cr-mvp1 b{font-size:13.5px;font-weight:700;color:var(--oro);white-space:nowrap}
+.cronica-card .cr-leer{margin-top:14px}
+/* precio + nota en UNA línea (presi, 20/12/2026: «mételo todo en una línea») */
+.pt-precio,.caja .precio,.tarjeta .precio{flex-wrap:nowrap!important;white-space:nowrap}
+.pt-precio small,.caja .precio small,.tarjeta .precio small{max-width:none!important;white-space:nowrap!important;font-size:clamp(11px,4cqi,15px)!important}
+.pt,.caja,.tarjeta{container-type:inline-size}
+.pt-precio b{font-size:clamp(34px,15cqi,56px)!important}
+.caja .precio,.tarjeta .precio{font-size:clamp(34px,15cqi,76px)!important}
+.pt-precio small,.caja .precio small,.tarjeta .precio small{font-size:clamp(11.5px,4.6cqi,16px)!important}.pt-precio b{font-size:clamp(32px,13cqi,56px)!important}.caja .precio,.tarjeta .precio{font-size:clamp(32px,13cqi,76px)!important}.pt-precio,.caja .precio,.tarjeta .precio{gap:4px 10px}
+.cr-dato{margin:12px 0 0;text-align:center;font-weight:700;font-size:14px;color:var(--nar)}
+/* icono de crónica a la izquierda del titular (presi, 20/12/2026) */
+.cronica-card{display:block!important}
+.cronica-card .cr-ico{float:left;margin:0 14px 6px 0;width:64px;height:64px}
+.cronica-card .cr-ico svg{width:30px;height:30px}
+.cronica-card .cr-txt>.k,.cronica-card .cr-txt>h3{display:block;overflow:hidden}
+.cronica-card .cr-txt>h3{margin-top:6px}
+.cronica-card .cr-top{clear:both}
+.caja .precio small{font-size:clamp(10.5px,4.1cqi,16px)!important}.pt-precio small{font-size:clamp(10.5px,4.6cqi,16px)!important}

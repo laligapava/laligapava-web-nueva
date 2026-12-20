@@ -632,6 +632,48 @@ def caja_tabla(t):
     return f'<div class="caja desliza" style="padding-top:8px;padding-bottom:8px">{t}</div>'
 
 
+def partido_clave(ult):
+    """Partido más revelador de la jornada (presi, 20/12/2026: «el que sea más revelador que ha causado más movimientos en tabla
+    o definitivo en un campeonato»). Solo se usan puntos, que no admiten dudas de desempate."""
+    prev = [j for j in J if j['temporada'] == ult['temporada'] and j['jornada'] < ult['jornada']]
+    def pts(js, liga):
+        s = {}
+        for j in js:
+            for p in j['ligas'].get(liga, {}).get('partidos', []):
+                if p.get('gl') is None or p.get('gv') is None:
+                    continue
+                for eq, a, b in ((p['local'], p['gl'], p['gv']), (p['visitante'], p['gv'], p['gl'])):
+                    s[eq] = s.get(eq, 0) + (3 if a > b else 1 if a == b else 0)
+        return s
+    mejor = None
+    for liga, l in ult['ligas'].items():
+        antes, despues = pts(prev, liga), pts(prev + [ult], liga)
+        if not despues:
+            continue
+        top_a, top_d = max(antes.values(), default=0), max(despues.values())
+        lideres = [e for e, v in despues.items() if v == top_d]
+        rk = lambda d, e: 1 + sum(1 for v in d.values() if v > d.get(e, 0))
+        for p in l.get('partidos', []):
+            if p.get('gl') is None or p.get('gv') is None:
+                continue
+            eqs = (p['local'], p['visitante'])
+            mov = sum(abs(rk(antes, e) - rk(despues, e)) for e in eqs)
+            txt, peso = '', mov
+            gana = p['local'] if p['gl'] > p['gv'] else p['visitante'] if p['gv'] > p['gl'] else None
+            pierde = (p['visitante'] if gana == p['local'] else p['local']) if gana else None
+            if pierde and antes.get(pierde) == top_a and gana in lideres and len(lideres) > 2:
+                txt, peso = f'{"Triple" if len(lideres) == 3 else str(len(lideres))} empate a {top_d} puntos en cabeza', 100
+            elif pierde and antes.get(pierde) == top_a and pierde not in lideres:
+                txt, peso = f'{pierde} pierde el liderato', 90
+            elif gana and gana in lideres and antes.get(gana, 0) < top_a:
+                txt, peso = (f'{gana} es nuevo líder' if len(lideres) == 1 else f'{gana} comparte el liderato'), 80
+            elif gana and rk(antes, gana) - rk(despues, gana) >= 2:
+                txt = f'{gana} sube al {rk(despues, gana)}.º puesto'
+            if mejor is None or (peso, p['gl'] + p['gv']) > (mejor[0], mejor[1]['gl'] + mejor[1]['gv']):
+                mejor = (peso, p, txt, liga)
+    return mejor
+
+
 # ======================= PÁGINAS =======================
 def escudos_portada():
     eqs = [x for x in EQ['equipos'] if x.get('escudo')]
@@ -653,13 +695,30 @@ def portada():
         url_j = f'jornadas/t{ult["temporada"]}-jornada-{ult["jornada"]}/'
         lid = next(iter(ult['ligas'].values()))['cronica']
         mvps = [x for l in ult['ligas'].values() for x in (l.get('ideal') or {}).get('jugadores', []) if x.get('mvp')]
-        chips = ''.join(f'<span class="chip">{e(x)}</span>' for x in ['Resultados', 'Crónica por liga', '7 ideal y MVP', f'{nf} fotos', 'Vídeos'])
+        # Presi, 20/12/2026: «la info que sea más minimalista incluso poniendo mvp el logo del equipo o el partido más goleado … no tanta letra».
+        pts = [p for l in ult['ligas'].values() for p in l.get('partidos', []) if p.get('gl') is not None and p.get('gv') is not None]
+        escs = {}
+        for p in pts:
+            escs.setdefault(p['local'], p.get('escudo_l')); escs.setdefault(p['visitante'], p.get('escudo_v'))
+        clave = partido_clave(ult)
+        marcador = ''
+        if clave:
+            _, top, txt, liga_c = clave
+            marcador = (f'<div class="cr-top"><span class="cr-lab">Partido clave · {e(liga_c)}</span><div class="cr-marc">'
+                        f'<span class="cr-eq">{escudo(top.get("escudo_l"), 40)}<b>{e(top["local"])}</b></span>'
+                        f'<span class="cr-res">{top["gl"]}<i>–</i>{top["gv"]}</span>'
+                        f'<span class="cr-eq">{escudo(top.get("escudo_v"), 40)}<b>{e(top["visitante"])}</b></span></div>'
+                        + (f'<p class="cr-dato">{e(txt)}</p>' if txt else '') + '</div>')
+        mvp_html = ''
+        if mvps:
+            mvp_html = ('<div class="cr-mvps"><span class="cr-lab">MVP de la jornada</span><div class="cr-mvp-lista">'
+                        + ''.join(f'<span class="cr-mvp1" title="{e(x["equipo"])}">{escudo(escs.get(x["equipo"]), 28)}<b>{e(x["nombre"])}</b></span>' for x in mvps[:3])
+                        + '</div></div>')
         jor = (f'<section><div class="wrap">' + cabeza('Crónica · ' + fecha_es(ult['fecha']), 'Lo último', 'de la liga.')
                + f'<a class="cronica-card reveal" href="{url_j}"><span class="cr-ico">{ico("periodico")}<em>Nuevo</em></span>'
                f'<div class="cr-txt"><span class="k">Jornada {ult["jornada"]} · {n_partidos(ult)} partidos · {goles(ult)} goles</span>'
-               f'<h3>Crónica de la jornada {ult["jornada"]}</h3><p>{e(lid)}</p>'
-               + (f'<p class="cr-mvp">{ico("estrella")}MVP: {e(", ".join(x["nombre"] + " (" + x["equipo"] + ")" for x in mvps[:3]))}</p>' if mvps else '')
-               + f'<div class="chips">{chips}</div><span class="cr-leer">Leer la crónica completa</span></div></a>'
+               f'<h3>Crónica de la jornada {ult["jornada"]}</h3>{marcador}{mvp_html}'
+               f'<span class="cr-leer">Leer la crónica · {nf} fotos</span></div></a>'
                f'<div class="medios"><a class="btn sec" href="jornadas/">Todas las jornadas y la clasificación</a></div></div></section>')
     comps = ''.join(tarjeta_ctj(c, '', f'competiciones/{c["id"]}/') for c in L['competiciones'])
     destacados = {'Partidos garantizados', 'Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional',
