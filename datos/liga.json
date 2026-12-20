@@ -539,7 +539,7 @@
   "fotos_premios": {
    "Campeón de invierno": [
     "premios/campeon-liga-medalla.jpg",
-    40
+    20
    ],
    "Campeón de la Superliga": [
     "premios/campeones-equipo.jpg",
@@ -554,8 +554,8 @@
     35
    ],
    "Campeón de la Copa Plata": [
-    "premios/cheque-equipacion.jpg",
-    22
+    "premios/campeones-copa-2026.jpg",
+    60
    ],
    "Subcampeones de copa": [
     "premios/medallas-copa.jpg",
