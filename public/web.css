@@ -949,3 +949,12 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 @media(max-width:400px){.mos figcaption{font-size:12px;padding:6px 11px;left:9px;bottom:9px}.mos,.mos-f{gap:8px}}
 .mos figure{container-type:inline-size}
 @container (max-width:170px){.mos figcaption{display:none}}
+/* F7 World Cup con su paleta azul y plata, no la naranja/roja de la liga (presi, 20/12/2026) */
+:root{--wc-azul:#1D4E96;--wc-marino:#0A2552;--wc-plata:#C9D4E3;--wc-claro:#9DB8E0}
+.ev-mundial{--tc:var(--wc-claro)}
+#f7-world-cup .nar{background:linear-gradient(180deg,#F1F5FA 0%,#B9C8DC 55%,#7F9BC4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#f7-world-cup .k{color:var(--wc-claro)}
+#f7-world-cup .btn:not(.sec){background:linear-gradient(180deg,var(--wc-azul),var(--wc-marino));color:#fff;border:1px solid rgba(201,212,227,.45);box-shadow:0 8px 24px rgba(29,78,150,.35)}
+#f7-world-cup .btn:not(.sec):hover{filter:brightness(1.12)}
+#f7-world-cup .btn.sec{border-color:rgba(201,212,227,.35)}
+#f7-world-cup .hechos b,#f7-world-cup dd{color:var(--txt)}
