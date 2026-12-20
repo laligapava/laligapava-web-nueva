@@ -882,7 +882,7 @@ def precios():
         ic = '<span class="vs-mid" aria-label="limitado">–</span>' if a in LIMITADO else '<span class="vs-x" aria-label="peor">✕</span>'
         return f'<span class="vs-c">{ic}<span class="vs-otra">{e(o)}</span></span>'
     comp = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for a, n, o in C['filas'])
-    comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="La Liga Pava" width="40" height="40"></th>'
+    comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="" width="56" height="56"><span class="vs-marca">LIGA PAVA</span></th>'
             f'<th>Otra liga</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
             f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table></div>')
     items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')

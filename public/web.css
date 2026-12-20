@@ -834,3 +834,5 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .vs tbody th{font-size:15px;color:var(--txt)!important;font-weight:600}
 @media(max-width:600px){.vs th,.vs td{padding:13px 6px}.vs tbody th,.vs tfoot th{width:auto;font-size:14px;padding-left:10px}.vs td b{font-size:13px}.vs-otra{font-size:12px}.vs-ok,.vs-x,.vs-mid{width:26px!important;height:26px!important}}
 .vs td b.vs-tot{font-size:32px;white-space:nowrap}.vs td b.vs-tot small{font-size:15px}.vs-caja{max-width:780px;margin-inline:auto}
+.vs thead .vs-cab{padding:16px 8px 14px}.vs thead .vs-cab img{display:block;width:56px;height:56px;margin:0 auto 8px}.vs-marca{display:block;font-family:var(--disp);font-size:19px;letter-spacing:.04em;line-height:1;color:#fff;white-space:nowrap}@media(max-width:600px){.vs thead .vs-cab img{width:46px;height:46px}.vs-marca{font-size:16px}}
+@media(min-width:601px){.vs thead .vs-cab img{width:68px;height:68px}.vs-marca{font-size:22px}}
