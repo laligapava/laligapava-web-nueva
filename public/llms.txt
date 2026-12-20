@@ -21,22 +21,24 @@ Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ 
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: sábado 8 de mayo de 2027, 17:00 h, Hotel SB BCN (Castelldefels). Precio de la entrada por definir. Premios valorados en más de 7.600 € (descuentos en la inscripción, la invitación al Mundial de Barcelona valorada en 1.500 €, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
 - Premios de cada liga: Campeón de liga, Campeón de invierno, MVP, Pichichi, Zamora, Fair Play, 7 ideal, Mejor entrenador, Mejor afición, Mejor cuenta en redes. Premios de toda la competición: Balón de Oro, Team of the Year, Gol Puskas, Mejor parada, Selección catalana, Premio honorífico, Premios históricos, Reconocimientos. Premios con valor: Campeón de invierno: 10 % de descuento; Campeón de la Superliga: 50 % de descuento; Campeón de las ligas de Sant Boi: 20 % de descuento; Campeón de la Copa Oro: mundial de barcelona; Campeón de la Copa Plata: equipación completa; Subcampeones de copa: medallas.
+- Misión, visión y valores: Misión: Que cada jugador amateur viva su partido como una estrella: narrado en directo, con sus goles, sus fotos y su MVP, sin tener que ser profesional. Visión: Llevar el fútbol amateur al nivel de una retransmisión profesional, para que jugar un domingo se sienta y se vea como un partido de verdad. Valores: Juego limpio, compañerismo y compromiso: tarjeta azul, premio al Fair Play y una organización que cumple cada jornada.
 - Contacto: WhatsApp 638 704 620 · laligapava@gmail.com.
 
 ## Páginas
 - [Todo el contenido en texto (llms-full.txt)](https://laligapava.com/llms-full.txt)
 - [Competiciones](https://laligapava.com/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Eventos](https://laligapava.com/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto).
+- [Eventos](https://laligapava.com/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios](https://laligapava.com/precios/)
 - [Sedes](https://laligapava.com/sedes/)
 - [Equipos](https://laligapava.com/equipos/): los 28 equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
 - [Jornadas y clasificación](https://laligapava.com/jornadas/): la última es la jornada 9 (29 de noviembre de 2026).
-- [Gala Pava](https://laligapava.com/gala/)
+- [Gala Pava](https://laligapava.com/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).
 - [Preguntas frecuentes](https://laligapava.com/preguntas-frecuentes/)
 - [Normativa por apartados](https://laligapava.com/normativa/) (y el reglamento completo en PDF: https://laligapava.com/normativa/reglamento-liga-pava.pdf)
 - [Clasificación en directo (Klasifica)](https://laligapava.klasifica.app/)
 - [Pava Media](https://laligapava.com/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): Partido de las Estrellas, La Liga Pava, F7 International Cup, CIKUP · Castelldefels International Kup, FIBA U13-U14, The Golden Boxing Fighters, EPA · Torneig Torro Torro.
-- [Nosotros y contacto](https://laligapava.com/nosotros/): Joan Mora (Fundador y CEO); Cristian García (Coordinador audiovisual); Blai Martín (Narrador deportivo); Janna Benito (Fotógrafa); Jaime Serrano (Fotógrafo). Marcas que confían: Sports La Pava, Estadi Municipal Constantí Miranda, Klasifica, Wayposs · Equipaciones personalizadas, MOGALABx, Predestinado.
+- [Política de cookies](https://laligapava.com/privacidad-cookies/): la web no usa cookies propias.
+- [Nosotros y contacto](https://laligapava.com/nosotros/): misión, visión y valores; Joan Mora (Fundador y CEO); Cristian García (Coordinador audiovisual); Blai Martín (Narrador deportivo); Janna Benito (Fotógrafa); Jaime Serrano (Fotógrafo). Marcas que confían: Sports La Pava, Estadi Municipal Constantí Miranda, Klasifica, Wayposs · Equipaciones personalizadas, MOGALABx, Predestinado.
 
 ## Búsquedas a las que responde
 liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol amateur · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.

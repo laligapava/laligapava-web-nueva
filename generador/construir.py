@@ -34,7 +34,9 @@ import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(RAIZ, 'estilo', f), 'rb').read() for f in ('web.css', 'web.js'))).hexdigest()[:10]
 SEDES = {s['id']: s for s in L['sedes']}
 e = html.escape
-PAGINAS = []  # (ruta, lastmod)
+PAGINAS = []  # (ruta, lastmod, imágenes)
+# Imagen al compartir cada página (SEO, 20/12/2026): una foto real de la propia página en vez del logo genérico.
+OG_IMG = {'gala/': 'assets/eventos/final-copa-t4-020.jpg', 'eventos/': 'assets/eventos/final-copa-t4-018.jpg'}
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
 MENU = [('Competiciones', 'competiciones/'), ('Eventos', 'eventos/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
         ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Nosotros', 'nosotros/')]
@@ -200,7 +202,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <meta property="og:updated_time" content="{HOY}"><meta name="last-modified" content="{HOY}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="La Liga Pava"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descripcion)}"><meta property="og:url" content="{can}">
-<meta property="og:image" content="{URL}/assets/og-liga-pava.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{URL}/{OG_IMG.get(ruta, "assets/og-liga-pava.jpg")}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0E">
 <link rel="icon" href="{b}assets/logo-halcon-opt.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -232,7 +234,12 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
     dest = os.path.join(PUB, ruta, 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf-8').write(doc)
-    PAGINAS.append((ruta, HOY))
+    imgs = []
+    for src in re.findall(r'<img[^>]+src="((?:\.\./)*assets/(?:eventos|premios|pava-media|equipos-t4|fotos)[^"]+\.jpg)"', doc):
+        u = URL + '/' + re.sub(r'^(\.\./)+', '', src)
+        if u not in imgs:
+            imgs.append(u)
+    PAGINAS.append((ruta, HOY, imgs[:30]))
 
 
 def tabs(ident, pestañas):
@@ -1129,10 +1136,11 @@ def eventos():
     pagina('eventos/', 'Eventos: Liga, Copa Pava y F7 World Cup · La Liga Pava',
            'Liga Pava de septiembre a marzo, Copa Pava (Oro y Plata) en abril y F7 World Cup de Barcelona del 27 al 29 de agosto: fechas, formato y premios.',
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': n, 'sport': 'Fútbol 7', 'description': d, 'organizer': {'@id': URL + '/#liga'},
+                                            'image': [URL + '/assets/eventos/' + x[0] for x in EV_FOTOS.get(k, [])][:3] or [URL + '/assets/og-liga-pava.jpg'],
                                             'location': {'@type': 'Place', 'name': lugar, 'address': {'@type': 'PostalAddress', 'addressRegion': 'Barcelona', 'addressCountry': 'ES'}}}
-                                           for n, d, lugar in [('Liga Pava · Temporada 5', 'Liga de fútbol 7 y fútbol 5 de septiembre a marzo, en dos splits.', 'Castelldefels y Sant Boi de Llobregat'),
-                                                               ('Copa Pava', 'Torneo de copa de La Liga Pava en categorías Oro y Plata.', 'Castelldefels y Sant Boi de Llobregat'),
-                                                               ('F7 World Cup Barcelona', 'Mundial de fútbol 7 en Barcelona, del 27 al 29 de agosto; el campeón de la Copa Oro de La Liga Pava está invitado.', 'Barcelona')]],
+                                           for k, n, d, lugar in [('liga', 'Liga Pava · Temporada 5', 'Liga de fútbol 7 y fútbol 5 de septiembre a marzo, en dos splits.', 'Castelldefels y Sant Boi de Llobregat'),
+                                                               ('copa', 'Copa Pava', 'Torneo de copa de La Liga Pava en categorías Oro y Plata.', 'Castelldefels y Sant Boi de Llobregat'),
+                                                               ('mundial', 'F7 World Cup Barcelona', 'Mundial de fútbol 7 en Barcelona, del 27 al 29 de agosto; el campeón de la Copa Oro de La Liga Pava está invitado.', 'Barcelona')]],
            activo='eventos/', migas=[('Eventos', 'eventos/')])
 
 
@@ -1333,7 +1341,7 @@ def jornadas():
         pagina(ruta, f"Jornada {j['jornada']} · resultados, fotos y vídeos · La Liga Pava", f"Resultados de la jornada {j['jornada']} de La Liga Pava ({fecha_es(j['fecha'])}): " +
                ' '.join(l['cronica'] for l in j['ligas'].values())[:120], cuerpo, [PAGINAS_J], activo='jornadas/',
                migas=[('Jornadas', 'jornadas/'), (f"Jornada {j['jornada']}", ruta)])
-        PAGINAS[-1] = (ruta, j['actualizada'])
+        PAGINAS[-1] = (ruta, j['actualizada'], PAGINAS[-1][2])
 
 
 def vp_foto(premio):
@@ -1410,7 +1418,8 @@ def nosotros():
     pagina('nosotros/', 'Sobre nosotros y contacto · La Liga Pava',
            f'Quién hay detrás de La Liga Pava: ' + ', '.join(f'{a} ({b2[0].lower() + b2[1:]})' for a, b2, _ in L['nosotros']['staff'][:2]) + f' y el staff. Contacto por WhatsApp ({c["whatsapp_texto"]}).',
            cuerpo, [{'@context': 'https://schema.org', '@type': 'AboutPage', 'name': 'Sobre nosotros', 'url': URL + '/nosotros/',
-                     'mainEntity': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'founder': {'@type': 'Person', 'name': 'Joan Mora', 'jobTitle': 'Fundador y CEO'},
+                     'mainEntity': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'slogan': L['propuesta']['frase'],
+                                    'description': ' '.join(f'{t}: {d}' for _, t, d in n['mvv']), 'founder': {'@type': 'Person', 'name': 'Joan Mora', 'jobTitle': 'Fundador y CEO'},
                                     'employee': [{'@type': 'Person', 'name': a, 'jobTitle': b2} for a, b2, _ in n['staff'][1:]]}}],
            activo='nosotros/', migas=[('Nosotros', 'nosotros/')])
 
@@ -1578,9 +1587,9 @@ def preguntas():
 def extras():
     for f in ('web.css', 'web.js'):
         shutil.copy(os.path.join(RAIZ, 'estilo', f), os.path.join(PUB, f))
-    sm = ''.join(f'<url><loc>{URL}/{r}</loc><lastmod>{m}</lastmod></url>' for r, m in PAGINAS)
+    sm = ''.join(f'<url><loc>{URL}/{r}</loc><lastmod>{m}</lastmod>' + ''.join(f'<image:image><image:loc>{i}</image:loc></image:image>' for i in im) + '</url>' for r, m, im in PAGINAS)
     open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf-8').write(
-        f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+        f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{sm}</urlset>')
     open(os.path.join(PUB, 'robots.txt'), 'w', encoding='utf-8').write(''.join(f'User-agent: {b}\nAllow: /\n\n' for b in ('Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot', '*')) + f'Sitemap: {URL}/sitemap.xml\n')
     c = {x['id']: x for x in L['competiciones']}
     g = L['gala']
@@ -1608,21 +1617,23 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Precio de la entrada por definir. Premios valorados en más de {eur_txt(valor_premios()[1])} (descuentos en la inscripción, la invitación al Mundial de Barcelona valorada en 1.500 €, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
 - Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
+- Misión, visión y valores: {' '.join(f'{t}: {d}' for _, t, d in L['nosotros']['mvv'])}
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 
 ## Páginas
 - [Competiciones]({URL}/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Eventos]({URL}/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto).
+- [Eventos]({URL}/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Equipos]({URL}/equipos/): los {len(EQ['equipos'])} equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
 - [Jornadas y clasificación]({URL}/jornadas/){f": la última es la jornada {ult['jornada']} ({fecha_es(ult['fecha'])})." if ult else ''}
-- [Gala Pava]({URL}/gala/)
+- [Gala Pava]({URL}/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).
 - [Preguntas frecuentes]({URL}/preguntas-frecuentes/)
 - [Normativa por apartados]({URL}/normativa/) (y el reglamento completo en PDF: {URL}/normativa/reglamento-liga-pava.pdf)
 - [Clasificación en directo (Klasifica)]({L['redes']['klasifica']})
 - [Pava Media]({URL}/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): {', '.join(x['nombre'] for x in L['pava_media']['trabajos'])}.
-- [Nosotros y contacto]({URL}/nosotros/): {'; '.join(a + ' (' + b2 + ')' for a, b2, _ in L['nosotros']['staff'])}. Marcas que confían: {', '.join(m[0] if isinstance(m, list) else m.get('nombre', '') for m in L['nosotros']['marcas'])}.
+- [Política de cookies]({URL}/privacidad-cookies/): la web no usa cookies propias.
+- [Nosotros y contacto]({URL}/nosotros/): misión, visión y valores; {'; '.join(a + ' (' + b2 + ')' for a, b2, _ in L['nosotros']['staff'])}. Marcas que confían: {', '.join(m[0] if isinstance(m, list) else m.get('nombre', '') for m in L['nosotros']['marcas'])}.
 
 ## Búsquedas a las que responde
 liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol amateur · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.
