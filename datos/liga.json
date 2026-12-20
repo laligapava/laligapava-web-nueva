@@ -293,7 +293,8 @@
   "pago": "Por split, o la temporada completa en un único pago con 80 € de descuento",
   "iva": "IVA incluido",
   "plantilla": "El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.",
-  "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos."
+  "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.",
+  "_cita_boton_abajo": "Presi, 20/12/2026: «fíjate en las ofertas de precio el reservar plaza debería ir debajo después de ver todo lo que entra»."
  },
  "incluye": [
   [
@@ -1130,5 +1131,27 @@
   "texto": "Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial.",
   "_cita": "Presi, 20/12/2026: «es importante lo de ser seleccionado por la seleccion catalana f7 para mundial, el ojeador pasara por el f7 masculino y femenino, para que se sepa lo que te entra y lo que optas en tablas, info...»."
  },
- "_cita_cesion": "Presi, 20/12/2026: «la cesión de portero no es correcta, hay cesión que se penaliza»."
+ "_cita_cesion": "Presi, 20/12/2026: «la cesión de portero no es correcta, hay cesión que se penaliza».",
+ "nuevos": [
+  "MVP",
+  "Pichichi",
+  "Zamora",
+  "Fair Play",
+  "7 ideal",
+  "Mejor entrenador",
+  "Mejor afición",
+  "Mejor cuenta en redes",
+  "Balón de Oro",
+  "Team of the Year",
+  "Gol Puskas",
+  "Mejor parada",
+  "Selección catalana",
+  "Premio honorífico",
+  "Premios históricos",
+  "Reconocimientos",
+  "Ojeador de la Selección Catalana",
+  "Ojeador de la Selección Catalana de Fútbol 7",
+  "Selección Catalana"
+ ],
+ "_cita_nuevos": "Presi, 20/12/2026: «En los premios (entrenador, 7 ideal, afición, redes... todo lo que no es campeón y subcampeón es nuevo, al igual que la selección catalana el ojeador) así que podrías poner distintivo de nuevo»."
 }

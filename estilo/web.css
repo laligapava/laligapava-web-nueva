@@ -1104,3 +1104,8 @@ body{overflow-x:clip}
 .hw-c small{color:var(--soft);font-size:14px}
 .hw-c[hidden],.hw-dia[hidden]{display:none}
 @media(max-width:600px){.hw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hw-c{padding:14px 14px 16px}.hw-h{font-size:20px}.hw-f{font-size:13px}.hw-pills button{padding:8px 12px;font-size:14px}}
+/* Distintivo «Nuevo» (presi 20/12/2026) */
+.nuevo{display:inline-block;vertical-align:2px;margin-left:8px;font:600 11px var(--body);font-style:normal;letter-spacing:.02em;color:var(--txt);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 9px;white-space:nowrap;text-transform:none}
+.vs th .nuevo{display:table;margin:5px 0 0}
+/* Reservar plaza al final de cada tarjeta de precio, después de lo que incluye */
+.pt-reserva{margin-top:18px;width:100%}

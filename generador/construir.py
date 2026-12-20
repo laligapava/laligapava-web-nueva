@@ -413,20 +413,25 @@ ICO_INCLUYE = {'Parking incluido': 'pin', 'Detalle de bienvenida': 'regalo', 'Ag
                'Vestuarios con duchas': 'camiseta', 'Parking de fácil acceso': 'pin', 'Restauración': 'copa'}
 
 
+def nuevo(t):
+    """Distintivo «Nuevo» (presi, 20/12/2026): premios que no son de campeón/subcampeón y el ojeador de la Selección Catalana."""
+    return ' <em class="nuevo">Nuevo</em>' if t in L.get('nuevos', []) else ''
+
+
 def iconos(items):
     """items: [(icono, título, línea)]"""
     fila = all(not s for _, _, s in items)  # solo títulos (premios): icono y nombre en una fila
     n = len(items)
     par = f' par" style="--c:{n // 2 if n >= 6 else n}' if n % 2 == 0 and 4 <= n <= 10 else ''
     return f'<div class="iconos{" fila" if fila else ""}{par}">' + ''.join(
-        f'<div class="icono reveal">{ico(i)}<b>{e(t)}</b>' + (f'<span>{e(s)}</span>' if s else '') + '</div>' for i, t, s in items) + '</div>'
+        f'<div class="icono reveal">{ico(i)}<b>{e(t)}{nuevo(t)}</b>' + (f'<span>{e(s)}</span>' if s else '') + '</div>' for i, t, s in items) + '</div>'
 
 
 def incluye(world_cup=True):
     """Cuatro bloques (competición, producción, en el campo, premios) con icono, nombre y una línea."""
     out = ''
     for g in L['incluye_grupos']:
-        lis = ''.join(f'<li>{ico(i)}<div><b>{e(t)}</b><span>{e(x)}</span></div></li>' for i, t, x in g['items'] if world_cup or (t != 'F7 World Cup' and not t.startswith('Ojeador')))
+        lis = ''.join(f'<li>{ico(i)}<div><b>{e(t)}{nuevo(t)}</b><span>{e(x)}</span></div></li>' for i, t, x in g['items'] if world_cup or (t != 'F7 World Cup' and not t.startswith('Ojeador')))
         out += f'<div class="grupo reveal"><span class="k">{e(g["titulo"])}</span><ul>{lis}</ul></div>'
     return f'<div class="incluye">{out}</div>'
 
@@ -856,7 +861,7 @@ def niveles_html(b):
 
 
 def basico_html(c):
-    sel = (f'<div class="seleccion reveal">{ico("escudo")}<div><b>{e(L["seleccion"]["titulo"])}</b><span>{e(L["seleccion"]["texto"])}</span></div></div>' if c.get('seleccion') else '')
+    sel = (f'<div class="seleccion reveal">{ico("escudo")}<div><b>{e(L["seleccion"]["titulo"])}{nuevo(L["seleccion"]["titulo"])}</b><span>{e(L["seleccion"]["texto"])}</span></div></div>' if c.get('seleccion') else '')
     chips = ''.join(f'<span class="chip basico">{e(x)}</span>' for x in c.get('basico', []))
     return (f'<div class="basico"><span class="k">Lo básico</span><div class="chips">{chips}</div></div>{sel}') if chips or sel else ''
 
@@ -870,7 +875,7 @@ def compara(b):
         ss = sorted({x['sede'] for i in ids for x in cs[i]['ligas'] if x.get('sede')})
         return '<br>'.join(f'<a class="sede-tag s-{s_}" href="{b}sedes/{s_}/">{e(SEDES[s_]["nombre"])}</a>' for s_ in ss)
     def tabla(cls, k, titulo, filas, botones):
-        fs = ''.join(f'<div><dt>{e(a)}</dt><dd>{v}</dd></div>' for a, v in filas)
+        fs = ''.join(f'<div><dt>{e(a)}{nuevo(a)}</dt><dd>{v}</dd></div>' for a, v in filas)
         return (f'<div class="formato reveal {cls}"><span class="k">{e(k)}</span><h3>{e(titulo)}</h3><dl class="pt-filas">{fs}</dl>'
                 f'<div class="formato-bt">{botones}</div></div>')
     f7 = tabla('t-tar', 'Mismas condiciones', 'Fútbol 7 · masculino y femenino', [
@@ -986,7 +991,6 @@ def precios():
                      f'<div class="pt-precio"><b data-p-split="{eur(t["split"])}" data-p-temp="{eur(t["temporada"])}">{eur(t["split"])}</b>'
                      f'<small data-p-split="por split, IVA incluido" data-p-temp="la temporada, IVA incluido">por split, IVA incluido</small></div>'
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
-                     f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>'
                      f'<p class="pt-garant">{ico("calendario")}<span title="Mínimo {t["partidos_temporada"]} partidos garantizados por temporada"><b>Mín. {t["partidos_temporada"]} partidos</b> por temporada</span></p>'
                      f'<dl class="pt-filas">'
                      f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
@@ -994,7 +998,8 @@ def precios():
                      f'<div><dt>Fichajes</dt><dd>{c.get("fichajes", 3)} incluidos</dd></div>'
                      f'<div><dt>Pago</dt><dd data-p-split="Por split" data-p-temp="Único · −{eur(t["ahorro_temporada"])}">Por split</dd></div></dl>'
                      f'<p class="pt-nota">Tu liga juega siempre el mismo día: {e(dias.lower())}, tú eliges.</p>'
-                     f'<span class="k" style="margin-top:4px">Incluye</span><ul class="pt-inc">' + ''.join(f'<li>{ico("check")}{e(x)}</li>' for x in inc) + '</ul></div>')
+                     f'<span class="k" style="margin-top:4px">Incluye</span><ul class="pt-inc">' + ''.join(f'<li>{ico("check")}{e(x)}</li>' for x in inc) + '</ul>'
+                     f'<a class="btn pt-reserva" href="{L["contacto"]["prereserva"]}">Reservar plaza</a></div>')
     interruptor = ('<div class="periodo" role="group" aria-label="Periodo"><button type="button" aria-pressed="true" data-periodo="split">Un split</button>'
                    '<button type="button" aria-pressed="false" data-periodo="temp">Toda la temporada</button></div>')
     t1 = TURNO['tarde']
@@ -1017,7 +1022,7 @@ def precios():
         ic = '<span class="vs-mid" aria-label="limitado">–</span>' if a in LIMITADO else '<span class="vs-x" aria-label="peor">✕</span>'
         return f'<span class="vs-c">{ic}<span class="vs-otra">{e(o)}</span></span>'
     nv = C.get('visibles', len(C['filas']))
-    comp = ''.join(f'<tr{" class=vs-mas" if i >= nv else ""}><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for i, (a, n, o) in enumerate(C['filas']))
+    comp = ''.join(f'<tr{" class=vs-mas" if i >= nv else ""}><th scope="row">{e(a)}{nuevo(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for i, (a, n, o) in enumerate(C['filas']))
     comp = (f'<div class="vs-caja reveal" data-vs><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="" width="56" height="56"><span class="vs-marca">LIGA PAVA</span></th>'
             f'<th>Otra liga</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
             f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table>' + (f'<button type="button" class="btn sec vs-ver" aria-expanded="false" data-mas="Ver las {len(C["filas"])} mejoras" data-menos="Ver menos">Ver las {len(C["filas"])} mejoras</button>' if nv < len(C['filas']) else '') + '</div>')
