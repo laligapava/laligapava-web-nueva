@@ -823,3 +823,14 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 @media(max-width:600px){.vs th,.vs td{padding:11px 8px;font-size:13.5px}.vs-ok{width:20px;height:20px;margin-right:5px}.vs-ok svg{width:12px;height:12px}.vs-lim{padding:3px 8px;font-size:11px}.vs td small{display:block}}
 @media(max-width:600px){.vs th,.vs td{padding:11px 6px;font-size:13px}.vs thead .vs-cab img{width:34px;height:34px}}
 @media(max-width:600px){.vs td b{white-space:normal}.vs tbody th,.vs tfoot th{white-space:normal;width:22%}.vs{min-width:0!important;width:100%}}
+/* comparativa estilo Klasifica móvil (presi, 20/12/2026) */
+.vs-c{display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2}
+.vs-ok,.vs-x,.vs-mid{margin:0!important;width:30px!important;height:30px!important;flex:none}
+.vs-ok svg{width:16px!important;height:16px!important}
+.vs-x{background:rgba(255,255,255,.07);color:var(--soft);font-size:13px;vertical-align:0}
+.vs-mid{display:inline-grid;place-items:center;border-radius:50%;background:rgba(233,185,74,.18);color:var(--oro);font-weight:800;font-size:18px}
+.vs td b{font-size:14px;white-space:normal}.vs-otra{font-size:13px}
+.vs thead .vs-cab{width:34%}.vs thead th:last-child{width:28%}
+.vs tbody th{font-size:15px;color:var(--txt)!important;font-weight:600}
+@media(max-width:600px){.vs th,.vs td{padding:13px 6px}.vs tbody th,.vs tfoot th{width:auto;font-size:14px;padding-left:10px}.vs td b{font-size:13px}.vs-otra{font-size:12px}.vs-ok,.vs-x,.vs-mid{width:26px!important;height:26px!important}}
+.vs td b.vs-tot{font-size:32px;white-space:nowrap}.vs td b.vs-tot small{font-size:15px}.vs-caja{max-width:780px;margin-inline:auto}

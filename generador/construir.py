@@ -877,13 +877,11 @@ def precios():
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».
     LIMITADO = {'Directo'}
+    # Presi, 20/12/2026: «Inspírate en la de klasifica versión móvil»: icono arriba y dato debajo, centrados.
     def otra(a, o):
-        if a in LIMITADO:
-            return f'<span class="vs-lim">Limitado</span><small>{e(o)}</small>'
-        x = '<span class="vs-x" aria-label="peor">✕</span>' if a in NO else ''
-        return f'{x}<span class="vs-otra">{e(o)}</span>'
-    NO = {'Ficha extra'}
-    comp = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></td><td>{otra(a, o)}</td></tr>' for a, n, o in C['filas'])
+        ic = '<span class="vs-mid" aria-label="limitado">–</span>' if a in LIMITADO else '<span class="vs-x" aria-label="peor">✕</span>'
+        return f'<span class="vs-c">{ic}<span class="vs-otra">{e(o)}</span></span>'
+    comp = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for a, n, o in C['filas'])
     comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="La Liga Pava" width="40" height="40"></th>'
             f'<th>Otra liga</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
             f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table></div>')
