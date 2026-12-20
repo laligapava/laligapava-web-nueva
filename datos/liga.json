@@ -462,17 +462,17 @@
   "premios_valor": [
    [
     "Campeón de invierno",
-    "10 % de descuento",
+    "10 % descuento",
     "En la próxima temporada, en todas las ligas."
    ],
    [
     "Campeón de la Superliga",
-    "50 % de descuento",
+    "50 % descuento",
     "Acumulable con el de invierno, hasta el 60 %."
    ],
    [
     "Campeón de las ligas de Sant Boi",
-    "20 % de descuento",
+    "20 % descuento",
     "Y ascenso a la Superliga."
    ],
    [
@@ -579,7 +579,8 @@
   "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día).",
   "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla).",
   "_cita_fotos_premios_3": "Presi, 20/12/2026: «La del 20% podrías meter otra foto de equipo celebrando». Se usa la del equipo campeón con medallas y bandera, y sale de la galería de la gala para no repetirla.",
-  "_cita_fotos_zoom": "Presi, 20/12/2026: «Las fotos de equipo en los premios de dinero, hazle zoom a las que están más lejos que queden encuadradas y bien». Recortes encuadrados al grupo, sin cortar ninguna cara."
+  "_cita_fotos_zoom": "Presi, 20/12/2026: «Las fotos de equipo en los premios de dinero, hazle zoom a las que están más lejos que queden encuadradas y bien». Recortes encuadrados al grupo, sin cortar ninguna cara.",
+  "_cita_titulares_1linea": "Presi, 20/12/2026: «Intenta los titulares que quepan en una línea 10% descuento, 50% descuento.. sobretodo los de descuento de premios»."
  },
  "staff": [
   [
@@ -920,7 +921,8 @@
     "foto": "estrellas-can-vinader.jpg",
     "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar».",
     "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio».",
-    "broche": "estrellas.png"
+    "broche": "estrellas.png",
+    "_cita_foto": "Presi, 20/12/2026: «Y esta foto para el partido de las estrellas cámbiala también»."
    },
    {
     "deporte": "Fútbol 7",

@@ -958,3 +958,6 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 #f7-world-cup .btn:not(.sec):hover{filter:brightness(1.12)}
 #f7-world-cup .btn.sec{border-color:rgba(201,212,227,.35)}
 #f7-world-cup .hechos b,#f7-world-cup dd{color:var(--txt)}
+/* Titulares de premios con valor en una sola línea (presi 20/12/2026) */
+.vp{container-type:inline-size}
+.vp b{white-space:nowrap;font-size:min(44px,calc(100cqi / (var(--n,20) * .5)))}

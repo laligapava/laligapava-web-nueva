@@ -1434,7 +1434,7 @@ def gala():
               f'<p class="lead" style="margin-top:16px">La noche de los premios de la temporada.</p>{datos}'
               f'<p style="margin-top:22px"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span></p></div></div></div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", f"Más de {eur_txt(valor_premios()[1])} en descuentos, equipación y la invitación al Mundial de Barcelona.")}'
-              + '<div class="valor">' + ''.join(f'<div class="vp reveal">' + vp_foto(a) + f'<span class="k">{e(a)}</span><b>{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
+              + '<div class="valor">' + ''.join(f'<div class="vp reveal">' + vp_foto(a) + f'<span class="k">{e(a)}</span><b style="--n:{len(b2)}">{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
               + f'</div><div class="total-premios reveal"><small>En total</small><b>Más de {eur_txt(valor_premios()[1])}</b><span>en premios: los descuentos de todas las ligas, el Mundial, la equipación, {L["gala"]["material"]["Trofeos"]["uds"]} trofeos y {L["gala"]["material"]["Medallas"]["uds"]} medallas.</span></div></div></section>'
               + f'<section><div class="wrap">{cabeza("Dónde es", g.get("lugar_largo", g["lugar"]) + ".", "", e(g.get("direccion", g["ciudad"])) + ".")}'
               + '<div class="lugar-gala">' + (f'<img class="reveal" src="../{g["foto"]}" alt="{e(g.get("lugar_largo", g["lugar"]))}, {e(g["ciudad"])}" width="1024" height="683" loading="lazy">' if g.get('foto') else '')
