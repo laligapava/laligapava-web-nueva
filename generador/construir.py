@@ -390,8 +390,8 @@ PRECIO_TXT = (f"Fútbol 7 (masculino o femenino): temporada completa en un únic
 def garantizados(c):
     """Línea de partidos garantizados de una competición."""
     if c['id'] == 'futbol-5':
-        return f"{TURNO['f5']['partidos_split']} partidos garantizados por split"
-    return f"{TURNO['manana']['partidos_split']} partidos garantizados por split de mañana · {TURNO['tarde']['partidos_split']} de tarde"
+        return f"Mínimo {TURNO['f5']['partidos_temporada']} partidos garantizados por temporada"
+    return f"Mínimo {TURNO['manana']['partidos_temporada']} partidos garantizados por temporada de mañana · {TURNO['tarde']['partidos_temporada']} de tarde"
 
 
 # ---------- Mapa de sedes (MapLibre + estilo oscuro de CARTO, gratis; se carga solo al llegar al mapa) ----------
@@ -742,7 +742,7 @@ def compara(b):
         ('Jugadores', '7 por equipo'),
         ('Duración', '2 × 25 min'),
         ('Cuándo', f'Sábado o domingo<br><span class="t-man tc">Mañana {e(h(m))}</span> · <span class="t-tar tc">Tarde {e(h(t))}</span>'),
-        ('Partidos por split', f'<span class="t-man tc">Mañana {m["partidos_split"]}</span> · <span class="t-tar tc">Tarde {t["partidos_split"]}</span>'),
+        ('Mínimo garantizado', f'<span class="t-man tc">Mañana {m["partidos_temporada"]}</span> · <span class="t-tar tc">Tarde {t["partidos_temporada"]}</span> partidos por temporada'),
         ('Precio por split', f'<b>{eur(m["split"])}</b> mañana · <b>{eur(t["split"])}</b> tarde'),
         ('Temporada completa', f'{eur(m["temporada"])} · {eur(t["temporada"])}'),
         ('Fichas incluidas', f'Hasta {m["fichas"]}'),
@@ -758,7 +758,7 @@ def compara(b):
         ('Jugadores', '5 por equipo'),
         ('Duración', e(c5.get('duracion') or 'Por confirmar')),
         ('Cuándo', f'Martes o miércoles<br><span class="t-f5 tc">Noche {e(h(f))}</span>'),
-        ('Partidos por split', str(f['partidos_split'])),
+        ('Mínimo garantizado', f"{f['partidos_temporada']} partidos por temporada"),
         ('Precio por split', f'<b>{eur(f["split"])}</b>'),
         ('Temporada completa', eur(f['temporada'])),
         ('Fichas incluidas', f'Hasta {f["fichas"]}'),
@@ -776,9 +776,9 @@ def ficha_comp():
     # Presi, 19/12/2026: «quiero una distribucion del bloque de precios como esta» (TikiTaka: logo a la izquierda, datos y precio a la derecha).
     m, t, f = TURNO['manana'], TURNO['tarde'], TURNO['f5']
     return {
-        'futbol-7': ('Elige día, franja y nivel', [('Partidos', f"{m['partidos_split']} o {t['partidos_split']} por split"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
-        'futbol-7-femenino': ('La nueva liga femenina', [('Partidos', f"{m['partidos_split']} o {t['partidos_split']} por split"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
-        'futbol-5': ('Entre semana, por la noche', [('Partidos', f"{f['partidos_split']} por split"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
+        'futbol-7': ('Elige día, franja y nivel', [('Mínimo garantizado', f"{m['partidos_temporada']} o {t['partidos_temporada']} partidos/temporada"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
+        'futbol-7-femenino': ('La nueva liga femenina', [('Mínimo garantizado', f"{m['partidos_temporada']} o {t['partidos_temporada']} partidos/temporada"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
+        'futbol-5': ('Entre semana, por la noche', [('Mínimo garantizado', f"{f['partidos_temporada']} partidos/temporada"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
     }
 
 
@@ -853,7 +853,8 @@ def precios():
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
                      f'<p class="pt-iva">IVA incluido · por equipo</p>'
                      f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>'
-                     f'<dl class="pt-filas"><div><dt>Partidos garantizados</dt><dd data-p-split="{t["partidos_split"]}" data-p-temp="{t["partidos_temporada"]}">{t["partidos_split"]}</dd></div>'
+                     f'<p class="pt-garant">{ico("calendario")}<span>Mínimo <b>{t["partidos_temporada"]} partidos</b> garantizados por temporada</span></p>'
+                     f'<dl class="pt-filas">'
                      f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
                      f'<div><dt>Fichas incluidas</dt><dd>Hasta {t["fichas"]}</dd></div>'
                      f'<div><dt>Fichajes</dt><dd>{c.get("fichajes", 3)} incluidos</dd></div>'
@@ -867,7 +868,7 @@ def precios():
                f'<b>{eur(t1["temporada"])}</b> por los dos splits y tiene <b>{t1["partidos_temporada"]} partidos garantizados</b>, '
                f'con hasta {t1["fichas"]} fichas sin que suba el precio. Pagando los dos splits por separado serían {eur(2 * t1["split"])}: '
                f'en un único pago se ahorra <b>{eur(t1["ahorro_temporada"])}</b>. IVA incluido.</p></div>')
-    pq = ''.join(f'<div class="pq reveal"><span class="k">{e(t["corto"])}</span><b>{t["partidos_split"]}</b><span>partidos por split</span><i>{eur(t["split"])} el split</i></div>' for t in P['turnos'])
+    pq = ''.join(f'<div class="pq reveal"><span class="k">{e(t["corto"])}</span><b>{t["partidos_temporada"]}</b><span>partidos mínimos por temporada</span><i>{eur(t["split"])} el split</i></div>' for t in P['turnos'])
     pq = f'<div class="porque"><p class="lead">{e(P["por_que"])}</p><div class="pqs">{pq}</div></div>'
     # Presi, 20/12/2026: colores y etiqueta (precio exclusivo de apertura / última plaza).
     abiertas = ''.join(f'<div class="tarjeta reveal abierta t-{x.get("turno", "man")} s-{x["sede"]}">'
@@ -960,7 +961,7 @@ def eventos():
     logos = ''.join(f'<a href="{b}competiciones/{c["id"]}/">{logo_comp(c, b, 150)}</a>' for c in L['competiciones'])
     liga = (f'<article class="ev reveal" id="liga"><div class="ev-txt"><span class="k">Temporada · septiembre a marzo</span><h2>Liga <span class="nar">Pava</span></h2>'
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
-            + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Partidos', f'Hasta {TURNO["tarde"]["partidos_temporada"]} garantizados')])
+            + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
             + f'<div class="medios"><a class="btn" href="{b}competiciones/">Ver las competiciones</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'

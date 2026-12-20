@@ -658,7 +658,8 @@
   "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
   "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo».",
   "_cita_split_suelto": "Presi, 19/12/2026: «quitaria la pregunta de porque la tarde paga mas, no tiene sentido y añade 100€ a los splits por separado, asi la temporada completa puedes poner -200€ si pagan en 1 unico pago». Split suelto = (temporada/2) + 100; temporada completa en un único pago = 200 € menos que dos splits sueltos.",
-  "_cita_80": "Presi, 19/12/2026: «pondria todo como estaba antes que era 100€ menos por split pero que fueran 40€ mas por cada split y que te ahorras 80€, que es un 5%»."
+  "_cita_80": "Presi, 19/12/2026: «pondria todo como estaba antes que era 100€ menos por split pero que fueran 40€ mas por cada split y que te ahorras 80€, que es un 5%».",
+  "_cita_minimo_temporada": "Presi, 20/12/2026: «Estaría bien poner en mínimo partidos garantizados, en vez de por split que son pocos, poner el mínimo garantizado por temporada y llamara la atención»."
  },
  "comparativa": {
   "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
@@ -731,7 +732,7 @@
     [
      "calendario",
      "Partidos garantizados",
-     "8 por split de mañana y fútbol 5, 10 por split de tarde."
+     "Mínimo 16 por temporada de mañana y en fútbol 5, 20 de tarde."
     ],
     [
      "silbato",
