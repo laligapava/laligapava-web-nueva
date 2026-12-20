@@ -242,3 +242,19 @@ document.querySelectorAll('[data-vs] .vs-ver').forEach(function (b) {
     b.setAttribute('aria-expanded', on); b.textContent = b.getAttribute(on ? 'data-menos' : 'data-mas');
   });
 });
+// Horario semanal por nivel (presi, 20/12/2026)
+document.querySelectorAll('[data-hw]').forEach(function (c) {
+  c.querySelectorAll('[data-fn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-fn'), tot = 0;
+      c.querySelectorAll('[data-fn]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      c.querySelectorAll('.hw-dia').forEach(function (d) {
+        var n = 0;
+        d.querySelectorAll('.hw-c').forEach(function (k) { var v = !f || k.getAttribute('data-n') === f; k.hidden = !v; if (v) n++; });
+        d.hidden = !n; tot += n;
+        d.querySelector('[data-hw-dn]').textContent = n + (n === 1 ? ' liga' : ' ligas');
+      });
+      var t = c.querySelector('[data-hw-n]'); if (t) t.textContent = tot + (tot === 1 ? ' liga' : ' ligas');
+    });
+  });
+});

@@ -849,7 +849,7 @@ def niveles_html(b):
         ligas = sorted([x for x in c['ligas'] if x['nombre'].startswith(n['nombre'])], key=lambda x: (DIAS.index(x['dia']), x['horario']))
         filas = ''.join(f'<div><dt><span class="nb turno-tag t-{turno_de(x)}">{e(x["dia"])} · {TURNO_TXT[turno_de(x)]}</span></dt><dd>{e(x["horario"].replace(":00", ""))}</dd></div>' for x in ligas)
         puntos = ''.join(f'<i class="{"on" if k < n["puntos"] else ""}"></i>' for k in range(3))
-        out += (f'<div class="nivel reveal n{n["puntos"]}"><div class="nivel-cab"><h3>{e(n["nombre"])}</h3><span class="nivel-pt" aria-hidden="true">{puntos}</span></div>'
+        out += (f'<div class="nivel reveal n{n["puntos"]} lv-{"super" if n["nombre"].startswith("Superliga") else "oro"}"><div class="nivel-cab"><h3>{e(n["nombre"])}</h3><span class="nivel-pt" aria-hidden="true">{puntos}</span></div>'
                 f'<p class="nivel-txt">{e(n["nivel"])}</p><a class="sede-tag s-{n["sede"]}" href="{b}sedes/{n["sede"]}/">{e(SEDES[n["sede"]]["nombre"])}</a>'
                 f'<dl class="pt-filas">{filas}</dl></div>')
     return f'<div class="niveles">{out}</div><p class="nota">{e(c["reajustes"])}</p>'
@@ -1183,29 +1183,56 @@ def fotos_recientes(s, b):
     return ''
 
 
+# Colores de nivel en toda la web (presi, 20/12/2026: «superliga sea naranja intenso y el oro de color dorado, porque que el oro
+# sea plata en niveles.. no tiene sentido. Piénsalo en general de la web»).
+NIVEL_TXT = {'super': 'Superliga', 'oro': 'Oro', 'fem': 'Femenina', 'f5': 'Fútbol 5'}
+NIVEL_PT = {'super': 3, 'oro': 2}
+
+
+def nivel_de(c, x):
+    if c['id'] == 'futbol-5':
+        return 'f5'
+    if 'femenino' in c['id']:
+        return 'fem'
+    return 'super' if x['nombre'].startswith('Superliga') else 'oro'
+
+
+def puntos_nivel(n):
+    return ('<span class="lv-pt" aria-hidden="true">' + ''.join(f'<i class="{"on" if k < NIVEL_PT[n] else ""}"></i>' for k in range(3)) + '</span>') if n in NIVEL_PT else ''
+
+
 def horario_semanal(s):
-    """Rejilla L–D con las ligas de la sede (como «Horario semanal» de TikiTaka; presi, 19/12/2026: «tambien como distribuyen
-    la liga de cada campo con su situacion»). Filtro por competición."""
+    """Horario semanal por días y nivel, como TikiTaka (presi, 20/12/2026: «Los horarios de la sede podrías ponerlo así y dividir
+    por nivel»). Cada franja lleva a la reserva."""
     por_dia = {d: [] for d in DIAS}
-    comps = []
     for c in L['competiciones']:
         for x in c['ligas']:
             if en_sede(x, s):
                 por_dia[x['dia']].append((c, x))
-                if c not in comps:
-                    comps.append(c)
-    filtro = ('<div class="tabs filtro" role="group" aria-label="Filtrar por competición"><button type="button" aria-pressed="true" data-f="">Todas</button>'
-              + ''.join(f'<button type="button" aria-pressed="false" data-f="{c["id"]}">{e(c["nombre"])}</button>' for c in comps) + '</div>') if len(comps) > 1 else ''
-    cols = ''
+    todas = [cx for d in DIAS for cx in por_dia[d]]
+    niveles = sorted(unicos(nivel_de(c, x) for c, x in todas), key=['super', 'oro', 'fem', 'f5'].index)
+    n_eq = {}
+    for x in EQ['equipos']:
+        n_eq[x.get('liga')] = n_eq.get(x.get('liga'), 0) + 1
+    filtro = ('<div class="hw-filtro"><div class="hw-pills" role="group" aria-label="Filtrar por nivel"><button type="button" aria-pressed="true" data-fn="">Todos</button>'
+              + ''.join(f'<button type="button" aria-pressed="false" data-fn="{n}" class="lv-{n}"><i></i>{NIVEL_TXT[n]}</button>' for n in niveles)
+              + f'</div><span class="hw-n" data-hw-n>{len(todas)} ligas</span></div>') if len(niveles) > 1 else ''
+    dias = ''
     for d in DIAS:
-        xs = sorted(por_dia[d], key=lambda cx: cx[1]['horario'])
-        cel = ''.join(f'<div class="hs-liga t-{turno_de(x)}" data-t="{turno_de(x)}" data-comp="{c["id"]}"><span class="k">{e(c["nombre"])}</span><b>{e(x["nombre"])}</b>'
-                      f'<span class="hs-h">{e(x["horario"].replace(":00", "").replace(" h", " h"))}</span>'
-                      + (f'<em class="chip{" lleno" if x.get("estado") == "Completo" else ""}">{e(x.get("estado") or (str(x["plazas"]) + " plazas"))}</em>' if x.get('estado') or x.get('plazas') else '')
-                      + '</div>' for c, x in xs)
-        cols += f'<div class="hs-dia{"" if xs else " vacio"}"><span class="hs-d">{d[:3]}<span class="ancho">{d[3:]}</span></span>{cel or "<span class=hs-no>—</span>"}</div>'
-    plantilla = ' '.join('minmax(0,1.7fr)' if por_dia[d] else 'minmax(0,.6fr)' for d in DIAS)
-    return f'<div data-horario>{filtro}{leyenda(tuple(unicos(turno_de(x) for d in DIAS for _, x in por_dia[d])), sedes=False)}<div class="hs" style="--hs:{plantilla}">{cols}</div></div>'
+        xs = sorted(por_dia[d], key=lambda cx: (cx[1]['horario'], ['super', 'oro', 'fem', 'f5'].index(nivel_de(*cx))))
+        if not xs:
+            continue
+        tarj = ''
+        for c, x in xs:
+            n = nivel_de(c, x)
+            fmt = 'Fútbol 5' if n == 'f5' else 'Fútbol 7 femenino' if n == 'fem' else 'Fútbol 7'
+            eq = n_eq.get(x['nombre'])
+            pie = f'{eq} equipos' if eq and not x.get('nueva') else (x.get('estado') or (f'{x["plazas"]} plazas' if x.get('plazas') else ''))
+            tarj += (f'<a class="hw-c lv-{n}" data-n="{n}" href="{L["contacto"]["prereserva"]}" rel="noopener"><span class="hw-lv">{NIVEL_TXT[n]}{puntos_nivel(n)}</span>'
+                     f'<b class="hw-h">{e(x["horario"].replace(" h", "").replace("–", "-"))}</b><span class="hw-f"><i></i><span>{fmt}{"" if n == "f5" else " · " + TURNO_TXT[turno_de(x)]}</span></span>'
+                     + (f'<small>{e(pie)}</small>' if pie else '') + '</a>')
+        dias += f'<div class="hw-dia"><div class="hw-dcab"><h3>{e(d)}</h3><span data-hw-dn>{len(xs)} {"liga" if len(xs) == 1 else "ligas"}</span></div><div class="hw-grid">{tarj}</div></div>'
+    return f'<div class="hw" data-hw>{filtro}{dias}</div>'
 
 
 def equipos_sede(s, b):
@@ -1231,12 +1258,13 @@ def horario_sedes(b):
             ls = sorted([(c, x) for c in L['competiciones'] for x in c['ligas'] if x['dia'] == d and en_sede(x, sd)], key=lambda cx: cx[1]['horario'])
             vistos, items = set(), ''
             for c, x in ls:
-                k = (turno_de(x), x['horario'], c['id'])
+                k = (turno_de(x), x['horario'], c['id'], nivel_de(c, x))
                 if k in vistos:
                     continue
                 vistos.add(k)
                 fmt = 'F5' if c['id'] == 'futbol-5' else ('F7 fem.' if 'femenino' in c['id'] else 'F7')
-                items += f'<span class="hs t-{turno_de(x)}"><b>{e(x["horario"].replace(":00", "").replace(" h", "h"))}</b>{fmt}</span>'
+                fmt = NIVEL_TXT[nivel_de(c, x)] if nivel_de(c, x) in ('super', 'oro') else fmt
+                items += f'<span class="hs lv-{nivel_de(c, x)}"><b>{e(x["horario"].replace(":00", "").replace(" h", "h"))}</b>{fmt}</span>'
             celdas += f'<td class="izq">{items or "<span class=\"hs-no\">—</span>"}</td>'
         filas += f'<tr><th scope="row" class="izq"><a class="sede-tag s-{sd["id"]}" href="{b}sedes/{sd["id"]}/">{e(sd["nombre"])}</a></th>{celdas}</tr>'
     return f'<div class="desliza"><table class="tabla hs-tabla"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table></div>'
@@ -1266,7 +1294,7 @@ def sedes():
                             ('Campos', campos), ('Partido', norma_formato), ('Competiciones', ' · '.join(comps))]) + '</dl>'
                   + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in s['servicios']]) if s.get('servicios') else '')
                   + '</div></section>'
-                  + f'<section class="claro"><div class="wrap">{cabeza("Horario semanal", "Qué se juega", "cada día.", "Las ligas de esta sede, por día y franja. Filtra por competición.")}{horario_semanal(s)}</div></section>'
+                  + f'<section class="claro"><div class="wrap">{cabeza("Horario semanal", "Elige tu día", "y tu nivel.", "Cada liga juega siempre el mismo día y en su nivel. Pulsa una franja para reservar plaza.")}{horario_semanal(s)}</div></section>'
                   + (f'<section><div class="wrap">{cabeza("La liga de aquí", "Equipos", "que juegan aquí.", "Temporada 5, datos de Klasifica.")}{eqs}'
                      f'<div class="medios"><a class="btn sec" href="{b}jornadas/">Clasificación y resultados</a></div></div></section>' if eqs else '')
                   + (f'<section class="claro"><div class="wrap">{fotos_recientes(s, b)}</div></section>' if fotos_recientes(s, b) else '')

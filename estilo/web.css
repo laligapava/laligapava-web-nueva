@@ -1072,3 +1072,35 @@ html{scroll-padding-top:72px}
 html{overflow-x:visible!important}
 body{overflow-x:clip}
 @supports not (overflow:clip){body{overflow-x:hidden}}
+/* Colores de nivel en toda la web (presi 20/12/2026): Superliga naranja intenso, Oro dorado */
+:root{--lv-super:#FF5A14;--lv-oro:#E9B94A;--lv-fem:#E0729F;--lv-f5:#4AA8E0}
+.lv-super{--lv:var(--lv-super);--tc:var(--lv-super)}.lv-oro{--lv:var(--lv-oro);--tc:var(--lv-oro)}
+.lv-fem{--lv:var(--lv-fem);--tc:var(--lv-fem)}.lv-f5{--lv:var(--lv-f5);--tc:var(--lv-f5)}
+.lv-pt{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}
+.lv-pt i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--lv) 22%,transparent)}
+.lv-pt i.on{background:var(--lv)}
+.nivel.lv-super,.nivel.lv-oro{border-top-color:var(--lv)}
+.nivel.lv-super .nivel-pt i.on,.nivel.lv-oro .nivel-pt i.on{background:var(--lv);border-color:var(--lv)}
+.nivel.lv-super h3,.nivel.lv-oro h3{color:var(--lv)}
+/* Horario semanal de cada sede, estilo TikiTaka */
+.hw-filtro{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.hw-pills{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+.hw-pills button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--soft);font:600 15px var(--body);padding:9px 16px;border-radius:999px;cursor:pointer}
+.hw-pills button i{width:9px;height:9px;border-radius:50%;background:var(--lv)}
+.hw-pills button[aria-pressed=true]{background:var(--bg3);color:var(--txt)}
+.hw-n{color:var(--soft);font-size:15px}
+.hw-dia{border-top:1px solid var(--line);padding:18px 0 6px}
+.hw-dcab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.hw-dcab h3{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:20px;font-weight:600;margin:0}
+.hw-dcab span{color:var(--soft);font-size:15px}
+.hw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.hw-c{display:grid;gap:6px;text-decoration:none;color:var(--txt);padding:16px 18px 18px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--lv) 16%,transparent)),var(--bg2);box-shadow:inset 0 -3px 0 var(--lv);transition:transform .2s,border-color .2s}
+.hw-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--lv) 55%,transparent)}
+.hw-lv{color:var(--lv);font-weight:700;font-size:15px}
+.hw-h{font-family:var(--body);font-weight:600;font-size:clamp(22px,2.4vw,26px);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hw-f{display:flex;align-items:center;gap:8px;color:var(--lv);font-weight:600;font-size:14.5px}
+.hw-f i{width:8px;height:8px;border-radius:50%;background:var(--lv)}
+.hw-c small{color:var(--soft);font-size:14px}
+.hw-c[hidden],.hw-dia[hidden]{display:none}
+@media(max-width:600px){.hw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hw-c{padding:14px 14px 16px}.hw-h{font-size:20px}.hw-f{font-size:13px}.hw-pills button{padding:8px 12px;font-size:14px}}
