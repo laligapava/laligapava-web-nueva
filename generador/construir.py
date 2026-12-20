@@ -126,6 +126,10 @@ def corta_desc(d, n=158):
     return trozo[:p + 1] if p > 90 else trozo[:trozo.rfind(' ')].rstrip(',;:') + '…'
 
 
+# Presi, 20/12/2026: «El logo de Olimpo en negro no se ve, mete el blanco mejor» (versión blanca oficial del bot).
+ESCUDO_CAMBIO = {'https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp': 'assets/escudos/olimpo-blanco.png'}
+
+
 def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None):
     """ruta '' = portada; 'precios/' → public/precios/index.html."""
     titulo = TITULO_CORTO.get(ruta, titulo)
@@ -184,6 +188,8 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div class="barra"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
 <script src="{b}web.js?v={VER}" defer></script>
 </body></html>"""
+    for viejo, nuevo in ESCUDO_CAMBIO.items():
+        doc = doc.replace(viejo, b + nuevo)
     dest = os.path.join(PUB, ruta, 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf-8').write(doc)
