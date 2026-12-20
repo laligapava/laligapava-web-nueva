@@ -222,3 +222,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
   ajusta();
 })();
+
+// Cabecera de jornada: las cifras cuentan hasta su valor al entrar en pantalla (presi, 20/12/2026)
+(function () {
+  var ns = document.querySelectorAll('[data-cuenta]');
+  if (!ns.length || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  function cuenta(el) {
+    var fin = +el.getAttribute('data-cuenta'), t0 = null, d = 1100;
+    function paso(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / d); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); }
+    requestAnimationFrame(paso);
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cuenta(x.target); io.unobserve(x.target); } }); });
+  ns.forEach(function (n) { n.textContent = '0'; io.observe(n); });
+})();

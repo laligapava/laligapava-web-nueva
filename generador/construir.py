@@ -304,7 +304,7 @@ def faq_items():
     c = {x['id']: x for x in L['competiciones']}
     return [
         ('¿Qué hace diferente a La Liga Pava?', f"Es la única liga de fútbol 7 en directo: todos los partidos se narran en streaming y se emiten varios campos a la vez (multicampo), en La Pava Stadium y en el Constantí Miranda, por Twitch (twitch.tv/laligapava y twitch.tv/laligapava2), con la repetición en YouTube y las estadísticas al momento en Klasifica."),
-        ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Desde {L['fundacion']} han pasado por la liga {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos; esta temporada compiten {len(EQ['equipos']) or T['equipos']} equipos."),
+        ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Esta temporada compiten {len(EQ['equipos']) or T['equipos']} equipos."),
         ('¿Cuánto cuesta inscribir a un equipo?', f"{PRECIO_TXT} {L['precio']['iva']}. {L['precio']['plantilla']}"),
         ('¿Cuántos partidos se juegan?', f"Como mínimo, garantizados: {TURNO['manana']['partidos_temporada']} partidos por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split) y {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split)."),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
@@ -795,8 +795,7 @@ def portada():
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
 </div>
-<div class="cifras"><div><b>{L['acumulado']['jugadores']}</b><span>jugadores desde {L['fundacion']}</span></div><div><b>{L['acumulado']['equipos']}</b><span>equipos desde {L['fundacion']}</span></div>
-<div><b>{len(EQ['equipos']) or T['equipos']}</b><span>equipos en competición</span></div><div><b>3</b><span>campos en 2 sedes</span></div></div></div></section>
+<div class="cifras c2"><div><b>{len(EQ['equipos']) or T['equipos']}</b><span>equipos en competición</span></div><div><b>3</b><span>campos en 2 sedes</span></div></div></div></section>
 
 <section class="directo"><div class="wrap">{cabeza('Lo que nos hace únicos', 'La única liga en directo.', 'Todos los campos a la vez.', 'Cada partido narrado en streaming, en las dos sedes y los tres campos al mismo tiempo.')}
 {iconos([tuple(x) for x in L['propuesta']['puntos']])}
@@ -1298,6 +1297,40 @@ def instagram_html(j):
             f'<div class="igs desliza">{caj}</div></div></section>')
 
 
+# ---------- Cabecera de cada jornada (presi, 20/12/2026: «el resumen superior … más artístico … goles totales y el recuento fotos … los 3 mvps de esa jornada de cada liga») ----------
+def nota_txt(n):
+    return f'{n:.1f}'.replace('.', ',')
+
+
+def resumen_jornada(j, nf):
+    jug = [p for l in j['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado']
+    g, np_ = goles(j), len(jug)
+    esc = {}
+    for p in jug:
+        esc.setdefault(p['local'], p.get('escudo_l')); esc.setdefault(p['visitante'], p.get('escudo_v'))
+    media = (nota_txt(g / np_) if np_ else '0') + ' por partido'
+    tiles = [('balon', 'Goles', g, media, ' jr-gol'), ('camara', 'Fotos', nf, f'en {len(j["fotos"])} sede{"s" if len(j["fotos"]) != 1 else ""}', ''),
+             ('silbato', 'Partidos', np_, f'en {len(j["ligas"])} ligas', '')]
+    cifras = ''.join(f'<div class="jr-t{c} reveal">{ico(i)}<b data-cuenta="{n}">{n}</b><span class="jr-l">{e(t)}</span><small>{e(sub)}</small></div>' for i, t, n, sub, c in tiles)
+    top = max(jug, key=lambda p: (p['gl'] + p['gv'], abs(p['gl'] - p['gv'])), default=None)
+    pico = ''
+    if top:
+        pico = (f'<div class="jr-pico reveal"><span class="k">{ico("estrella")} Partido con más goles</span><div>{escudo(top.get("escudo_l"), 30)}<b>{e(top["local"])}</b>'
+                f'<em>{top["gl"]}<i>-</i>{top["gv"]}</em><b>{e(top["visitante"])}</b>{escudo(top.get("escudo_v"), 30)}</div></div>')
+    figs = ''
+    for liga, l in j['ligas'].items():
+        js = (l.get('ideal') or {}).get('jugadores') or []
+        if not js:
+            continue
+        x = max(js, key=lambda y: (y.get('nota', 0), bool(y.get('mvp'))))
+        figs += (f'<div class="jr-fig reveal"><span class="k">{e(liga)}</span><div class="jr-fc">{escudo(esc.get(x["equipo"]), 52)}'
+                 f'<div><b>{e(x["nombre"])}</b><small>{e(x["equipo"])}</small></div><span class="jr-nota" title="Nota Pava">{nota_txt(x.get("nota", 0))}</span></div>'
+                 f'<p>{ico("estrella")}{e(x.get("detalle", ""))}</p></div>')
+    if figs:
+        figs = f'<div class="jr-figs-cab"><span class="eyebrow">Figuras de la jornada</span><small>La mejor Nota Pava de cada liga</small></div><div class="jr-figs">{figs}</div>'
+    return f'<div class="jr"><div class="jr-cifras">{cifras}</div>{pico}{figs}</div>'
+
+
 def jornadas():
     lista = ''.join(f'<a class="tarjeta reveal" href="t{j["temporada"]}-jornada-{j["jornada"]}/"><span class="k">{fecha_es(j["fecha"])}</span><h3>Jornada {j["jornada"]}</h3>'
                     f'<p>{n_partidos(j)} partidos · {goles(j)} goles · {sum(v["n"] for v in j["fotos"].values())} fotos</p><span class="flecha">Ver jornada</span></a>' for j in reversed(J))
@@ -1325,7 +1358,7 @@ def jornadas():
         if fotos or med:
             galeria = (f'<section class="claro"><div class="wrap">{cabeza("Galería", "Fotos", "y vídeos.")}{fotos}</div></section>' if fotos else '') + med
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f"Temporada {j['temporada']}", f"Jornada {j['jornada']}.", '', fecha_es(j['fecha']).capitalize() + '.', h='h1')
-                  + hechos([('Partidos', n_partidos(j)), ('Goles', goles(j)), ('Fotos', nf), ('Ligas', len(j['ligas']))]) + mvp
+                  + resumen_jornada(j, nf) + mvp
                   + f'<div style="margin-top:26px">{resultados_tabs(j, "res" + str(j["jornada"]), ideal=True)}</div>'
                   + '<p class="nota">El 7 ideal de la jornada sale de la Nota Pava de cada jugador: goles, resultado, portería, tarjetas y MVP.</p></div></section>' + galeria
                   + f'<section style="padding-top:20px"><div class="wrap"><p class="nota">Versión {j["version"]} · actualizada el {fecha_es(j["actualizada"])} · datos de Klasifica.</p>'

@@ -961,3 +961,50 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 /* Titulares de premios con valor en una sola línea (presi 20/12/2026) */
 .vp{container-type:inline-size}
 .vp b{white-space:nowrap;font-size:min(44px,calc(100cqi / (var(--n,20) * .5)))}
+/* Portada: solo equipos en competición y campos (presi 20/12/2026) */
+.cifras.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Cabecera de jornada (presi 20/12/2026) */
+.jr{margin:22px 0 6px}
+.jr-cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jr-cifras>div{position:relative;overflow:hidden;border-radius:var(--r);padding:18px 18px 16px;background:radial-gradient(120% 120% at 100% 0,rgba(242,107,31,.10),transparent 55%),var(--bg3);border:1px solid var(--line)}
+.jr-cifras>div.jr-gol{background:radial-gradient(130% 130% at 100% 0,rgba(255,255,255,.18),transparent 55%),linear-gradient(135deg,var(--nar),var(--nar-d));border-color:transparent}
+.jr-cifras .ic{position:absolute;right:-14px;bottom:-16px;width:96px;height:96px;opacity:.13;stroke-width:1.4}
+.jr-gol .ic{opacity:.25;animation:jr-gira 14s linear infinite}
+.jr-cifras b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:.95;font-variant-numeric:tabular-nums}
+.jr-l{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.jr-cifras small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.jr-gol small,.jr-gol .jr-l{color:rgba(255,255,255,.9)}
+.jr-pico{margin-top:12px;border:1px solid rgba(233,185,74,.28);border-radius:var(--r);padding:14px 18px;background:linear-gradient(90deg,rgba(233,185,74,.10),transparent 70%)}
+.jr-pico .k{display:flex;align-items:center;gap:6px;color:var(--oro);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.jr-pico .k .ic{width:15px;height:15px}
+.jr-pico>div{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;flex-wrap:wrap;text-align:center}
+.jr-pico b{font-size:15px}
+.jr-pico em{font-style:normal;font-family:var(--disp);font-size:30px;line-height:1;padding:4px 12px;border-radius:10px;background:var(--bg);color:var(--oro)}
+.jr-pico em i{font-style:normal;opacity:.5;margin:0 4px}
+.jr-figs-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+.jr-figs-cab small{color:var(--soft);font-size:13px}
+.jr-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.jr-fig{position:relative;border-radius:var(--r);padding:16px 16px 14px;background:linear-gradient(160deg,rgba(233,185,74,.13),transparent 60%),var(--bg2);border:1px solid rgba(233,185,74,.22);overflow:hidden}
+.jr-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.jr-fig.visto::after{animation:jr-brillo 1.6s .5s ease-out}
+.jr-fig .k{color:var(--oro);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.jr-fc{display:flex;align-items:center;gap:12px;margin-top:12px}
+.jr-fc img{width:52px;height:52px;object-fit:contain;flex:none}
+.jr-fc>div{min-width:0;flex:1}
+.jr-fc b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.jr-fc small{color:var(--soft);font-size:13px}
+.jr-nota{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:21px;color:#1a1204;background:conic-gradient(from 210deg,#F5C451,#E9B94A,#B8862B,#F5C451);box-shadow:0 0 0 3px rgba(233,185,74,.18)}
+.jr-fig.visto .jr-nota{animation:jr-pop .6s .35s both cubic-bezier(.3,1.6,.5,1)}
+.jr-fig p{display:flex;align-items:center;gap:6px;margin:12px 0 0;color:var(--soft);font-size:13.5px}
+.jr-fig p .ic{width:14px;height:14px;color:var(--oro);flex:none}
+.jr .reveal:nth-child(2){transition-delay:.08s}.jr .reveal:nth-child(3){transition-delay:.16s}
+@keyframes jr-gira{to{transform:rotate(360deg)}}
+@keyframes jr-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes jr-brillo{to{transform:translateX(120%)}}
+@media (max-width:700px){
+.jr-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jr-cifras>div.jr-gol{grid-column:1/-1}
+.jr-figs{grid-template-columns:minmax(0,1fr)}
+.jr-pico b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.jr-gol .ic,.jr-fig.visto::after,.jr-fig.visto .jr-nota{animation:none}}

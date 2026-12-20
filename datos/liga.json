@@ -13,7 +13,8 @@
  "acumulado": {
   "jugadores": "+950",
   "equipos": "+50",
-  "nota": "jugadores y equipos que han pasado por la liga desde 2023"
+  "nota": "jugadores y equipos que han pasado por la liga desde 2023",
+  "_cita_fuera_portada": "Presi, 20/12/2026: «Respecto a los +950 jugadores y +50 equipos creo que lo quitaría porque no le da valor a la web... queda mejor lo de equipos activos de abajo y los que juegan en cad campo». Fuera de la portada y de la FAQ; se mantiene solo en llms.txt."
  },
  "temporada": "De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre.",
  "lema": "Fútbol 7 en directo",
@@ -922,7 +923,8 @@
     "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar».",
     "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio».",
     "broche": "estrellas.png",
-    "_cita_foto": "Presi, 20/12/2026: «Y esta foto para el partido de las estrellas cámbiala también»."
+    "_cita_foto": "Presi, 20/12/2026: «Y esta foto para el partido de las estrellas cámbiala también».",
+    "_cita_foto_relleno": "Presi, 20/12/2026: «El partido las estrellas y el de golden boxing quiero la foto totalmente en el recuadro estirada, sin rebordes difuminados». Recorte 3:2 que llena el recuadro, sin cortar caras."
    },
    {
     "deporte": "Fútbol 7",
@@ -968,7 +970,8 @@
     "url": "https://www.twitch.tv/videos/2793326987",
     "foto": "golden-boxing.jpg",
     "broche": "golden-boxing.png",
-    "_cita_foto": "Presi, 20/12/2026: «Mete esta foto al golden boxing Fighter I y II (es el mismo trabajo)»."
+    "_cita_foto": "Presi, 20/12/2026: «Mete esta foto al golden boxing Fighter I y II (es el mismo trabajo)».",
+    "_cita_foto_relleno": "Presi, 20/12/2026: «El partido las estrellas y el de golden boxing quiero la foto totalmente en el recuadro estirada, sin rebordes difuminados». Recorte 3:2 que llena el recuadro, sin cortar caras."
    },
    {
     "deporte": "Pádel adaptado",
