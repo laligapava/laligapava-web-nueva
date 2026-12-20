@@ -231,11 +231,12 @@ def enlace_eq(nombre, b):
 
 
 def tabla_html(t, b='../'):
+    # Presi, 20/12/2026: «En la clasificación quita los goles … para que no desborde en móvil».
     # Presi, 20/12/2026: «en la clasificacion de cada liga me gustaria saliera a la derecha de los nombres equipo la secuencia de los ultimos 5 partidos».
     forma = {x['nombre']: x.get('forma') for x in EQ['equipos']}
     filas = ''.join(f'<tr><td>{x["pos"]}</td><td class="izq"><span class="eq">{escudo(x.get("escudo"), 22)}{enlace_eq(x["equipo"], b)}</span></td>'
-                    f'<td class="izq td-forma">{forma_html(forma.get(x["equipo"]))}</td><td>{x["pj"]}</td><td>{x["g"]}</td><td>{x["e"]}</td><td>{x["p"]}</td><td>{x["gf"]}:{x["gc"]}</td><td><b>{x["pts"]}</b></td></tr>' for x in t)
-    return (f'<div><table class="tabla"><thead><tr><th>#</th><th class="izq">Equipo</th><th class="izq">Últimos 5</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Goles</th>'
+                    f'<td class="izq td-forma">{forma_html(forma.get(x["equipo"]))}</td><td>{x["pj"]}</td><td>{x["g"]}</td><td>{x["e"]}</td><td>{x["p"]}</td><td><b>{x["pts"]}</b></td></tr>' for x in t)
+    return (f'<div><table class="tabla"><thead><tr><th>#</th><th class="izq">Equipo</th><th class="izq">Últimos 5</th><th>PJ</th><th>G</th><th>E</th><th>P</th>'
             f'<th>Pts</th></tr></thead><tbody>{filas}</tbody></table></div>')
 
 
