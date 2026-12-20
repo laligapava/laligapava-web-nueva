@@ -24,7 +24,7 @@
   ],
   [
    "Cambios de hora",
-   "21 días de antelación"
+   "Acuerdo entre los equipos de tu liga"
   ],
   [
    "Fichajes",
@@ -127,11 +127,11 @@
     "Los horarios los fija la organización.",
     "Se recomienda estar en el campo 15 minutos antes.",
     "Cortesía máxima de 5 minutos. Después, el equipo que falta pierde 0-3.",
-    "Los cambios de horario los pide el capitán o el delegado con 21 días naturales de antelación como mínimo. Decide el Comité Organizador.",
-    "Por norma general no se recuperan partidos. Si no se viene a la nueva fecha o no se pide el cambio a tiempo, el partido se pierde 0-3.",
-    "Los cambios fuera de plazo pueden sancionarse con pérdida de puntos o sanciones económicas; repetirlos puede suponer la expulsión.",
+    "Un cambio de hora se consulta con los equipos de tu propia liga: es un acuerdo interno entre los equipos.",
+    "Por norma general no se recuperan partidos. Si no se viene a la nueva fecha acordada, el partido se pierde 0-3.",
     "Los partidos recuperados no tienen por qué retransmitirse, y eso no da derecho a reducción ni reembolso."
-   ]
+   ],
+   "_cita_cambios": "Presi, 20/12/2026: «En normativa es erróneo lo de cambios de hora, debe consultarse con equipos de propia liga, acuerdo interno entre equipos vaya». Quitados el plazo de 21 días, la decisión del Comité y la sanción por cambio fuera de plazo."
   },
   {
    "id": "retirada",

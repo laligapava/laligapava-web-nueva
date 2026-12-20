@@ -120,7 +120,7 @@
         todos.filter(function (li) { return li.getAttribute('data-nom') === '1' && li.getAttribute('data-pos') === p; })
           .forEach(function (li, i) { if (i === 0) li.setAttribute('data-grupo', NOM[p]); ver.push(li); });
       });
-      else ver = todos.filter(function (li) { return li.getAttribute('data-pos') === f; }).slice(0, 20);
+      else ver = todos.filter(function (li) { return li.getAttribute('data-pos') === f; }).slice(0, 10);
       c.classList.toggle('bo-busqueda', !!q);
       ver.forEach(function (li) { li.hidden = false; ol.appendChild(li); });
       if (vacio) vacio.hidden = ver.length > 0;
