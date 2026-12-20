@@ -748,7 +748,10 @@ def escudos_portada():
     if not eqs:
         return ''
     # Presi, 20/12/2026: «una tira de escudos y + ver resto de equipos activos, no todos amontonados».
-    return ('<div class="escudos tira">' + ''.join(f'<a href="equipos/{x["slug"]}/" title="{e(x["nombre"])}">{escudo(x["escudo"], 44)}</a>' for x in eqs)
+    # Presi, 20/12/2026: «un loop de los escudos de los equipos horizontal … para que se vean todos»: la tira se repite dos veces y se desplaza sin fin.
+    uno = ''.join(f'<a href="equipos/{x["slug"]}/" title="{e(x["nombre"])}">{escudo(x["escudo"], 44)}</a>' for x in eqs)
+    dos = ''.join(f'<a href="equipos/{x["slug"]}/" title="{e(x["nombre"])}" tabindex="-1">{escudo(x["escudo"], 44)}</a>' for x in eqs)
+    return (f'<div class="escudos tira loop" style="--dur:{max(20, len(eqs) * 2)}s"><div class="tira-pista">{uno}<span class="tira-copia" aria-hidden="true">{dos}</span></div>'
             + f'</div><a class="mas-eq" href="equipos/">+ Ver el resto de los {len(EQ["equipos"])} equipos activos</a>')
 
 
@@ -791,7 +794,7 @@ def portada():
         mvp_html = (f'<div class="cr-mvps"><span class="cr-lab">MVP de cada liga</span><div class="cr-mvp-col">{"".join(filas)}</div></div>' if filas else '')
         jor = (f'<section><div class="wrap">' + cabeza('Crónica · ' + fecha_es(ult['fecha']), 'Lo último', 'de la liga.')
                + f'<a class="cronica-card reveal" href="{url_j}"><span class="cr-ico">{ico("periodico")}<em>Nuevo</em></span>'
-               f'<div class="cr-txt"><span class="k">{goles(ult)} goles</span>'
+               f'<div class="cr-txt"><span class="k"><b class="cr-num" data-cuenta="{goles(ult)}">{goles(ult)}</b> goles</span>'
                f'<h3>Crónica de la jornada {ult["jornada"]}</h3>{marcador}{mvp_html}'
                f'<span class="cr-leer">Leer la crónica · {nf} fotos</span></div></a>'
                f'<div class="medios"><a class="btn sec" href="jornadas/">Todas las jornadas y la clasificación</a></div></div></section>')
