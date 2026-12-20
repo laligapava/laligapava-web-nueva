@@ -130,11 +130,26 @@ def corta_desc(d, n=158):
 ESCUDO_CAMBIO = {'https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp': 'assets/escudos/olimpo-blanco.png'}
 
 
+def tipografia(t):
+    """Une con espacio duro lo que no debe quedar suelto en móvil (presi, 20/12/2026: «revisa todos esos pequeños detalles
+    de formato móvil para que quede visualmente armonizado»): número + palabra siguiente, «FC» con su nombre y precios."""
+    t = re.sub(r'(\d) (?=[^\s\d])', '\\1\u00a0', t)
+    t = re.sub(r' (FC|F\.C\.|€)(?=$|[\s.,;:)])', '\u00a0\\1', t)
+    t = re.sub(r' (de|en|y|a|el|la|e|o|un|al|del) (?=\S+[.,;:]?$)', ' \\1\u00a0', t)
+    t = re.sub(r' (de|en|y|a|el|la|con|por|del|al|e|o) $', ' \\1\u00a0', t)
+    return t
+
+
+HORARIO_RE = re.compile(r'(?<![\w:])\d{1,2}(?::\d\d)?\s?[–-]\s?\d{1,2}(?::\d\d)?\s?h\b')
+
+
 def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None):
     """ruta '' = portada; 'precios/' → public/precios/index.html."""
     titulo = TITULO_CORTO.get(ruta, titulo)
     descripcion = corta_desc(DESC_PORTADA if ruta == '' else descripcion)
     cuerpo = enlaza_klasifica(cuerpo)
+    cuerpo = re.sub(r'>([^<]+)<', lambda m: '>' + tipografia(m.group(1)) + '<', cuerpo)
+    cuerpo = HORARIO_RE.sub(lambda m: m.group(0).replace(' ', '\u00a0').replace('–', '\u2060–\u2060'), cuerpo)
     if ruta != 'pava-media/':  # presi, 19/12/2026: «cuando se habla de productora pava media…»
         cuerpo = enlaza_texto(cuerpo, 'Pava Media', '../' * ruta.count('/') + 'pava-media/', externo=False)
     prof = ruta.count('/')
@@ -849,9 +864,9 @@ def ficha_comp():
     # Presi, 19/12/2026: «quiero una distribucion del bloque de precios como esta» (TikiTaka: logo a la izquierda, datos y precio a la derecha).
     m, t, f = TURNO['manana'], TURNO['tarde'], TURNO['f5']
     return {
-        'futbol-7': ('Elige día, franja y nivel', [('Mínimo garantizado', f"{m['partidos_temporada']} o {t['partidos_temporada']} partidos/temporada"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
-        'futbol-7-femenino': ('La nueva liga femenina', [('Mínimo garantizado', f"{m['partidos_temporada']} o {t['partidos_temporada']} partidos/temporada"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
-        'futbol-5': ('Entre semana, por la noche', [('Mínimo garantizado', f"{f['partidos_temporada']} partidos/temporada"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
+        'futbol-7': ('Elige día, franja y nivel', [('Mín. garantizado', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
+        'futbol-7-femenino': ('La nueva liga femenina', [('Mín. garantizado', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
+        'futbol-5': ('Entre semana, por la noche', [('Mín. garantizado', f"{f['partidos_temporada']} por temporada"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
     }
 
 
@@ -945,7 +960,7 @@ def precios():
     # Presi, 20/12/2026: colores y etiqueta (precio exclusivo de apertura / última plaza).
     abiertas = ''.join(f'<div class="tarjeta reveal abierta t-{x.get("turno", "man")} s-{x["sede"]}">'
                        + (f'<em class="chip et-ab">{e(x["etiqueta"])}</em>' if x.get('etiqueta') else '')
-                       + f'<h3>{e(x["liga"])}</h3><p><span class="turno-tag">{e(x["dia"])} · {TURNO_TXT[x.get("turno", "man")]}</span> {e(x["horario"])} {sede_tag(x)}</p>'
+                       + f'<h3>{e(x["liga"])}</h3><p class="ab-info"><span class="turno-tag">{e(x["dia"])} · {TURNO_TXT[x.get("turno", "man")]}</span><span class="ab-h">{e(x["horario"])}</span>{sede_tag(x)}</p>'
                        f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».

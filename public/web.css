@@ -881,3 +881,6 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .cr-mvp-uno em{font-style:normal;font-family:var(--disp);font-size:30px;color:var(--oro);line-height:1}
 .cr-mvp-col{display:grid;gap:8px}@media(min-width:900px){.cr-mvp-col{grid-template-columns:repeat(3,1fr)}}.cr-mvp-uno i{font-style:normal;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}.cr-mvp-uno b{font-size:15px}.cr-mvp-uno em{font-size:26px}
 @media(max-width:400px){.tabla th,.tabla td{padding:9px 3px}.td-forma .forma{gap:2px}.td-forma .forma i{width:16px;height:16px;font-size:9px;border-radius:4px}.tabla .eq img{width:18px;height:18px}.tabla td b{font-size:16px}}@media(max-width:340px){.tabla{font-size:12px}.tabla th{font-size:9.5px;letter-spacing:.04em}.td-forma .forma i{width:14px;height:14px;font-size:8px}}
+.ab-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.ab-info>*{white-space:nowrap}
+p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-wrap:balance}
+@media(max-width:400px){.cr-eq b{font-size:12px;overflow-wrap:normal}}
