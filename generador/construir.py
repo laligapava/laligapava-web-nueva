@@ -1022,13 +1022,13 @@ EV_FOTOS = {
     # Sin la marca de agua de la liga (rellenada, sin recortar) y sin la foto del presi con la bengala (presi, 19/12/2026:
     # «de las fotos intenta que no salga la marca de agua de la liga pava, quita tambien la mia del presi levantando la vengala»)
     'copa': [('final-copa-t4-018.jpg', 1600, 1066, 'Un equipo levanta la Copa Pava en la final de la T4, 17/05/2026'),
-             ('final-recopa-t4-052.jpg', 1600, 1066, 'Reyes del Pescaíto con sus medallas y su bandera en la final de la Recopa Pava T4'),
+             ('final-recopa-t4-052.jpg', 1600, 1066, 'Mamitongas FC con sus medallas y su bandera en la final de la Recopa Pava T4'),
              ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón con el trofeo en la final de la Copa Pava T4'),
              ('final-recopa-t4-113.jpg', 1280, 1600, 'Jugador con el trofeo de la Recopa Pava T4, 12/07/2026'),
              ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
              ('final-recopa-t4-116.jpg', 1600, 1066, 'Campeones de la Recopa Pava T4 con sus medallas')],
     'premios': [('final-copa-t4-020.jpg', 1600, 1066, 'Equipo campeón con la Copa Pava T4'),
-                ('final-recopa-t4-052.jpg', 1600, 1066, 'Reyes del Pescaíto con sus medallas en la final de la Recopa Pava T4'),
+                ('final-recopa-t4-052.jpg', 1600, 1066, 'Mamitongas FC con sus medallas en la final de la Recopa Pava T4'),
                 ('final-recopa-t4-114.jpg', 1600, 1066, 'Entrega del trofeo de la Recopa Pava T4'),
                 ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
                 ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón con el trofeo en la final de la Copa Pava T4'),
@@ -1046,7 +1046,7 @@ EV_FOTOS = {
 
 # Pies de foto cortos, en píldora (presi, 20/12/2026: «pequeño pie de foto minimalista y que las fotos encajen … no que quede
 # descolgada alguna foto», con TikiTaka móvil de referencia).
-PIE_FOTO = {'final-copa-t4-018.jpg': 'Levantando la Copa', 'final-recopa-t4-052.jpg': 'Los Reyes del Pescaíto', 'final-copa-t4-151.jpg': 'Con el trofeo',
+PIE_FOTO = {'final-copa-t4-018.jpg': 'Levantando la Copa', 'final-recopa-t4-052.jpg': 'Mamitongas FC', 'final-copa-t4-151.jpg': 'Con el trofeo',
             'final-recopa-t4-113.jpg': 'El trofeo de la Recopa', 'final-copa-t4-058.jpg': 'Medallas al cuello', 'final-recopa-t4-116.jpg': 'Campeones de la Recopa',
             'final-copa-t4-020.jpg': 'Campeones de la Copa', 'final-recopa-t4-114.jpg': 'La entrega', 'mundial-016.jpg': 'Las medallas',
             'mundial-013.jpg': 'El trofeo', 'mundial-032.jpg': 'Campeón', 'mundial-catalunya-equipo.jpg': 'La Selección Catalana',

@@ -546,8 +546,8 @@
     45
    ],
    "Campeón de las ligas de Sant Boi": [
-    "premios/mesa-premios.jpg",
-    60
+    "premios/trofeo-campeon-copa.jpg",
+    25
    ],
    "Campeón de la Copa Oro": [
     "eventos/mundial-catalunya-equipo.jpg",
@@ -573,10 +573,11 @@
     "premios/trofeo-zamora.jpg",
     "Trofeo Zamora",
     "Para el equipo menos goleado.",
-    30
+    20
    ]
   ],
-  "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día)."
+  "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día).",
+  "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla)."
  },
  "staff": [
   [
