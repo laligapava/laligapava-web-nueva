@@ -21,7 +21,7 @@ Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ 
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: sábado 8 de mayo de 2027, 17:00 h, Hotel SB BCN (Castelldefels). Precio de la entrada por definir. Premios valorados en más de 7.600 € (descuentos en la inscripción, la invitación al Mundial de Barcelona valorada en 1.500 €, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
 - Premios de cada liga: Campeón de liga, Campeón de invierno, MVP, Pichichi, Zamora, Fair Play, 7 ideal, Mejor entrenador, Mejor afición, Mejor cuenta en redes. Premios de toda la competición: Balón de Oro, Team of the Year, Gol Puskas, Mejor parada, Selección catalana, Premio honorífico, Premios históricos, Reconocimientos. Premios con valor: Campeón de invierno: 10 % de descuento; Campeón de la Superliga: 50 % de descuento; Campeón de las ligas de Sant Boi: 20 % de descuento; Campeón de la Copa Oro: mundial de barcelona; Campeón de la Copa Plata: equipación completa; Subcampeones de copa: medallas.
-- Misión, visión y valores: Misión: Que cada jugador amateur viva su partido como una estrella: narrado en directo, con sus goles, sus fotos y su MVP, sin tener que ser profesional. Visión: Llevar el fútbol amateur al nivel de una retransmisión profesional, para que jugar un domingo se sienta y se vea como un partido de verdad. Valores: Juego limpio, compañerismo y compromiso: tarjeta azul, premio al Fair Play y una organización que cumple cada jornada.
+- Misión, visión y valores: Misión: Que cada jugador amateur viva su partido como una estrella: narrado en directo, con sus goles, sus fotos y su MVP, sin tener que ser profesional. Visión: Llevar el fútbol amateur al nivel de una retransmisión profesional, para que jugar un domingo se sienta y se vea como un partido de verdad. Valores: Premiamos el Fair Play, la comunidad y el compañerismo, con el compromiso de una organización que cumple cada jornada.
 - Contacto: WhatsApp 638 704 620 · laligapava@gmail.com.
 
 ## Páginas
@@ -35,7 +35,7 @@ Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ 
 - [Preguntas frecuentes](https://laligapava.com/preguntas-frecuentes/)
 - [Normativa por apartados](https://laligapava.com/normativa/) (y el reglamento completo en PDF: https://laligapava.com/normativa/reglamento-liga-pava.pdf)
 - [Clasificación en directo (Klasifica)](https://laligapava.klasifica.app/)
-- [Pava Media](https://laligapava.com/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): Partido de las Estrellas, La Liga Pava, F7 International Cup, CIKUP · Castelldefels International Kup, FIBA U13-U14, The Golden Boxing Fighters, EPA · Torneig Torro Torro.
+- [Pava Media](https://laligapava.com/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): Partido de las Estrellas, La Liga Pava, F7 International Cup, CIKUP · Castelldefels International Kup, FIBA U13-U14, The Golden Boxing Fighters I y II, EPA · Torneig Torro Torro.
 - [Política de cookies](https://laligapava.com/privacidad-cookies/): la web no usa cookies propias.
 - [Nosotros y contacto](https://laligapava.com/nosotros/): misión, visión y valores; Joan Mora (Fundador y CEO); Cristian García (Coordinador audiovisual); Blai Martín (Narrador deportivo); Janna Benito (Fotógrafa); Jaime Serrano (Fotógrafo). Marcas que confían: Sports La Pava, Estadi Municipal Constantí Miranda, Klasifica, Wayposs · Equipaciones personalizadas, MOGALABx, Predestinado.
 
@@ -274,5 +274,5 @@ La gala de fin de temporada: el sábado 8 de mayo de 2027 a las 17:00 h en el Ho
 - F7 International Cup (Fútbol 7): Cobertura internacional en directo del torneo de fútbol 7 semiprofesional más importante de los últimos años.
 - CIKUP · Castelldefels International Kup (Fútbol base): 29–31 de mayo de 2026: streaming, narración y entrevistas a pie de campo. 22 h de directo y más de 30 equipos, entre ellos las canteras de FC Barcelona, Real Madrid y PSG.
 - FIBA U13-U14 (Baloncesto): Cobertura audiovisual del torneo internacional de baloncesto formativo.
-- The Golden Boxing Fighters (Boxeo): Producción completa de la velada de boxeo: narración, cámaras y ambiente de ring.
+- The Golden Boxing Fighters I y II (Boxeo): Producción completa de la velada de boxeo: narración, cámaras y ambiente de ring.
 - EPA · Torneig Torro Torro (Pádel adaptado): Con Esports Pàdel Adaptat (EPA), diciembre de 2026 en el Club de Tennis Andrés Gimeno (Castelldefels): pádel en silla de ruedas e inclusivo, con entrevistas a pie de pista. El deporte adaptado también merece ser visto.

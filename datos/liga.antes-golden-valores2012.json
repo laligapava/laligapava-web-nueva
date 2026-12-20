@@ -1,0 +1,1091 @@
+{
+ "_doc": "Datos oficiales de La Liga Pava para la web. Un dato, un sitio: todo lo que la web afirma sale de aquí (o de datos/jornadas/ y datos/temporada.json, que escribe generador/sincronizar.py). Confirmados por el presi el 17 y el 19/12/2026. Lo que está en 'pendiente' no se publica.",
+ "nombre": "La Liga Pava",
+ "url": "https://laligapava.com",
+ "fundacion": 2023,
+ "fundador": "Joan Mora",
+ "temporada_actual": {
+  "numero": 5,
+  "nombre": "Temporada 5 · 2026/27",
+  "vuelta": "2027-01-10",
+  "vuelta_texto": "domingo 10 de enero de 2027"
+ },
+ "acumulado": {
+  "jugadores": "+950",
+  "equipos": "+50",
+  "nota": "jugadores y equipos que han pasado por la liga desde 2023"
+ },
+ "temporada": "De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre.",
+ "lema": "Fútbol 7 en directo",
+ "contacto": {
+  "whatsapp": "+34638704620",
+  "whatsapp_texto": "638 704 620",
+  "email": "laligapava@gmail.com",
+  "prereserva": "https://laligapava.fillout.com/nuevasplazas",
+  "patrocinio": "https://laligapava.fillout.com/patrocinador",
+  "staff": "https://laligapava.fillout.com/staff"
+ },
+ "redes": {
+  "instagram": "https://www.instagram.com/laligapava",
+  "twitch": "https://www.twitch.tv/laligapava",
+  "twitch2": "https://www.twitch.tv/laligapava2",
+  "youtube": "https://www.youtube.com/@laligapava",
+  "facebook": "https://www.facebook.com/laligapava2023",
+  "klasifica": "https://laligapava.klasifica.app/",
+  "linkedin": "https://www.linkedin.com/company/laligapava"
+ },
+ "normativa_pdf": "https://drive.google.com/file/d/1ybJq2dJP5VPR5Ss2IitVzS9zRsXO_enX",
+ "sedes": [
+  {
+   "id": "la-pava-stadium",
+   "nombre": "La Pava Stadium",
+   "ciudad": "Castelldefels",
+   "campos": 1,
+   "superficie": "césped artificial",
+   "lat": 41.2733457,
+   "lng": 2.0005095,
+   "mapa": "https://maps.app.goo.gl/w8k7oJUGnKEdoWYb9",
+   "foto": "assets/st-la-pava.jpg",
+   "texto": "El estadio de casa en Castelldefels: aquí se juega la Superliga, los domingos y, desde septiembre de 2027, también los sábados, además del fútbol 5 entre semana.",
+   "servicios": [
+    "Vestuarios con duchas",
+    "Parking de fácil acceso",
+    "Restauración"
+   ],
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
+  },
+  {
+   "id": "constanti-miranda",
+   "nombre": "Constantí Miranda",
+   "nombre_largo": "Estadi Municipal d'Atletisme Constantí Miranda",
+   "ciudad": "Sant Boi de Llobregat",
+   "campos": 2,
+   "superficie": "césped artificial",
+   "mapa": "https://maps.app.goo.gl/BoBrGZhjnXJQdW6YA",
+   "foto": "assets/st-constanti-opt.jpg",
+   "texto": "Dos campos de fútbol 7 en Sant Boi de Llobregat: en uno se juega la Liga Oro y en el otro, desde septiembre de 2027, el Fútbol 7 Femenino, sábados y domingos.",
+   "lat": 41.3353958,
+   "lng": 2.0251834,
+   "_coords": "Pin del enlace de Google Maps de la propia liga (maps.app.goo.gl/BoBrGZhjnXJQdW6YA), comprobado con OpenStreetMap el 19/12/2026.",
+   "servicios": [
+    "Vestuarios con duchas",
+    "Parking de fácil acceso",
+    "Restauración"
+   ],
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
+  }
+ ],
+ "competiciones": [
+  {
+   "id": "futbol-7",
+   "nombre": "Fútbol 7",
+   "titular": "Fútbol 7 masculino, domingos y (desde septiembre de 2027) sábados",
+   "fichas": 16,
+   "fichajes": 3,
+   "world_cup": true,
+   "formato": "Liga y copa",
+   "ligas": [
+    {
+     "nombre": "Superliga Domingo Mañana",
+     "sede": "la-pava-stadium",
+     "dia": "Domingo",
+     "horario": "12:00 – 16:00 h",
+     "estado": "Completo"
+    },
+    {
+     "nombre": "Superliga Domingo Tarde",
+     "sede": "la-pava-stadium",
+     "dia": "Domingo",
+     "horario": "16:00 – 21:00 h",
+     "estado": "Completo"
+    },
+    {
+     "nombre": "Liga Oro Domingo Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "12:00 – 16:00 h",
+     "nueva": "Próximamente",
+     "_cita_nueva": "Presi, 19/12/2026: «y la de liga oro mañana en vez de nueva, por proximamente».",
+     "estado": "Quedan 3",
+     "nota": "Nueva liga: arranca el 10 de enero de 2027."
+    },
+    {
+     "nombre": "Liga Oro Domingo Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "16:00 – 21:00 h",
+     "estado": "Última plaza"
+    },
+    {
+     "nombre": "Superliga Sábado Mañana",
+     "sede": "la-pava-stadium",
+     "dia": "Sábado",
+     "horario": "12:00 – 16:00 h",
+     "nueva": true,
+     "plazas": 8,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Liga Oro Sábado Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "12:00 – 16:00 h",
+     "nueva": true,
+     "plazas": 8,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Superliga Sábado Tarde",
+     "sede": "la-pava-stadium",
+     "dia": "Sábado",
+     "horario": "16:00 – 21:00 h",
+     "nueva": true,
+     "plazas": 10,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Liga Oro Sábado Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "16:00 – 21:00 h",
+     "nueva": true,
+     "plazas": 10,
+     "estado": "Sept. 2027"
+    }
+   ],
+   "texto": "La competición de siempre: ligas de fútbol 7 en dos niveles, Superliga (alto, en Castelldefels) y Liga Oro (intermedio, en Sant Boi), los domingos y, desde septiembre de 2027, también los sábados. Árbitros federados, estadísticas en directo y todos los partidos narrados.",
+   "precio_desde": 880,
+   "corto": "Domingos en Castelldefels y Sant Boi. Sábados desde septiembre de 2027.",
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
+   "niveles": [
+    {
+     "nombre": "Superliga",
+     "nivel": "Nivel alto · competitivo",
+     "puntos": 3,
+     "sede": "la-pava-stadium"
+    },
+    {
+     "nombre": "Liga Oro",
+     "nivel": "Nivel intermedio",
+     "puntos": 2,
+     "sede": "constanti-miranda"
+    }
+   ],
+   "reajustes": "Entre un split y otro se reajusta el nivel: cada equipo juega contra rivales como el suyo.",
+   "_cita_niveles": "Presi, 20/12/2026: «superliga es competitivo y liga oro es intermedio, con reajustes entre splits del nivel … a fin de cuentas es que en la pava es nivel alto y sant boi intermedio».",
+   "basico": [
+    "Sin fuera de juego",
+    "Cesión al portero penalizada",
+    "2 × 25 min, tiempo corrido",
+    "Mínimo 5 jugadores para empezar"
+   ],
+   "seleccion": true
+  },
+  {
+   "id": "futbol-7-femenino",
+   "nombre": "Fútbol 7 Femenino",
+   "titular": "La nueva liga femenina de fútbol 7",
+   "fichas": 16,
+   "fichajes": 3,
+   "world_cup": true,
+   "formato": "Liga y copa de cierre",
+   "inicio": "Septiembre de 2027 a abril de 2028",
+   "ligas": [
+    {
+     "nombre": "Femenina Sábado Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "12:00 – 16:00 h",
+     "nueva": true,
+     "plazas": 8,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Femenina Sábado Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Sábado",
+     "horario": "16:00 – 21:00 h",
+     "nueva": true,
+     "plazas": 10,
+     "estado": "Sept. 2027"
+    },
+    {
+     "nombre": "Femenina Domingo Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "12:00 – 16:00 h",
+     "plazas": 8,
+     "estado": "Sept. 2027",
+     "nueva": true
+    },
+    {
+     "nombre": "Femenina Domingo Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "16:00 – 21:00 h",
+     "plazas": 10,
+     "estado": "Sept. 2027",
+     "nueva": true
+    }
+   ],
+   "texto": "Una liga de fútbol 7 solo para equipos femeninos, con la misma producción que el resto de La Liga Pava: narración, fotos, estadísticas y premios.",
+   "precio_desde": 880,
+   "corto": "Sábados y domingos en Sant Boi, desde septiembre de 2027.",
+   "_cita_sabados": "Presi, 19/12/2026: «de las plazas de sabado habran 3 ligas las cuales habra superliga y oro de mañana para futbol 7 y turno mañana y tarde de femenino , es decir, solo hay 2 divisiones en nuestras ligas y el otro campo es para femenino tanto sabado como domingo (por ello de mañana hay 16 plazas libres de sabado 8-8 y 20 de masculino, de femenino solo 8 y 10 para cada dia, pero septiembre 2027)».",
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
+   "basico": [
+    "Sin fuera de juego",
+    "Cesión al portero penalizada",
+    "2 × 25 min, tiempo corrido",
+    "Mínimo 5 jugadores para empezar"
+   ],
+   "seleccion": true
+  },
+  {
+   "id": "futbol-5",
+   "nombre": "Fútbol 5",
+   "titular": "Fútbol 5 entre semana",
+   "fichas": 12,
+   "fichajes": 3,
+   "world_cup": false,
+   "formato": "Liga y copa (miércoles)",
+   "duracion": "2 × 25 min",
+   "_cita_duracion": "Presi, 19/12/2026: «partidos de fut 5 igual de minutos que el resto».",
+   "ligas": [
+    {
+     "nombre": "Fútbol 5 Martes",
+     "sede": "la-pava-stadium",
+     "dia": "Martes",
+     "horario": "19:00 – 23:00 h",
+     "plazas": 8,
+     "estado": "Sept. 2027",
+     "nueva": true
+    },
+    {
+     "nombre": "Fútbol 5 Miércoles",
+     "sede": "la-pava-stadium",
+     "dia": "Miércoles",
+     "horario": "19:00 – 23:00 h",
+     "plazas": 16,
+     "estado": "Sept. 2027",
+     "nueva": true
+    }
+   ],
+   "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
+   "precio_desde": 680,
+   "inicio": "Desde septiembre de 2027",
+   "corto": "Martes y miércoles por la noche en La Pava Stadium.",
+   "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
+   "basico": [
+    "Mismas reglas que el fútbol 7, adaptadas",
+    "Sin fuera de juego",
+    "Cesión al portero penalizada",
+    "2 × 25 min, tiempo corrido: no se para en fueras"
+   ],
+   "_cita_basico": "Presi, 20/12/2026: «las reglas de f5 se puede adaptar de f7, teniendo en cuenta que es amateur no se para tiempo en fueras ni nada de eso»."
+  }
+ ],
+ "precio": {
+  "unidad": "por equipo y split",
+  "pago": "Por split, o la temporada completa en un único pago con 80 € de descuento",
+  "iva": "IVA incluido",
+  "plantilla": "El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.",
+  "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos."
+ },
+ "incluye": [
+  [
+   "Árbitros federados",
+   "En cada partido."
+  ],
+  [
+   "Narración en directo",
+   "Todos los partidos, en Twitch y YouTube."
+  ],
+  [
+   "Fotografía profesional",
+   "Álbum de cada jornada en Facebook."
+  ],
+  [
+   "Estadísticas en vivo",
+   "Goles, MVP, 7 ideal y clasificación en Klasifica."
+  ],
+  [
+   "Pack de bienvenida",
+   "Listo para debutar."
+  ],
+  [
+   "Material deportivo",
+   "Todo incluido."
+  ],
+  [
+   "Hidratación",
+   "Siempre incluida."
+  ],
+  [
+   "Premios exclusivos",
+   "Diseñados por MOGALABx y entregados en la gala."
+  ],
+  [
+   "Sorteos",
+   "Durante toda la temporada."
+  ],
+  [
+   "Seguro médico",
+   "Opcional y a medida."
+  ],
+  [
+   "F7 World Cup",
+   "El broche final para los equipos de fútbol 7."
+  ]
+ ],
+ "gala": {
+  "nombre": "Gala Pava",
+  "fecha": "2027-05-08",
+  "fecha_texto": "sábado 8 de mayo de 2027",
+  "hora": "17:00",
+  "lugar": "Hotel SB BCN",
+  "ciudad": "Castelldefels",
+  "dress_code": "Formal o semiformal",
+  "entrada": null,
+  "entrada_grupo": null,
+  "grupo_texto": "Precio de entrada y de grupos: a definir.",
+  "venta": "Online: el enlace estará disponible próximamente.",
+  "premios": [
+   "Balón de Oro",
+   "Gol del año",
+   "Fair Play",
+   "Selección Catalana",
+   "Campeones de liga y copa",
+   "Pichichi",
+   "Zamora",
+   "MVP",
+   "7 Ideal",
+   "Mejor entrenador",
+   "Mejor afición",
+   "Mejor contenido en redes"
+  ],
+  "_cita_premios": "Presi, 19/12/2026: «lo que tenga relacion con los premis que se entregan en la gala, recuerca todos los que entregamos, te dejo pdf para mas info» (Gala_La_Liga_Pava_2027.pdf, apartado 4). No se publican los importes en euros, el presupuesto, los contactos ni lo pendiente de decidir.",
+  "premios_liga": [
+   [
+    "trofeo",
+    "Campeón de liga",
+    "Trofeo, 16 medallas y su nombre en el trofeo modular."
+   ],
+   [
+    "copa",
+    "Campeón de invierno",
+    "El líder al acabar la primera vuelta."
+   ],
+   [
+    "estrella",
+    "MVP",
+    "Podio de 3: los que más veces son MVP."
+   ],
+   [
+    "balon",
+    "Pichichi",
+    "El máximo goleador."
+   ],
+   [
+    "escudo",
+    "Zamora",
+    "El equipo menos goleado."
+   ],
+   [
+    "check",
+    "Fair Play",
+    "El equipo con menos tarjetas."
+   ],
+   [
+    "grafica",
+    "7 ideal",
+    "Los siete mejores de la temporada."
+   ],
+   [
+    "silbato",
+    "Mejor entrenador",
+    "Votan los capitanes, decide el staff."
+   ],
+   [
+    "mic",
+    "Mejor afición",
+    "La afición que más anima, en la grada y en el directo."
+   ],
+   [
+    "play",
+    "Mejor cuenta en redes",
+    "La mejor cuenta de equipo en redes sociales."
+   ]
+  ],
+  "premios_globales": [
+   [
+    "trofeo",
+    "Balón de Oro",
+    "7 nominados, los de más MVP; votan staff y público."
+   ],
+   [
+    "grafica",
+    "Team of the Year",
+    "El 7 ideal de toda la liga."
+   ],
+   [
+    "balon",
+    "Gol Puskas",
+    "Votación en redes con los goles de la temporada."
+   ],
+   [
+    "escudo",
+    "Mejor parada",
+    "La mejor parada de la temporada."
+   ],
+   [
+    "mundo",
+    "Selección catalana",
+    "Con su equipación."
+   ],
+   [
+    "estrella",
+    "Premio honorífico",
+    "Un reconocimiento especial de la organización."
+   ],
+   [
+    "copa",
+    "Premios históricos",
+    "Por antigüedad: para los clubes con más temporadas en la liga."
+   ],
+   [
+    "mic",
+    "Reconocimientos",
+    "Árbitros, narradores, cámaras, staff, patrocinadores y sedes."
+   ]
+  ],
+  "premios_valor": [
+   [
+    "Campeón de invierno",
+    "10 % de descuento",
+    "En la próxima temporada, en todas las ligas."
+   ],
+   [
+    "Campeón de la Superliga",
+    "50 % de descuento",
+    "Acumulable con el de invierno, hasta el 60 %."
+   ],
+   [
+    "Campeón de las ligas de Sant Boi",
+    "20 % de descuento",
+    "Y ascenso a la Superliga."
+   ],
+   [
+    "Campeón de la Copa Oro",
+    "Mundial de Barcelona",
+    "Invitación para jugarlo junto a la selección catalana, en representación de La Liga Pava."
+   ],
+   [
+    "Campeón de la Copa Plata",
+    "Equipación completa",
+    "Para todo el equipo."
+   ],
+   [
+    "Subcampeones de copa",
+    "Medallas",
+    "En la Copa Oro y en la Copa Plata."
+   ]
+  ],
+  "_cita_historicos": "Presi, 19/12/2026: «Lo de premio elite de capitanes no cal ponerlo, sino que hay premios históricos por antigüedad».",
+  "_cita_sin_mvp_jornada": "Presi, 19/12/2026: «quitaria el apartado de mvp de jornada porque eso de momento no está decidido».",
+  "_cita_descripciones": "Presi, 19/12/2026: «todos los premios que tengan una pequeña descripcion».",
+  "entrada_texto": "A definir",
+  "_cita_entrada": "Presi, 19/12/2026: «de momento la gala no pongas precio ni por grupo, a definir».",
+  "valores": {
+   "Campeón de la Copa Oro": 1500,
+   "Campeón de la Copa Plata": 500
+  },
+  "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores).",
+  "material": {
+   "Trofeos": {
+    "uds": 42,
+    "precio": 50
+   },
+   "Medallas": {
+    "uds": 128,
+    "precio": 4
+   },
+   "Medallas de la nueva liga": {
+    "uds": 16,
+    "precio": 4
+   },
+   "Medallas de campeón de invierno": {
+    "uds": 64,
+    "precio": 4
+   }
+  },
+  "_cita_material": "Presi, 19/12/2026: «cada medalla son 4€ y el trofeo puede rondar los 50€ cada uno». Cantidades del PDF Gala_La_Liga_Pava_2027 (tabla de material: 42 trofeos, 128 medallas).",
+  "lugar_largo": "Hotel SB BCN Events",
+  "direccion": "Ronda de Can Rabadà, 22-24, 08860 Castelldefels",
+  "lat": 41.2813296,
+  "lng": 1.9896732,
+  "mapa": "https://www.google.com/maps/search/?api=1&query=41.2813296,1.9896732",
+  "foto": "assets/gala-hotel-sb-bcn.jpg",
+  "incluye": [
+   "Parking incluido",
+   "Detalle de bienvenida",
+   "Agua",
+   "Photocall",
+   "Filmmaker"
+  ],
+  "_cita_lugar": "Presi, 19/12/2026: «y en la gala puedes poner la ubicación también con el mapa interactivo y la foto de donde es / añadiria que hay parking incluido, detalle bienvenida, agua...». Coordenadas y dirección: OpenStreetMap (way 181460569, «BCN Events», operador SB Hotels), comprobado el 19/12/2026. Foto: la envió el presi.",
+  "_cita_incluye": "Presi, 20/12/2026: «en la gala meteria photocall y filmmaker dentro del boxes de bienvenida etc».",
+  "_cita_medallas": "Presi, 20/12/2026: «los premios estan valorados en mas de 7500 porque faltan medallas de la nueva liga y campeones invierno». Supuesto: 16 medallas por equipo (fichas máximas), 4 ligas con campeón de invierno.",
+  "fotos_premios": {
+   "Campeón de invierno": [
+    "premios/campeon-liga-medalla.jpg",
+    20
+   ],
+   "Campeón de la Superliga": [
+    "premios/campeones-equipo.jpg",
+    45
+   ],
+   "Campeón de las ligas de Sant Boi": [
+    "eventos/liga-campeones-equipo.jpg",
+    40
+   ],
+   "Campeón de la Copa Oro": [
+    "eventos/mundial-catalunya-equipo.jpg",
+    35
+   ],
+   "Campeón de la Copa Plata": [
+    "premios/campeones-copa-2026.jpg",
+    60
+   ],
+   "Subcampeones de copa": [
+    "premios/medallas-copa.jpg",
+    65
+   ]
+  },
+  "fotos_trofeos": [
+   [
+    "premios/trofeo-pichichi.jpg",
+    "Trofeo Pichichi",
+    "Para el máximo goleador de cada liga.",
+    30
+   ],
+   [
+    "premios/trofeo-zamora.jpg",
+    "Trofeo Zamora",
+    "Para el equipo menos goleado.",
+    20
+   ]
+  ],
+  "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día).",
+  "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla).",
+  "_cita_fotos_premios_3": "Presi, 20/12/2026: «La del 20% podrías meter otra foto de equipo celebrando». Se usa la del equipo campeón con medallas y bandera, y sale de la galería de la gala para no repetirla."
+ },
+ "staff": [
+  [
+   "Joan Mora",
+   "CEO y fundador",
+   "staff-joan-v2.jpg"
+  ],
+  [
+   "Blai Martín",
+   "Narrador deportivo",
+   "staff-blai.jpg"
+  ],
+  [
+   "Cristian García",
+   "Coordinador audiovisual",
+   "staff-cristian-v2.jpg"
+  ],
+  [
+   "Janna Benito",
+   "Fotógrafa",
+   "staff-janna.jpg"
+  ],
+  [
+   "Jaime Serrano",
+   "Fotógrafo",
+   "staff-jaime.jpg"
+  ]
+ ],
+ "patrocinadores": [
+  "Sports La Pava",
+  "Constantí Miranda",
+  "Klasifica",
+  "Wayposs",
+  "Predestinado",
+  "La Pava Media",
+  "MOGALABx"
+ ],
+ "produccion": "La Pava Media, productora oficial de eventos deportivos",
+ "pendiente": [
+  "Texto de la normativa en HTML (ahora solo el PDF de Drive)."
+ ],
+ "horarios": {
+  "mañana": "12:00 – 16:00 h",
+  "tarde": "16:00 – 21:00 h",
+  "entre_semana": "19:00 – 23:00 h"
+ },
+ "precios": {
+  "_cita": "Presi, 19/12/2026: «los precios son de mañana 840€ cada split (hay 2 en cada temporada) y de tarde lo mismo» y «el fillout es lo correcto» (Fillout: mañana 1.680 €, tarde 1.880 €, F5 1.280 € por temporada).",
+  "splits_por_temporada": 2,
+  "turnos": [
+   {
+    "id": "manana",
+    "nombre": "Fútbol 7 · mañana",
+    "horario": "12:00 – 16:00 h",
+    "split": 880,
+    "temporada": 1680,
+    "fichas": 16,
+    "corto": "F7 mañana",
+    "partidos_split": 8,
+    "partidos_temporada": 16,
+    "ahorro_temporada": 80
+   },
+   {
+    "id": "tarde",
+    "nombre": "Fútbol 7 · tarde",
+    "horario": "16:00 – 21:00 h",
+    "split": 980,
+    "temporada": 1880,
+    "fichas": 16,
+    "corto": "F7 tarde",
+    "partidos_split": 10,
+    "partidos_temporada": 20,
+    "ahorro_temporada": 80
+   },
+   {
+    "id": "f5",
+    "nombre": "Fútbol 5 · entre semana",
+    "horario": "19:00 – 23:00 h",
+    "split": 680,
+    "temporada": 1280,
+    "fichas": 12,
+    "corto": "Fútbol 5",
+    "partidos_split": 8,
+    "partidos_temporada": 16,
+    "ahorro_temporada": 80
+   }
+  ],
+  "abiertas": {
+   "titulo": "Plazas abiertas para enero de 2027",
+   "fuente": "https://laligapava.fillout.com/nuevasplazas",
+   "plazas": [
+    {
+     "liga": "Liga Oro Domingo Mañana",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "12:00 – 16:00 h",
+     "precio": 1440,
+     "detalle": "14 partidos garantizados · liga ida y vuelta",
+     "estado": "Quedan 3 (5/8 ocupadas)",
+     "etiqueta": "Precio exclusivo de apertura",
+     "turno": "man"
+    },
+    {
+     "liga": "Liga Oro Domingo Tarde",
+     "sede": "constanti-miranda",
+     "dia": "Domingo",
+     "horario": "16:00 – 21:00 h",
+     "precio": 1060,
+     "detalle": "2.º split · mínimo 11 partidos · liga vuelta + copa con repesca",
+     "estado": "Última plaza (7/8 ocupadas)",
+     "etiqueta": "Última plaza disponible",
+     "turno": "tar"
+    }
+   ],
+   "completo": "La Pava Stadium está completo los domingos (mañana 8/8 y tarde 10/10).",
+   "_cita_etiquetas": "Presi, 20/12/2026: «plazas para enero (que puedes poner precio exclusivo, ya que es de apertura nueva liga) y el de liga tarde pues es una plaza disponible ultima hora».",
+   "_cita_precios": "Presi, 20/12/2026: «mantenemos los precios esos» (1.440 € y 1.060 €). Fillout: «de momento no lo toco»."
+  },
+  "_cita_partidos": "Presi, 19/12/2026: «quiero que indiques que las de fut5 y de mañana son 16 partidos minimo garantizado (en un split son 8) y de fut7 de tarde son 20 partidos garantizados (10 por split), de ahi que el precio sea diferente porque sino parece que de tade sea mas caro porque si y no es asi».",
+  "por_que": "La tarde cuesta más porque juegas más: 10 partidos garantizados por split en vez de 8.",
+  "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo».",
+  "_cita_split_suelto": "Presi, 19/12/2026: «quitaria la pregunta de porque la tarde paga mas, no tiene sentido y añade 100€ a los splits por separado, asi la temporada completa puedes poner -200€ si pagan en 1 unico pago». Split suelto = (temporada/2) + 100; temporada completa en un único pago = 200 € menos que dos splits sueltos.",
+  "_cita_80": "Presi, 19/12/2026: «pondria todo como estaba antes que era 100€ menos por split pero que fueran 40€ mas por cada split y que te ahorras 80€, que es un 5%».",
+  "_cita_minimo_temporada": "Presi, 20/12/2026: «Estaría bien poner en mínimo partidos garantizados, en vez de por split que son pocos, poner el mínimo garantizado por temporada y llamara la atención»."
+ },
+ "comparativa": {
+  "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
+  "otra": "Otra liga de referencia en Barcelona (precios públicos 2026-27)",
+  "filas": [
+   [
+    "Split F7",
+    "880–980 €",
+    "1.500 €"
+   ],
+   [
+    "Fichas",
+    "16",
+    "7"
+   ],
+   [
+    "Ficha extra",
+    "Gratis",
+    "29 € por jugador"
+   ],
+   [
+    "Equipo de 16",
+    "880–980 €",
+    "1.761 €"
+   ],
+   [
+    "Split F5",
+    "680 €",
+    "1.100 €"
+   ],
+   [
+    "Directo",
+    "Todos, narrados",
+    "Videoresúmenes"
+   ]
+  ],
+  "_cita_minimal": "Presi, 20/12/2026: «La comparativa también debería ser más minimalista, si no pones liga pava, poner solo el logo … y acortar la primera columna a lo básico»."
+ },
+ "propuesta": {
+  "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",
+  "frase": "La única liga de fútbol 7 en directo: todos los partidos narrados en streaming, en varios campos a la vez.",
+  "corta": "La única liga de fútbol 7 en directo con streaming narrado y multicampo.",
+  "puntos": [
+   [
+    "mic",
+    "Streaming narrado",
+    "Cada partido con su narrador, en directo."
+   ],
+   [
+    "multicampo",
+    "Multicampo al unísono",
+    "Los 3 campos se emiten a la vez."
+   ],
+   [
+    "play",
+    "Twitch y YouTube",
+    "Directo en Twitch, repetición en YouTube."
+   ],
+   [
+    "grafica",
+    "Estadísticas en vivo",
+    "Goles y MVP en Klasifica al momento."
+   ]
+  ]
+ },
+ "incluye_cita": "Presi, 19/12/2026: «aun se puede mejorar mas porque lo que incluye tikitaka es como más completo».",
+ "incluye_grupos": [
+  {
+   "titulo": "Competición",
+   "items": [
+    [
+     "calendario",
+     "Partidos garantizados",
+     "Mínimo 16 por temporada de mañana y en fútbol 5, 20 de tarde."
+    ],
+    [
+     "silbato",
+     "Árbitros federados",
+     "En cada partido."
+    ],
+    [
+     "grafica",
+     "Estadísticas en vivo",
+     "Goles, tarjetas, MVP y clasificación en Klasifica."
+    ],
+    [
+     "escudo",
+     "Plantilla amplia",
+     "Hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes."
+    ],
+    [
+     "mundo",
+     "F7 World Cup",
+     "El broche final para los equipos de fútbol 7."
+    ],
+    [
+     "escudo",
+     "Ojeador de la Selección Catalana",
+     "Los mejores pueden ir convocados al Mundial de fútbol 7."
+    ]
+   ]
+  },
+  {
+   "titulo": "Producción",
+   "items": [
+    [
+     "mic",
+     "Narración en directo",
+     "Todos los partidos, en Twitch y YouTube."
+    ],
+    [
+     "multicampo",
+     "Streaming multicampo",
+     "Todos los campos emitidos a la vez."
+    ],
+    [
+     "camara",
+     "Fotografía profesional",
+     "Álbum de cada jornada en Facebook."
+    ],
+    [
+     "play",
+     "Contenido en redes",
+     "Resultados, MVP, 7 ideal y mejores goles de cada jornada."
+    ]
+   ]
+  },
+  {
+   "titulo": "En el campo",
+   "items": [
+    [
+     "regalo",
+     "Pack de bienvenida",
+     "Listo para debutar."
+    ],
+    [
+     "balon",
+     "Material deportivo",
+     "Todo incluido."
+    ],
+    [
+     "gota",
+     "Hidratación",
+     "Siempre incluida."
+    ],
+    [
+     "escudo",
+     "Seguro médico",
+     "Opcional y a medida."
+    ]
+   ]
+  },
+  {
+   "titulo": "Premios",
+   "items": [
+    [
+     "trofeo",
+     "Premios exclusivos",
+     "Diseñados por MOGALABx."
+    ],
+    [
+     "ticket",
+     "Sorteos",
+     "Durante toda la temporada."
+    ],
+    [
+     "copa",
+     "Gala Pava",
+     "Premios de cada liga y descuentos para los campeones."
+    ]
+   ]
+  }
+ ],
+ "eventos": {
+  "copa_cuando": "Al cierre de la liga, en abril",
+  "mundial_cuando": "Del 27 al 29 de agosto",
+  "_cita": "Presi, 19/12/2026: «mundial del 27 al 29 agosto» · «los fichajes estan incluidos hasta 3» · «la copa es al cierre de liga, en abril»."
+ },
+ "pava_media": {
+  "_cita": "Presi, 19/12/2026: «cuando se habla de productora pava media, se metiera tambien en pie de pagina siguiendo el diseño nuevo pero lo que hacemos como productora … https://www.laligapava.com/pava-media.html , aunque faltaria meter la colaboracion con EPA (esports padel adaptat) cobertura audiovisual y videoresumen, torneig torro torro». Textos de la página original y del dosier comercial (dosier-pava-media/dosier.html).",
+  "lema": "Del campo a la pantalla. Contamos tu evento como se merece.",
+  "texto": "La productora audiovisual de La Liga Pava: producción deportiva de principio a fin, del deporte local a torneos internacionales.",
+  "instagram": "https://instagram.com/lapavamedia",
+  "youtube": "https://www.youtube.com/@lapavamedia",
+  "servicios": [
+   [
+    "Narración en directo",
+    "Comentaristas y transmisión en streaming para que cada partido se viva como un evento.",
+    "mic"
+   ],
+   [
+    "Fotografía",
+    "Cobertura fotográfica profesional de cada jornada, gol a gol y momento a momento.",
+    "camara"
+   ],
+   [
+    "Vídeo y resúmenes",
+    "Videoresúmenes y piezas de highlights listas para redes, con el ritmo de un partido real.",
+    "play"
+   ],
+   [
+    "Cobertura de eventos",
+    "De torneos de fútbol a veladas de boxeo: producción completa para eventos deportivos de cualquier formato.",
+    "trofeo"
+   ]
+  ],
+  "trabajos": [
+   {
+    "deporte": "Fútbol sala · Evento benéfico",
+    "tipo": "Realización y narración en directo",
+    "nombre": "Partido de las Estrellas",
+    "texto": "Ediciones 2025 y 2026 en el Pabellón Can Vinader (Castelldefels). En 2025, con Deco, Maicon, Capdevila y Marcos Senna por la causa «Cap Nen Sense Joguina». En 2026 (4 de diciembre) repitieron y se sumaron Montoya y Mazinho. Narradores oficiales y directo.",
+    "url": "https://www.youtube.com/watch?v=kGfvoaT3A1k",
+    "foto": "estrellas-can-vinader.jpg",
+    "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar».",
+    "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio».",
+    "broche": "estrellas.png"
+   },
+   {
+    "deporte": "Fútbol 7",
+    "tipo": "Narración en directo",
+    "nombre": "La Liga Pava",
+    "texto": "Narración, streaming y fotografía cada domingo, temporada tras temporada.",
+    "url": "https://www.youtube.com/@laligapava/videos",
+    "foto": "liga-pava-entrevista.jpg",
+    "broche": "liga-pava.png"
+   },
+   {
+    "deporte": "Fútbol 7",
+    "tipo": "Torneo internacional",
+    "nombre": "F7 International Cup",
+    "texto": "Cobertura internacional en directo del torneo de fútbol 7 semiprofesional más importante de los últimos años.",
+    "url": "https://www.youtube.com/@lapavamedia",
+    "foto": "f7-cup.jpg",
+    "broche": "f7-cup.png"
+   },
+   {
+    "deporte": "Fútbol base",
+    "tipo": "Torneo internacional",
+    "nombre": "CIKUP · Castelldefels International Kup",
+    "texto": "29–31 de mayo de 2026: streaming, narración y entrevistas a pie de campo. 22 h de directo y más de 30 equipos, entre ellos las canteras de FC Barcelona, Real Madrid y PSG.",
+    "url": "https://www.youtube.com/live/lwybAEVHNfo?si=dRZLAchEvrnhex35",
+    "foto": "cikup.jpg",
+    "broche": "cikup.png"
+   },
+   {
+    "deporte": "Baloncesto",
+    "tipo": "Torneo internacional",
+    "nombre": "FIBA U13-U14",
+    "texto": "Cobertura audiovisual del torneo internacional de baloncesto formativo.",
+    "url": "https://www.youtube.com/watch?v=To068-Gjrk4",
+    "foto": "fiba.jpg",
+    "broche": "fiba.png"
+   },
+   {
+    "deporte": "Boxeo",
+    "tipo": "Velada en directo",
+    "nombre": "The Golden Boxing Fighters",
+    "texto": "Producción completa de la velada de boxeo: narración, cámaras y ambiente de ring.",
+    "url": "https://www.twitch.tv/videos/2793326987",
+    "foto": "golden-boxing.jpg",
+    "broche": "golden-boxing.png"
+   },
+   {
+    "deporte": "Pádel adaptado",
+    "tipo": "Cobertura audiovisual y videoresumen",
+    "nombre": "EPA · Torneig Torro Torro",
+    "texto": "Con Esports Pàdel Adaptat (EPA), diciembre de 2026 en el Club de Tennis Andrés Gimeno (Castelldefels): pádel en silla de ruedas e inclusivo, con entrevistas a pie de pista. El deporte adaptado también merece ser visto.",
+    "foto": "epa-torro-torro.jpg",
+    "logo": "epa-logo.png",
+    "broche": "epa.png"
+   }
+  ],
+  "proceso": [
+   [
+    "Brief",
+    "Formato del evento, sede, aforo y objetivo de la pieza final (directo, resumen, redes)."
+   ],
+   [
+    "Planificación",
+    "Número de cámaras y ángulos, guion de narración, audio y hoja de ruta del día."
+   ],
+   [
+    "Grabación",
+    "Multicámara en directo, narración en vivo y fotografía a la vez, sin cortes ni segundas tomas."
+   ],
+   [
+    "Entrega",
+    "Montaje y color, selección de fotos y videoresumen editado al ritmo del partido, listo para publicar."
+   ]
+  ],
+  "linkedin": "https://www.linkedin.com/company/lapavamedia",
+  "_cita_broches": "Presi, 20/12/2026: «en los trabajos de la pava media, podrías meter un pequeño broche con el logo oficial de cada evento en la parte superior derecha de cada imagen del trabajo»."
+ },
+ "nosotros": {
+  "_cita": "Presi, 19/12/2026: «faltaria tambien apartado de contacto o sobre nosotros donde podrias meter a mi como fundador y CEO, cristian como responsable de narradores deportivos (estan en la web original), incluso aqui podrias meter los patrocinadores o marcas que ya confian en nosotros para potenciar los sponsors». Staff y fotos: web original (web-actual/index.html). Marcas: story «Hoy se juega» de patrocinadores y liga-pava-posts/assets/patrocinadores.",
+  "staff": [
+   [
+    "Joan Mora",
+    "Fundador y CEO",
+    "assets/staff-joan-v2.jpg"
+   ],
+   [
+    "Cristian García",
+    "Coordinador audiovisual",
+    "assets/staff-cristian-v2.jpg"
+   ],
+   [
+    "Blai Martín",
+    "Narrador deportivo",
+    "assets/staff-blai.jpg"
+   ],
+   [
+    "Janna Benito",
+    "Fotógrafa",
+    "assets/staff-janna.jpg"
+   ],
+   [
+    "Jaime Serrano",
+    "Fotógrafo",
+    "assets/staff-jaime.jpg"
+   ]
+  ],
+  "marcas": [
+   [
+    "Sports La Pava",
+    "sports-la-pava.png",
+    null
+   ],
+   [
+    "Estadi Municipal Constantí Miranda",
+    "constanti-miranda.png",
+    null
+   ],
+   [
+    "Klasifica",
+    "klasifica-real.png",
+    "https://laligapava.klasifica.app/"
+   ],
+   [
+    "Wayposs · Equipaciones personalizadas",
+    "wayposs.png",
+    null
+   ],
+   [
+    "MOGALABx",
+    "mogalabx.png",
+    null
+   ],
+   [
+    "Predestinado",
+    "predestinado.png",
+    null
+   ]
+  ],
+  "_cita_staff": "Presi, 19/12/2026: «a cristian lo meteria como coordinador audiovisual y hay que quitar a pau».",
+  "mvv": [
+   [
+    "estrella",
+    "Misión",
+    "Que cada jugador amateur viva su partido como una estrella: narrado en directo, con sus goles, sus fotos y su MVP, sin tener que ser profesional."
+   ],
+   [
+    "play",
+    "Visión",
+    "Llevar el fútbol amateur al nivel de una retransmisión profesional, para que jugar un domingo se sienta y se vea como un partido de verdad."
+   ],
+   [
+    "escudo",
+    "Valores",
+    "Juego limpio, compañerismo y compromiso: tarjeta azul, premio al Fair Play y una organización que cumple cada jornada."
+   ]
+  ],
+  "_cita_mvv": "Presi, 20/12/2026: «En sobre nosotros metería visión, misión y valores básicos … cuando queremos que el participante sea la auténtica estrella sin llegar a ser profesional … 3 emoticonos en 3 cajas verticales en móvil u horizontales en PC y pequeña descripción suelta».",
+  "_cita_mvv_iconos": "Presi, 20/12/2026: «Los emojis de sobre nosotros no metería como tal dibujos, metería los iconos minimalista que usa toda la web, pegado a la izquierda del título»."
+ },
+ "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar).",
+ "_cita_nombres": "Presi, 20/12/2026: «adecuaria los nombres porque no tiene sentido uno llamarlo superliga sabado mañana y otro superliga... o todos igual o no».",
+ "_cita_temporada": "Presi, 20/12/2026: «la liga es septiembre a marzo y abril la copa».",
+ "seleccion": {
+  "titulo": "Ojeador de la Selección Catalana de Fútbol 7",
+  "texto": "Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial.",
+  "_cita": "Presi, 20/12/2026: «es importante lo de ser seleccionado por la seleccion catalana f7 para mundial, el ojeador pasara por el f7 masculino y femenino, para que se sepa lo que te entra y lo que optas en tablas, info...»."
+ },
+ "_cita_cesion": "Presi, 20/12/2026: «la cesión de portero no es correcta, hay cesión que se penaliza»."
+}
