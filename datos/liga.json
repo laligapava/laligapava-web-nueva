@@ -875,7 +875,8 @@
     "url": "https://www.youtube.com/watch?v=kGfvoaT3A1k",
     "foto": "estrellas-can-vinader.jpg",
     "_cita": "Presi, 19/12/2026: «no te olvides del ultimo trabajo del partido las estrellas (hicimos 2025 y ahora 2026) en can vinader … este es el directo para enlazar».",
-    "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio»."
+    "_cita_2026": "Presi, 20/12/2026: «la fecha fue 4/12/2026 y los invitados nuevos fueron montoya y mazinho, pero el resto repitio».",
+    "broche": "estrellas.png"
    },
    {
     "deporte": "Fútbol 7",
@@ -883,7 +884,8 @@
     "nombre": "La Liga Pava",
     "texto": "Narración, streaming y fotografía cada domingo, temporada tras temporada.",
     "url": "https://www.youtube.com/@laligapava/videos",
-    "foto": "liga-pava-entrevista.jpg"
+    "foto": "liga-pava-entrevista.jpg",
+    "broche": "liga-pava.png"
    },
    {
     "deporte": "Fútbol 7",
@@ -891,7 +893,8 @@
     "nombre": "F7 International Cup",
     "texto": "Cobertura internacional en directo del torneo de fútbol 7 semiprofesional más importante de los últimos años.",
     "url": "https://www.youtube.com/@lapavamedia",
-    "foto": "f7-cup.jpg"
+    "foto": "f7-cup.jpg",
+    "broche": "f7-cup.png"
    },
    {
     "deporte": "Fútbol base",
@@ -899,7 +902,8 @@
     "nombre": "CIKUP · Castelldefels International Kup",
     "texto": "29–31 de mayo de 2026: streaming, narración y entrevistas a pie de campo. 22 h de directo y más de 30 equipos, entre ellos las canteras de FC Barcelona, Real Madrid y PSG.",
     "url": "https://www.youtube.com/live/lwybAEVHNfo?si=dRZLAchEvrnhex35",
-    "foto": "cikup.jpg"
+    "foto": "cikup.jpg",
+    "broche": "cikup.png"
    },
    {
     "deporte": "Baloncesto",
@@ -907,7 +911,8 @@
     "nombre": "FIBA U13-U14",
     "texto": "Cobertura audiovisual del torneo internacional de baloncesto formativo.",
     "url": "https://www.youtube.com/watch?v=To068-Gjrk4",
-    "foto": "fiba.jpg"
+    "foto": "fiba.jpg",
+    "broche": "fiba.png"
    },
    {
     "deporte": "Boxeo",
@@ -915,7 +920,8 @@
     "nombre": "The Golden Boxing Fighters",
     "texto": "Producción completa de la velada de boxeo: narración, cámaras y ambiente de ring.",
     "url": "https://www.twitch.tv/videos/2793326987",
-    "foto": "golden-boxing.jpg"
+    "foto": "golden-boxing.jpg",
+    "broche": "golden-boxing.png"
    },
    {
     "deporte": "Pádel adaptado",
@@ -923,7 +929,8 @@
     "nombre": "EPA · Torneig Torro Torro",
     "texto": "Con Esports Pàdel Adaptat (EPA), diciembre de 2026 en el Club de Tennis Andrés Gimeno (Castelldefels): pádel en silla de ruedas e inclusivo, con entrevistas a pie de pista. El deporte adaptado también merece ser visto.",
     "foto": "epa-torro-torro.jpg",
-    "logo": "epa-logo.png"
+    "logo": "epa-logo.png",
+    "broche": "epa.png"
    }
   ],
   "proceso": [
@@ -944,7 +951,8 @@
     "Montaje y color, selección de fotos y videoresumen editado al ritmo del partido, listo para publicar."
    ]
   ],
-  "linkedin": "https://www.linkedin.com/company/lapavamedia"
+  "linkedin": "https://www.linkedin.com/company/lapavamedia",
+  "_cita_broches": "Presi, 20/12/2026: «en los trabajos de la pava media, podrías meter un pequeño broche con el logo oficial de cada evento en la parte superior derecha de cada imagen del trabajo»."
  },
  "nosotros": {
   "_cita": "Presi, 19/12/2026: «faltaria tambien apartado de contacto o sobre nosotros donde podrias meter a mi como fundador y CEO, cristian como responsable de narradores deportivos (estan en la web original), incluso aqui podrias meter los patrocinadores o marcas que ya confian en nosotros para potenciar los sponsors». Staff y fotos: web original (web-actual/index.html). Marcas: story «Hoy se juega» de patrocinadores y liga-pava-posts/assets/patrocinadores.",

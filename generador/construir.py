@@ -196,7 +196,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li><li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies.html">Privacidad y cookies</a></li></ul></div>
+<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li><li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
 <div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
 <div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li></ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
@@ -1295,7 +1295,7 @@ def pava_media():
     """Presi, 19/12/2026: la página de la productora con el diseño nuevo (fuente: laligapava.com/pava-media.html) + EPA."""
     pm = L['pava_media']
     srv = iconos([(i, t, d) for t, d, i in pm['servicios']])
-    trab = ''.join(f'<article class="pm-trab reveal"><img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy" style="object-position:50% {PM_POS.get(x['foto'], 50)}%">'
+    trab = ''.join(f'<article class="pm-trab reveal">' + (f'<img class="pm-broche" src="../assets/pava-media/broches/{x["broche"]}" alt="Logo de {e(x["nombre"])}" width="56" height="56" loading="lazy">' if x.get('broche') else '') + f'<img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy" style="object-position:50% {PM_POS.get(x['foto'], 50)}%">'
                    f'<div><span class="k">{e(x["deporte"])}</span><h3>{e(x["nombre"])}</h3><small class="pm-tipo">{e(x["tipo"])}</small><p>{e(x["texto"])}</p>'
                    + (f'<a class="btn sec" href="{x["url"]}" rel="noopener">Ver el trabajo</a>' if x.get('url') else '') + '</div></article>' for x in pm['trabajos'])
     proc = '<ol class="pm-proc">' + ''.join(f'<li class="reveal"><b>{i + 1:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(pm['proceso'])) + '</ol>'
@@ -1566,6 +1566,31 @@ liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat
         '<body><section><div class="wrap"><h1>Fuera de juego</h1><p class="lead">Esta página no existe.</p><a class="btn" href="/">Volver al inicio</a></div></section></body></html>')
 
 
+def cookies():
+    """Política de cookies propia de la web nueva (presi, 20/12/2026: «tienes que hacer un apartado de cookies igual que el
+    original pero en esta nueva web y adaptado»). Describe lo que la web hace de verdad: sin cookies propias ni analítica."""
+    mail = L['contacto']['email']
+    bloques = [
+        ('¿Qué cookies usamos?', '<p>Ninguna propia. Esta web no instala cookies ni guarda nada en tu navegador, y no usa analítica, publicidad ni seguimiento. Por eso no te mostramos ningún aviso de cookies.</p>'),
+        ('Contenido de otros servicios', '<p>Para mostrarse, algunas partes de la web cargan archivos de otros servicios. Al servirlos reciben tu dirección IP, como cualquier web que visitas, pero no instalan cookies:</p>'
+         '<ul><li><b>Google Fonts</b>: los tipos de letra.</li><li><b>MapLibre</b> (desde unpkg), <b>CARTO</b> y <b>OpenStreetMap</b>: el mapa de las sedes.</li>'
+         '<li><b>Klasifica</b>: los escudos de los equipos y los datos de la liga.</li><li><b>YouTube</b>: las miniaturas de los vídeos.</li></ul>'),
+        ('Vídeos de YouTube', '<p>Los directos y vídeos no se cargan hasta que pulsas sobre ellos, y entonces se abren en el modo de privacidad mejorada de YouTube (youtube-nocookie.com).</p>'),
+        ('Publicaciones de Instagram', '<p>En la página de cada jornada mostramos publicaciones de nuestro Instagram. Cuando se cargan, Instagram (Meta) puede usar sus propias cookies según su política de privacidad, ajena a La Liga Pava.</p>'),
+        ('Enlaces externos', '<p>Algunos botones llevan a otros servicios: Instagram, Facebook, LinkedIn, YouTube, Twitch, WhatsApp, Klasifica, Fillout y Google Maps. Al entrar en ellos se aplican sus propias políticas de cookies y privacidad.</p>'),
+        ('Cómo controlarlas', '<p>Puedes bloquear o borrar las cookies de cualquier web desde la configuración de tu navegador. La web de La Liga Pava funciona igual con todas bloqueadas.</p>'),
+        ('Contacto', f'<p>Si tienes cualquier duda sobre esta política, escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'),
+    ]
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Última actualización · ' + fecha_es(HOY), 'Política de cookies.', '', h='h1')
+              + '<div class="legal">' + ''.join(f'<h2>{e(t)}</h2>{h}' for t, h in bloques) + '</div></div></section>')
+    pagina('privacidad-cookies/', 'Política de cookies · La Liga Pava', 'La web de La Liga Pava no instala cookies propias ni usa analítica o publicidad. Qué servicios externos se cargan y cómo controlarlas.',
+           cuerpo, migas=[('Política de cookies', 'privacidad-cookies/')])
+    # la dirección antigua lleva a la nueva
+    open(os.path.join(PUB, 'privacidad-cookies.html'), 'w', encoding='utf-8').write(
+        '<!doctype html><meta charset="utf-8"><title>Política de cookies · La Liga Pava</title><link rel="canonical" href="privacidad-cookies/">'
+        '<meta http-equiv="refresh" content="0; url=privacidad-cookies/"><a href="privacidad-cookies/">Política de cookies</a>')
+
+
 if __name__ == '__main__':
-    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); extras()
+    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies(); extras()
     print(f'OK {len(PAGINAS)} páginas en public/')
