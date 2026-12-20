@@ -542,20 +542,20 @@
     20
    ],
    "Campeón de la Superliga": [
-    "premios/campeones-equipo.jpg",
-    45
+    "premios/campeones-equipo-zoom.jpg",
+    50
    ],
    "Campeón de las ligas de Sant Boi": [
     "eventos/liga-campeones-equipo.jpg",
     40
    ],
    "Campeón de la Copa Oro": [
-    "eventos/mundial-catalunya-equipo.jpg",
-    35
+    "premios/seleccion-catalana-zoom.jpg",
+    50
    ],
    "Campeón de la Copa Plata": [
-    "premios/campeones-copa-2026.jpg",
-    60
+    "premios/campeones-copa-2026-zoom.jpg",
+    50
    ],
    "Subcampeones de copa": [
     "premios/medallas-copa.jpg",
@@ -578,7 +578,8 @@
   ],
   "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día).",
   "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla).",
-  "_cita_fotos_premios_3": "Presi, 20/12/2026: «La del 20% podrías meter otra foto de equipo celebrando». Se usa la del equipo campeón con medallas y bandera, y sale de la galería de la gala para no repetirla."
+  "_cita_fotos_premios_3": "Presi, 20/12/2026: «La del 20% podrías meter otra foto de equipo celebrando». Se usa la del equipo campeón con medallas y bandera, y sale de la galería de la gala para no repetirla.",
+  "_cita_fotos_zoom": "Presi, 20/12/2026: «Las fotos de equipo en los premios de dinero, hazle zoom a las que están más lejos que queden encuadradas y bien». Recortes encuadrados al grupo, sin cortar ninguna cara."
  },
  "staff": [
   [
