@@ -1067,3 +1067,8 @@ body{padding-top:65px}
 html{scroll-padding-top:72px}
 }
 @media(max-width:600px){body{padding-top:59px}html{scroll-padding-top:66px}}
+/* iOS: un solo desplazamiento de página (presi 20/12/2026: la barra de scroll marcaba margen al final y las animaciones
+   tardaban en salir). Con overflow-x en html y en body a la vez, Safari convierte el body en un segundo contenedor de scroll. */
+html{overflow-x:visible!important}
+body{overflow-x:clip}
+@supports not (overflow:clip){body{overflow-x:hidden}}
