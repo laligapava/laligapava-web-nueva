@@ -1014,3 +1014,6 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 .js .vs-ver{display:flex}
 .vs-caja.abierta tr.vs-mas{animation:vs-in .35s ease-out both}
 @keyframes vs-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* «9/9» y «0/9» en una sola línea (presi 20/12/2026) */
+.vs .vs-tot{white-space:nowrap}
+.vs .vs-tot small{display:inline!important}
