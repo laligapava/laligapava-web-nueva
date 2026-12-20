@@ -14,7 +14,8 @@
   "jugadores": "+950",
   "equipos": "+50",
   "nota": "jugadores y equipos que han pasado por la liga desde 2023",
-  "_cita_fuera_portada": "Presi, 20/12/2026: «Respecto a los +950 jugadores y +50 equipos creo que lo quitaría porque no le da valor a la web... queda mejor lo de equipos activos de abajo y los que juegan en cad campo». Fuera de la portada y de la FAQ; se mantiene solo en llms.txt."
+  "_cita_fuera_portada": "Presi, 20/12/2026: «Respecto a los +950 jugadores y +50 equipos creo que lo quitaría porque no le da valor a la web... queda mejor lo de equipos activos de abajo y los que juegan en cad campo». Fuera de la portada y de la FAQ; se mantiene solo en llms.txt.",
+  "_cita_sin_cifras_portada": "Presi, 20/12/2026: «Luego también quitaría lo de 28 equipos competición y 3 sedes». La portada ya no lleva cifras bajo el hero."
  },
  "temporada": "De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre.",
  "lema": "Fútbol 7 en directo",
@@ -24,7 +25,8 @@
   "email": "laligapava@gmail.com",
   "prereserva": "https://laligapava.fillout.com/nuevasplazas",
   "patrocinio": "https://laligapava.fillout.com/patrocinador",
-  "staff": "https://laligapava.fillout.com/staff"
+  "staff": "https://laligapava.fillout.com/staff",
+  "_cita_barra_movil": "Presi, 20/12/2026: «El botón de quiero jugar y WhatsApp se queda flotando en móvil en mitad de la web cuando bajo». Ahora van fijos al final de cada página, antes del pie."
  },
  "redes": {
   "instagram": "https://www.instagram.com/laligapava",

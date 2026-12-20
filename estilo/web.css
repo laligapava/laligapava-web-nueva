@@ -1030,3 +1030,7 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 .rev-m em i{font-style:normal;opacity:.5;margin:0 4px}
 .rev p{margin:10px 0 0;text-align:center;color:var(--soft);font-size:14px}
 @media (max-width:700px){.rev-eq{flex-direction:column;gap:4px;text-align:center!important;justify-content:center!important}.rev-eq:first-child img{order:0}.rev-eq b{font-size:13.5px}.rev-m em{font-size:26px}}
+/* Botones Quiero jugar / WhatsApp: ya no flotan, van al final de la página antes del pie (presi 20/12/2026) */
+.barra{position:static!important;left:auto;right:auto;bottom:auto;margin:8px auto 28px}
+.barra .btn{box-shadow:none}
+.pie{padding-bottom:40px}
