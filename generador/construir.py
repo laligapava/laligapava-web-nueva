@@ -994,15 +994,16 @@ def precios():
                        f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».
-    LIMITADO = {'Directo'}
+    LIMITADO = {'Directo', 'Estadísticas'}
     # Presi, 20/12/2026: «Inspírate en la de klasifica versión móvil»: icono arriba y dato debajo, centrados.
     def otra(a, o):
         ic = '<span class="vs-mid" aria-label="limitado">–</span>' if a in LIMITADO else '<span class="vs-x" aria-label="peor">✕</span>'
         return f'<span class="vs-c">{ic}<span class="vs-otra">{e(o)}</span></span>'
-    comp = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for a, n, o in C['filas'])
-    comp = (f'<div class="vs-caja reveal"><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="" width="56" height="56"><span class="vs-marca">LIGA PAVA</span></th>'
+    nv = C.get('visibles', len(C['filas']))
+    comp = ''.join(f'<tr{" class=vs-mas" if i >= nv else ""}><th scope="row">{e(a)}</th><td class="vs-pava"><span class="vs-c"><span class="vs-ok">{ico("check")}</span><b>{e(n)}</b></span></td><td>{otra(a, o)}</td></tr>' for i, (a, n, o) in enumerate(C['filas']))
+    comp = (f'<div class="vs-caja reveal" data-vs><table class="vs"><thead><tr><th></th><th class="vs-pava vs-cab"><img src="../assets/logo-halcon-opt.png" alt="" width="56" height="56"><span class="vs-marca">LIGA PAVA</span></th>'
             f'<th>Otra liga</th></tr></thead><tbody>{comp}</tbody><tfoot><tr><th scope="row">Mejor en</th><td class="vs-pava"><b class="vs-tot">{len(C["filas"])}<small>/{len(C["filas"])}</small></b></td>'
-            f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table></div>')
+            f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table>' + (f'<button type="button" class="btn sec vs-ver" aria-expanded="false" data-mas="Ver las {len(C["filas"])} mejoras" data-menos="Ver menos">Ver las {len(C["filas"])} mejoras</button>' if nv < len(C['filas']) else '') + '</div>')
     items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Precio por equipo · Temporada 2026/27', 'Precios.', '', f'Por equipo, no por jugador. IVA incluido. Dos splits por temporada: paga la temporada completa de una vez y ahórrate {eur(TURNO["manana"]["ahorro_temporada"])}.', h='h1')

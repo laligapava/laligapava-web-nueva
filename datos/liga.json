@@ -717,6 +717,31 @@
     "1.500 €"
    ],
    [
+    "Equipo de 16",
+    "880–980 €",
+    "1.761 €"
+   ],
+   [
+    "Directo",
+    "Todos, narrados",
+    "Videoresúmenes"
+   ],
+   [
+    "Selección Catalana",
+    "Ojeador en la liga",
+    "No"
+   ],
+   [
+    "Mundial F7",
+    "Plaza para el campeón",
+    "No"
+   ],
+   [
+    "Estadísticas",
+    "App Klasifica en vivo",
+    "Excel o apps poco actualizadas"
+   ],
+   [
     "Fichas",
     "16",
     "7"
@@ -727,22 +752,14 @@
     "29 € por jugador"
    ],
    [
-    "Equipo de 16",
-    "880–980 €",
-    "1.761 €"
-   ],
-   [
     "Split F5",
     "680 €",
     "1.100 €"
-   ],
-   [
-    "Directo",
-    "Todos, narrados",
-    "Videoresúmenes"
    ]
   ],
-  "_cita_minimal": "Presi, 20/12/2026: «La comparativa también debería ser más minimalista, si no pones liga pava, poner solo el logo … y acortar la primera columna a lo básico»."
+  "_cita_minimal": "Presi, 20/12/2026: «La comparativa también debería ser más minimalista, si no pones liga pava, poner solo el logo … y acortar la primera columna a lo básico».",
+  "visibles": 6,
+  "_cita_mas": "Presi, 20/12/2026: «En la comparativa metería también seleccion catalana , mundial f7 internacional, app klasifica (en otras metería Excel, apps poco actualizadas) y si eso completar hasta 10 mejoras de otras ligas y se pueda expandir si quiera ver todas las mejoras»."
  },
  "propuesta": {
   "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",

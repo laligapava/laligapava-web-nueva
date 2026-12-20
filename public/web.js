@@ -235,3 +235,10 @@
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cuenta(x.target); io.unobserve(x.target); } }); });
   ns.forEach(function (n) { n.textContent = '0'; io.observe(n); });
 })();
+// Comparativa: enseñar todas las mejoras (presi, 20/12/2026)
+document.querySelectorAll('[data-vs] .vs-ver').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var c = b.closest('[data-vs]'), on = c.classList.toggle('abierta');
+    b.setAttribute('aria-expanded', on); b.textContent = b.getAttribute(on ? 'data-menos' : 'data-mas');
+  });
+});
