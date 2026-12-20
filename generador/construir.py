@@ -709,14 +709,17 @@ def portada():
                         f'<span class="cr-res">{top["gl"]}<i>–</i>{top["gv"]}</span>'
                         f'<span class="cr-eq">{escudo(top.get("escudo_v"), 40)}<b>{e(top["visitante"])}</b></span></div>'
                         + (f'<p class="cr-dato">{e(txt)}</p>' if txt else '') + '</div>')
+        # Presi, 20/12/2026: «de los MVP metería el mvp de la jornada (de los 13 partidos, el que más destaca)».
         mvp_html = ''
         if mvps:
-            mvp_html = ('<div class="cr-mvps"><span class="cr-lab">MVP de la jornada</span><div class="cr-mvp-lista">'
-                        + ''.join(f'<span class="cr-mvp1" title="{e(x["equipo"])}">{escudo(escs.get(x["equipo"]), 28)}<b>{e(x["nombre"])}</b></span>' for x in mvps[:3])
-                        + '</div></div>')
+            m = max(mvps, key=lambda x: (x.get('nota') or 0))
+            det = (m.get('detalle') or '').replace(' · MVP', '').replace('MVP', '').strip(' ·')
+            mvp_html = ('<div class="cr-mvps"><span class="cr-lab">MVP de la jornada</span><div class="cr-mvp-uno">'
+                        f'{escudo(escs.get(m["equipo"]), 44)}<span><b>{e(m["nombre"])}</b><small>{e(m["equipo"])}{(" · " + e(det)) if det else ""}</small></span>'
+                        + (f'<em>{str(m["nota"]).replace(".", ",")}</em>' if m.get('nota') else '') + '</div></div>')
         jor = (f'<section><div class="wrap">' + cabeza('Crónica · ' + fecha_es(ult['fecha']), 'Lo último', 'de la liga.')
                + f'<a class="cronica-card reveal" href="{url_j}"><span class="cr-ico">{ico("periodico")}<em>Nuevo</em></span>'
-               f'<div class="cr-txt"><span class="k">Jornada {ult["jornada"]} · {n_partidos(ult)} partidos · {goles(ult)} goles</span>'
+               f'<div class="cr-txt"><span class="k">{goles(ult)} goles</span>'
                f'<h3>Crónica de la jornada {ult["jornada"]}</h3>{marcador}{mvp_html}'
                f'<span class="cr-leer">Leer la crónica · {nf} fotos</span></div></a>'
                f'<div class="medios"><a class="btn sec" href="jornadas/">Todas las jornadas y la clasificación</a></div></div></section>')

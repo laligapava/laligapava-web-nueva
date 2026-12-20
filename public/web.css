@@ -874,3 +874,8 @@ button.chip{cursor:pointer;font:inherit;border:1px solid var(--line)}button.chip
 .cronica-card .cr-txt>h3{margin-top:6px}
 .cronica-card .cr-top{clear:both}
 .caja .precio small{font-size:clamp(10.5px,4.1cqi,16px)!important}.pt-precio small{font-size:clamp(10.5px,4.6cqi,16px)!important}
+.cr-mvp-uno{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(233,185,74,.10);border:1px solid rgba(233,185,74,.35)}
+.cr-mvp-uno img{width:44px;height:44px;object-fit:contain;flex:none}
+.cr-mvp-uno span{display:flex;flex-direction:column;min-width:0;flex:1}
+.cr-mvp-uno b{color:var(--oro);font-size:16px;font-weight:800}.cr-mvp-uno small{color:var(--soft);font-size:12.5px}
+.cr-mvp-uno em{font-style:normal;font-family:var(--disp);font-size:30px;color:var(--oro);line-height:1}
