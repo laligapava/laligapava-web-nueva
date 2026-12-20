@@ -1027,12 +1027,14 @@ EV_FOTOS = {
              ('final-recopa-t4-113.jpg', 1280, 1600, 'Jugador con el trofeo de la Recopa Pava T4, 12/07/2026'),
              ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
              ('final-recopa-t4-116.jpg', 1600, 1066, 'Campeones de la Recopa Pava T4 con sus medallas')],
+    # Presi, 20/12/2026: «te dejo más imágenes por si podemos evitar que se repitan algunas». La gala ya no repite las fotos
+    # de la galería de la Copa de Eventos: se quedan las 2 propias y entran 4 de campeones de liga 2025-2026.
     'premios': [('final-copa-t4-020.jpg', 1600, 1066, 'Equipo campeón con la Copa Pava T4'),
-                ('final-recopa-t4-052.jpg', 1600, 1066, 'Mamitongas FC con sus medallas en la final de la Recopa Pava T4'),
+                ('liga-campeones-equipo.jpg', 1600, 1066, 'Equipo campeón de La Liga Pava 2025-2026 con sus medallas y su bandera'),
+                ('liga-medallas-staff.jpg', 1066, 1600, 'El staff de La Liga Pava prepara las medallas de Campeón Liga Pava 2025-2026'),
+                ('liga-manteo.jpg', 1600, 1066, 'Los campeones mantean a un compañero tras recibir las medallas'),
                 ('final-recopa-t4-114.jpg', 1600, 1066, 'Entrega del trofeo de la Recopa Pava T4'),
-                ('final-copa-t4-058.jpg', 1600, 1066, 'Equipo con sus medallas en la final de la Copa Pava T4'),
-                ('final-copa-t4-151.jpg', 1600, 1066, 'Equipo campeón con el trofeo en la final de la Copa Pava T4'),
-                ('final-recopa-t4-116.jpg', 1600, 1066, 'Campeones de la Recopa Pava T4 con sus medallas')],
+                ('liga-campeones-medallas.jpg', 1600, 1066, 'Cuatro jugadores con la medalla de Campeón Liga Pava 2025-2026')],
     'equipos': [(f't4-dom-29marzo-{n:03d}.jpg', 1600, 1066, 'Foto de equipo en La Pava Stadium, Temporada 4') for n in (21, 23, 25, 22, 24, 26, 27, 28, 20)],
     'mundial': [('mundial-016.jpg', 1200, 1600, 'Dos medallas de la F7 World Cup Barcelona 2026 sobre el césped'),
                 ('mundial-013.jpg', 1200, 1600, 'Trofeo de campeones de la F7 World Cup Barcelona, Mundial de Selecciones 2026'),
@@ -1048,7 +1050,7 @@ EV_FOTOS = {
 # descolgada alguna foto», con TikiTaka móvil de referencia).
 PIE_FOTO = {'final-copa-t4-018.jpg': 'Levantando la Copa', 'final-recopa-t4-052.jpg': 'Mamitongas FC', 'final-copa-t4-151.jpg': 'Con el trofeo',
             'final-recopa-t4-113.jpg': 'El trofeo de la Recopa', 'final-copa-t4-058.jpg': 'Medallas al cuello', 'final-recopa-t4-116.jpg': 'Campeones de la Recopa',
-            'final-copa-t4-020.jpg': 'Campeones de la Copa', 'final-recopa-t4-114.jpg': 'La entrega', 'mundial-016.jpg': 'Las medallas',
+            'final-copa-t4-020.jpg': 'Campeones de la Copa', 'final-recopa-t4-114.jpg': 'La entrega', 'liga-campeones-equipo.jpg': 'Campeones de liga', 'liga-medallas-staff.jpg': 'Las medallas', 'liga-manteo.jpg': 'El manteo', 'liga-campeones-medallas.jpg': 'Campeones 2025-2026', 'mundial-016.jpg': 'Las medallas',
             'mundial-013.jpg': 'El trofeo', 'mundial-032.jpg': 'Campeón', 'mundial-catalunya-equipo.jpg': 'La Selección Catalana',
             'mundial-catalunya-salida.jpg': 'Salida al campo', 'mundial-565.jpg': 'En juego'}
 
