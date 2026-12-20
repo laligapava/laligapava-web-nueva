@@ -500,8 +500,10 @@ def ideal_html(ide, titulo, nota_txt='Nota Pava'):
 def ranking(titulo, filas, unidad, icono):
     if not filas:
         return ''
-    lis = ''.join(f'<li><span class="pos">{i + 1}</span><span class="q"><b>{e(a)}</b>' + (f'<small>{e(c)}</small>' if c else '') + f'</span><em>{n}</em></li>'
-                  for i, (a, c, n) in enumerate(filas))
+    # Una fila puede llevar un 4.º valor: enlace del subtítulo (presi, 20/12/2026: «donde pone jornada que redirija a jornada»).
+    sub = lambda c, h: (f'<small><a class="rank-j" href="{h}">{e(c)}</a></small>' if h else f'<small>{e(c)}</small>') if c else ''
+    lis = ''.join(f'<li><span class="pos">{i + 1}</span><span class="q"><b>{e(f[0])}</b>' + sub(f[1], f[3] if len(f) > 3 else '') + f'</span><em>{f[2]}</em></li>'
+                  for i, f in enumerate(filas))
     return f'<div class="rank reveal"><div class="rank-cab">{ico(icono)}<span class="k">{e(titulo)}</span><small>{e(unidad)}</small></div><ol>{lis}</ol></div>'
 
 
@@ -518,7 +520,8 @@ def carrera(b, completo=True):
         h = '<div class="ranks">'
         inv = (pr.get('invierno') or {}).get(n)
         if inv:
-            h += ranking('Campeón de invierno', [(inv['equipo'], f"Tras la jornada {inv['jornada']}" if inv['cerrado'] else f"Líder provisional · jornada {inv['jornada']}", inv['pts'])], 'puntos', 'trofeo')
+            url_j = f"{b}jornadas/t{J[-1]['temporada']}-jornada-{inv['jornada']}/" if J else ''
+            h += ranking('Campeón de invierno', [(inv['equipo'], f"Tras la jornada {inv['jornada']}" if inv['cerrado'] else f"Líder provisional · jornada {inv['jornada']}", inv['pts'], url_j)], 'puntos', 'trofeo')
         if completo:
             h += ranking('Campeón de liga', [(x['equipo'], f"{x['pj']} partidos", x['pts']) for x in T['clasificaciones'].get(n, [])[:3]], 'puntos', 'trofeo')
         h += ranking('Pichichi', [(x['jugador'], x['equipo'], x['n']) for x in v['pichichi'][:n_top]], 'goles', 'balon')
@@ -1528,6 +1531,7 @@ def gala():
               + f'<section><div class="wrap">{cabeza("En cada liga", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}' + trofeos_fotos() + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
               + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
+              + (f'<section class="claro" id="balon-de-oro"><div class="wrap">{cabeza("Se vota en la gala", "Balón", "de Oro.", "Los nominados provisionales y el índice de cada jugador, por puesto. Al día con cada jornada.")}{balon_html()}</div></section>' if balon_html() else '')
               + faq_bloque(items, '../'))
     pagina('gala/', 'Gala Pava 2027 · 8 de mayo · Hotel SB BCN Castelldefels · La Liga Pava',
            f"Gala Pava 2027: {g['fecha_texto'].replace(' de 2027', '')}, {g['hora']} h, {g['lugar']} ({g['ciudad']}). Premios valorados en más de {eur_txt(valor_premios()[1])}: Balón de Oro, Gol Puskas y Fair Play.",

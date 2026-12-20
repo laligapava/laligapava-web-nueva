@@ -1113,3 +1113,4 @@ body{overflow-x:clip}
 .icono,.trofeos-f figure{position:relative}
 .nuevo.esq{position:absolute;top:12px;right:12px;margin:0;z-index:2}
 .trofeos-f figure .nuevo.esq{background:rgba(11,11,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rank-j{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,154,92,.6);text-underline-offset:3px}.rank-j:hover{color:#ff9a5c}
