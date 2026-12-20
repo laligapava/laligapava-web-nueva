@@ -424,7 +424,7 @@ def iconos(items):
     n = len(items)
     par = f' par" style="--c:{n // 2 if n >= 6 else n}' if n % 2 == 0 and 4 <= n <= 10 else ''
     return f'<div class="iconos{" fila" if fila else ""}{par}">' + ''.join(
-        f'<div class="icono reveal">{ico(i)}<b>{e(t)}{nuevo(t)}</b>' + (f'<span>{e(s)}</span>' if s else '') + '</div>' for i, t, s in items) + '</div>'
+        f'<div class="icono reveal">{nuevo(t).replace("class=\"nuevo\"", "class=\"nuevo esq\"")}{ico(i)}<b>{e(t)}</b>' + (f'<span>{e(s)}</span>' if s else '') + '</div>' for i, t, s in items) + '</div>'
 
 
 def incluye(world_cup=True):
@@ -1436,7 +1436,7 @@ def vp_foto(premio):
 
 def trofeos_fotos():
     fs = L['gala'].get('fotos_trofeos', [])
-    return ('<div class="trofeos-f">' + ''.join(f'<figure class="reveal"><img src="../assets/{f}" alt="{e(t)}" loading="lazy" width="480" height="600" style="object-position:50% {y}%">'
+    return ('<div class="trofeos-f">' + ''.join(f'<figure class="reveal">{nuevo(t).replace("class=\"nuevo\"", "class=\"nuevo esq\"")}<img src="../assets/{f}" alt="{e(t)}" loading="lazy" width="480" height="600" style="object-position:50% {y}%">'
             f'<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f, t, d, y in fs) + '</div>') if fs else ''
 
 

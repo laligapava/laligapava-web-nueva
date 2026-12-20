@@ -1109,3 +1109,7 @@ body{overflow-x:clip}
 .vs th .nuevo{display:table;margin:5px 0 0}
 /* Reservar plaza al final de cada tarjeta de precio, después de lo que incluye */
 .pt-reserva{margin-top:18px;width:100%}
+/* «Nuevo» en la esquina superior derecha del recuadro, sin tocar el título (presi 20/12/2026) */
+.icono,.trofeos-f figure{position:relative}
+.nuevo.esq{position:absolute;top:12px;right:12px;margin:0;z-index:2}
+.trofeos-f figure .nuevo.esq{background:rgba(11,11,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}

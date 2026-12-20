@@ -386,16 +386,6 @@
     "Podio de 3: los que más veces son MVP."
    ],
    [
-    "balon",
-    "Pichichi",
-    "El máximo goleador."
-   ],
-   [
-    "escudo",
-    "Zamora",
-    "El equipo menos goleado."
-   ],
-   [
     "check",
     "Fair Play",
     "El equipo con menos tarjetas."
@@ -1134,8 +1124,6 @@
  "_cita_cesion": "Presi, 20/12/2026: «la cesión de portero no es correcta, hay cesión que se penaliza».",
  "nuevos": [
   "MVP",
-  "Pichichi",
-  "Zamora",
   "Fair Play",
   "7 ideal",
   "Mejor entrenador",
@@ -1145,13 +1133,14 @@
   "Team of the Year",
   "Gol Puskas",
   "Mejor parada",
-  "Selección catalana",
   "Premio honorífico",
   "Premios históricos",
-  "Reconocimientos",
   "Ojeador de la Selección Catalana",
   "Ojeador de la Selección Catalana de Fútbol 7",
-  "Selección Catalana"
+  "Selección Catalana",
+  "Trofeo Pichichi",
+  "Trofeo Zamora"
  ],
- "_cita_nuevos": "Presi, 20/12/2026: «En los premios (entrenador, 7 ideal, afición, redes... todo lo que no es campeón y subcampeón es nuevo, al igual que la selección catalana el ojeador) así que podrías poner distintivo de nuevo»."
+ "_cita_nuevos": "Presi, 20/12/2026: «En los premios (entrenador, 7 ideal, afición, redes... todo lo que no es campeón y subcampeón es nuevo, al igual que la selección catalana el ojeador) así que podrías poner distintivo de nuevo».",
+ "_cita_nuevos_2": "Presi, 20/12/2026: «Cuidado porque en trofeos repites Zamora y pichichi, mantendría los de la foto y de los que no son nuevos sería el reconocimiento , selección catalana , pondría la etiqueta en el margen superior derecho que no desborde el título del box»."
 }
