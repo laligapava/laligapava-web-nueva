@@ -938,3 +938,14 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 @media(max-width:700px){.trofeos-f{grid-template-columns:repeat(2,minmax(0,1fr))}.trofeos-f img{aspect-ratio:3/4}.trofeos-f figcaption{padding:10px 12px 12px}.trofeos-f b{font-size:15px}.trofeos-f span{font-size:13px}}
 .vp-foto{aspect-ratio:16/9}
 .vp-foto{max-width:none!important;width:calc(100% + 40px)!important}
+/* mosaico de fotos en filas justificadas con pie en píldora (presi, 20/12/2026) */
+.mos{display:flex;flex-direction:column;gap:10px;columns:auto}
+.mos-f{display:flex;gap:10px}
+.mos figure{margin:0;position:relative;min-width:0;border-radius:16px;overflow:hidden;background:#0b0b0c}
+.mos img{display:block;width:100%;height:auto;margin:0;border-radius:0}
+.mos figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(12,12,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;line-height:1.2;padding:7px 13px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mos.m-pc{display:none}
+@media(min-width:701px){.mos.m-movil{display:none}.mos.m-pc{display:flex}}
+@media(max-width:400px){.mos figcaption{font-size:12px;padding:6px 11px;left:9px;bottom:9px}.mos,.mos-f{gap:8px}}
+.mos figure{container-type:inline-size}
+@container (max-width:170px){.mos figcaption{display:none}}

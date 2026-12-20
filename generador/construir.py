@@ -1044,9 +1044,41 @@ EV_FOTOS = {
 }
 
 
-def galeria(clave, b, cls='ev-galeria', n=None):
+# Pies de foto cortos, en píldora (presi, 20/12/2026: «pequeño pie de foto minimalista y que las fotos encajen … no que quede
+# descolgada alguna foto», con TikiTaka móvil de referencia).
+PIE_FOTO = {'final-copa-t4-018.jpg': 'Levantando la Copa', 'final-recopa-t4-052.jpg': 'Los Reyes del Pescaíto', 'final-copa-t4-151.jpg': 'Con el trofeo',
+            'final-recopa-t4-113.jpg': 'El trofeo de la Recopa', 'final-copa-t4-058.jpg': 'Medallas al cuello', 'final-recopa-t4-116.jpg': 'Campeones de la Recopa',
+            'final-copa-t4-020.jpg': 'Campeones de la Copa', 'final-recopa-t4-114.jpg': 'La entrega', 'mundial-016.jpg': 'Las medallas',
+            'mundial-013.jpg': 'El trofeo', 'mundial-032.jpg': 'Campeón', 'mundial-catalunya-equipo.jpg': 'La Selección Catalana',
+            'mundial-catalunya-salida.jpg': 'Salida al campo', 'mundial-565.jpg': 'En juego'}
+
+
+def mosaico(items, movil=1.4, pc=3.2, cls=''):
+    """Filas justificadas: en cada fila las fotos tienen la misma altura y llenan el ancho, sin recortar (no se corta ninguna
+    cara) y sin huecos. items: (src, ancho, alto, alt, pie). movil/pc: suma de proporciones a partir de la que se cierra una fila."""
+    def filas(obj):
+        rs, cur, sm = [], [], 0
+        for it in items:
+            cur.append(it); sm += it[1] / it[2]
+            if sm >= obj:
+                rs.append(cur); cur, sm = [], 0
+        if cur:
+            if rs and sm < obj * 0.6:
+                rs[-1] += cur
+            else:
+                rs.append(cur)
+        return rs
+
+    def html(obj, v):
+        return f'<div class="mos {v} {cls}">' + ''.join('<div class="mos-f">' + ''.join(
+            f'<figure style="flex:{w / h:.4f} 1 0"><img src="{src}" alt="{e(a)}" width="{w}" height="{h}" loading="lazy">'
+            + (f'<figcaption>{e(p)}</figcaption>' if p else '') + '</figure>' for src, w, h, a, p in r) + '</div>' for r in filas(obj)) + '</div>'
+    return html(movil, 'm-movil') + html(pc, 'm-pc')
+
+
+def galeria(clave, b, cls='ev-galeria', n=None, pc=3.2):
     car = 'equipos-t4' if clave == 'equipos' else 'eventos'
-    return f'<div class="{cls}">' + ''.join(f'<img src="{b}assets/{car}/{f}" alt="{e(a)}" width="{w}" height="{h}" loading="lazy">' for f, w, h, a in EV_FOTOS[clave][:n]) + '</div>'
+    return mosaico([(f'{b}assets/{car}/{f}', w, h, a, PIE_FOTO.get(f, '')) for f, w, h, a in EV_FOTOS[clave][:n]], pc=pc, cls=cls)
 
 
 def eventos():
@@ -1078,14 +1110,14 @@ def eventos():
             + hechos([('Cuándo', 'Abril'), ('Categorías', 'Oro y Plata'), ('Copa Oro', pv['Campeón de la Copa Oro'][1]), ('Copa Plata', pv['Campeón de la Copa Plata'][1])])
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
-            f'{galeria("copa", b)}</article>')
+            f'{galeria("copa", b, pc=2.4)}</article>')
     mundial = (f'<article class="ev reveal" id="f7-world-cup"><div class="ev-txt"><div class="ev-cab"><img class="ev-escudo" src="{b}assets/logos/f7-cup.jpg" alt="Logo F7 Cup Internacional" width="100" height="100" loading="lazy">'
                f'<div><span class="k">27 – 29 agosto</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
                + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
                f'<div class="medios"><a class="btn" href="https://www.instagram.com/p/DZvREtjDqKN/" rel="noopener">Ver en Instagram</a><a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Vídeos en YouTube</a></div></div>'
-               f'{galeria("mundial", b)}</article>')
+               f'{galeria("mundial", b, pc=2.4)}</article>')
     items = faq_de('¿Qué es la Gala Pava?', '¿Cuántos partidos se juegan?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Liga, Copa Pava y Mundial F7 · 2026/27', 'Eventos.', '', 'Tres eventos, una temporada: la liga cada fin de semana, la Copa Pava en abril para cerrar y la F7 World Cup a finales de agosto como premio final.', h='h1')
@@ -1119,7 +1151,7 @@ def fotos_recientes(s, b):
         if f and f.get('fotos'):
             fecha = '/'.join(reversed(j['fecha'].split('-')))
             return (cabeza(f'Temporada {j["temporada"]} · jornada {j["jornada"]}', 'Lo último', 'en este campo.', f'Fotos del {fecha}.')
-                    + '<div class="fotos-mosaico cuatro">' + ''.join(f'<img src="{b}{x}" alt="Jornada {j["jornada"]} en {e(s["nombre"])}" loading="lazy">' for x in f['fotos'][:4]) + '</div>'
+                    + mosaico([(b + x, 1280, 853, f'Jornada {j["jornada"]} en {s["nombre"]}', '') for x in f['fotos'][:4]], movil=2.9, pc=4.4)
                     + f'<div class="medios"><a class="btn sec" href="{b}jornadas/t{j["temporada"]}-jornada-{j["jornada"]}/">Ver la jornada</a>'
                     f'<a class="btn sec" href="{f["album"]}" rel="noopener">Álbum completo ({f["n"]} fotos)</a></div>')
     return ''
@@ -1272,8 +1304,8 @@ def jornadas():
         b = '../../'
         paneles = []
         for sede, f in j['fotos'].items():
-            imgs = ''.join(f'<img src="{b}{r}" alt="Jornada {j["jornada"]} en {e(SEDES[sede]["nombre"])}" loading="lazy" width="1280" height="853">' for r in f['fotos'])
-            paneles.append((SEDES[sede]['nombre'], f'<div class="galeria">{imgs}</div><div class="medios"><a class="btn sec" href="{f["album"]}" rel="noopener">{ico("camara")} Las {f["n"]} fotos en Facebook</a></div>'))
+            imgs = mosaico([(b + r, 1280, 853, f'Jornada {j["jornada"]} en {SEDES[sede]["nombre"]}', '') for r in f['fotos']], movil=2.9, pc=4.4)
+            paneles.append((SEDES[sede]['nombre'], f'{imgs}<div class="medios"><a class="btn sec" href="{f["album"]}" rel="noopener">{ico("camara")} Las {f["n"]} fotos en Facebook</a></div>'))
         fotos = tabs(f'fot{j["jornada"]}', paneles) if paneles else ''
         med = videos_html(j) + instagram_html(j)
         mvp = ''  # el MVP va en cada partido y el 7 ideal en cada liga (presi, 19/12/2026: «la jornada no se actualiza el mvp, sale siempre el mismo»)
