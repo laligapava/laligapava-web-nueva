@@ -140,6 +140,30 @@ def tipografia(t):
     return t
 
 
+# Presi, 20/12/2026: «vas dejando bastante el • suelto en una línea … prefiero una frase principal y lo que continúe abajo,
+# o el • centrado entre dos frases coherente». Los antetítulos con « · » solo se parten entre frase y frase.
+PARTES_RE = re.compile(r'<span class="(eyebrow|k|cr-lab)">([^<]*?\s·\s[^<]*?)</span>')
+
+
+def partes_html(m):
+    trozos = re.split(r'\s·\s', m.group(2))
+    dentro = '<span class="ey-sep" aria-hidden="true"> · </span>'.join(f'<span class="ey-p">{t}</span>' for t in trozos)
+    return f'<span class="{m.group(1)}"><span class="ey-t">{dentro}</span></span>'
+
+
+def partes_txt(t):
+    """Texto corto con « · »: cada frase se mantiene entera y el punto nunca queda colgando (ver partes_html)."""
+    if len(t) > 110 or not re.search(r'\s·\s', t):
+        return t
+    trozos = re.split(r'\s·\s', t)
+    return '<span class="ey-sep" aria-hidden="true"> · </span>'.join(f'<span class="ey-p">{x}</span>' for x in trozos)
+
+
+def fuera_de_scripts(html_, f):
+    partes = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', html_, flags=re.S)
+    return ''.join(p if i % 2 else f(p) for i, p in enumerate(partes))
+
+
 HORARIO_RE = re.compile(r'(?<![\w:])\d{1,2}(?::\d\d)?\s?[–-]\s?\d{1,2}(?::\d\d)?\s?h\b')
 
 
@@ -148,7 +172,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
     titulo = TITULO_CORTO.get(ruta, titulo)
     descripcion = corta_desc(DESC_PORTADA if ruta == '' else descripcion)
     cuerpo = enlaza_klasifica(cuerpo)
-    cuerpo = re.sub(r'>([^<]+)<', lambda m: '>' + tipografia(m.group(1)) + '<', cuerpo)
+    cuerpo = fuera_de_scripts(cuerpo, lambda t: PARTES_RE.sub(partes_html, re.sub(r'>([^<]+)<', lambda m: '>' + partes_txt(tipografia(m.group(1))) + '<', t)))
     cuerpo = HORARIO_RE.sub(lambda m: m.group(0).replace(' ', '\u00a0').replace('–', '\u2060–\u2060'), cuerpo)
     if ruta != 'pava-media/':  # presi, 19/12/2026: «cuando se habla de productora pava media…»
         cuerpo = enlaza_texto(cuerpo, 'Pava Media', '../' * ruta.count('/') + 'pava-media/', externo=False)
@@ -1329,7 +1353,10 @@ def nosotros():
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f'Desde {L["fundacion"]}', 'Nosotros.', '', f'{e(L["propuesta"]["corta"])} La organiza un equipo pequeño que vive el fútbol amateur del Baix Llobregat, con su propia productora, Pava Media.', h='h1')
               + f'<div class="equipo-staff">{staff}</div>'
               + f'<div class="medios" style="margin-top:20px"><a class="btn sec" href="{c["staff"]}" rel="noopener">Unirme al staff</a></div></div></section>'
-              + f'<section class="claro"><div class="wrap">{cabeza("Marcas", "Confían", "en nosotros.", "Patrocinadores y colaboradores de La Liga Pava.")}<div class="marcas">{marcas}</div>'
+              + (f'<section class="claro"><div class="wrap">{cabeza("Lo que nos mueve", "Misión, visión", "y valores.")}<div class="mvv">'
+                 + ''.join(f'<div class="mvv-c reveal"><span class="mvv-e" aria-hidden="true">{ico}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for ico, t, d in n.get('mvv', []))
+                 + '</div></div></section>' if n.get('mvv') else '')
+              + f'<section><div class="wrap">{cabeza("Marcas", "Confían", "en nosotros.", "Patrocinadores y colaboradores de La Liga Pava.")}<div class="marcas">{marcas}</div>'
               + f'<div class="medios" style="margin-top:22px"><a class="btn" href="{c["patrocinio"]}" rel="noopener">Quiero patrocinar</a></div></div></section>'
               + f'<section><div class="wrap">{cabeza("Contacto", "Hablamos.", "", "Te respondemos por WhatsApp o por correo.")}'
               + hechos([('WhatsApp', c['whatsapp_texto']), ('Correo', c['email']), ('Instagram', '@laligapava'), ('Productora', '@lapavamedia')])

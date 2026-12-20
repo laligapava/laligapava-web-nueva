@@ -894,3 +894,24 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 .pm-trab{position:relative}
 .pm-trab img.pm-broche{position:absolute;top:12px;right:12px;z-index:2;width:56px;height:56px;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#0b0b0c;border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(0,0,0,.45)}
 @media(max-width:600px){.pm-trab img.pm-broche{width:48px;height:48px;top:10px;right:10px}}
+/* antetítulos: el punto naranja nunca va solo y « · » solo parte entre frases (presi, 20/12/2026) */
+.eyebrow{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start;white-space:normal}
+.eyebrow:before{flex:none;margin-top:.35em}
+.ey-t{display:block;min-width:0}
+.ey-p{display:inline-block;white-space:normal}
+.ey-sep{white-space:pre}
+.ey-sep.salto{visibility:hidden}
+.ey-p{max-width:100%}
+.apila>.ey-p{display:block}.apila>.ey-sep{display:none}
+.ey-sep.salto{visibility:visible}
+/* misión, visión y valores (presi, 20/12/2026): 3 cajas, verticales en móvil y en fila en PC */
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mvv-c{background:var(--card,#141416);border:1px solid var(--line);border-radius:18px;padding:24px 22px;text-align:center}
+.mvv-e{display:block;font-size:42px;line-height:1;margin-bottom:12px}
+.mvv-c h3{margin:0 0 8px}
+.mvv-c p{color:var(--soft);font-size:15px;line-height:1.55;margin:0}
+@media(max-width:760px){.mvv{grid-template-columns:minmax(0,1fr)}}
+.eyebrow.apila,.eyebrow:has(>.ey-t.apila){display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-items:start}
+.eyebrow.apila>.ey-p{grid-column:2}
+.eyebrow.apila:before{grid-row:1}
+.eyebrow.apila{row-gap:4px;line-height:1.35}

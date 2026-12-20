@@ -199,3 +199,26 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visto'); });
 })();
+
+// « · »: si no cabe en una línea, frase principal arriba y la continuación debajo, sin punto suelto (presi, 20/12/2026)
+(function () {
+  function ajusta() {
+    document.querySelectorAll('.ey-t, .ey-p:first-child').forEach(function () {});
+    var cajas = new Set();
+    document.querySelectorAll('.ey-sep').forEach(function (s) { cajas.add(s.parentElement); });
+    cajas.forEach(function (c) {
+      c.classList.remove('apila');
+      var ps = c.querySelectorAll(':scope > .ey-p'); if (!ps.length) return;
+      var lh = parseFloat(getComputedStyle(c).lineHeight) || parseFloat(getComputedStyle(c).fontSize) * 1.3;
+      var r0 = ps[0].getBoundingClientRect(); if (!r0.width) return;
+      var roto = false;
+      ps.forEach(function (p) { var r = p.getBoundingClientRect(); if (r.top > r0.top + 2 || r.height > lh * 1.5) roto = true; });
+      if (roto) c.classList.add('apila');
+    });
+  }
+  window.addEventListener('load', ajusta);
+  window.addEventListener('resize', ajusta);
+  document.addEventListener('click', function () { setTimeout(ajusta, 30); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+  ajusta();
+})();
