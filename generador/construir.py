@@ -507,7 +507,7 @@ def balon_html():
                   f'<small>{e(x["equipo"])} · {e(x["liga"])}</small><span class="bo-datos"><span class="bo-pm">{PUESTO.get(x["pos"], "").lower()}s · </span>{x["mvp"]} MVP · {x["ideal"]}× 7 ideal · nota {coma(x["nota"])}</span></span>'
                   f'<strong>{coma(x["indice"])}</strong></li>')
     return (f'<div class="bo-lista" data-balon><div class="bo-barra">{filtro}{busca}</div><ol class="bo-ol">{filas}</ol><p class="bo-vacio" hidden>No hay ningún jugador con ese nombre entre los que cumplen el 60 % de asistencia.</p></div>'
-            '<p class="nota">Nominados provisionales hasta la última jornada: 2 porteros, 3 defensas, 3 medios y 2 delanteros con mejor índice. En cada puesto se ven los 10 primeros; '
+            '<p class="nota">Nominados provisionales hasta la última jornada: 1 portero, 3 defensas, 3 medios y 3 delanteros con mejor índice. En cada puesto se ven los 10 primeros; '
             'con el buscador encuentras tu posición. Índice = nota media de la temporada (con porterías a cero y ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal: ganar MVP suma, pero no asegura la nominación. '
             'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo; si hay empate, gana quien tiene menos tarjetas. Datos de Klasifica. El ganador se vota en la gala.</p>')
 

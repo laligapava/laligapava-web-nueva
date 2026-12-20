@@ -913,19 +913,6 @@
       "tarjetas": 0,
       "asistencia": 100,
       "pj": 7
-     },
-     {
-      "jugador": "Miquel Valles",
-      "equipo": "Garchandgo FC",
-      "liga": "Superliga Domingo Tarde",
-      "pos": "goalkeeper",
-      "indice": 7.39,
-      "nota": 6.64,
-      "mvp": 0,
-      "ideal": 3,
-      "tarjetas": 1,
-      "asistencia": 100,
-      "pj": 6
      }
     ]
    },
@@ -1042,6 +1029,19 @@
       "nota": 7.79,
       "mvp": 4,
       "ideal": 1,
+      "tarjetas": 0,
+      "asistencia": 100,
+      "pj": 9
+     },
+     {
+      "jugador": "David Martín",
+      "equipo": "Pollablava FC",
+      "liga": "Liga Oro Domingo Tarde",
+      "pos": "forward",
+      "indice": 10.02,
+      "nota": 7.77,
+      "mvp": 3,
+      "ideal": 3,
       "tarjetas": 0,
       "asistencia": 100,
       "pj": 9
@@ -3044,8 +3044,8 @@
     "equipo": "Pollablava FC",
     "liga": "Liga Oro Domingo Tarde",
     "pos": "goalkeeper",
-    "indice": 6.71,
-    "nota": 6.21,
+    "indice": 6.7,
+    "nota": 6.2,
     "mvp": 0,
     "ideal": 2,
     "tarjetas": 0,

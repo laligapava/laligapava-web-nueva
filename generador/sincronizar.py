@@ -267,9 +267,10 @@ def campeones_invierno(k):
 # Índice = nota Pava media de la temporada (ideal_jornada.temporada: incluye portería a cero de porteros y defensas y
 # penaliza las ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal de la jornada. Solo entra quien ha estado convocado
 # en el 60 % de los partidos de su equipo. Empate: menos tarjetas (amarilla 1, azul 3, roja 5) y luego más partidos.
-# Reparto por puestos: 2 porteros, 3 defensas, 3 medios y 2 delanteros. El ganador se vota en la gala.
+# Reparto por puestos: 1 portero, 3 defensas, 3 medios y 3 delanteros. El ganador se vota en la gala.
 BALON_PESOS = {'mvp': .5, 'ideal': .25, 'asistencia': .6}
-BALON_CUPOS = [('goalkeeper', 'Porteros', 2), ('defender', 'Defensas', 3), ('midfielder', 'Medios', 3), ('forward', 'Delanteros', 2)]
+# Presi, 20/12/2026: «haría 1 portero nominado, y el resto posiciones 3, por tanto entraría un delantero más».
+BALON_CUPOS = [('goalkeeper', 'Porteros', 1), ('defender', 'Defensas', 3), ('midfielder', 'Medios', 3), ('forward', 'Delanteros', 3)]
 PUNTOS_TARJETA = {'yellow': 1, 'blue': 3, 'red': 5}
 BALON_FILAS = []
 
