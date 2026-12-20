@@ -546,8 +546,8 @@
     45
    ],
    "Campeón de las ligas de Sant Boi": [
-    "premios/trofeo-campeon-copa.jpg",
-    25
+    "eventos/liga-campeones-equipo.jpg",
+    40
    ],
    "Campeón de la Copa Oro": [
     "eventos/mundial-catalunya-equipo.jpg",
@@ -577,7 +577,8 @@
    ]
   ],
   "_cita_fotos_premios": "Presi, 20/12/2026: «en los premios que se pueda estaría bien meter fotos reales...» (fotos enviadas por el presi ese día).",
-  "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla)."
+  "_cita_fotos_premios_2": "Presi, 20/12/2026: «la foto de medallas repites casi la misma imagen, a ver si te sirve este como trofeo y Zamora» (foto del portero con el guante de oro y del trofeo de madera con medalla).",
+  "_cita_fotos_premios_3": "Presi, 20/12/2026: «La del 20% podrías meter otra foto de equipo celebrando». Se usa la del equipo campeón con medallas y bandera, y sale de la galería de la gala para no repetirla."
  },
  "staff": [
   [

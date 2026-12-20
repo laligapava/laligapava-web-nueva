@@ -1030,7 +1030,6 @@ EV_FOTOS = {
     # Presi, 20/12/2026: «te dejo más imágenes por si podemos evitar que se repitan algunas». La gala ya no repite las fotos
     # de la galería de la Copa de Eventos: se quedan las 2 propias y entran 4 de campeones de liga 2025-2026.
     'premios': [('final-copa-t4-020.jpg', 1600, 1066, 'Equipo campeón con la Copa Pava T4'),
-                ('liga-campeones-equipo.jpg', 1600, 1066, 'Equipo campeón de La Liga Pava 2025-2026 con sus medallas y su bandera'),
                 ('liga-medallas-staff.jpg', 1066, 1600, 'El staff de La Liga Pava prepara las medallas de Campeón Liga Pava 2025-2026'),
                 ('liga-manteo.jpg', 1600, 1066, 'Los campeones mantean a un compañero tras recibir las medallas'),
                 ('final-recopa-t4-114.jpg', 1600, 1066, 'Entrega del trofeo de la Recopa Pava T4'),
