@@ -717,11 +717,6 @@
     "1.500 €"
    ],
    [
-    "Equipo de 16",
-    "880–980 €",
-    "1.761 €"
-   ],
-   [
     "Directo",
     "Todos, narrados",
     "Videoresúmenes"
@@ -742,6 +737,21 @@
     "Excel o apps poco actualizadas"
    ],
    [
+    "Fotos",
+    "Profesionales en cada partido",
+    "Ninguna o solo los más importantes"
+   ],
+   [
+    "Partidos mínimos",
+    "16 a 20 garantizados",
+    "15 en todas las categorías"
+   ],
+   [
+    "Calendario",
+    "Toda la temporada organizada",
+    "Semana a semana"
+   ],
+   [
     "Fichas",
     "16",
     "7"
@@ -760,7 +770,8 @@
   "_cita_minimal": "Presi, 20/12/2026: «La comparativa también debería ser más minimalista, si no pones liga pava, poner solo el logo … y acortar la primera columna a lo básico».",
   "visibles": 5,
   "_cita_mas": "Presi, 20/12/2026: «En la comparativa metería también seleccion catalana , mundial f7 internacional, app klasifica (en otras metería Excel, apps poco actualizadas) y si eso completar hasta 10 mejoras de otras ligas y se pueda expandir si quiera ver todas las mejoras».",
-  "_cita_visibles": "Presi, 20/12/2026: «Y el 9/9 o 0/0 lo pondría en la misma línea. Dejaría ver las 5 más representativas y si al quien quiere ver todas que las vea»."
+  "_cita_visibles": "Presi, 20/12/2026: «Y el 9/9 o 0/0 lo pondría en la misma línea. Dejaría ver las 5 más representativas y si al quien quiere ver todas que las vea».",
+  "_cita_10": "Presi, 20/12/2026: «Quitaría lo de equipo de 16 y metería klasifica. Correcto mete lo de las fotos en cada partido (hay otras que no tienen o solo en los más importantes), los partidos mínimos también que otros son 15 en todas las categorías , organización de temporada y otros son por semana a semana»."
  },
  "propuesta": {
   "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",

@@ -1017,3 +1017,16 @@ p,li,dd,small,.lead,figcaption,blockquote{text-wrap:pretty}h1,h2,h3,h4,.k{text-w
 /* «9/9» y «0/9» en una sola línea (presi 20/12/2026) */
 .vs .vs-tot{white-space:nowrap}
 .vs .vs-tot small{display:inline!important}
+/* Partido revelación en la crónica de cada liga (presi 20/12/2026) */
+.rev{border:1px solid rgba(233,185,74,.3);border-radius:var(--r);padding:14px 18px;margin-bottom:12px;background:linear-gradient(90deg,rgba(233,185,74,.12),transparent 75%),var(--bg2)}
+.rev .k{display:flex;align-items:center;gap:6px;color:var(--oro);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.rev .k .ic{width:15px;height:15px}
+.rev-m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-top:10px}
+.rev-eq{display:flex;align-items:center;gap:8px;min-width:0}
+.rev-eq:first-child{justify-content:flex-end;text-align:right}
+.rev-eq:first-child img{order:2}
+.rev-eq b{font-size:15px;overflow-wrap:anywhere}
+.rev-m em{font-style:normal;font-family:var(--disp);font-size:32px;line-height:1;padding:4px 12px;border-radius:10px;background:var(--bg);color:var(--oro);white-space:nowrap}
+.rev-m em i{font-style:normal;opacity:.5;margin:0 4px}
+.rev p{margin:10px 0 0;text-align:center;color:var(--soft);font-size:14px}
+@media (max-width:700px){.rev-eq{flex-direction:column;gap:4px;text-align:center!important;justify-content:center!important}.rev-eq:first-child img{order:0}.rev-eq b{font-size:13.5px}.rev-m em{font-size:26px}}

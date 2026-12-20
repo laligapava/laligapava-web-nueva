@@ -654,8 +654,21 @@ def n_partidos(j):
     return sum(1 for l in j['ligas'].values() for p in l['partidos'] if p['estado'] == 'jugado')
 
 
+def revelacion_liga(j, liga):
+    """Partido revelación de cada liga dentro de la crónica (presi, 20/12/2026: «añadirá el partido revelación de la jornada en cada
+    crónica de cada liga (el resumen que aparece en el landing debe ser de toda la liga, pero en la crónica de cada liga)»)."""
+    c = partido_clave(j, liga)
+    if not c:
+        return ''
+    _, p, txt, _ = c
+    txt = txt or 'El partido con más goles de la liga'
+    return (f'<div class="rev reveal"><span class="k">{ico("estrella")} Partido revelación</span><div class="rev-m">'
+            f'<span class="rev-eq">{escudo(p.get("escudo_l"), 38)}<b>{e(p["local"])}</b></span><em>{p["gl"]}<i>-</i>{p["gv"]}</em>'
+            f'<span class="rev-eq">{escudo(p.get("escudo_v"), 38)}<b>{e(p["visitante"])}</b></span></div><p>{e(txt)}</p></div>')
+
+
 def resultados_tabs(j, ident, ideal=False):
-    return tabs(ident, [(n, f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>'
+    return tabs(ident, [(n, (revelacion_liga(j, n) if ideal else '') + f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>'
                          + (ideal_html(l.get('ideal'), f"7 ideal · jornada {j['jornada']}") if ideal else ''))
                         for n, l in j['ligas'].items()])
 
@@ -685,7 +698,7 @@ def caja_tabla(t):
     return f'<div class="caja desliza" style="padding-top:8px;padding-bottom:8px">{t}</div>'
 
 
-def partido_clave(ult):
+def partido_clave(ult, liga_sola=None):
     """Partido más revelador de la jornada (presi, 20/12/2026: «el que sea más revelador que ha causado más movimientos en tabla
     o definitivo en un campeonato»). Solo se usan puntos, que no admiten dudas de desempate."""
     prev = [j for j in J if j['temporada'] == ult['temporada'] and j['jornada'] < ult['jornada']]
@@ -700,6 +713,8 @@ def partido_clave(ult):
         return s
     mejor = None
     for liga, l in ult['ligas'].items():
+        if liga_sola and liga != liga_sola:
+            continue
         antes, despues = pts(prev, liga), pts(prev + [ult], liga)
         if not despues:
             continue
@@ -994,7 +1009,7 @@ def precios():
                        f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».
-    LIMITADO = {'Directo', 'Estadísticas'}
+    LIMITADO = {'Directo', 'Estadísticas', 'Fotos'}
     # Presi, 20/12/2026: «Inspírate en la de klasifica versión móvil»: icono arriba y dato debajo, centrados.
     def otra(a, o):
         ic = '<span class="vs-mid" aria-label="limitado">–</span>' if a in LIMITADO else '<span class="vs-x" aria-label="peor">✕</span>'
