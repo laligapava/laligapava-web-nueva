@@ -10,7 +10,7 @@ Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ 
 - Partidos garantizados: 16 por temporada en fútbol 7 de mañana y en fútbol 5 (8 por split), 20 en fútbol 7 de tarde (10 por split).
 - La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.
 - Niveles del fútbol 7: Superliga = nivel alto y competitivo (La Pava Stadium, Castelldefels); Liga Oro = nivel intermedio (Constantí Miranda, Sant Boi de Llobregat). El nivel se reajusta entre splits.
-- Reglas básicas: sin fuera de juego, cesión al portero permitida, 2 × 25 min a tiempo corrido (no se para el reloj en los fueras), mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas adaptadas.
+- Reglas básicas: sin fuera de juego, la cesión al portero se penaliza, 2 × 25 min a tiempo corrido (no se para el reloj en los fueras), mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas adaptadas.
 - Selección Catalana: un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino; los mejores pueden ser convocados para el Mundial (F7 World Cup de Barcelona, 27–29 de agosto). El campeón de la Copa Oro también va invitado al Mundial.
 - Ligas activas en la Temporada 5 (domingos): Superliga Domingo Mañana, Superliga Domingo Tarde y Liga Oro Domingo Tarde; en enero de 2027 abre la Liga Oro Domingo Mañana.
 - Fútbol 7 masculino: Superliga (La Pava Stadium) y Liga Oro (Constantí Miranda); domingos de 12 a 16 h y de 16 a 21 h, y desde septiembre de 2027 también sábados (16 plazas de mañana y 20 de tarde). Ligas: Superliga Domingo Mañana, Superliga Domingo Tarde, Liga Oro Domingo Mañana, Liga Oro Domingo Tarde, Superliga Sábado Mañana, Liga Oro Sábado Mañana, Superliga Sábado Tarde, Liga Oro Sábado Tarde.
@@ -91,7 +91,7 @@ En la Temporada 5 (2026/27) se juegan la Superliga Domingo Mañana, la Superliga
 Sí, en el Constantí Miranda (Sant Boi): la nueva Liga Oro Domingo Mañana, de 12 a 16 h, con precio exclusivo de apertura de 1.440 €, y la última plaza de la Liga Oro Domingo Tarde, de 16 a 21 h, por 1.060 €. La Pava Stadium está completo los domingos. La liga vuelve el 10 de enero de 2027.
 
 ### ¿Qué reglas tiene el fútbol 7 de La Liga Pava?
-Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero está permitida y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.
+Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero se penaliza y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.
 
 ### ¿Me puede ver un ojeador de la Selección Catalana?
 Sí. Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial de fútbol 7 (F7 World Cup de Barcelona, del 27 al 29 de agosto).
@@ -144,7 +144,7 @@ La gala de fin de temporada: el sábado 8 de mayo de 2027 a las 17:00 h en el Ho
 - Si no se presenta ninguno de los dos equipos, ninguno suma puntos.
 
 ### Formato de partido
-- Fútbol 7 sin fuera de juego y con cesión al portero.
+- Fútbol 7 sin fuera de juego. La cesión al portero se penaliza.
 - Hacen falta 5 jugadores para empezar.
 - Dos partes de 25 minutos con 5 de descanso. Tiempo corrido, sin prórrogas ni tiempos muertos salvo fuerza mayor.
 - Cambios ilimitados, sin pedir permiso al árbitro.

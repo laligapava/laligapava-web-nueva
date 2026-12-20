@@ -271,7 +271,7 @@ def faq_items():
         ('¿Qué nivel tiene cada liga?', 'El fútbol 7 tiene dos niveles. La Superliga es el nivel alto y competitivo, en La Pava Stadium (Castelldefels). La Liga Oro es el nivel intermedio, en el Constantí Miranda (Sant Boi de Llobregat). Entre un split y otro se reajusta el nivel para que cada equipo juegue contra rivales como el suyo.'),
         ('¿Qué ligas hay ahora mismo?', 'En la Temporada 5 (2026/27) se juegan la Superliga Domingo Mañana, la Superliga Domingo Tarde y la Liga Oro Domingo Tarde, y en enero de 2027 abre la Liga Oro Domingo Mañana. Desde septiembre de 2027 se suman las ligas de sábado (Superliga y Liga Oro, mañana y tarde), el Fútbol 7 Femenino (sábado o domingo) y el fútbol 5 (martes o miércoles).'),
         ('¿Hay plazas libres para enero de 2027?', f"Sí, en el Constantí Miranda (Sant Boi): la nueva Liga Oro Domingo Mañana, de 12 a 16 h, con precio exclusivo de apertura de {eur(L['precios']['abiertas']['plazas'][0]['precio'])}, y la última plaza de la Liga Oro Domingo Tarde, de 16 a 21 h, por {eur(L['precios']['abiertas']['plazas'][1]['precio'])}. La Pava Stadium está completo los domingos. La liga vuelve el 10 de enero de 2027."),
-        ('¿Qué reglas tiene el fútbol 7 de La Liga Pava?', 'Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero está permitida y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.'),
+        ('¿Qué reglas tiene el fútbol 7 de La Liga Pava?', 'Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero se penaliza y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.'),
         ('¿Me puede ver un ojeador de la Selección Catalana?', 'Sí. Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial de fútbol 7 (F7 World Cup de Barcelona, del 27 al 29 de agosto).'),
         ('¿Qué es Pava Media?', 'La productora audiovisual de La Liga Pava: retransmisiones en directo con narración, streaming multicampo, fotografía y vídeo deportivo. Además de la liga, ha producido el Partido de las Estrellas en Can Vinader (2025 y 2026), la F7 International Cup, la CIKUP (Castelldefels International Kup), el FIBA U13-U14, The Golden Boxing Fighters y el Torneig Torro Torro de la EPA.'),
         ('¿Puedo apuntarme solo, sin equipo?', 'Escríbenos por WhatsApp y te contamos qué equipos buscan jugadores en tu horario.'),
@@ -750,7 +750,7 @@ def compara(b):
         ('Formato', e(cs['futbol-7']['formato'])),
         ('F7 World Cup', 'Sí'),
         ('Selección Catalana', 'Ojeador en la liga'),
-        ('Reglas', 'Sin fuera de juego · cesión al portero'),
+        ('Reglas', 'Sin fuera de juego · cesión penalizada'),
         ('Sedes', sedes(['futbol-7', 'futbol-7-femenino'])),
     ], f'<a class="btn sec" href="{b}competiciones/futbol-7/">Ver Fútbol 7</a><a class="btn sec" href="{b}competiciones/futbol-7-femenino/">Ver Femenino</a>')
     c5 = cs['futbol-5']
@@ -1440,7 +1440,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Partidos garantizados: {TURNO['manana']['partidos_temporada']} por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split), {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split).
 - {L['precio']['equipacion']}
 - Niveles del fútbol 7: Superliga = nivel alto y competitivo (La Pava Stadium, Castelldefels); Liga Oro = nivel intermedio (Constantí Miranda, Sant Boi de Llobregat). El nivel se reajusta entre splits.
-- Reglas básicas: sin fuera de juego, cesión al portero permitida, 2 × 25 min a tiempo corrido (no se para el reloj en los fueras), mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas adaptadas.
+- Reglas básicas: sin fuera de juego, la cesión al portero se penaliza, 2 × 25 min a tiempo corrido (no se para el reloj en los fueras), mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas adaptadas.
 - Selección Catalana: un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino; los mejores pueden ser convocados para el Mundial (F7 World Cup de Barcelona, 27–29 de agosto). El campeón de la Copa Oro también va invitado al Mundial.
 - Ligas activas en la Temporada 5 (domingos): Superliga Domingo Mañana, Superliga Domingo Tarde y Liga Oro Domingo Tarde; en enero de 2027 abre la Liga Oro Domingo Mañana.
 - Fútbol 7 masculino: Superliga (La Pava Stadium) y Liga Oro (Constantí Miranda); domingos de 12 a 16 h y de 16 a 21 h, y desde septiembre de 2027 también sábados (16 plazas de mañana y 20 de tarde). Ligas: {', '.join(x['nombre'] for x in c['futbol-7']['ligas'])}.

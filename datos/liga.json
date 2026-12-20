@@ -175,7 +175,7 @@
    "_cita_niveles": "Presi, 20/12/2026: «superliga es competitivo y liga oro es intermedio, con reajustes entre splits del nivel … a fin de cuentas es que en la pava es nivel alto y sant boi intermedio».",
    "basico": [
     "Sin fuera de juego",
-    "Cesión al portero permitida",
+    "Cesión al portero penalizada",
     "2 × 25 min, tiempo corrido",
     "Mínimo 5 jugadores para empezar"
    ],
@@ -235,7 +235,7 @@
    "_cita_sept": "Presi, 19/12/2026: «las plazas de femenino, todas, y fut5 son para septiembre 2027».",
    "basico": [
     "Sin fuera de juego",
-    "Cesión al portero permitida",
+    "Cesión al portero penalizada",
     "2 × 25 min, tiempo corrido",
     "Mínimo 5 jugadores para empezar"
    ],
@@ -279,7 +279,7 @@
    "basico": [
     "Mismas reglas que el fútbol 7, adaptadas",
     "Sin fuera de juego",
-    "Cesión al portero permitida",
+    "Cesión al portero penalizada",
     "2 × 25 min, tiempo corrido: no se para en fueras"
    ],
    "_cita_basico": "Presi, 20/12/2026: «las reglas de f5 se puede adaptar de f7, teniendo en cuenta que es amateur no se para tiempo en fueras ni nada de eso»."
@@ -1015,5 +1015,6 @@
   "titulo": "Ojeador de la Selección Catalana de Fútbol 7",
   "texto": "Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial.",
   "_cita": "Presi, 20/12/2026: «es importante lo de ser seleccionado por la seleccion catalana f7 para mundial, el ojeador pasara por el f7 masculino y femenino, para que se sepa lo que te entra y lo que optas en tablas, info...»."
- }
+ },
+ "_cita_cesion": "Presi, 20/12/2026: «la cesión de portero no es correcta, hay cesión que se penaliza»."
 }
