@@ -1192,3 +1192,11 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 @media(max-width:600px){.car-estado{grid-template-columns:1fr}}
 /* Eventos: Liga Pava en naranja sólido, la Copa conserva el degradado (presi, 21/12/2026) */
 #liga .nar{background:none;color:var(--nar);-webkit-text-fill-color:currentColor}
+/* Horario por sede: foto de partido en alta como marca de agua, distinta de la foto del campo (presi, 21/12/2026) */
+.hsd-c{position:relative;isolation:isolate}
+.hsd-fondo{position:absolute;left:0;top:0;width:100%;height:auto;z-index:-1;opacity:.42;pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 92%)}
+.hsd-c .hsd-foto{padding:22px 16px 6px;min-height:150px;display:flex;align-items:flex-end}
+.hsd-c .hsd-foto>div{position:static}
+.hsd-c .hsd-foto b{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.pt-garant:has(+.pt-eq){margin-bottom:8px}.pt-eq{margin-top:0}

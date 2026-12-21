@@ -56,7 +56,8 @@
     "Parking de fácil acceso",
     "Restauración"
    ],
-   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración».",
+   "foto_horario": "assets/sedes/horario-la-pava-stadium.jpg"
   },
   {
    "id": "constanti-miranda",
@@ -80,7 +81,8 @@
    "campo_de_nivel": {
     "fem": 2
    },
-   "_cita_campos": "Presi, 21/12/2026: «meter en campo 1 y campo 2 (en el 2 es el femenino, tanto sabado como domingo)». El resto de ligas, campo 1."
+   "_cita_campos": "Presi, 21/12/2026: «meter en campo 1 y campo 2 (en el 2 es el femenino, tanto sabado como domingo)». El resto de ligas, campo 1.",
+   "foto_horario": "assets/sedes/horario-constanti-miranda.jpg"
   }
  ],
  "competiciones": [
@@ -277,7 +279,9 @@
      "horario": "19:00 – 23:00 h",
      "plazas": 16,
      "estado": "Sept. 2027",
-     "nueva": true
+     "nueva": true,
+     "campos": 2,
+     "_cita_campos": "Presi, 21/12/2026: «las pistas de fut5, los miercoles hay 2 campos asi que de ahi salen el doble de plazas los miercoles»."
     }
    ],
    "texto": "Partidos rápidos e intensos entre semana, de 19 a 23 h en La Pava Stadium (Sports La Pava), con todo lo del fútbol 7 menos la F7 World Cup.",
@@ -649,7 +653,8 @@
     "corto": "F7 mañana",
     "partidos_split": 8,
     "partidos_temporada": 16,
-    "ahorro_temporada": 80
+    "ahorro_temporada": 80,
+    "equipos_liga": 8
    },
    {
     "id": "tarde",
@@ -661,7 +666,8 @@
     "corto": "F7 tarde",
     "partidos_split": 10,
     "partidos_temporada": 20,
-    "ahorro_temporada": 80
+    "ahorro_temporada": 80,
+    "equipos_liga": 10
    },
    {
     "id": "f5",
@@ -673,7 +679,8 @@
     "corto": "Fútbol 5",
     "partidos_split": 8,
     "partidos_temporada": 16,
-    "ahorro_temporada": 80
+    "ahorro_temporada": 80,
+    "equipos_liga": 8
    }
   ],
   "abiertas": {
@@ -712,7 +719,8 @@
   "_cita_sin_precio_partido": "Presi, 19/12/2026: «El precio por partido lo quitaría, estratégicamente no sale a cuenta enseñarlo».",
   "_cita_split_suelto": "Presi, 19/12/2026: «quitaria la pregunta de porque la tarde paga mas, no tiene sentido y añade 100€ a los splits por separado, asi la temporada completa puedes poner -200€ si pagan en 1 unico pago». Split suelto = (temporada/2) + 100; temporada completa en un único pago = 200 € menos que dos splits sueltos.",
   "_cita_80": "Presi, 19/12/2026: «pondria todo como estaba antes que era 100€ menos por split pero que fueran 40€ mas por cada split y que te ahorras 80€, que es un 5%».",
-  "_cita_minimo_temporada": "Presi, 20/12/2026: «Estaría bien poner en mínimo partidos garantizados, en vez de por split que son pocos, poner el mínimo garantizado por temporada y llamara la atención»."
+  "_cita_minimo_temporada": "Presi, 20/12/2026: «Estaría bien poner en mínimo partidos garantizados, en vez de por split que son pocos, poner el mínimo garantizado por temporada y llamara la atención».",
+  "_cita_equipos_liga": "Presi, 21/12/2026: «en la ficha de precios, añadiria otra banda horizontal de los equipos por liga (8 de mañana, 10 tarde y 8 de fut5)»."
  },
  "comparativa": {
   "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
@@ -1167,5 +1175,6 @@
  "_cita_nuevos": "Presi, 20/12/2026: «En los premios (entrenador, 7 ideal, afición, redes... todo lo que no es campeón y subcampeón es nuevo, al igual que la selección catalana el ojeador) así que podrías poner distintivo de nuevo».",
  "_cita_nuevos_2": "Presi, 20/12/2026: «Cuidado porque en trofeos repites Zamora y pichichi, mantendría los de la foto y de los que no son nuevos sería el reconocimiento , selección catalana , pondría la etiqueta en el margen superior derecho que no desborde el título del box».",
  "_cita_nuevos_3": "Presi, 20/12/2026: «Premio pichichi y Zamora no son nuevos te dije». «No quites a ojeador no». «Metería también balón de oro en el apartado gala y donde pone jornada que redirija a jornada».",
- "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava»."
+ "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava».",
+ "_cita_foto_horario": "Presi, 21/12/2026: «donde las sedes que abajo aparece de nuevo las fotos, meteria alguna foto de alta definicion en horizontal como fondo de agua y no la misma foto de al pista, para que no se haga repetitivo»."
 }

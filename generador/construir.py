@@ -660,7 +660,7 @@ def leyenda(turnos=('man', 'tar', 'f5'), sedes=True):
 def liga_html(x, extra=''):
     est = x.get('estado') or ''
     if x.get('plazas') and 'plaza' not in est:
-        est = (est + ' · ' if est else '') + f"{x['plazas']} plazas"
+        est = (est + ' · ' if est else '') + f"{x['plazas']} plazas" + (f" en {x['campos']} campos" if x.get('campos', 1) > 1 else '')
     cls = 'chip lleno' if est == 'Completo' else 'chip'
     chip = f'<em class="{cls}" style="font-style:normal">{e(est)}</em>' if est else ''
     etiqueta = x['nueva'] if isinstance(x.get('nueva'), str) else 'Nueva'
@@ -1046,6 +1046,8 @@ def precios():
                      f'<small data-p-split="por split, IVA incluido" data-p-temp="la temporada, IVA incluido">por split, IVA incluido</small></span></div>'
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
                      f'<p class="pt-garant">{ico("calendario")}<span title="Mínimo {t["partidos_temporada"]} partidos garantizados por temporada"><b>Mín. {t["partidos_temporada"]} partidos</b> por temporada</span></p>'
+                     # Presi, 21/12/2026: «añadiria otra banda horizontal de los equipos por liga (8 de mañana, 10 tarde y 8 de fut5)».
+                     f'<p class="pt-garant pt-eq">{ico("escudo")}<span><b>{t["equipos_liga"]} equipos</b> por liga</span></p>'
                      f'<dl class="pt-filas">'
                      f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
                      + ('<div><dt>Modalidad</dt><dd>Masculino, femenino o mixto</dd></div>' if t['id'] != 'f5' else '') +
@@ -1343,10 +1345,12 @@ def horario_sedes(b):
                     cp_ant = cp
                 fmt = 'F5' if c['id'] == 'futbol-5' else ('F7 fem.' if 'femenino' in c['id'] else 'F7')
                 fmt = NIVEL_TXT[nivel_de(c, x)] if nivel_de(c, x) in ('super', 'oro') else fmt
+                if x.get('campos', 1) > 1:  # presi, 21/12/2026: «los miercoles hay 2 campos» (fútbol 5)
+                    fmt += f" · {x['campos']} campos"
                 items += f'<span class="hs lv-{nivel_de(c, x)}"><b>{e(x["horario"].replace(":00", "").replace(" h", "h"))}</b>{fmt}</span>'
             cols += f'<div class="hsd-d{"" if items else " vacio"}"><span class="k">{e(d[:3])}</span>{items or "<span class=\"hs-no\">—</span>"}</div>'
         campos = f"{sd['campos']} {'campo' if sd['campos'] == 1 else 'campos'}"
-        out += (f'<a class="hsd-c reveal s-{sd["id"]}" href="{b}sedes/{sd["id"]}/"><div class="hsd-foto"><img src="{b}{sd["foto"]}" alt="{e(sd["nombre"])}, {e(sd["ciudad"])}" width="1100" height="619" loading="lazy">'
+        out += (f'<a class="hsd-c reveal s-{sd["id"]}" href="{b}sedes/{sd["id"]}/"><img class="hsd-fondo" src="{b}{sd.get("foto_horario") or sd["foto"]}" alt="" width="2048" height="1365" loading="lazy"><div class="hsd-foto">'
                 f'<div><b>{e(sd["nombre"])}</b><small>{e(sd["ciudad"])} · {campos}</small></div></div><div class="hsd-dias" style="--n:{len(dias)}">{cols}</div></a>')
     return f'<div class="hsd">{out}</div>'
 
