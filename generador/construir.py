@@ -864,7 +864,7 @@ def portada():
 <section><div class="wrap">{cabeza('Sedes', 'Dónde se juega.', '2 sedes, 3 campos.')}{mapa_sedes('')}
 <div class="medios"><a class="btn sec" href="sedes/">Ver las sedes</a></div></div></section>
 
-<section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
+<section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="gala-marca" aria-hidden="true">{ico("trofeo")}</span><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Premios', 'Más de ' + eur_txt(valor_premios()[1]))])}
 <a class="btn" href="gala/" style="margin-top:22px">Ver la gala</a></div>
 <figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
@@ -1243,6 +1243,13 @@ def puntos_nivel(n):
     return ('<span class="lv-pt" aria-hidden="true">' + ''.join(f'<i class="{"on" if k < NIVEL_PT[n] else ""}"></i>' for k in range(3)) + '</span>') if n in NIVEL_PT else ''
 
 
+def campo_de(sd, c, x):
+    """Campo de la sede donde juega la liga; None si la sede tiene un solo campo (presi, 21/12/2026: «en el 2 es el femenino»)."""
+    if sd.get('campos', 1) < 2:
+        return None
+    return sd.get('campo_de_nivel', {}).get(nivel_de(c, x), 1)
+
+
 def horario_semanal(s):
     """Horario semanal por días y nivel, como TikiTaka (presi, 20/12/2026: «Los horarios de la sede podrías ponerlo así y dividir
     por nivel»). Cada franja lleva a la reserva."""
@@ -1261,7 +1268,7 @@ def horario_semanal(s):
               + f'</div><span class="hw-n" data-hw-n>{len(todas)} ligas</span></div>') if len(niveles) > 1 else ''
     dias = ''
     for d in DIAS:
-        xs = sorted(por_dia[d], key=lambda cx: (cx[1]['horario'], ['super', 'oro', 'fem', 'f5'].index(nivel_de(*cx))))
+        xs = sorted(por_dia[d], key=lambda cx: (campo_de(s, *cx) or 0, cx[1]['horario'], ['super', 'oro', 'fem', 'f5'].index(nivel_de(*cx))))
         if not xs:
             continue
         tarj = ''
@@ -1270,6 +1277,8 @@ def horario_semanal(s):
             fmt = 'Fútbol 5' if n == 'f5' else 'Fútbol 7 femenino' if n == 'fem' else 'Fútbol 7'
             eq = n_eq.get(x['nombre'])
             pie = f'{eq} equipos' if eq and not x.get('nueva') else (x.get('estado') or (f'{x["plazas"]} plazas' if x.get('plazas') else ''))
+            cp = campo_de(s, c, x)
+            pie = ' · '.join(p for p in (f'Campo {cp}' if cp else '', pie) if p)
             tarj += (f'<a class="hw-c lv-{n}" data-n="{n}" href="{L["contacto"]["prereserva"]}" rel="noopener"><span class="hw-lv">{NIVEL_TXT[n]}{puntos_nivel(n)}</span>'
                      f'<b class="hw-h">{e(x["horario"].replace(" h", "").replace("–", "-"))}</b><span class="hw-f"><i></i><span>{fmt}{"" if n == "f5" else " · " + TURNO_TXT[turno_de(x)]}</span></span>'
                      + (f'<small>{e(pie)}</small>' if pie else '') + '</a>')
@@ -1292,18 +1301,24 @@ def equipos_sede(s, b):
 def horario_sedes(b):
     """Horario de cada sede con su foto y los días que se juega, una al lado de la otra (presi, 21/12/2026: «que aparezca una foto
     del estadio con los dias disponibles y comparado con la otra sede, sin la necesidad de filtro»)."""
-    dias = [d for d in DIAS if any(x['dia'] == d for c in L['competiciones'] for x in c['ligas'])]
     out = ''
     for sd in L['sedes']:
+        # Sólo los días que se juega en esta sede (presi, 21/12/2026: «del campo de constanti podrias quitar mart-mierc»).
+        dias = [d for d in DIAS if any(x['dia'] == d and en_sede(x, sd) for c in L['competiciones'] for x in c['ligas'])]
         cols = ''
         for d in dias:
             ls = sorted([(c, x) for c in L['competiciones'] for x in c['ligas'] if x['dia'] == d and en_sede(x, sd)], key=lambda cx: cx[1]['horario'])
-            vistos, items = set(), ''
+            ls.sort(key=lambda cx: campo_de(sd, *cx) or 0)
+            vistos, items, cp_ant = set(), '', None
             for c, x in ls:
                 k = (turno_de(x), x['horario'], c['id'], nivel_de(c, x))
                 if k in vistos:
                     continue
                 vistos.add(k)
+                cp = campo_de(sd, c, x)
+                if cp and cp != cp_ant:
+                    items += f'<span class="hs-campo">Campo {cp}</span>'
+                    cp_ant = cp
                 fmt = 'F5' if c['id'] == 'futbol-5' else ('F7 fem.' if 'femenino' in c['id'] else 'F7')
                 fmt = NIVEL_TXT[nivel_de(c, x)] if nivel_de(c, x) in ('super', 'oro') else fmt
                 items += f'<span class="hs lv-{nivel_de(c, x)}"><b>{e(x["horario"].replace(":00", "").replace(" h", "h"))}</b>{fmt}</span>'

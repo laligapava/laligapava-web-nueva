@@ -76,7 +76,11 @@
     "Parking de fácil acceso",
     "Restauración"
    ],
-   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración»."
+   "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración».",
+   "campo_de_nivel": {
+    "fem": 2
+   },
+   "_cita_campos": "Presi, 21/12/2026: «meter en campo 1 y campo 2 (en el 2 es el femenino, tanto sabado como domingo)». El resto de ligas, campo 1."
   }
  ],
  "competiciones": [

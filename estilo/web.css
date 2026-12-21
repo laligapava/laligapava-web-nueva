@@ -1165,3 +1165,9 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 @media(max-width:900px){.hsd{grid-template-columns:1fr}}
 .banda-gala .hechos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:900px){br.solo-pc{display:none}}
+/* 21/12/2026 · campos por sede y trofeo en la gala de la portada */
+.hs-campo{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.hsd-d .hs-campo:first-of-type{margin-top:0}
+.banda-gala>*{position:relative;z-index:1}
+.banda-gala .gala-marca{position:absolute;z-index:-1;left:auto;right:0;width:min(240px,46%);opacity:.08}
+@media(max-width:900px){.banda-gala .gala-marca{width:150px;top:22%}}
