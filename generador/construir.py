@@ -518,6 +518,32 @@ def ranking(titulo, filas, unidad, icono):
     return f'<div class="rank reveal"><div class="rank-cab">{ico(icono)}<span class="k">{e(titulo)}</span><small>{e(unidad)}</small></div><ol>{lis}</ol></div>'
 
 
+def jornadas_liga():
+    """Jornadas de liga de la temporada: ida (1.er split) + vuelta (2.º split) = 2 × JORNADAS_SPLIT, leído de sincronizar.py
+    para no copiar el dato. Supuesto: la vuelta tiene las mismas jornadas que la ida (la copa del 2.º split no cuenta)."""
+    m = re.search(r'^JORNADAS_SPLIT\s*=\s*(\d+)', open(os.path.join(RAIZ, 'generador', 'sincronizar.py'), encoding='utf-8').read(), re.M)
+    if not m:
+        raise SystemExit('No encuentro JORNADAS_SPLIT en sincronizar.py')
+    return int(m.group(1)), 2 * int(m.group(1))
+
+
+def estado_jornada(n):
+    """Presi, 21/12/2026: «que en algun lado añada la jornada que es y cuantas faltan porque claro, no se sabe si está finalizado o no»."""
+    split, total = jornadas_liga()
+    hecha = max((x.get('pj') or 0 for x in T['clasificaciones'].get(n, [])), default=0)
+    falta = max(total - hecha, 0)
+    pct = round(100 * hecha / total) if total else 0
+    if hecha >= total:
+        txt = 'Liga terminada: estos son los ganadores.'
+    elif hecha >= split:
+        txt = f"Ida terminada · la vuelta empieza el {L['temporada_actual']['vuelta_texto']}"
+    else:
+        txt = 'En juego · los rankings cambian cada jornada'
+    return (f'<div class="car-estado"><div class="ce-num"><b>Jornada {hecha}</b> de {total}<span>Faltan {falta}</span></div>'
+            f'<div class="ce-barra" role="progressbar" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="{hecha}" aria-label="Jornadas jugadas"><i style="width:{pct}%"></i></div>'
+            f'<small>{e(txt)}</small></div>')
+
+
 def carrera(b, completo=True):
     """Cómo van los premios de la gala que se deciden por los números (presi, 19/12/2026: «Me gusta que se actualice todo el
     tema de cómo van de ranking cada premio que sea nominal y no dependa de una votación»): campeón (clasificación),
@@ -528,7 +554,7 @@ def carrera(b, completo=True):
     n_top = 5 if completo else 3
     pest = []
     for n, v in pr['ligas'].items():
-        h = '<div class="ranks">'
+        h = estado_jornada(n) + '<div class="ranks">'
         inv = (pr.get('invierno') or {}).get(n)
         if inv and completo:  # portada: sin campeón de invierno, así caben 3 en línea (presi, 21/12/2026)
             url_j = f"{b}jornadas/t{J[-1]['temporada']}-jornada-{inv['jornada']}/" if J else ''

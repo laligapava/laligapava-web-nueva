@@ -1134,7 +1134,7 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .pt-tachado{color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:rgba(242,107,31,.8)}
 .pt-tachado:empty{display:none}
 /* eventos */
-#copa-pava .nar,#liga .nar{background:linear-gradient(180deg,#FFB37A 0%,#FF7A2E 55%,#E2501A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#copa-pava .nar{background:linear-gradient(180deg,#FFB37A 0%,#FF7A2E 55%,#E2501A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .copa-premios{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .copa-premios small .ic{width:14px;height:14px;vertical-align:-2px;color:var(--nar)}
 .ev-cols dt .ic{width:15px;height:15px;vertical-align:-3px;margin-right:6px;color:var(--tc,var(--nar));opacity:.9}
@@ -1181,3 +1181,14 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .gh-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55),transparent 40%)}
 .gh-foto .chip{position:absolute;left:14px;top:14px;z-index:1;background:rgba(20,16,8,.82);backdrop-filter:blur(6px)}
 @media(max-width:900px){.gala-hero{grid-template-columns:1fr}.gh-foto{aspect-ratio:3/2;min-height:0}}
+
+/* Carrera de premios: jornada actual y las que faltan (presi, 21/12/2026) */
+.car-estado{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;margin:0 0 18px;padding:14px 18px;background:var(--bg3);border:1px solid var(--line);border-radius:var(--r)}
+.ce-num{font-size:15px;white-space:nowrap}.ce-num b{font-size:18px}
+.ce-num span{margin-left:10px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#E9B94A}
+.ce-barra{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.ce-barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E9B94A,var(--nar))}
+.car-estado small{grid-column:1/-1;color:var(--soft);font-size:13px}
+@media(max-width:600px){.car-estado{grid-template-columns:1fr}}
+/* Eventos: Liga Pava en naranja sólido, la Copa conserva el degradado (presi, 21/12/2026) */
+#liga .nar{background:none;color:var(--nar);-webkit-text-fill-color:currentColor}
