@@ -348,13 +348,14 @@ def faq_schema(items):
 def valor_premios():
     """Valor en € de los premios con valor: descuentos sobre la próxima temporada de cada liga actual + Mundial y equipación
     (presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total … premios valorados en xxx»)."""
-    temp = lambda liga: TURNO['manana' if 'Mañana' in liga else 'tarde']['temporada']
+    # Los descuentos se aplican solo al importe del primer split, aunque se pague la temporada completa (presi, 21/12/2026).
+    temp = lambda liga: TURNO['manana' if 'Mañana' in liga else 'tarde']['split']
     ligas = list(T['clasificaciones'])
     super_ = [x for x in ligas if x.startswith('Superliga')]
     santboi = [x for x in ligas if not x.startswith('Superliga')]
-    v = {'Campeón de invierno': [round(temp(x) * .10) for x in super_],  # solo Superliga (presi, 21/12/2026)
+    v = {'Campeón de invierno': [round(temp(x) * .10) for x in ligas],  # todas las ligas (presi, 21/12/2026)
          'Campeón de la Superliga': [round(temp(x) * .50) for x in super_],
-         'Campeón de las ligas de Sant Boi': [round(temp(x) * .20) for x in santboi]}
+         'Campeón de las ligas de Sant Boi': [round(temp(x) * .10) for x in santboi]}  # 10 % + ascenso (presi, 21/12/2026)
     v.update({k: [n] for k, n in L['gala']['valores'].items()})
     v.update({k: [m['uds'] * m['precio']] for k, m in L['gala'].get('material', {}).items()})
     total = sum(sum(x) for x in v.values()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
@@ -1032,7 +1033,7 @@ def precios():
     comp_de = {'manana': 'futbol-7', 'tarde': 'futbol-7', 'f5': 'futbol-5'}
     cs = {c['id']: c for c in L['competiciones']}
     # Presi, 21/12/2026: «descuentos de hasta 60% para la siguiente temporada, medallas y trofeos en la gala pava … (donde son los ticks de incluye:)».
-    inc_f7 = ['Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional', 'Estadísticas en vivo', 'Hasta 60 % de descuento la próxima temporada', 'Medallas y trofeos en la Gala Pava', 'F7 World Cup']
+    inc_f7 = ['Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional', 'Estadísticas en vivo', 'Hasta 60 % de descuento en el 1.er split de la próxima temporada', 'Medallas y trofeos en la Gala Pava', 'F7 World Cup']
     tarjetas = ''
     for t in P['turnos']:
         c = cs[comp_de[t['id']]]

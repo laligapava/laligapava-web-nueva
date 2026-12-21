@@ -465,21 +465,22 @@
     "Árbitros, narradores, cámaras, staff, patrocinadores y sedes."
    ]
   ],
+  "_cita_descuentos": "Presi, 21/12/2026: «campeones de invierno 10% en todas las categorías (en sant Boi ascienden) ; campeón de sant Boi otro 10% y ascenso (repartirnos 10% de sant Boi en definitiva); informar que se aplica a la proporción del primer split , (aunque cojan temporada completa es solo del importe del primer split proporcional)».",
   "premios_valor": [
    [
     "Campeón de invierno",
     "10 % descuento",
-    "En la próxima temporada, solo en la Superliga."
+    "En todas las ligas, sobre el importe del primer split de la próxima temporada."
    ],
    [
     "Campeón de la Superliga",
     "50 % descuento",
-    "Acumulable con el de invierno, hasta el 60 %."
+    "Acumulable con el de invierno: hasta el 60 % del primer split."
    ],
    [
     "Campeón de las ligas de Sant Boi",
-    "20 % descuento",
-    "Y ascenso a la Superliga."
+    "10 % descuento",
+    "Y ascenso a la Superliga. Con el de invierno, hasta el 20 % del primer split."
    ],
    [
     "Campeón de la Copa Oro",
@@ -929,7 +930,7 @@
     [
      "copa",
      "Gala Pava",
-     "Medallas, trofeos y hasta un 60 % de descuento para la próxima temporada."
+     "Medallas, trofeos y hasta un 60 % de descuento en el primer split de la próxima temporada."
     ]
    ]
   }
