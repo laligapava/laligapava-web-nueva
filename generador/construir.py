@@ -841,7 +841,8 @@ def portada():
     cuerpo = f"""
 <section class="hero"><div class="wrap"><div class="hero-g">
 <div><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · vuelve el 10 de enero</span>
-<h1>La liga de <span class="nb">fútbol 7</span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
+<h1><span class="nb-pc">La Liga Pava de <span class="nb">fútbol 7</span></span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
+<!-- Presi, 21/12/2026: «el titulo es la liga pava de futbol 7 / en directo en el / baix llobregat» -->
 <p class="lead">{e(L['propuesta']['frase'])}</p>
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
