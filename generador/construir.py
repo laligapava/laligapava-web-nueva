@@ -1046,13 +1046,13 @@ def precios():
                      f'<small data-p-split="por split, IVA incluido" data-p-temp="la temporada, IVA incluido">por split, IVA incluido</small></span></div>'
                      f'<span class="pt-ahorro" data-p-split="" data-p-temp="−{eur(t["ahorro_temporada"])} frente a 2 splits"></span>'
                      f'<p class="pt-garant">{ico("calendario")}<span title="Mínimo {t["partidos_temporada"]} partidos garantizados por temporada"><b>Mín. {t["partidos_temporada"]} partidos</b> por temporada</span></p>'
-                     # Presi, 21/12/2026: «añadiria otra banda horizontal de los equipos por liga (8 de mañana, 10 tarde y 8 de fut5)».
-                     f'<p class="pt-garant pt-eq">{ico("escudo")}<span><b>{t["equipos_liga"]} equipos</b> por liga</span></p>'
                      f'<dl class="pt-filas">'
                      f'<div><dt>Día</dt><dd>{e(dias)}</dd></div><div><dt>Horario</dt><dd class="nb">{e(t["horario"].replace(":00", ""))}</dd></div>'
                      + ('<div><dt>Modalidad</dt><dd>Masculino, femenino o mixto</dd></div>' if t['id'] != 'f5' else '') +
                      f'<div><dt>Fichas incluidas</dt><dd>Hasta {t["fichas"]}</dd></div>'
                      f'<div><dt>Fichajes</dt><dd>{c.get("fichajes", 3)} incluidos</dd></div>'
+                     # Presi, 21/12/2026: «queria una fila mas como la que selecciono de los equipos dentro de la liga» (8 mañana, 10 tarde, 8 fútbol 5).
+                     f'<div><dt>Equipos por liga</dt><dd>{t["equipos_liga"]}</dd></div>'
                      f'<div><dt>Pago</dt><dd data-p-split="Por split" data-p-temp="Único · −{eur(t["ahorro_temporada"])}">Por split</dd></div></dl>'
                      f'<p class="pt-nota">Tu liga juega siempre el mismo día: {e(dias.lower())}, tú eliges.</p>'
                      f'<span class="k" style="margin-top:4px">Incluye</span><ul class="pt-inc">' + ''.join(f'<li>{ico("check")}{e(x)}</li>' for x in inc) + '</ul>'
