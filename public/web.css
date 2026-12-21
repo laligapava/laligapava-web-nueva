@@ -1200,3 +1200,16 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .hsd-c .hsd-foto>div{position:static}
 .hsd-c .hsd-foto b{text-shadow:0 2px 18px rgba(0,0,0,.7)}
 
+
+/* Gala · Dónde es: carrusel exterior → sala por dentro (presi, 21/12/2026) */
+.lg-car{position:relative;border-radius:18px;overflow:hidden;min-height:260px;max-height:432px}
+.lg-pista{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.lg-pista::-webkit-scrollbar{display:none}
+.lg-pista figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start}
+.lg-pista img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.lg-pista figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.lg-sig{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:var(--nar);color:#fff;font:700 13px/1 inherit;padding:9px 13px;cursor:pointer;transition:opacity .25s}
+.lg-car.fin .lg-sig{opacity:0;pointer-events:none}
+.lg-pts{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.lg-pts i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}.lg-pts i.on{background:#fff;width:18px;border-radius:4px}
+@media(max-width:900px){.lg-car{max-height:none}}

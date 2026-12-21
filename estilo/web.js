@@ -258,3 +258,11 @@ document.querySelectorAll('[data-hw]').forEach(function (c) {
     });
   });
 });
+
+/* Gala · carrusel exterior / sala por dentro */
+document.querySelectorAll('.lg-car').forEach(function(c){
+  var p=c.querySelector('.lg-pista'),pts=c.querySelectorAll('.lg-pts i'),b=c.querySelector('.lg-sig');
+  function act(){var i=Math.round(p.scrollLeft/p.clientWidth);pts.forEach(function(x,k){x.classList.toggle('on',k===i)});c.classList.toggle('fin',i>=pts.length-1)}
+  p.addEventListener('scroll',act,{passive:true});
+  if(b)b.addEventListener('click',function(){p.scrollBy({left:p.clientWidth,behavior:'smooth'})});
+});
