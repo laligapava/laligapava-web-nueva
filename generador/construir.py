@@ -1571,9 +1571,9 @@ def gala():
     datos = hechos([('Fecha', g['fecha_texto'].capitalize()), ('Hora', g['hora'] + ' h'), ('Lugar', f"{g['lugar']}, {g['ciudad']}"), ('Dress code', g['dress_code']),
                     ('Entrada', g['entrada_texto'])])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="banda" style="grid-template-columns:minmax(0,1fr)"><div>'
-              f'<span class="eyebrow">Fin de la Temporada 5 · jugadores e invitados</span><h1>Gala <span class="oro">Pava</span></h1>'
+              f'<span class="eyebrow">Fin de la Temporada 5 · jugadores e invitados</span><p style="margin:14px 0 -4px"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span></p><h1>Gala <span class="oro">Pava</span></h1>'
               f'<span class="gala-marca" aria-hidden="true">{ico("trofeo")}</span><p class="lead" style="margin-top:16px">La noche de los premios de la temporada.</p>{datos}'
-              f'<p style="margin-top:22px"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span></p></div></div></div></section>'
+              f'</div></div></div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Lo que se gana", "Premios", "que valen dinero.", f"Más de {eur_txt(valor_premios()[1])} en descuentos, equipación y la invitación al Mundial de Barcelona.")}'
               + '<div class="valor">' + ''.join(f'<div class="vp reveal">' + vp_foto(a) + f'<span class="k">{e(a)}</span><b style="--n:{len(b2)}">{e(b2)}</b><span>{e(c2)}</span>' + vp_valor(a) + '</div>' for a, b2, c2 in g['premios_valor'])
               + f'</div><div class="total-premios reveal"><small>En total</small><b>Más de {eur_txt(valor_premios()[1])}</b><span>Suma total de premios, detalles de bienvenida y gala de celebración.</span></div></div></section>'
