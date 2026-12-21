@@ -518,25 +518,21 @@ def ranking(titulo, filas, unidad, icono):
     return f'<div class="rank reveal"><div class="rank-cab">{ico(icono)}<span class="k">{e(titulo)}</span><small>{e(unidad)}</small></div><ol>{lis}</ol></div>'
 
 
-def jornadas_liga():
-    """Jornadas de liga de la temporada: ida (1.er split) + vuelta (2.º split) = 2 × JORNADAS_SPLIT, leído de sincronizar.py
-    para no copiar el dato. Supuesto: la vuelta tiene las mismas jornadas que la ida (la copa del 2.º split no cuenta)."""
-    m = re.search(r'^JORNADAS_SPLIT\s*=\s*(\d+)', open(os.path.join(RAIZ, 'generador', 'sincronizar.py'), encoding='utf-8').read(), re.M)
-    if not m:
-        raise SystemExit('No encuentro JORNADAS_SPLIT en sincronizar.py')
-    return int(m.group(1)), 2 * int(m.group(1))
-
-
 def estado_jornada(n):
-    """Presi, 21/12/2026: «que en algun lado añada la jornada que es y cuantas faltan porque claro, no se sabe si está finalizado o no»."""
-    split, total = jornadas_liga()
-    hecha = max((x.get('pj') or 0 for x in T['clasificaciones'].get(n, [])), default=0)
+    """Presi, 21/12/2026: «que en algun lado añada la jornada que es y cuantas faltan porque claro, no se sabe si está finalizado o no».
+    Jornadas de liga = ida y vuelta entre los equipos de la liga, 2 × (equipos − 1). Presi, 21/12/2026: «las ligas de mañanas al
+    ser 8 equipos, son de 14 jornadas, de tarde son 18» (8 → 14, 10 → 18). La copa no cuenta."""
+    cl = T['clasificaciones'].get(n, [])
+    if not cl:
+        return ''
+    total = 2 * (len(cl) - 1)
+    hecha = max((x.get('pj') or 0 for x in cl), default=0)
     falta = max(total - hecha, 0)
     pct = round(100 * hecha / total) if total else 0
     if hecha >= total:
         txt = 'Liga terminada: estos son los ganadores.'
-    elif hecha >= split:
-        txt = f"Ida terminada · la vuelta empieza el {L['temporada_actual']['vuelta_texto']}"
+    elif HOY < L['temporada_actual']['vuelta']:
+        txt = f"1.er split terminado · el 2.º empieza el {L['temporada_actual']['vuelta_texto']}"
     else:
         txt = 'En juego · los rankings cambian cada jornada'
     return (f'<div class="car-estado"><div class="ce-num"><b>Jornada {hecha}</b> de {total}<span>Faltan {falta}</span></div>'
@@ -1200,7 +1196,7 @@ def eventos():
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
             + hechos([('Cuándo', 'Abril'), ('Categorías', 'Oro y Plata')])
-            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
+            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k} · valorado en {eur_txt(val["Campeón de la " + k])}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
             f'{galeria("copa", b, pc=2.4)}</article>')
