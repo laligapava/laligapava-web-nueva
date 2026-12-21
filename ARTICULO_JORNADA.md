@@ -40,7 +40,7 @@ Todas son locales. **La sincronización de la web nunca llama a la API de Klasif
 |---|---|---|---|---|
 | Klasifica: resultados, clasificación, goleadores, MVP | `liga-pava-posts/datos-klasifica/<AAAA-MM-DD>.json` | el bot (`klasifica.py`) | una vez al día, y se refresca si tiene más de 60 min cuando se pide | **Sí**: sin ella, aborta |
 | Fotos de Facebook | `liga-pava-posts/fotos/facebook/indice.json` + `rasgos.json` (nitidez, caras) | el bot (`facebook_al_dia` → `facebook.py --ultimos 2`) | cada 6 h; avisa por Telegram si hay un álbum nuevo | No |
-| Instagram | `liga-pava-posts/datos-instagram/medios.json` | el bot (token de Instagram) | lunes y día 1 de cada mes | No |
+| Instagram | `liga-pava-posts/datos-instagram/medios.json` | el bot (`instagram.py`, vía `ig_informe`) | cuando el bot usa el informe y tiene más de 24 h | No |
 | YouTube | `laligapava-web-nueva/datos/youtube.json` | **a mano** (ver §7) | cuando sale el directo | No |
 | Posiciones del 7 ideal | `liga-pava-posts/bot/posiciones-klasifica.json` | caché del bot | — | No |
 | Marca de los equipos e Instagram | `skill-liga-pava/reference/equipos-klasifica.json`, `equipos-instagram.json` | a mano | — | No |
@@ -154,5 +154,5 @@ se relanza con `gh workflow run vista-previa.yml`, porque «rerun --failed» fal
 |---|---|---|
 | **YouTube se rellena a mano** | La página de la jornada no muestra el vídeo hasta que alguien edita `youtube.json` | `vigila_youtube` del bot ya lee el canal cada 15 min y saca jornada y sede del título (`youtube.lee_titulo`). Que añada la entrada a `youtube.json` cuando detecte un directo nuevo |
 | **El bot no lanza `actualizar.py`** | La web solo se actualiza cuando se lanza a mano | Que lo lance tras cada descarga de Klasifica, álbum nuevo de Facebook o vídeo nuevo, y mande la línea VERSION con dos botones: Publicar / Ahora no |
-| Instagram solo se refresca los lunes | Las publicaciones del domingo tardan hasta el lunes | Refrescar `medios.json` también el domingo por la noche |
+| Instagram se refresca solo cuando el bot usa el informe | Una publicación nueva puede tardar hasta un día en salir | Refrescar `medios.json` en la misma pasada de `actualizar.py` |
 | Copa Pava (Oro y Plata) sin cuadrante | La copa no tiene línea de progreso | El presi lo deja de momento (21/12/2026) |
