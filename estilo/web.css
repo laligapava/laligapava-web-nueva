@@ -1114,3 +1114,53 @@ body{overflow-x:clip}
 .nuevo.esq{position:absolute;top:12px;right:12px;margin:0;z-index:2}
 .trofeos-f figure .nuevo.esq{background:rgba(11,11,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .rank-j{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,154,92,.6);text-underline-offset:3px}.rank-j:hover{color:#ff9a5c}
+/* ===== Lote presi 21/12/2026 ===== */
+@media(min-width:901px){.nb-pc{white-space:nowrap}}
+.comp-hero h1{white-space:nowrap}
+@media(max-width:600px){.comp-hero h1{font-size:min(52px,10.2vw)}}
+.ligas{align-content:start}
+.ligas .filtro button,.ligas [role=group] button{height:auto;aspect-ratio:auto}
+a.icono.enlace{display:block;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)}
+/* fotos y silbato: movimiento suave como la pelota */
+.jr-cifras>div:not(.jr-gol) .ic{animation:jr-flota 7s ease-in-out infinite;transform-origin:60% 60%}
+@keyframes jr-flota{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
+/* precios */
+.pt-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pt-badge{font:700 11px/1 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#fff;background:var(--nar);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pt-badge.nove{background:transparent;border:1px solid currentColor;color:#a78bfa}
+.pt-precio{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.pt-lado{display:flex;flex-direction:column;line-height:1.15}
+.pt-tachado{color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:rgba(242,107,31,.8)}
+.pt-tachado:empty{display:none}
+/* eventos */
+#copa-pava .nar,#liga .nar{background:linear-gradient(180deg,#FFB37A 0%,#FF7A2E 55%,#E2501A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copa-premios{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.copa-premios small .ic{width:14px;height:14px;vertical-align:-2px;color:var(--nar)}
+.ev-cols dt .ic{width:15px;height:15px;vertical-align:-3px;margin-right:6px;color:var(--tc,var(--nar));opacity:.9}
+/* gala */
+.banda{position:relative;overflow:hidden}
+.gala-marca{position:absolute;right:4%;top:50%;width:min(300px,38%);aspect-ratio:1;transform:translateY(-50%);color:#E9B94A;opacity:.07;pointer-events:none;animation:gala-flota 9s ease-in-out infinite}
+.gala-marca .ic{width:100%;height:100%;stroke-width:1}
+@keyframes gala-flota{0%,100%{transform:translateY(-50%) rotate(-5deg)}50%{transform:translateY(-54%) rotate(5deg)}}
+.banda-gala{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;align-items:center}
+.gala-lugar{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.gala-lugar img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.gala-lugar figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,10,12,.7);backdrop-filter:blur(6px);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.gala-lugar .ic{width:14px;height:14px;vertical-align:-2px;color:var(--nar)}
+@media(max-width:900px){.banda-gala{grid-template-columns:1fr!important}}
+/* horario por sede con foto */
+.hsd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hsd-c{display:block;color:inherit;text-decoration:none;background:var(--bg3);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
+.hsd-c:hover{border-color:rgba(242,107,31,.5)}
+.hsd-foto{position:relative}
+.hsd-foto img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;filter:brightness(.7)}
+.hsd-foto>div{position:absolute;left:16px;bottom:14px;right:16px}
+.hsd-foto b{display:block;font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.hsd-foto small{color:#e9e4da;font-size:13px}
+.hsd-dias{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;padding:14px}
+.hsd-d{display:flex;flex-direction:column;gap:8px}
+.hsd-d .k{margin-bottom:2px}
+.hsd-d.vacio{opacity:.45}
+@media(max-width:900px){.hsd{grid-template-columns:1fr}}
+.banda-gala .hechos{grid-template-columns:repeat(2,minmax(0,1fr))!important}

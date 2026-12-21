@@ -109,8 +109,9 @@
      "horario": "12:00 – 16:00 h",
      "nueva": "Próximamente",
      "_cita_nueva": "Presi, 19/12/2026: «y la de liga oro mañana en vez de nueva, por proximamente».",
-     "estado": "Quedan 3",
-     "nota": "Nueva liga: arranca el 10 de enero de 2027."
+     "estado": "Quedan 2",
+     "nota": "Nueva liga: arranca el 10 de enero de 2027.",
+     "_cita_plazas": "Presi, 21/12/2026: «de las plazas de enero para mañanas de sant boi quedan solo 2»."
     },
     {
      "nombre": "Liga Oro Domingo Tarde",
@@ -293,8 +294,10 @@
   "pago": "Por split, o la temporada completa en un único pago con 80 € de descuento",
   "iva": "IVA incluido",
   "plantilla": "El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.",
-  "equipacion": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.",
-  "_cita_boton_abajo": "Presi, 20/12/2026: «fíjate en las ofertas de precio el reservar plaza debería ir debajo después de ver todo lo que entra»."
+  "equipacion": "Tu equipación, con descuento: la liga tiene un proveedor oficial, Wayposs, con precio especial para sus equipos (la equipación se compra aparte).",
+  "_cita_boton_abajo": "Presi, 20/12/2026: «fíjate en las ofertas de precio el reservar plaza debería ir debajo después de ver todo lo que entra».",
+  "equipacion_antes": "La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.",
+  "_cita_equipacion": "Presi, 21/12/2026: «lo de la camiseta seria interesante que no quede ahi como algo negativo de primeras, pondria un logo dentro de competicion donde salga la camiseta y ponga proveedor de equipaciones con descuento incluido». Recordatorio: el precio NO incluye la equipación."
  },
  "incluye": [
   [
@@ -706,7 +709,7 @@
  },
  "comparativa": {
   "_cita": "Presi, 19/12/2026: «podrias hacer comparativa con otras ligas sin mencionarlas... donde la nuestra salga ganando». Datos de la otra liga: su página pública de precios 2026-27 (IVA incluido), vista el 19/12/2026. Sólo filas verificables.",
-  "otra": "Otra liga de referencia en Barcelona (precios públicos 2026-27)",
+  "otra": "Otras ligas de fútbol 7 de Barcelona (precios públicos 2026-27)",
   "filas": [
    [
     "Split F7",
@@ -768,7 +771,8 @@
   "visibles": 5,
   "_cita_mas": "Presi, 20/12/2026: «En la comparativa metería también seleccion catalana , mundial f7 internacional, app klasifica (en otras metería Excel, apps poco actualizadas) y si eso completar hasta 10 mejoras de otras ligas y se pueda expandir si quiera ver todas las mejoras».",
   "_cita_visibles": "Presi, 20/12/2026: «Y el 9/9 o 0/0 lo pondría en la misma línea. Dejaría ver las 5 más representativas y si al quien quiere ver todas que las vea».",
-  "_cita_10": "Presi, 20/12/2026: «Quitaría lo de equipo de 16 y metería klasifica. Correcto mete lo de las fotos en cada partido (hay otras que no tienen o solo en los más importantes), los partidos mínimos también que otros son 15 en todas las categorías , organización de temporada y otros son por semana a semana»."
+  "_cita_10": "Presi, 20/12/2026: «Quitaría lo de equipo de 16 y metería klasifica. Correcto mete lo de las fotos en cada partido (hay otras que no tienen o solo en los más importantes), los partidos mínimos también que otros son 15 en todas las categorías , organización de temporada y otros son por semana a semana».",
+  "_cita_plural": "Presi, 21/12/2026: «en las comparativas con ligas, pondria otras ligas de barcelona, no lo pondria en singular sino comparado con otras»."
  },
  "propuesta": {
   "_cita": "Presi, 19/12/2026: «la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono».",
@@ -778,24 +782,29 @@
    [
     "mic",
     "Streaming narrado",
-    "Cada partido con su narrador, en directo."
+    "Cada partido con su narrador, en directo.",
+    "https://www.twitch.tv/laligapava"
    ],
    [
     "multicampo",
     "Multicampo al unísono",
-    "Los 3 campos se emiten a la vez."
+    "Los 3 campos se emiten a la vez.",
+    "https://www.twitch.tv/laligapava"
    ],
    [
     "play",
     "Twitch y YouTube",
-    "Directo en Twitch, repetición en YouTube."
+    "Directo en Twitch, repetición en YouTube.",
+    "https://www.youtube.com/@laligapava"
    ],
    [
     "grafica",
     "Estadísticas en vivo",
-    "Goles y MVP en Klasifica al momento."
+    "Goles y MVP en Klasifica al momento.",
+    "https://laligapava.klasifica.app/"
    ]
-  ]
+  ],
+  "_cita_enlaces": "Presi, 21/12/2026: «en vez de poner el enlace en klasifica, haria que el box vaya entero a su enlace correspondiente»."
  },
  "incluye_cita": "Presi, 19/12/2026: «aun se puede mejorar mas porque lo que incluye tikitaka es como más completo».",
  "incluye_grupos": [
@@ -821,6 +830,11 @@
      "escudo",
      "Plantilla amplia",
      "Hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes."
+    ],
+    [
+     "camiseta",
+     "Proveedor oficial de equipaciones",
+     "Descuento para los equipos de la liga."
     ],
     [
      "mundo",
@@ -900,7 +914,7 @@
     [
      "copa",
      "Gala Pava",
-     "Premios de cada liga y descuentos para los campeones."
+     "Medallas, trofeos y hasta un 60 % de descuento para la próxima temporada."
     ]
    ]
   }
@@ -923,18 +937,18 @@
     "mic"
    ],
    [
-    "Fotografía",
-    "Cobertura fotográfica profesional de cada jornada, gol a gol y momento a momento.",
+    "Cobertura audiovisual",
+    "Fotografía profesional y videoresúmenes de cada jornada: gol a gol, momento a momento y listos para redes.",
     "camara"
-   ],
-   [
-    "Vídeo y resúmenes",
-    "Videoresúmenes y piezas de highlights listas para redes, con el ritmo de un partido real.",
-    "play"
    ],
    [
     "Cobertura de eventos",
     "De torneos de fútbol a veladas de boxeo: producción completa para eventos deportivos de cualquier formato.",
+    "trofeo"
+   ],
+   [
+    "Premios personalizados",
+    "Trofeos y medallas en 3D, únicos y con buenos acabados, junto a MOGALABx, nuestro colaborador en premios.",
     "trofeo"
    ]
   ],
@@ -1028,7 +1042,8 @@
    ]
   ],
   "linkedin": "https://www.linkedin.com/company/lapavamedia",
-  "_cita_broches": "Presi, 20/12/2026: «en los trabajos de la pava media, podrías meter un pequeño broche con el logo oficial de cada evento en la parte superior derecha de cada imagen del trabajo»."
+  "_cita_broches": "Presi, 20/12/2026: «en los trabajos de la pava media, podrías meter un pequeño broche con el logo oficial de cada evento en la parte superior derecha de cada imagen del trabajo».",
+  "_cita_servicios": "Presi, 21/12/2026: «en pava media, unifica fotografia y videoresumenes en cobertura audiovisual ; añade uno que sea premios personalizados, mencionando a mogalabx como colaborador en premios en 3D personalizados y unicos con buenos acabados»."
  },
  "nosotros": {
   "_cita": "Presi, 19/12/2026: «faltaria tambien apartado de contacto o sobre nosotros donde podrias meter a mi como fundador y CEO, cristian como responsable de narradores deportivos (estan en la web original), incluso aqui podrias meter los patrocinadores o marcas que ya confian en nosotros para potenciar los sponsors». Staff y fotos: web original (web-actual/index.html). Marcas: story «Hoy se juega» de patrocinadores y liga-pava-posts/assets/patrocinadores.",
@@ -1063,7 +1078,7 @@
    [
     "Sports La Pava",
     "sports-la-pava.png",
-    null
+    "https://www.instagram.com/sportslapava/"
    ],
    [
     "Estadi Municipal Constantí Miranda",
@@ -1078,12 +1093,12 @@
    [
     "Wayposs · Equipaciones personalizadas",
     "wayposs.png",
-    null
+    "https://www.instagram.com/wayposs/"
    ],
    [
     "MOGALABx",
     "mogalabx.png",
-    null
+    "https://www.instagram.com/mogalabx/"
    ],
    [
     "Predestinado",
@@ -1111,7 +1126,8 @@
   ],
   "_cita_mvv": "Presi, 20/12/2026: «En sobre nosotros metería visión, misión y valores básicos … cuando queremos que el participante sea la auténtica estrella sin llegar a ser profesional … 3 emoticonos en 3 cajas verticales en móvil u horizontales en PC y pequeña descripción suelta».",
   "_cita_mvv_iconos": "Presi, 20/12/2026: «Los emojis de sobre nosotros no metería como tal dibujos, metería los iconos minimalista que usa toda la web, pegado a la izquierda del título».",
-  "_cita_mvv_valores": "Presi, 20/12/2026: «los valores me gusta pero no lo pondría así, sino que premiamos FairPlay, comunidad, compañerismo... compromiso organizativo»."
+  "_cita_mvv_valores": "Presi, 20/12/2026: «los valores me gusta pero no lo pondría así, sino que premiamos FairPlay, comunidad, compañerismo... compromiso organizativo».",
+  "_cita_marcas_enlace": "Presi, 21/12/2026: «el resto de patrocinadores que se vaya directamente al enlace web o instagram». Instagram de Sports La Pava, Wayposs y MOGALABx sacados de posts propios; Predestinado y Constantí Miranda pendientes de enlace."
  },
  "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar).",
  "_cita_nombres": "Presi, 20/12/2026: «adecuaria los nombres porque no tiene sentido uno llamarlo superliga sabado mañana y otro superliga... o todos igual o no».",

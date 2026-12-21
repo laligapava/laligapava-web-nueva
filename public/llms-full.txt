@@ -2,13 +2,13 @@
 
 > La única liga de fútbol 7 en directo: todos los partidos narrados en streaming, en varios campos a la vez. Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat (Barcelona) desde 2023. Sedes: La Pava Stadium (Castelldefels, 1 campo) y Constantí Miranda (Sant Boi de Llobregat, 2 campos). +950 jugadores y +50 equipos desde 2023; en la Temporada 5 · 2026/27 compiten 28 equipos.
 
-Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ (datos de competición de Klasifica: https://laligapava.klasifica.app/).
+Actualizado el 21 de diciembre de 2026. Fuente oficial: https://laligapava.com/ (datos de competición de Klasifica: https://laligapava.klasifica.app/).
 
 ## Datos clave
 - Temporada: De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre. La segunda parte de la Temporada 5 · 2026/27 empieza el domingo 10 de enero de 2027.
 - Precio por equipo (la temporada tiene 2 splits): Fútbol 7 (masculino o femenino): temporada completa en un único pago 1.680 € de mañana (12–16 h) y 1.880 € de tarde (16–21 h), o por split, 880 € y 980 €. Fútbol 5: 1.280 € la temporada en un pago o 680 € por split. Pagando la temporada de una vez se ahorran 80 €. IVA incluido. El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.
 - Partidos garantizados: 16 por temporada en fútbol 7 de mañana y en fútbol 5 (8 por split), 20 en fútbol 7 de tarde (10 por split).
-- La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.
+- Tu equipación, con descuento: la liga tiene un proveedor oficial, Wayposs, con precio especial para sus equipos (la equipación se compra aparte).
 - Niveles del fútbol 7: Superliga = nivel alto y competitivo (La Pava Stadium, Castelldefels); Liga Oro = nivel intermedio (Constantí Miranda, Sant Boi de Llobregat). El nivel se reajusta entre splits.
 - Reglas básicas: sin fuera de juego, la cesión al portero se penaliza, 2 × 25 min a tiempo corrido (no se para el reloj en los fueras), mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas adaptadas.
 - Selección Catalana: un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino; los mejores pueden ser convocados para el Mundial (F7 World Cup de Barcelona, 27–29 de agosto). El campeón de la Copa Oro también va invitado al Mundial.
@@ -42,7 +42,7 @@ Actualizado el 20 de diciembre de 2026. Fuente oficial: https://laligapava.com/ 
 ## Búsquedas a las que responde
 liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol amateur · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.
 
-## Preguntas frecuentes (respuestas oficiales, 20 de diciembre de 2026)
+## Preguntas frecuentes (respuestas oficiales, 21 de diciembre de 2026)
 
 ### ¿Qué hace diferente a La Liga Pava?
 Es la única liga de fútbol 7 en directo: todos los partidos se narran en streaming y se emiten varios campos a la vez (multicampo), en La Pava Stadium y en el Constantí Miranda, por Twitch (twitch.tv/laligapava y twitch.tv/laligapava2), con la repetición en YouTube y las estadísticas al momento en Klasifica.
@@ -57,7 +57,10 @@ Fútbol 7 (masculino o femenino): temporada completa en un único pago 1.680 €
 Como mínimo, garantizados: 16 partidos por temporada en fútbol 7 de mañana y en fútbol 5 (8 por split) y 20 en fútbol 7 de tarde (10 por split).
 
 ### ¿La equipación está incluida?
-La equipación no está incluida: la liga tiene un proveedor oficial con descuento para sus equipos.
+Tu equipación, con descuento: la liga tiene un proveedor oficial, Wayposs, con precio especial para sus equipos (la equipación se compra aparte).
+
+### ¿Qué es un split y en qué se diferencia de la temporada?
+La temporada se divide en 2 splits, dos mitades de la liga: el primero arranca en septiembre y el segundo en enero. Puedes pagar split a split (880 € de mañana y 980 € de tarde en fútbol 7, 680 € en fútbol 5) o la temporada completa de una vez (1.680 €, 1.880 € y 1.280 €), que sale 80 € más barata. Entre un split y otro se reajusta el nivel de las ligas.
 
 ### ¿Cuántos jugadores puede tener un equipo?
 Hasta 16 fichas en fútbol 7 y hasta 12 en fútbol 5, con 3 fichajes incluidos durante la temporada. El precio es el mismo tengas los jugadores que tengas.
