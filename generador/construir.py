@@ -1178,11 +1178,18 @@ def eventos():
     pv = {x[0]: x for x in g['premios_valor']}
     val = g['valores']
     f7 = next(c for c in L['competiciones'] if c['id'] == 'futbol-7')
+    # Presi, 21/12/2026: «Tanto en la liga como en la f7 mundial metería la misma línea de premios como en la copa: Liga: invierno 10% dto
+    # (hasta 98€) y campeón liga hasta 60% (dependiendo si es superliga, oro y si acumula o no). F7 world Cup: inscripción próximo año
+    # mundial + viaje/estancia incluido en la siguiente sede anual».
+    vp = valor_premios()[0]
+    max_inv = max(vp['Campeón de invierno'])
+    max_liga = round(max(TURNO[t]['split'] for t in ('manana', 'tarde')) * .60)
+    premio_linea = lambda items: '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} {k}</small><b>{e(v)}</b></div>' for k, v in items) + '</div>'
     filas = [('Qué es', 'La liga regular: un partido a la semana', 'El torneo del KO, en dos categorías: Oro y Plata', 'El mundial de fútbol 7 en Barcelona, con clubes y selecciones'),
              ('Cuándo', 'De septiembre a marzo, en 2 splits', L['eventos']['copa_cuando'], L['eventos']['mundial_cuando'] + ', en Barcelona'),
              ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana Amateur F7'),
              ('Formato', 'Todos contra todos · 3 puntos por victoria', 'Eliminatorias con faltas acumuladas y shootout', 'Torneo internacional, retransmitido por La Pava Media'),
-             ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({eur_txt(val["Campeón de la Copa Oro"])}) · Copa Plata: equipación ({eur_txt(val["Campeón de la Copa Plata"])})', 'Trofeo y medallas de campeón del mundo'),
+             ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({eur_txt(val["Campeón de la Copa Oro"])}) · Copa Plata: equipación ({eur_txt(val["Campeón de la Copa Plata"])})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
              ('Inscripción', f'Por equipo, desde {eur(TURNO["f5"]["split"])} el split', 'Incluida en la liga', 'Por invitación, en representación de La Liga Pava')]
     # Presi, 20/12/2026: tabla de eventos con colores como las de F7/F5 y deslizante en móvil.
     cols = [('Liga Pava', 'Septiembre – marzo', 'ev-liga', '#liga'), ('Copa Pava', 'Abril', 'ev-copa', '#copa-pava'), ('F7 World Cup', '27 – 29 agosto', 'ev-mundial', '#f7-world-cup')]
@@ -1194,6 +1201,9 @@ def eventos():
     liga = (f'<article class="ev reveal" id="liga"><div class="ev-txt"><span class="k">Temporada · septiembre a marzo</span><h2>Liga <span class="nar">Pava</span></h2>'
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
             + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
+            + premio_linea([(f'Premio campeón de invierno · hasta {eur_txt(max_inv)}', '10 % descuento'),
+                            (f'Premio campeón de liga · hasta {eur_txt(max_liga)}', 'Hasta 60 % descuento')])
+            + '<p class="nota">El descuento depende de la liga (Superliga o Liga Oro) y de si se acumula con el de invierno. Se aplica sobre el primer split de la próxima temporada.</p>'
             + f'<div class="medios"><a class="btn" href="{b}competiciones/">Ver las competiciones</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
@@ -1207,6 +1217,7 @@ def eventos():
                f'<div><span class="k">27 – 29 agosto</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
                + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
+               + premio_linea([('Premio campeón del mundial · el próximo año', 'Inscripción al mundial'), ('Incluido · en la siguiente sede', 'Viaje y estancia')])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
                f'<div class="medios"><a class="btn" href="https://www.instagram.com/p/DZvREtjDqKN/" rel="noopener">Ver en Instagram</a><a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Vídeos en YouTube</a></div></div>'
                f'{galeria("mundial", b, pc=2.4)}</article>')
