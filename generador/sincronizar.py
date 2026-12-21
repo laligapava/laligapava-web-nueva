@@ -419,6 +419,33 @@ def huella(j):
     return hashlib.sha1(json.dumps(s, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
+def desfases(partidos):
+    """{grupo: jornadas de desfase}: 0 para las ligas que empezaron con la temporada; para una liga que empieza más tarde, el
+    número de la jornada de las demás que cae la misma semana que su jornada 1, menos 1."""
+    grupos = {}
+    for m in partidos:
+        grupos.setdefault(m['group_name'], []).append(m)
+    inicio = {}
+    for g, ms in grupos.items():
+        r0 = min(m['round'] for m in ms)
+        inicio[g] = dt.date.fromisoformat(min(m['date'] for m in ms if m['round'] == r0)[:10])
+    if not inicio:
+        return {}
+    d0 = min(inicio.values())
+    base = {}
+    for g, ms in grupos.items():
+        if (inicio[g] - d0).days <= 6:
+            for m in ms:
+                d = dt.date.fromisoformat(m['date'][:10])
+                base[m['round']] = min(base.get(m['round'], d), d)
+    out = {}
+    for g, ms in grupos.items():
+        if (inicio[g] - d0).days <= 6 or not base:
+            continue
+        r = min(base, key=lambda x: abs((base[x] - inicio[g]).days))
+        out[g] = r - min(m['round'] for m in ms)
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--bot', required=True, help='carpeta liga-pava-posts del bot')
@@ -450,9 +477,12 @@ def main():
     escribe(os.path.join(DATOS, 'equipos.json'), {'fuente': f'Klasifica, {fecha_k}', 'equipos': equipos(k, PR)})
 
     # ---- jornadas ----
+    # Ligas que empiezan más tarde (presi, 21/12/2026: Liga Oro mañanas arranca en enero, su jornada 1 cae con la jornada 10 de
+    # las demás): cada liga se desplaza para caer en la página de su fecha y guarda su propio número de jornada.
+    desfase = desfases(k['partidos'])
     rondas = {}
     for m in k['partidos']:
-        rondas.setdefault(m['round'], []).append(m)
+        rondas.setdefault(m['round'] + desfase.get(m['group_name'], 0), []).append(m)
     cambios = []
     for n, ms in sorted(rondas.items()):
         jugados = [m for m in ms if m['status'] == 'played']
@@ -465,13 +495,15 @@ def main():
                 continue
             l = ligas.setdefault(NOMBRE_LIGA.get(m['group_name'], m['group_name'].title()),
                                  {'sede': SEDE_WEB.get(m['venue']['name']), 'partidos': [], '_k': m['group_name']})
+            if desfase.get(m['group_name']):
+                l['jornada'] = m['round']
             l['partidos'].append({'local': nombre_equipo(m['home_team']['name']), 'visitante': nombre_equipo(m['away_team']['name']),
                                   'escudo_l': m['home_team'].get('shield_url'), 'escudo_v': m['away_team'].get('shield_url'),
                                   'gl': m['home_goals'], 'gv': m['away_goals'], 'hora': m['date'][11:16],
                                   'estado': 'jugado' if m['status'] == 'played' else 'aplazado', 'mvp': nombre_mvp(m) or None})
         for nombre, l in ligas.items():
             l['cronica'] = cronica(nombre, l['partidos'])
-            l['ideal'] = ideal_de(ij, k, l.pop('_k'), n)
+            l['ideal'] = ideal_de(ij, k, l.pop('_k'), l.get('jornada') or n)
         fj = fotos.get(n, {})
         fotos_web = {}
         for sede, al in fj.items():

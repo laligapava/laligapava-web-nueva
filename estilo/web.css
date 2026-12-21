@@ -1164,3 +1164,4 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .hsd-d.vacio{opacity:.45}
 @media(max-width:900px){.hsd{grid-template-columns:1fr}}
 .banda-gala .hechos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:900px){br.solo-pc{display:none}}

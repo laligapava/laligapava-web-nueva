@@ -686,9 +686,23 @@ def revelacion_liga(j, liga):
             f'<span class="rev-eq">{escudo(p.get("escudo_v"), 38)}<b>{e(p["visitante"])}</b></span></div><p>{e(txt)}</p></div>')
 
 
+def num_liga(j, l):
+    """Jornada propia de una liga: las que empiezan más tarde (p. ej. Liga Oro mañanas en enero) llevan su número, no el de la página."""
+    return l.get('jornada') or j['jornada']
+
+
+def mixta(j):
+    """Página de una fecha con ligas en jornadas distintas (presi, 21/12/2026: «lo de las fechas me parece bien hacerlo asi»)."""
+    return any(num_liga(j, l) != j['jornada'] for l in j['ligas'].values())
+
+
+def otras_jornadas(j):
+    return ' · '.join(f"{n}, jornada {num_liga(j, l)}" for n, l in j['ligas'].items() if num_liga(j, l) != j['jornada'])
+
+
 def resultados_tabs(j, ident, ideal=False):
-    return tabs(ident, [(n, (revelacion_liga(j, n) if ideal else '') + f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>'
-                         + (ideal_html(l.get('ideal'), f"7 ideal · jornada {j['jornada']}") if ideal else ''))
+    return tabs(ident, [(n + (f' · J{num_liga(j, l)}' if num_liga(j, l) != j['jornada'] else ''), (revelacion_liga(j, n) if ideal else '') + f'<div class="caja">{partidos_html(l["partidos"])}<p class="cronica">{e(l["cronica"])}</p></div>'
+                         + (ideal_html(l.get('ideal'), f"7 ideal · jornada {num_liga(j, l)}") if ideal else ''))
                         for n, l in j['ligas'].items()])
 
 
@@ -827,7 +841,7 @@ def portada():
     cuerpo = f"""
 <section class="hero"><div class="wrap"><div class="hero-g">
 <div><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · vuelve el 10 de enero</span>
-<h1>La liga de <span class="nb">fútbol 7</span> <span class="envivo">en directo</span> <span class="g nb-pc">en el Baix Llobregat</span></h1>
+<h1>La liga de <span class="nb">fútbol 7</span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
 <p class="lead">{e(L['propuesta']['frase'])}</p>
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
@@ -852,7 +866,7 @@ def portada():
 <section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Premios', 'Más de ' + eur_txt(valor_premios()[1]))])}
 <a class="btn" href="gala/" style="margin-top:22px">Ver la gala</a></div>
-<figure class="gala-lugar"><img src="{g['foto']}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1024" height="683" loading="lazy"><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
+<figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
 {faq_bloque(items)}"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
@@ -1407,7 +1421,9 @@ def resumen_jornada(j, nf):
 
 
 def jornadas():
-    lista = ''.join(f'<a class="tarjeta reveal" href="t{j["temporada"]}-jornada-{j["jornada"]}/"><span class="k">{fecha_es(j["fecha"])}</span><h3>Jornada {j["jornada"]}</h3>'
+    lista = ''.join(f'<a class="tarjeta reveal" href="t{j["temporada"]}-jornada-{j["jornada"]}/">'
+                    + (f'<span class="k">Jornada {j["jornada"]} · {e(otras_jornadas(j))}</span><h3>{fecha_es(j["fecha"]).rsplit(" de ", 1)[0].capitalize()}</h3>' if mixta(j)
+                       else f'<span class="k">{fecha_es(j["fecha"])}</span><h3>Jornada {j["jornada"]}</h3>') +
                     f'<p>{n_partidos(j)} partidos · {goles(j)} goles · {sum(v["n"] for v in j["fotos"].values())} fotos</p><span class="flecha">Ver jornada</span></a>' for j in reversed(J))
     clas = tabs('clas', [(n, caja_tabla(tabla_html(t))) for n, t in T['clasificaciones'].items()])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
@@ -1432,7 +1448,8 @@ def jornadas():
         galeria = ''
         if fotos or med:
             galeria = (f'<section class="claro"><div class="wrap">{cabeza("Galería", "Fotos", "y vídeos.")}{fotos}</div></section>' if fotos else '') + med
-        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f"Temporada {j['temporada']}", f"Jornada {j['jornada']}.", '', fecha_es(j['fecha']).capitalize() + '.', h='h1')
+        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + (cabeza(f"Temporada {j['temporada']} · jornada {j['jornada']}", fecha_es(j['fecha']).rsplit(' de ', 1)[0].capitalize() + '.', '', f"Jornada {j['jornada']}, y {otras_jornadas(j)}.", h='h1') if mixta(j)
+                     else cabeza(f"Temporada {j['temporada']}", f"Jornada {j['jornada']}.", '', fecha_es(j['fecha']).capitalize() + '.', h='h1'))
                   + resumen_jornada(j, nf) + mvp
                   + f'<div style="margin-top:26px">{resultados_tabs(j, "res" + str(j["jornada"]), ideal=True)}</div>'
                   + '<p class="nota">El 7 ideal de la jornada sale de la Nota Pava de cada jugador: goles, resultado, portería, tarjetas y MVP.</p></div></section>' + galeria

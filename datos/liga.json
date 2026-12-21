@@ -35,7 +35,8 @@
   "youtube": "https://www.youtube.com/@laligapava",
   "facebook": "https://www.facebook.com/laligapava2023",
   "klasifica": "https://laligapava.klasifica.app/",
-  "linkedin": "https://www.linkedin.com/company/laligapava"
+  "linkedin": "https://www.linkedin.com/company/laligapava",
+  "tiktok": "https://www.tiktok.com/@laligapava"
  },
  "normativa_pdf": "https://drive.google.com/file/d/1ybJq2dJP5VPR5Ss2IitVzS9zRsXO_enX",
  "sedes": [
@@ -581,7 +582,9 @@
   "valor_no_listado": 2000,
   "_cita_valor_no_listado": "Presi, 20/12/2026: «Faltaría añadir que los premios valorados en más de 9000€ (porque no hemos contado que la ubicación de la gala exclusiva ya tiene un precio de 2000€... no cal nombrarlo pero si tenerlo en cuenta)». Suma al total, nunca se nombra en la web.",
   "_cita_mogalabx": "Presi, 20/12/2026: «En las medallas de premios pondría también y trofeos y en descripciones que ponga totalmente personalizados por MOGALABx para la copa oro y plata (en realidad hay para todas competiciones activas)».",
-  "_cita_total_resumen": "Presi, 20/12/2026: «Y el total de 9600€ pondría algo resumen de suma total de premios, detalles de bienvenida y gala celebración»."
+  "_cita_total_resumen": "Presi, 20/12/2026: «Y el total de 9600€ pondría algo resumen de suma total de premios, detalles de bienvenida y gala celebración».",
+  "foto_interior": "assets/gala-hotel-sb-bcn-interior.jpg",
+  "_cita_foto_interior": "Presi, 21/12/2026: «en la landing podrias meter en la gala donde sera … y que haya una foto del lugar interior mismamente» → envió la foto del salón el 21/12/2026."
  },
  "staff": [
   [
@@ -1103,7 +1106,7 @@
    [
     "Predestinado",
     "predestinado.png",
-    null
+    "https://www.instagram.com/predestinado.football/"
    ]
   ],
   "_cita_staff": "Presi, 19/12/2026: «a cristian lo meteria como coordinador audiovisual y hay que quitar a pau».",
@@ -1127,7 +1130,8 @@
   "_cita_mvv": "Presi, 20/12/2026: «En sobre nosotros metería visión, misión y valores básicos … cuando queremos que el participante sea la auténtica estrella sin llegar a ser profesional … 3 emoticonos en 3 cajas verticales en móvil u horizontales en PC y pequeña descripción suelta».",
   "_cita_mvv_iconos": "Presi, 20/12/2026: «Los emojis de sobre nosotros no metería como tal dibujos, metería los iconos minimalista que usa toda la web, pegado a la izquierda del título».",
   "_cita_mvv_valores": "Presi, 20/12/2026: «los valores me gusta pero no lo pondría así, sino que premiamos FairPlay, comunidad, compañerismo... compromiso organizativo».",
-  "_cita_marcas_enlace": "Presi, 21/12/2026: «el resto de patrocinadores que se vaya directamente al enlace web o instagram». Instagram de Sports La Pava, Wayposs y MOGALABx sacados de posts propios; Predestinado y Constantí Miranda pendientes de enlace."
+  "_cita_marcas_enlace": "Presi, 21/12/2026: «el resto de patrocinadores que se vaya directamente al enlace web o instagram». Instagram de Sports La Pava, Wayposs y MOGALABx sacados de posts propios; Predestinado y Constantí Miranda pendientes de enlace.",
+  "_cita_predestinado": "Presi, 21/12/2026: «instagram.com/predestinado.football/»."
  },
  "redes_cita_linkedin": "Presi, 19/12/2026: «linkedin son sencillos: https://www.linkedin.com/m/company/lapavamedia https://www.linkedin.com/m/company/laligapava» (guardados sin /m/, la forma estándar).",
  "_cita_nombres": "Presi, 20/12/2026: «adecuaria los nombres porque no tiene sentido uno llamarlo superliga sabado mañana y otro superliga... o todos igual o no».",
@@ -1157,5 +1161,6 @@
  ],
  "_cita_nuevos": "Presi, 20/12/2026: «En los premios (entrenador, 7 ideal, afición, redes... todo lo que no es campeón y subcampeón es nuevo, al igual que la selección catalana el ojeador) así que podrías poner distintivo de nuevo».",
  "_cita_nuevos_2": "Presi, 20/12/2026: «Cuidado porque en trofeos repites Zamora y pichichi, mantendría los de la foto y de los que no son nuevos sería el reconocimiento , selección catalana , pondría la etiqueta en el margen superior derecho que no desborde el título del box».",
- "_cita_nuevos_3": "Presi, 20/12/2026: «Premio pichichi y Zamora no son nuevos te dije». «No quites a ojeador no». «Metería también balón de oro en el apartado gala y donde pone jornada que redirija a jornada»."
+ "_cita_nuevos_3": "Presi, 20/12/2026: «Premio pichichi y Zamora no son nuevos te dije». «No quites a ojeador no». «Metería también balón de oro en el apartado gala y donde pone jornada que redirija a jornada».",
+ "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava»."
 }
