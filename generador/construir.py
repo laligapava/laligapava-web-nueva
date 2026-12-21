@@ -1217,7 +1217,7 @@ def eventos():
                f'<div><span class="k">27 – 29 agosto</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
                + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
-               + premio_linea([('Premio campeón del mundial · el próximo año', 'Inscripción al mundial'), ('Incluido · en la siguiente sede', 'Viaje y estancia')])
+               + premio_linea([('Campeón del mundial', 'Siguiente inscripción gratis'), ('Todo incluido', 'Viaje y estancia')])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
                f'<div class="medios"><a class="btn" href="https://www.instagram.com/p/DZvREtjDqKN/" rel="noopener">Ver en Instagram</a><a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Vídeos en YouTube</a></div></div>'
                f'{galeria("mundial", b, pc=2.4)}</article>')
