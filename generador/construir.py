@@ -708,7 +708,7 @@ def resultados_tabs(j, ident, ideal=False):
 
 def faq_bloque(items, b='', boton=True):
     mas = f'<p style="margin-top:24px"><a class="btn sec" href="{b}preguntas-frecuentes/">Todas las preguntas</a></p>' if boton else ''
-    return f'<section class="claro"><div class="wrap">{cabeza("Dudas", "Lo que más", "nos preguntan.")}{faq_html(items)}{mas}</div></section>'
+    return f'<section class="claro"><div class="wrap">{cabeza("Dudas frecuentes", "Lo que más", "nos preguntan.")}{faq_html(items)}{mas}</div></section>'
 
 
 def faq_de(*preguntas):
