@@ -1171,3 +1171,13 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .banda-gala>*{position:relative;z-index:1}
 .banda-gala .gala-marca{position:absolute;z-index:-1;left:auto;right:0;width:min(240px,46%);opacity:.08}
 @media(max-width:900px){.banda-gala .gala-marca{width:150px;top:22%}}
+
+/* Gala: foto del salón dentro de la cabecera con la etiqueta de premios encima (presi, 21/12/2026) */
+.gala-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;gap:clamp(20px,3vw,40px)}
+.gala-hero .gh-texto{position:relative}
+.gala-hero .hechos{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.gh-foto{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(233,185,74,.3);min-height:280px}
+.gh-foto img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gh-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.55),transparent 40%)}
+.gh-foto .chip{position:absolute;left:14px;top:14px;z-index:1;background:rgba(20,16,8,.82);backdrop-filter:blur(6px)}
+@media(max-width:900px){.gala-hero{grid-template-columns:1fr}.gh-foto{aspect-ratio:3/2;min-height:0}}
