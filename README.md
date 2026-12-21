@@ -14,3 +14,5 @@ python generador/actualizar.py --bot "D:/CLAUDE CEREBRO/bot telegram/liga-pava-p
 ```
 
 Pendiente de confirmar (no se publica hasta entonces): ver `pendiente` en `datos/liga.json`.
+
+Artículo de jornada (qué datos usa, cuándo cambia de versión, qué páginas toca y qué falta): [ARTICULO_JORNADA.md](ARTICULO_JORNADA.md)
