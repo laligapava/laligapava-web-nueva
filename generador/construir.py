@@ -1610,7 +1610,7 @@ def gala():
               + '<div class="lugar-gala">' + (f'<div class="lg-car reveal"><div class="lg-pista" tabindex="0" aria-label="Fotos del hotel: desliza para ver la sala por dentro">'
                   f'<figure><img src="../{g["foto"]}" alt="{e(g.get("lugar_largo", g["lugar"]))}, {e(g["ciudad"])}: exterior" width="1024" height="683" loading="lazy"><figcaption>Exterior</figcaption></figure>'
                   + (f'<figure><img src="../{g["foto_interior"]}" alt="Sala del {e(g.get("lugar_largo", g["lugar"]))} por dentro, donde se celebra la Gala Pava" width="1400" height="934" loading="lazy"><figcaption>La sala por dentro</figcaption></figure>' if g.get('foto_interior') else '')
-                  + '</div><button class="lg-sig" type="button" aria-label="Ver la sala por dentro">Desliza ›</button><div class="lg-pts"><i class="on"></i><i></i></div></div>' if g.get('foto') else '')
+                  + '</div><button class="lg-ant" type="button" aria-label="Ver el exterior">‹</button><button class="lg-sig" type="button" aria-label="Ver la sala por dentro">Ver la sala ›</button><div class="lg-pts"><i class="on"></i><i></i></div></div>' if g.get('foto') else '')
               + (mapa_punto(g.get('lugar_largo', g['lugar']), g['ciudad'], g['lat'], g['lng'], g['mapa'], 'Mapa del lugar de la Gala Pava') if g.get('lat') else '') + '</div>'
               + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in g.get('incluye', [])]) if g.get('incluye') else '') + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'

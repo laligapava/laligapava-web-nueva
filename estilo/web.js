@@ -265,4 +265,10 @@ document.querySelectorAll('.lg-car').forEach(function(c){
   function act(){var i=Math.round(p.scrollLeft/p.clientWidth);pts.forEach(function(x,k){x.classList.toggle('on',k===i)});c.classList.toggle('fin',i>=pts.length-1)}
   p.addEventListener('scroll',act,{passive:true});
   if(b)b.addEventListener('click',function(){p.scrollBy({left:p.clientWidth,behavior:'smooth'})});
+  var a=c.querySelector('.lg-ant'); if(a)a.addEventListener('click',function(){p.scrollBy({left:-p.clientWidth,behavior:'smooth'})});
+  /* PC: arrastrar con el ratón dentro del panel */
+  var x0=null,s0=0;
+  p.addEventListener('pointerdown',function(ev){if(ev.pointerType!=='mouse')return;x0=ev.clientX;s0=p.scrollLeft;p.classList.add('arr');ev.preventDefault()});
+  window.addEventListener('pointermove',function(ev){if(x0===null)return;p.scrollLeft=s0-(ev.clientX-x0)});
+  window.addEventListener('pointerup',function(ev){if(x0===null)return;var d=ev.clientX-x0;x0=null;p.classList.remove('arr');var i=Math.round(s0/p.clientWidth)+(d<-40?1:d>40?-1:0);p.scrollTo({left:Math.max(0,i)*p.clientWidth,behavior:'smooth'})});
 });
