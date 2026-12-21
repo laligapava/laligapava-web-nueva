@@ -466,11 +466,12 @@
    ]
   ],
   "_cita_descuentos": "Presi, 21/12/2026: «campeones de invierno 10% en todas las categorías (en sant Boi ascienden) ; campeón de sant Boi otro 10% y ascenso (repartirnos 10% de sant Boi en definitiva); informar que se aplica a la proporción del primer split , (aunque cojan temporada completa es solo del importe del primer split proporcional)».",
+  "_cita_santboi": "Presi, 21/12/2026: «No suma 20% en la de sant Boi porque en invierno ya asciende... entonces opta a 10% y ascenso como campeón invierno».",
   "premios_valor": [
    [
     "Campeón de invierno",
     "10 % descuento",
-    "En todas las ligas, sobre el importe del primer split de la próxima temporada."
+    "En todas las ligas, sobre el primer split de la próxima temporada. En Sant Boi, además, ascenso a la Superliga."
    ],
    [
     "Campeón de la Superliga",
@@ -480,7 +481,7 @@
    [
     "Campeón de las ligas de Sant Boi",
     "10 % descuento",
-    "Y ascenso a la Superliga. Con el de invierno, hasta el 20 % del primer split."
+    "Y ascenso a la Superliga. No se acumula con el de invierno: ese campeón ya ha subido."
    ],
    [
     "Campeón de la Copa Oro",
