@@ -888,9 +888,9 @@ def portada():
 <div class="medios"><a class="btn sec" href="sedes/">Ver las sedes</a></div></div></section>
 
 <section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="gala-marca" aria-hidden="true">{ico("trofeo")}</span><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
-{hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Premios', 'Más de ' + eur_txt(valor_premios()[1]))])}
+{hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Dress code', 'Formal')])}
 <a class="btn" href="gala/" style="margin-top:22px">Ver la gala</a></div>
-<figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
+<figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
 {faq_bloque(items)}"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
