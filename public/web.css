@@ -1236,7 +1236,6 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .norma ul b{color:var(--txt)}
 .norma>ul:last-child{padding-bottom:20px}
 .faq-tema{margin-top:34px}.faq-tema .mini{display:flex;align-items:center;gap:16px;margin:0 0 14px}.faq-tema .mini:after{content:"";flex:1;height:1px;background:var(--line)}
-.pie-h2{margin-top:22px}
 /* Diez apartados en el menú: más juntos y sin aplastar la marca ni el botón */
 .top .marca,.top .btn{flex:none}
 @media(min-width:1181px){.menu a{padding:8px 8px;font-size:14px}.top .wrap{gap:12px}}
