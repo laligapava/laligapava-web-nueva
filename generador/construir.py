@@ -380,6 +380,8 @@ def gala_schema():
 # mantenlo … ten en cuenta tiki taka para imitar estructura visual». Poca letra a la vista; las respuestas largas viven en las
 # preguntas desplegables (FAQPage), en los datos estructurados y en llms.txt.
 ICON = {
+    'video': '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
+    'carrusel': '<rect x="8" y="3" width="13" height="13" rx="2.5"/><path d="M16 20.5H6A2.5 2.5 0 0 1 3.5 18V8"/>',
     'expandir': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     'silbato': '<circle cx="8" cy="14" r="5"/><path d="M11.5 10.5H21V14h-6"/><path d="M5 5l2 2"/>',
     'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
@@ -1430,14 +1432,26 @@ def videos_html(j):
 
 
 def instagram_html(j):
-    """Publicaciones de Instagram de la jornada, integradas con el reproductor oficial (se carga al llegar a la sección)."""
-    ps = [p for p in j['instagram'] if p.get('url')]
-    if not ps:
+    """Publicaciones de Instagram de la jornada como portadas propias, iguales y redondeadas (presi, 21/12/2026: «la posicion más
+    armónica de los post de instagram en las cronicas de la jornada como hace mipequeñafabrica, fijate que las pone redondeadas y sin
+    esos acabados que sobresalen»). Las portadas las baja generador/portadas_ig.py; al tocar se abre la publicación."""
+    f = os.path.join(RAIZ, 'datos', 'instagram-portadas.json')
+    ind = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    caj, n = '', 0
+    for p in j['instagram']:
+        c = (p.get('url') or '').rstrip('/').split('/')[-1]
+        if c not in ind or not os.path.exists(os.path.join(PUB, 'assets', 'ig', c + '.jpg')):
+            continue
+        x, n = ind[c], n + 1
+        que = {'video': 'Vídeo', 'carrusel': 'Carrusel'}.get(x['tipo'], 'Publicación')
+        # `pos`: encuadre vertical a mano cuando el recorte 4:5 de un reel cortaría una cara
+        caj += (f'<a class="ig reveal" href="{p["url"]}" target="_blank" rel="noopener" aria-label="{que} de Instagram: {e(p["titulo"][:90])}">'
+                f'<img src="../../assets/ig/{c}.jpg" alt="{e(p["titulo"][:90])}" width="{x["w"]}" height="{x["h"]}" loading="lazy" style="object-position:50% {x.get("pos", 45)}%">'
+                + (f'<span class="ig-t">{ico(x["tipo"])}</span>' if x['tipo'] != 'imagen' else '') + '</a>')
+    if not n:
         return ''
-    caj = ''.join(f'<div class="ig reveal"><iframe data-src="{p["url"].rstrip("/")}/embed/" title="{e(p["titulo"][:80])}" loading="lazy" allowtransparency="true"></iframe>'
-                  f'<a href="{p["url"]}" rel="noopener">Ver en Instagram</a></div>' for p in ps)
     return (f'<section class="claro"><div class="wrap">{cabeza("Instagram", "Lo mejor", "de la jornada.", "Goles, resultados y los mejores momentos en @laligapava.")}'
-            f'<div class="igs desliza">{caj}</div></div></section>')
+            f'<div class="igs n{n}">{caj}</div></div></section>')
 
 
 # ---------- Cabecera de cada jornada (presi, 20/12/2026: «el resumen superior … más artístico … goles totales y el recuento fotos … los 3 mvps de esa jornada de cada liga») ----------
@@ -1848,7 +1862,7 @@ def cookies():
          '<ul><li><b>Google Fonts</b>: los tipos de letra.</li><li><b>MapLibre</b> (desde unpkg), <b>CARTO</b> y <b>OpenStreetMap</b>: el mapa de las sedes.</li>'
          '<li><b>Klasifica</b>: los escudos de los equipos y los datos de la liga.</li><li><b>YouTube</b>: las miniaturas de los vídeos.</li></ul>'),
         ('Vídeos de YouTube', '<p>Los directos y vídeos no se cargan hasta que pulsas sobre ellos, y entonces se abren en el modo de privacidad mejorada de YouTube (youtube-nocookie.com).</p>'),
-        ('Publicaciones de Instagram', '<p>En la página de cada jornada mostramos publicaciones de nuestro Instagram. Cuando se cargan, Instagram (Meta) puede usar sus propias cookies según su política de privacidad, ajena a La Liga Pava.</p>'),
+        ('Publicaciones de Instagram', '<p>En la página de cada jornada mostramos la portada de publicaciones de nuestro Instagram. Son imágenes guardadas en esta web: no cargan nada de Instagram. Al tocarlas se abre Instagram (Meta), con su propia política de cookies y privacidad.</p>'),
         ('Enlaces externos', '<p>Algunos botones llevan a otros servicios: Instagram, Facebook, LinkedIn, YouTube, Twitch, WhatsApp, Klasifica, Fillout y Google Maps. Al entrar en ellos se aplican sus propias políticas de cookies y privacidad.</p>'),
         ('Cómo controlarlas', '<p>Puedes bloquear o borrar las cookies de cualquier web desde la configuración de tu navegador. La web de La Liga Pava funciona igual con todas bloqueadas.</p>'),
         ('Contacto', f'<p>Si tienes cualquier duda sobre esta política, escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'),

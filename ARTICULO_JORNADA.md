@@ -156,3 +156,13 @@ se relanza con `gh workflow run vista-previa.yml`, porque «rerun --failed» fal
 | **El bot no lanza `actualizar.py`** | La web solo se actualiza cuando se lanza a mano | Que lo lance tras cada descarga de Klasifica, álbum nuevo de Facebook o vídeo nuevo, y mande la línea VERSION con dos botones: Publicar / Ahora no |
 | Instagram se refresca solo cuando el bot usa el informe | Una publicación nueva puede tardar hasta un día en salir | Refrescar `medios.json` en la misma pasada de `actualizar.py` |
 | Copa Pava (Oro y Plata) sin cuadrante | La copa no tiene línea de progreso | El presi lo deja de momento (21/12/2026) |
+
+## Portadas de Instagram (24/12/2026)
+
+La crónica ya no incrusta el reproductor de Instagram: enseña portadas propias, iguales (4:5), redondeadas y centradas, que abren la
+publicación. Presi, 21/12/2026: «la posicion más armónica de los post de instagram en las cronicas de la jornada como hace
+mipequeñafabrica, fijate que las pone redondeadas y sin esos acabados que sobresalen».
+
+- `generador/portadas_ig.py` baja las que faltan a `public/assets/ig/<código>.jpg` y apunta el tipo en `datos/instagram-portadas.json`.
+  `sincronizar.py` lo lanza al final. Solo lectura; si falla, la web se construye igual y esa publicación no sale.
+- `pos` en `instagram-portadas.json`: encuadre vertical a mano (0 arriba, 100 abajo; por defecto 45) si el recorte de un reel corta una cara.

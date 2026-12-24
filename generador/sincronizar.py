@@ -550,6 +550,8 @@ def main():
         escribe(os.path.join(DATOS, 'versiones.json'), versiones)
     for x in avisos:
         print('AVISO:', x)
+    from portadas_ig import portadas  # portadas de Instagram que falten (no cambia la versión)
+    portadas(a.bot)
     print('VERSION: ' + ' · '.join(cambios) if cambios else 'SIN CAMBIOS')
 
 
