@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+import unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(RAIZ, 'public')
@@ -39,7 +40,7 @@ PAGINAS = []  # (ruta, lastmod, imágenes)
 OG_IMG = {'gala/': 'assets/eventos/final-copa-t4-020.jpg', 'eventos/': 'assets/eventos/final-copa-t4-018.jpg'}
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
 MENU = [('Competiciones', 'competiciones/'), ('Eventos', 'eventos/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
-        ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Nosotros', 'nosotros/')]
+        ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Normativa', 'normativa/'), ('Nosotros', 'nosotros/')]  # presi, 24/12/2026: normativa en el menú y nosotros lo último
 
 
 def eur(n):
@@ -75,9 +76,9 @@ def enlaza_texto(h, palabra, url, externo=True):
     for trozo in re.split(r'(<[^>]+>)', h):
         if trozo.startswith('<'):
             t = trozo.lower()
-            if re.match(r'<(a|script|style|button|title|h1|h2)[\s>]', t):
+            if re.match(r'<(a|script|style|button|title|h1|h2|summary)[\s>]', t):
                 dentro += 1
-            elif re.match(r'</(a|script|style|button|title|h1|h2)>', t):
+            elif re.match(r'</(a|script|style|button|title|h1|h2|summary)>', t):
                 dentro = max(0, dentro - 1)
             out.append(trozo)
         else:
@@ -92,9 +93,9 @@ def enlaza_klasifica(h):
     for trozo in re.split(r'(<[^>]+>)', h):
         if trozo.startswith('<'):
             t = trozo.lower()
-            if re.match(r'<(a|script|style|button|title)[\s>]', t):
+            if re.match(r'<(a|script|style|button|title|summary)[\s>]', t):
                 dentro += 1
-            elif re.match(r'</(a|script|style|button|title)>', t):
+            elif re.match(r'</(a|script|style|button|title|summary)>', t):
                 dentro = max(0, dentro - 1)
             out.append(trozo)
         else:
@@ -224,7 +225,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
 <div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li><li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
-<div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
+<div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul><h3 class="pie-h2">Nosotros</h3><ul><li><a href="{b}nosotros/">Quiénes somos</a></li></ul></div>
 <div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}</ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
 <script src="{b}web.js?v={VER}" defer></script>
@@ -311,7 +312,7 @@ def faq_items():
         ('¿La equipación está incluida?', L['precio']['equipacion']),
         ('¿Qué es un split y en qué se diferencia de la temporada?', f"La temporada se divide en {P0['splits_por_temporada']} splits, dos mitades de la liga: el primero arranca en septiembre y el segundo en enero. Puedes pagar split a split ({eur(TURNO['manana']['split'])} de mañana y {eur(TURNO['tarde']['split'])} de tarde en fútbol 7, {eur(TURNO['f5']['split'])} en fútbol 5) o la temporada completa de una vez ({eur(TURNO['manana']['temporada'])}, {eur(TURNO['tarde']['temporada'])} y {eur(TURNO['f5']['temporada'])}), que sale {eur(TURNO['manana']['ahorro_temporada'])} más barata. Entre un split y otro se reajusta el nivel de las ligas."),
         ('¿Cuántos jugadores puede tener un equipo?', 'Hasta 16 fichas en fútbol 7 y hasta 12 en fútbol 5, con 3 fichajes incluidos durante la temporada. El precio es el mismo tengas los jugadores que tengas.'),
-        ('¿Cuándo se juega?', f"La temporada va {L['temporada'][3:].lower() if L['temporada'].startswith('De ') else L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados: cada liga juega siempre el mismo día. Hay dos niveles: Superliga (alto, en La Pava Stadium) y Liga Oro (intermedio, en el Constantí Miranda). El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
+        ('¿Cuándo se juega?', f"{L['temporada']} El fútbol 7 se juega los domingos de 12 a 16 h (mañana) y de 16 a 21 h (tarde), y desde septiembre de 2027 también los sábados: cada liga juega siempre el mismo día. Hay dos niveles: Superliga (alto, en La Pava Stadium) y Liga Oro (intermedio, en el Constantí Miranda). El fútbol 5 se juega martes y miércoles de 19 a 23 h en La Pava Stadium. La segunda parte de la {L['temporada_actual']['nombre']} arranca el {L['temporada_actual']['vuelta_texto']}."),
         # Presi, 19/12/2026: «no se anulan partidos, el calendario es anual desde que empieza la liga con las preferencias horarias
         # que se detallan al inicio, se juegan 3 domingos al mes y se descansa 1, evitando festivos locales o fechas comprometidas /
         # solo se anulan por causas mayores como efectos meteorologicos y se recuperaria en jornada de descanso».
@@ -336,8 +337,52 @@ def faq_items():
     ]
 
 
+# Presi, 24/12/2026: «me gustaria que el diseño de todas las preguntas frecuentes fueran como la normativa, que se vea bonito y con
+# separadores si precisas indexados por *». Tarjeta con icono, línea de resumen y respuesta en puntos, una idea por punto.
+FAQ_FICHA = {  # pregunta → (icono, resumen)
+    '¿Qué hace diferente a La Liga Pava?': ('mic', 'Todos los partidos, narrados en directo.'),
+    '¿Qué es La Liga Pava?': ('balon', 'Fútbol 7 y fútbol 5 amateur del Baix Llobregat.'),
+    '¿Cuánto cuesta inscribir a un equipo?': ('ticket', 'Precio por equipo, no por jugador.'),
+    '¿Cuántos partidos se juegan?': ('calendario', 'El mínimo garantizado de cada liga.'),
+    '¿La equipación está incluida?': ('camiseta', 'Proveedor oficial con descuento.'),
+    '¿Qué es un split y en qué se diferencia de la temporada?': ('calendario', 'Las dos mitades de la liga y cómo se pagan.'),
+    '¿Cuántos jugadores puede tener un equipo?': ('camiseta', 'Fichas y fichajes.'),
+    '¿Cuándo se juega?': ('calendario', 'Días, horas y meses.'),
+    '¿Se anulan o aplazan partidos?': ('gota', 'Solo por causa mayor.'),
+    '¿Dónde se juega?': ('pin', 'Castelldefels y Sant Boi.'),
+    '¿Qué incluye el fútbol 5?': ('regalo', 'Casi todo lo del fútbol 7.'),
+    '¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?': ('pin', 'Las sedes y de dónde vienen los equipos.'),
+    '¿Hay liga de fútbol 5 o de fútbol sala?': ('balon', 'Entre semana, al aire libre.'),
+    '¿Hay liga femenina?': ('estrella', 'Con campo propio en Sant Boi.'),
+    '¿Qué nivel tiene cada liga?': ('grafica', 'Superliga y Liga Oro.'),
+    '¿Qué ligas hay ahora mismo?': ('trofeo', 'Las de esta temporada y las que vienen.'),
+    '¿Hay plazas libres para enero de 2027?': ('ticket', 'Las que quedan y su precio.'),
+    '¿Qué reglas tiene el fútbol 7 de La Liga Pava?': ('silbato', 'Lo básico antes de jugar.'),
+    '¿Me puede ver un ojeador de la Selección Catalana?': ('mundo', 'El camino al Mundial de fútbol 7.'),
+    '¿Qué es Pava Media?': ('camara', 'La productora de la liga.'),
+    '¿Puedo apuntarme solo, sin equipo?': ('escudo', 'Te ayudamos a encontrar equipo.'),
+    '¿Se pueden ver los partidos?': ('play', 'En Twitch, YouTube y Facebook.'),
+    '¿Cómo se reserva una plaza?': ('check', 'Sin pagar nada al rellenar el formulario.'),
+    '¿Qué es la Gala Pava?': ('trofeo', 'Fecha, lugar y premios.')}
+
+
+def faq_puntos(a):
+    """Respuesta en puntos: uno por frase. «Sí.» y «No.» van en negrita delante del primer punto."""
+    m = re.match(r'(Sí|No)[.,:] (.+)', a, re.S)
+    ini, resto = (f'<b>{m[1]}.</b> ', m[2][0].upper() + m[2][1:]) if m else ('', a)
+    fr = [x.strip() for x in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])', resto) if x.strip()]
+    return '<ul>' + ''.join(f'<li>{ini if i == 0 else ""}{e(x)}</li>' for i, x in enumerate(fr)) + '</ul>'
+
+
+def faq_tarjeta(q, a, attr='', enlace=False):
+    ic, res = FAQ_FICHA.get(q, ('check', ''))
+    n = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', q.lower()).encode('ascii', 'ignore').decode()).strip('-')
+    return (f'<details class="norma reveal{" faq-it" if attr else ""}" id="{n}"{attr}><summary>{ico(ic)}<span><b>{e(q)}</b>' + (f'<small>{e(res)}</small>' if res else '') + '</span></summary>'
+            + faq_puntos(a) + (f'<a class="norma-link" href="#{n}">Enlace a esta pregunta</a>' if enlace else '') + '</details>')
+
+
 def faq_html(items):
-    return ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
+    return '<div class="normas">' + ''.join(faq_tarjeta(q, a) for q, a in items) + '</div>'
 
 
 def faq_schema(items):
@@ -1774,11 +1819,17 @@ def preguntas():
     items = faq_items()
     chips = '<button type="button" class="chip" aria-pressed="true" data-tema="">Todas</button>' + ''.join(
         f'<button type="button" class="chip" aria-pressed="false" data-tema="{k}">{e(n)}</button>' for k, n, _ in TEMAS_FAQ)
-    lista = ''.join(f'<details class="faq-it" data-temas="{temas_de(q, a)}"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
+    # Un separador por tema; cada pregunta va en su primer tema y las etiquetas siguen filtrando por todos.
+    lista = ''
+    for k, n, _ in TEMAS_FAQ:
+        suyas = [(q, a) for q, a in items if temas_de(q, a).split()[0] == k]
+        if suyas:
+            lista += f'<div class="faq-tema"><h2 class="mini">{e(n)}</h2><div class="normas">' + ''.join(
+                faq_tarjeta(q, a, f' data-temas="{temas_de(q, a)}"', True) for q, a in suyas) + '</div></div>'
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Ayuda · todo sobre la liga', 'Preguntas', 'frecuentes.', f'¿No está la tuya? Mira la <a href="../normativa/">normativa</a> o <a href="{WA}">escríbenos por WhatsApp</a>.', h='h1')
               + '<div class="buscar"><input type="search" placeholder="Busca una pregunta: precio, horario, fichas, gala…" aria-label="Buscar en las preguntas" data-buscar=".faq-it"></div>'
-              + f'<div class="chips norma-chips" data-temas-faq>{chips}</div><div class="faq">{lista}</div><p class="nota sin-res" hidden>No hay ninguna pregunta con esa palabra.</p></div></section>')
+              + f'<div class="chips norma-chips" data-temas-faq>{chips}</div>{lista}<p class="nota sin-res" hidden>No hay ninguna pregunta con esa palabra.</p></div></section>')
     pagina('preguntas-frecuentes/', 'Preguntas frecuentes sobre la liga de fútbol 7 y fútbol 5 · La Liga Pava', 'Precio, fichas, horarios, sedes, liga femenina, retransmisiones y gala: todo lo que se pregunta sobre La Liga Pava.',
            cuerpo, [faq_schema(items)], activo='preguntas-frecuentes/', migas=[('Preguntas frecuentes', 'preguntas-frecuentes/')])
 

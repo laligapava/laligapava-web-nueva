@@ -164,6 +164,10 @@
       var cont = document.createElement('div'); cont.className = 'yt yt-on'; cont.appendChild(f); b.replaceWith(cont);
     });
   });
+  // Preguntas frecuentes: el separador de un tema se esconde si no le queda ninguna pregunta a la vista
+  function temasVacios() {
+    document.querySelectorAll('.faq-tema').forEach(function (t) { t.hidden = !t.querySelector('.faq-it:not([hidden])'); });
+  }
   // Buscador de la normativa
   document.querySelectorAll('[data-buscar]').forEach(function (inp) {
     var items = document.querySelectorAll(inp.getAttribute('data-buscar')), nada = document.querySelector('.sin-res');
@@ -176,6 +180,7 @@
         if (q && ok) d.open = true; else if (!q) d.open = false;
       });
       if (nada) nada.hidden = n > 0;
+      temasVacios();
     });
   });
   // Etiquetas de las preguntas frecuentes
@@ -187,6 +192,7 @@
         c.querySelectorAll('[data-tema]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         document.querySelectorAll('.faq-it').forEach(function (d) { d.hidden = !!k && (' ' + d.getAttribute('data-temas') + ' ').indexOf(' ' + k + ' ') < 0; d.open = false; });
         var nada = document.querySelector('.sin-res'); if (nada) nada.hidden = true;
+        temasVacios();
       });
     });
   });
