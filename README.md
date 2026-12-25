@@ -22,3 +22,6 @@ Presi, 25/12/2026: «la web la puedes cambiar ya a la oficial de github pero gua
 - Se publica en https://www.laligapava.com (repositorio `laligapava/laligapava.github.io`, servido por Vercel) con `python generador/publicar_oficial.py --rama main`. El push a este repositorio NO cambia la web oficial.
 - Web anterior: rama `copia-web-anterior-2026-12-25` y etiqueta `web-anterior-2026-12-25` en ese repositorio, y `copias-seguridad/` en el disco.
 - `../auditoria.py public https://www.laligapava.com` revisa enlaces, títulos, canónicas, datos estructurados y sitemap.
+
+## Borrador: página para equipos de Barcelona (25/12/2026)
+Presi: «Prepárala y así luego veo si la publicamos». `LIGA_BORRADOR=1 python generador/construir.py` la construye en `../borrador-web/`, fuera de `public/`. Para publicarla, con su sí: `pagina_barcelona.publicada` a `true` en `datos/liga.json`, construir y `publicar_oficial.py --rama main`.

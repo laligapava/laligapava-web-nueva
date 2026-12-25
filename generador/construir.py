@@ -18,6 +18,12 @@ import unicodedata
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(RAIZ, 'public')
+# LIGA_BORRADOR=1 construye en ../borrador-web, fuera de public/, con las páginas que el presi aún no ha aprobado.
+BORRADOR = os.environ.get('LIGA_BORRADOR') == '1'
+if BORRADOR:
+    _bor = os.path.join(os.path.dirname(RAIZ), 'borrador-web')
+    shutil.copytree(PUB, _bor, dirs_exist_ok=True)
+    PUB = _bor
 L = json.load(open(os.path.join(RAIZ, 'datos', 'liga.json'), encoding='utf-8'))
 T = json.load(open(os.path.join(RAIZ, 'datos', 'temporada.json'), encoding='utf-8'))
 NORMA = json.load(open(os.path.join(RAIZ, 'datos', 'normativa.json'), encoding='utf-8'))
@@ -34,6 +40,7 @@ import hashlib
 # (presi, 19/12/2026, capturas del iPhone con la plantilla sin estilo).
 VER = hashlib.md5(b''.join(open(os.path.join(RAIZ, 'estilo', f), 'rb').read() for f in ('web.css', 'web.js'))).hexdigest()[:10]
 SEDES = {s['id']: s for s in L['sedes']}
+BCN = BORRADOR or L['pagina_barcelona']['publicada']
 e = html.escape
 PAGINAS = []  # (ruta, lastmod, imágenes)
 # Imagen al compartir cada página (SEO, 20/12/2026): una foto real de la propia página en vez del logo genérico.
@@ -231,7 +238,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li><li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
+<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
 <div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
 <div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}</ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
@@ -1080,6 +1087,14 @@ def logo_comp(c, b, t=120, cls='logo-comp'):
     return f'<img class="{cls}" src="{b}{src}" alt="Logo {e(c["nombre"])} de La Liga Pava" width="{t}" height="{t}" loading="lazy">' if src else ''
 
 
+def plazas_abiertas():
+    P = L['precios']
+    return ''.join(f'<div class="tarjeta reveal abierta t-{x.get("turno", "man")} s-{x["sede"]}">'
+                       + (f'<em class="chip et-ab">{e(x["etiqueta"])}</em>' if x.get('etiqueta') else '')
+                       + f'<h3>{e(x["liga"])}</h3><p class="ab-info"><span class="turno-tag">{e(x["dia"])} · {TURNO_TXT[x.get("turno", "man")]}</span><span class="ab-h">{e(x["horario"])}</span>{sede_tag(x)}</p>'
+                       f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
+
+
 def precios():
     """Comparativa por tarjetas con interruptor split / temporada (presi, 19/12/2026: «me gusta como tienen la comparativa de
     precios montada» en TikiTaka). Sin precio por partido ni por jugador (presi, 19/12/2026)."""
@@ -1122,10 +1137,7 @@ def precios():
     pq = ''.join(f'<div class="pq reveal"><span class="k">{e(t["corto"])}</span><b>{t["partidos_temporada"]}</b><span>partidos mínimos por temporada</span><i>{eur(t["split"])} el split</i></div>' for t in P['turnos'])
     pq = f'<div class="porque"><p class="lead">{e(P["por_que"])}</p><div class="pqs">{pq}</div></div>'
     # Presi, 20/12/2026: colores y etiqueta (precio exclusivo de apertura / última plaza).
-    abiertas = ''.join(f'<div class="tarjeta reveal abierta t-{x.get("turno", "man")} s-{x["sede"]}">'
-                       + (f'<em class="chip et-ab">{e(x["etiqueta"])}</em>' if x.get('etiqueta') else '')
-                       + f'<h3>{e(x["liga"])}</h3><p class="ab-info"><span class="turno-tag">{e(x["dia"])} · {TURNO_TXT[x.get("turno", "man")]}</span><span class="ab-h">{e(x["horario"])}</span>{sede_tag(x)}</p>'
-                       f'<div class="precio" style="font-size:44px">{eur(x["precio"])}</div><p>{e(x["detalle"])}</p><span class="k">{e(x["estado"])}</span></div>' for x in P['abiertas']['plazas'])
+    abiertas = plazas_abiertas()
     C = L['comparativa']
     # Presi, 20/12/2026: «debe ser mucho mas llamativa la nuestra … te dejo un ejemplo de klasifica que podrias adaptarlo a nuestros datos».
     LIMITADO = {'Directo', 'Estadísticas', 'Fotos'}
@@ -1425,7 +1437,8 @@ def sedes():
     tarj = ''.join(tarjeta_sede(s, f'{s["id"]}/', '../' + s['foto'], 'Ligas y cómo llegar') for s in L['sedes'])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Campos de fútbol 7 · Castelldefels y Sant Boi', 'Sedes.', '', '2 sedes y 3 campos, siempre en césped artificial.', h='h1')
               + mapa_sedes('../') + f'<div class="tarjetas" style="margin-top:14px">{tarj}</div>'
-              + f'<h2 class="mini" style="margin:44px 0 18px">Horarios por sede</h2>{horario_sedes("../")}</div></section>')
+              + f'<h2 class="mini" style="margin:44px 0 18px">Horarios por sede</h2>{horario_sedes("../")}'
+              + ('<div class="medios"><a class="btn sec" href="../liga-futbol-7-barcelona/">¿Venís de Barcelona?</a></div>' if BCN else '') + '</div></section>')
     pagina('sedes/', 'Campos de fútbol 7 en Castelldefels y Sant Boi · Sedes de La Liga Pava', 'Dónde se juega La Liga Pava: La Pava Stadium en Castelldefels (1 campo) y el Constantí Miranda en Sant Boi de Llobregat (2 campos).',
            cuerpo, activo='sedes/', migas=[('Sedes', 'sedes/')])
     norma_formato = '2 × 25 min'
@@ -1457,6 +1470,36 @@ def sedes():
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
                          **({'geo': {'@type': 'GeoCoordinates', 'latitude': s['lat'], 'longitude': s['lng']}} if s.get('lat') else {})}],
                activo='sedes/', migas=[('Sedes', 'sedes/'), (s['nombre'], ruta)])
+
+
+def barcelona():
+    """Página para equipos de Barcelona (presi, 25/12/2026: «Prepárala y así luego veo si la publicamos»). No dice que se juegue en
+    Barcelona ciudad. Se publica poniendo pagina_barcelona.publicada a true en datos/liga.json."""
+    D = L['pagina_barcelona']
+    b = '../'
+    llegar = ''
+    for s in L['sedes']:
+        v = D['llegar'][s['id']]
+        llegar += (f'<div class="tarjeta reveal s-{s["id"]}"><img class="foto" src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" loading="lazy" width="1100" height="619">'
+                   f'<span class="k sede-tag s-{s["id"]}">{e(s["ciudad"])}</span><h3>{e(s["nombre"])}</h3>'
+                   f'<ul class="bcn-ll"><li>{ico("pin")}<span><b>En coche</b>{e(v["coche"])}</span></li><li>{ico("multicampo")}<span><b>En transporte público</b>{e(v["publico"])}</span></li></ul>'
+                   f'<div class="medios"><a class="btn sec" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></div></div>')
+    items = [(q, a) for q, a in D['faq']] + faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué nivel tiene cada liga?', '¿Puedo apuntarme solo, sin equipo?', '¿Cómo se reserva una plaza?')
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero"><div><span class="eyebrow">Para equipos de Barcelona</span>'
+              f'<h1>Liga de <span class="nb">fútbol 7</span> <span class="g">cerca de Barcelona.</span></h1><p class="lead">{e(D["lead"])}</p>'
+              f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
+              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="1600" height="1066" fetchpriority="high"></div></div></section>'
+              f'<section class="claro"><div class="wrap">{cabeza("Por qué venir", "Vale la pena", "salir de la ciudad.", "Árbitros federados, fotos de cada jornada y todos los partidos narrados en directo.")}{iconos([tuple(x) for x in L["propuesta"]["puntos"]])}</div></section>'
+              f'<section><div class="wrap">{cabeza("Desde la ciudad", "Cómo llegar.", "", "Tiempos aproximados desde la plaça d’Espanya, sin tráfico.")}<div class="tarjetas">{llegar}</div></div></section>'
+              f'<section class="claro"><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div>'
+              f'<div class="medios"><a class="btn sec" href="{b}precios/">Todos los precios</a></div></div></section>'
+              f'<section><div class="wrap">{cabeza("Días y horas", "Cuándo", "se juega.", "Ahora, los domingos. Los sábados, el fútbol femenino y el fútbol 5 empiezan en septiembre de 2027.")}{horario_sedes(b)}</div></section>'
+              + faq_bloque(items, b))
+    ruta = 'liga-futbol-7-barcelona/'
+    pagina(ruta, 'Liga de fútbol 7 cerca de Barcelona · La Liga Pava', D['descripcion'], cuerpo,
+           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos de Barcelona', 'serviceType': 'Liga de fútbol 7',
+                                'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + ruta, 'areaServed': [{'@type': 'City', 'name': 'Barcelona'}, {'@type': 'AdministrativeArea', 'name': 'Baix Llobregat'}]}],
+           activo='sedes/', migas=[('Sedes', 'sedes/'), ('Desde Barcelona', ruta)])
 
 
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
@@ -1936,5 +1979,8 @@ def cookies():
 
 
 if __name__ == '__main__':
-    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies(); extras()
+    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
+    if BCN:
+        barcelona()
+    extras()
     print(f'OK {len(PAGINAS)} páginas en public/')

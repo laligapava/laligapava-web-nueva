@@ -1243,3 +1243,5 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 /* Etiquetas de preguntas iguales a las de la normativa; el + separado del borde */
 .norma-chips button.chip{font-family:var(--mono);font-size:clamp(9px,2.7vw,11px);font-weight:700;line-height:inherit}
 .norma summary{padding-right:56px}.norma summary:after{right:20px}
+
+.bcn-ll{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}.tarjeta .bcn-ll li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:0;border:0;line-height:1.45}.tarjeta .bcn-ll li::before{content:none}.bcn-ll svg{color:var(--naranja,#F26B1F);margin-top:2px}.bcn-ll b{display:block;color:var(--txt,#fff)}

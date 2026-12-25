@@ -1183,5 +1183,38 @@
  "_cita_nuevos_2": "Presi, 20/12/2026: «Cuidado porque en trofeos repites Zamora y pichichi, mantendría los de la foto y de los que no son nuevos sería el reconocimiento , selección catalana , pondría la etiqueta en el margen superior derecho que no desborde el título del box».",
  "_cita_nuevos_3": "Presi, 20/12/2026: «Premio pichichi y Zamora no son nuevos te dije». «No quites a ojeador no». «Metería también balón de oro en el apartado gala y donde pone jornada que redirija a jornada».",
  "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava».",
- "_cita_foto_horario": "Presi, 21/12/2026: «donde las sedes que abajo aparece de nuevo las fotos, meteria alguna foto de alta definicion en horizontal como fondo de agua y no la misma foto de al pista, para que no se haga repetitivo»."
+ "_cita_foto_horario": "Presi, 21/12/2026: «donde las sedes que abajo aparece de nuevo las fotos, meteria alguna foto de alta definicion en horizontal como fondo de agua y no la misma foto de al pista, para que no se haga repetitivo».",
+ "pagina_barcelona": {
+  "publicada": false,
+  "_cita": "Presi, 25/12/2026: «En unos días revisamos si al poner liga fútbol 7 Barcelona salimos de los primeros o como mejorarlo» y «Prepárala y así luego veo si la publicamos». Borrador: no se publica hasta que lo apruebe.",
+  "_fuentes": "Distancias y tiempos en coche: OSRM/OpenStreetMap, 25/12/2026, desde pl. Espanya (19,2 km y 18 min; 13,0 km y 18 min). Paradas y líneas L94, L95 y SB2 y estación FGC: OpenStreetMap, 25/12/2026. Horarios de domingo sin confirmar en AMB.",
+  "lead": "¿Tu equipo es de Barcelona y busca liga? Jugamos en Castelldefels y Sant Boi, a unos 20 minutos en coche de la plaça d’Espanya, con todos los partidos narrados en directo.",
+  "descripcion": "Liga de fútbol 7 amateur para equipos de Barcelona: campos en Castelldefels y Sant Boi, a unos 20 minutos en coche. Partidos narrados en directo.",
+  "foto": "assets/equipos-t4/t4-dom-29marzo-021.jpg",
+  "foto_alt": "Equipo de La Liga Pava en La Pava Stadium, Castelldefels",
+  "llegar": {
+   "la-pava-stadium": {
+    "coche": "Unos 19 km y 20 minutos por la C-31.",
+    "publico": "Autobús L94 desde la estación de Sants o L95 desde la plaça de Catalunya, parada La Pava."
+   },
+   "constanti-miranda": {
+    "coche": "Unos 13 km y 20 minutos por la C-31.",
+    "publico": "Tren FGC desde la plaça d’Espanya hasta Sant Boi y, desde la estación, autobús SB2."
+   }
+  },
+  "faq": [
+   [
+    "¿Se juega en Barcelona ciudad?",
+    "No. Se juega al lado, en el Baix Llobregat: en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat). Desde la plaça d’Espanya son unos 19 y 13 km."
+   ],
+   [
+    "¿Puede apuntarse un equipo de Barcelona?",
+    "Sí. En La Liga Pava ya juegan equipos de Barcelona, L’Hospitalet, Cornellà y el resto del Baix Llobregat. Las condiciones y el precio son los mismos para todos."
+   ],
+   [
+    "¿Qué campo queda más cerca de Barcelona?",
+    "El Constantí Miranda, en Sant Boi de Llobregat: unos 13 km desde la plaça d’Espanya. Es también donde hay plazas para enero de 2027."
+   ]
+  ]
+ }
 }
