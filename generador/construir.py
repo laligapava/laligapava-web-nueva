@@ -474,7 +474,7 @@ def ico(n, cls='ic'):
 
 
 ICO_INCLUYE = {'Parking incluido': 'pin', 'Detalle de bienvenida': 'regalo', 'Agua': 'gota', 'Photocall': 'camara', 'Filmmaker': 'play',
-               'Vestuarios con duchas': 'camiseta', 'Parking de fácil acceso': 'pin', 'Restauración': 'copa'}
+               'Vestuarios con duchas': 'camiseta', 'Parking de fácil acceso': 'pin', 'Restauración': 'copa', 'Parking propio gratuito': 'pin', 'Bar en todas las jornadas': 'copa'}
 
 
 def nuevo(t):
@@ -1482,13 +1482,13 @@ def barcelona():
         v = D['llegar'][s['id']]
         llegar += (f'<div class="tarjeta reveal s-{s["id"]}"><img class="foto" src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" loading="lazy" width="1100" height="619">'
                    f'<span class="k sede-tag s-{s["id"]}">{e(s["ciudad"])}</span><h3>{e(s["nombre"])}</h3>'
-                   f'<ul class="bcn-ll"><li>{ico("pin")}<span><b>En coche</b>{e(v["coche"])}</span></li><li>{ico("multicampo")}<span><b>En transporte público</b>{e(v["publico"])}</span></li></ul>'
+                   f'<ul class="bcn-ll"><li>{ico("pin")}<span><b>En coche</b>{e(v["coche"])}</span></li><li>{ico("multicampo")}<span><b>En transporte público</b>{e(v["publico"])}</span></li>' + ''.join(f'<li>{ico(i)}<span><b>{e(t)}</b>{e(x)}</span></li>' for i, t, x in D["servicios"]) + '</ul>'
                    f'<div class="medios"><a class="btn sec" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></div></div>')
     items = [(q, a) for q, a in D['faq']] + faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué nivel tiene cada liga?', '¿Puedo apuntarme solo, sin equipo?', '¿Cómo se reserva una plaza?')
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero"><div><span class="eyebrow">Para equipos de Barcelona</span>'
-              f'<h1>Liga de <span class="nb">fútbol 7</span> <span class="g">cerca de Barcelona.</span></h1><p class="lead">{e(D["lead"])}</p>'
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero bcn-hero"><div><span class="eyebrow">Para equipos de Barcelona</span>'
+              f'<h1><span class="nb">Liga de fútbol 7</span><br> <span class="g">cerca de<br> Barcelona</span></h1><p class="lead">{e(D["lead"])}</p>'
               f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
-              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="1600" height="1066" fetchpriority="high"></div></div></section>'
+              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="1000" height="1381" fetchpriority="high"></div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Por qué venir", "Vale la pena", "salir de la ciudad.", "Árbitros federados, fotos de cada jornada y todos los partidos narrados en directo.")}{iconos([tuple(x) for x in L["propuesta"]["puntos"]])}</div></section>'
               f'<section><div class="wrap">{cabeza("Desde la ciudad", "Cómo llegar.", "", "Tiempos aproximados desde la plaça d’Espanya, sin tráfico.")}<div class="tarjetas">{llegar}</div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div>'
@@ -1929,6 +1929,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Eventos]({URL}/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
+- [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios
 - [Equipos]({URL}/equipos/): los {len(EQ['equipos'])} equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
 - [Jornadas y clasificación]({URL}/jornadas/){f": la última es la jornada {ult['jornada']} ({fecha_es(ult['fecha'])})." if ult else ''}
 - [Gala Pava]({URL}/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).

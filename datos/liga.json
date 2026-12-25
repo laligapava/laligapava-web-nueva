@@ -53,11 +53,12 @@
    "texto": "El estadio de casa en Castelldefels: aquí se juega la Superliga, los domingos y, desde septiembre de 2027, también los sábados, además del fútbol 5 entre semana.",
    "servicios": [
     "Vestuarios con duchas",
-    "Parking de fácil acceso",
-    "Restauración"
+    "Parking propio gratuito",
+    "Bar en todas las jornadas"
    ],
    "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración».",
-   "foto_horario": "assets/sedes/horario-la-pava-stadium.jpg"
+   "foto_horario": "assets/sedes/horario-la-pava-stadium.jpg",
+   "_cita_parking": "Presi, 25/12/2026: «ambos campos añadiría que hay parking propio gratuito y bar durante todas las jornadas para sumar fiabilidad»."
   },
   {
    "id": "constanti-miranda",
@@ -74,15 +75,16 @@
    "_coords": "Pin del enlace de Google Maps de la propia liga (maps.app.goo.gl/BoBrGZhjnXJQdW6YA), comprobado con OpenStreetMap el 19/12/2026.",
    "servicios": [
     "Vestuarios con duchas",
-    "Parking de fácil acceso",
-    "Restauración"
+    "Parking propio gratuito",
+    "Bar en todas las jornadas"
    ],
    "_cita_servicios": "Presi, 19/12/2026: «igual que en los campos que hay vestuarios con duchas, parking facil acceso y restauración».",
    "campo_de_nivel": {
     "fem": 2
    },
    "_cita_campos": "Presi, 21/12/2026: «meter en campo 1 y campo 2 (en el 2 es el femenino, tanto sabado como domingo)». El resto de ligas, campo 1.",
-   "foto_horario": "assets/sedes/horario-constanti-miranda.jpg"
+   "foto_horario": "assets/sedes/horario-constanti-miranda.jpg",
+   "_cita_parking": "Presi, 25/12/2026: «ambos campos añadiría que hay parking propio gratuito y bar durante todas las jornadas para sumar fiabilidad»."
   }
  ],
  "competiciones": [
@@ -1185,13 +1187,13 @@
  "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava».",
  "_cita_foto_horario": "Presi, 21/12/2026: «donde las sedes que abajo aparece de nuevo las fotos, meteria alguna foto de alta definicion en horizontal como fondo de agua y no la misma foto de al pista, para que no se haga repetitivo».",
  "pagina_barcelona": {
-  "publicada": false,
+  "publicada": true,
   "_cita": "Presi, 25/12/2026: «En unos días revisamos si al poner liga fútbol 7 Barcelona salimos de los primeros o como mejorarlo» y «Prepárala y así luego veo si la publicamos». Borrador: no se publica hasta que lo apruebe.",
   "_fuentes": "Distancias y tiempos en coche: OSRM/OpenStreetMap, 25/12/2026, desde pl. Espanya (19,2 km y 18 min; 13,0 km y 18 min). Paradas y líneas L94, L95 y SB2 y estación FGC: OpenStreetMap, 25/12/2026. Horarios de domingo sin confirmar en AMB.",
   "lead": "¿Tu equipo es de Barcelona y busca liga? Jugamos en Castelldefels y Sant Boi, a unos 20 minutos en coche de la plaça d’Espanya, con todos los partidos narrados en directo.",
   "descripcion": "Liga de fútbol 7 amateur para equipos de Barcelona: campos en Castelldefels y Sant Boi, a unos 20 minutos en coche. Partidos narrados en directo.",
-  "foto": "assets/equipos-t4/t4-dom-29marzo-021.jpg",
-  "foto_alt": "Equipo de La Liga Pava en La Pava Stadium, Castelldefels",
+  "foto": "assets/equipo-barcelona-hero.jpg",
+  "foto_alt": "Jugador a punto de chutar en un partido de La Liga Pava en el Constantí Miranda, Sant Boi",
   "llegar": {
    "la-pava-stadium": {
     "coche": "Unos 19 km y 20 minutos por la C-31.",
@@ -1214,6 +1216,23 @@
    [
     "¿Qué campo queda más cerca de Barcelona?",
     "El Constantí Miranda, en Sant Boi de Llobregat: unos 13 km desde la plaça d’Espanya. Es también donde hay plazas para enero de 2027."
+   ],
+   [
+    "¿Hay parking y bar en los campos?",
+    "Sí. En La Pava Stadium y en el Constantí Miranda hay parking propio gratuito, bar abierto en todas las jornadas y vestuarios con duchas."
+   ]
+  ],
+  "_cita_aprobada": "Presi, 25/12/2026: «Intentaría el título ponerlo Liga de fútbol 7 / cerca de / Barcelona», «Lo has puesto correcto», «Perfecto donde quieres publicarlos , la foto metería alguna de acción en vertical sin la marca de agua».",
+  "servicios": [
+   [
+    "pin",
+    "Parking",
+    "Propio y gratuito."
+   ],
+   [
+    "copa",
+    "Bar",
+    "Abierto en todas las jornadas."
    ]
   ]
  }

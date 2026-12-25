@@ -23,5 +23,5 @@ Presi, 25/12/2026: «la web la puedes cambiar ya a la oficial de github pero gua
 - Web anterior: rama `copia-web-anterior-2026-12-25` y etiqueta `web-anterior-2026-12-25` en ese repositorio, y `copias-seguridad/` en el disco.
 - `../auditoria.py public https://www.laligapava.com` revisa enlaces, títulos, canónicas, datos estructurados y sitemap.
 
-## Borrador: página para equipos de Barcelona (25/12/2026)
-Presi: «Prepárala y así luego veo si la publicamos». `LIGA_BORRADOR=1 python generador/construir.py` la construye en `../borrador-web/`, fuera de `public/`. Para publicarla, con su sí: `pagina_barcelona.publicada` a `true` en `datos/liga.json`, construir y `publicar_oficial.py --rama main`.
+## Página para equipos de Barcelona (publicada el 25/12/2026)
+Aprobada por el presi el 25/12/2026 (citas en `pagina_barcelona` de `datos/liga.json`). Para quitarla: `publicada` a `false` y borrar `public/liga-futbol-7-barcelona/`. `LIGA_BORRADOR=1` construye en `../borrador-web/` las páginas sin aprobar.
