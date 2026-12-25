@@ -1486,7 +1486,7 @@ def barcelona():
                    f'<div class="medios"><a class="btn sec" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></div></div>')
     items = [(q, a) for q, a in D['faq']] + faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué nivel tiene cada liga?', '¿Puedo apuntarme solo, sin equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero bcn-hero"><div><span class="eyebrow">Para equipos de Barcelona</span>'
-              f'<h1><span class="nb">Liga de fútbol 7</span><br> <span class="g">cerca de<br> Barcelona</span></h1><p class="lead">{e(D["lead"])}</p>'
+              f'<h1><span class="nb">Liga de fútbol 7</span><br> <span class="g nb">cerca de Barcelona</span></h1><p class="lead">{e(D["lead"])}</p>'
               f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
               f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="1000" height="1381" fetchpriority="high"></div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Por qué venir", "Vale la pena", "salir de la ciudad.", "Árbitros federados, fotos de cada jornada y todos los partidos narrados en directo.")}{iconos([tuple(x) for x in L["propuesta"]["puntos"]])}</div></section>'
