@@ -1,7 +1,7 @@
 {
  "_doc": "Datos oficiales de La Liga Pava para la web. Un dato, un sitio: todo lo que la web afirma sale de aquí (o de datos/jornadas/ y datos/temporada.json, que escribe generador/sincronizar.py). Confirmados por el presi el 17 y el 19/12/2026. Lo que está en 'pendiente' no se publica.",
  "nombre": "La Liga Pava",
- "url": "https://laligapava.com",
+ "url": "https://www.laligapava.com",
  "fundacion": 2023,
  "fundador": "Joan Mora",
  "temporada_actual": {

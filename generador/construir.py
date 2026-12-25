@@ -43,6 +43,13 @@ MENU = [('Competiciones', 'competiciones/'), ('Eventos', 'eventos/'), ('Precios'
         ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Normativa', 'normativa/'), ('Nosotros', 'nosotros/')]  # presi, 24/12/2026: normativa en el menú y nosotros lo último
 
 
+def medida_img(ruta):
+    """ancho y alto reales, para que la página no salte al cargar"""
+    from PIL import Image
+    w, h = Image.open(ruta).size
+    return f' width="{w}" height="{h}"'
+
+
 def eur(n):
     return f'{n:,}'.replace(',', '.') + ' €'
 
@@ -1638,7 +1645,7 @@ def nosotros():
     n = L['nosotros']
     staff = ''.join(f'<figure class="persona reveal"><img src="../{f}" alt="{e(a)}" width="320" height="320" loading="lazy"{" class=flip-x" if "janna" in f else ""}>'
                     f'<figcaption><b>{e(a)}</b><span>{e(c)}</span></figcaption></figure>' for a, c, f in n['staff'])
-    marcas = ''.join((f'<a href="{u}" rel="noopener" title="{e(a)}">' if u else f'<span title="{e(a)}">') + f'<img src="../assets/marcas/{f}" alt="{e(a)}" loading="lazy">' + ('</a>' if u else '</span>')
+    marcas = ''.join((f'<a href="{u}" rel="noopener" title="{e(a)}">' if u else f'<span title="{e(a)}">') + f'<img src="../assets/marcas/{f}" alt="{e(a)}" loading="lazy"{medida_img(os.path.join(PUB, 'assets', 'marcas', f))}>' + ('</a>' if u else '</span>')
                      for a, f, u in n['marcas'])
     c = L['contacto']
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f'Desde {L["fundacion"]}', 'Nosotros.', '', f'{e(L["propuesta"]["corta"])} La organiza un equipo pequeño que vive el fútbol amateur del Baix Llobregat, con su propia productora, Pava Media.', h='h1')

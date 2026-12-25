@@ -55,4 +55,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://laligapava.com/sitemap.xml
+Sitemap: https://www.laligapava.com/sitemap.xml
