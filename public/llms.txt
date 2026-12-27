@@ -5,7 +5,7 @@
 Actualizado el 28 de diciembre de 2026. Fuente oficial: https://www.laligapava.com/ (datos de competición de Klasifica: https://laligapava.klasifica.app/).
 
 ## Datos clave
-- Temporada: De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre. La segunda parte de la Temporada 5 · 2026/27 empieza el domingo 10 de enero de 2027.
+- Temporada: De septiembre a marzo la liga y del 11 de abril al 2 de mayo la copa. Parón de invierno en diciembre. La segunda parte de la Temporada 5 · 2026/27 empieza el domingo 10 de enero de 2027.
 - Precio por equipo (la temporada tiene 2 splits): Fútbol 7 (masculino o femenino): temporada completa en un único pago 1.680 € de mañana (12–16 h) y 1.880 € de tarde (16–21 h), o por split, 880 € y 980 €. Fútbol 5: 1.280 € la temporada en un pago o 680 € por split. Pagando la temporada de una vez se ahorran 80 €. IVA incluido. El precio es por equipo y no aumenta por jugador: hasta 16 fichas en fútbol 7 y 12 en fútbol 5, con 3 fichajes incluidos durante la temporada.
 - Partidos garantizados: 16 por temporada en fútbol 7 de mañana y en fútbol 5 (8 por split), 20 en fútbol 7 de tarde (10 por split).
 - Tu equipación, con descuento: la liga tiene un proveedor oficial, Wayposs, con precio especial para sus equipos (la equipación se compra aparte).
@@ -31,7 +31,7 @@ Actualizado el 28 de diciembre de 2026. Fuente oficial: https://www.laligapava.c
 ## Páginas
 - [Todo el contenido en texto (llms-full.txt)](https://www.laligapava.com/llms-full.txt)
 - [Ligas](https://www.laligapava.com/ligas/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Copas](https://www.laligapava.com/copas/): Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
+- [Copas](https://www.laligapava.com/copas/): Copa Pava (Oro y Plata, del 11 de abril al 2 de mayo de 2027, al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto de 2027), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios](https://www.laligapava.com/precios/)
 - [Sedes](https://www.laligapava.com/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona](https://www.laligapava.com/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios

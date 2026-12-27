@@ -1240,8 +1240,8 @@ def galeria(clave, b, cls='ev-galeria', n=None, pc=3.2):
 EV_ICO = {'Qué es': 'balon', 'Quién juega': 'escudo', 'Formato': 'copa', 'Premio': 'trofeo', 'Inscripción': 'ticket'}  # presi, 21/12/2026: «algo mas de iconos minimalistas»
 
 
-# Google exige fecha de inicio en cada evento. La Copa entra aquí cuando el presi dé el día exacto de abril.
-EV_FECHAS = {'liga': {'startDate': '2026-09-13'}, 'mundial': {'startDate': '2027-08-27', 'endDate': '2027-08-29'}}
+# Google exige fecha de inicio en cada evento. Presi, 28/12/2026: «la copa empieza 11 abril hasta 2 mayo 2027 // mundial 27 agosto a 29 agosto».
+EV_FECHAS = {'liga': {'startDate': '2026-09-13'}, 'copa': {'startDate': '2027-04-11', 'endDate': '2027-05-02'}, 'mundial': {'startDate': '2027-08-27', 'endDate': '2027-08-29'}}
 
 
 def eventos():
@@ -1264,7 +1264,7 @@ def eventos():
              ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({eur_txt(val["Campeón de la Copa Oro"])}) · Copa Plata: equipación ({eur_txt(val["Campeón de la Copa Plata"])})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
              ('Inscripción', f'Por equipo, desde {eur(TURNO["f5"]["split"])} el split', 'Incluida en la liga', 'Por invitación, en representación de La Liga Pava')]
     # Presi, 20/12/2026: tabla de eventos con colores como las de F7/F5 y deslizante en móvil.
-    cols = [('Liga Pava', 'Septiembre – marzo', 'ev-liga', '#liga'), ('Copa Pava', 'Abril', 'ev-copa', '#copa-pava'), ('F7 World Cup', '27 – 29 agosto', 'ev-mundial', '#f7-world-cup')]
+    cols = [('Liga Pava', 'Septiembre – marzo', 'ev-liga', '#liga'), ('Copa Pava', '11 abril – 2 mayo', 'ev-copa', '#copa-pava'), ('F7 World Cup', '27 – 29 agosto', 'ev-mundial', '#f7-world-cup')]
     tabla = '<div class="formatos ev-cols desliza">' + ''.join(
         f'<div class="formato reveal {cls}"><span class="k">{e(cuando)}</span><h3>{e(nom)}</h3><dl class="pt-filas">'
         + ''.join(f'<div><dt>{ico(EV_ICO.get(f[0], "check"))}{e(f[0])}</dt><dd>{e(f[i + 1])}</dd></div>' for f in filas if f[0] != 'Cuándo')
@@ -1278,15 +1278,15 @@ def eventos():
             + '<p class="nota">El descuento depende de la liga (Superliga o Liga Oro) y de si se acumula con el de invierno. Se aplica sobre el primer split de la próxima temporada.</p>'
             + f'<div class="medios"><a class="btn" href="{b}ligas/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
-    copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
+    copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">11 abril – 2 mayo 2027 · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
-            + hechos([('Cuándo', 'Abril'), ('Categorías', 'Oro y Plata')])
+            + hechos([('Cuándo', '11 abril – 2 mayo'), ('Categorías', 'Oro y Plata')])
             + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k} · valorado en {eur_txt(val["Campeón de la " + k])}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
             f'{galeria("copa", b, pc=2.4)}</article>')
     mundial = (f'<article class="ev reveal" id="f7-world-cup"><div class="ev-txt"><div class="ev-cab"><img class="ev-escudo" src="{b}assets/logos/f7-cup.jpg" alt="Logo F7 Cup Internacional" width="100" height="100" loading="lazy">'
-               f'<div><span class="k">27 – 29 agosto</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
+               f'<div><span class="k">27 – 29 agosto 2027</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
                + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
                + premio_linea([('Campeón del mundial', 'Inscripción gratis'), ('Todo incluido', 'Viaje y estancia')])
@@ -1295,13 +1295,13 @@ def eventos():
                f'{galeria("mundial", b, pc=2.4)}</article>')
     items = faq_de('¿Qué es la Gala Pava?', '¿Cuántos partidos se juegan?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza('Copa Pava y Mundial F7 · 2026/27', 'Copas.', '', 'Dos copas para acabar la temporada: la Copa Pava en abril, al cierre de la liga, y la F7 World Cup a finales de agosto como premio final.', h='h1')
+              + cabeza('Copa Pava y Mundial F7 · 2026/27', 'Copas.', '', 'Dos copas para acabar la temporada: la Copa Pava, del 11 de abril al 2 de mayo, y la F7 World Cup, del 27 al 29 de agosto, como premio final.', h='h1')
               + f'<div class="ev-salto"><a href="#copa-pava">Copa Pava</a><a href="#f7-world-cup">F7 World Cup</a><a href="#liga">Liga Pava</a></div>'
               + tabla + '</div></section>'
               + f'<section class="claro"><div class="wrap">{copa}</div></section><section><div class="wrap">{mundial}</div></section>'
               + f'<section class="claro"><div class="wrap">{liga}</div></section>' + faq_bloque(items, b))
     pagina('copas/', 'Copa Pava y F7 World Cup: copas de fútbol 7 · La Liga Pava',
-           'Las copas de La Liga Pava: Copa Pava (Oro y Plata) en abril, al cierre de la liga, y F7 World Cup de Barcelona del 27 al 29 de agosto. Fechas, formato y premios.',
+           'Las copas de La Liga Pava: Copa Pava (Oro y Plata), del 11 de abril al 2 de mayo, y F7 World Cup de Barcelona, del 27 al 29 de agosto de 2027.',
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': n, 'sport': 'Fútbol 7', 'description': d, 'organizer': {'@id': URL + '/#liga'},
                                             'image': [URL + '/assets/eventos/' + x[0] for x in EV_FOTOS.get(k, [])][:3] or [URL + '/assets/og-liga-pava.jpg'],
                                             'location': {'@type': 'Place', 'name': lugar, 'address': {'@type': 'PostalAddress', 'addressRegion': 'Barcelona', 'addressCountry': 'ES'}},
@@ -1933,7 +1933,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 
 ## Páginas
 - [Ligas]({URL}/ligas/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Copas]({URL}/copas/): Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
+- [Copas]({URL}/copas/): Copa Pava (Oro y Plata, del 11 de abril al 2 de mayo de 2027, al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto de 2027), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios

@@ -17,7 +17,7 @@
   "_cita_fuera_portada": "Presi, 20/12/2026: «Respecto a los +950 jugadores y +50 equipos creo que lo quitaría porque no le da valor a la web... queda mejor lo de equipos activos de abajo y los que juegan en cad campo». Fuera de la portada y de la FAQ; se mantiene solo en llms.txt.",
   "_cita_sin_cifras_portada": "Presi, 20/12/2026: «Luego también quitaría lo de 28 equipos competición y 3 sedes». La portada ya no lleva cifras bajo el hero."
  },
- "temporada": "De septiembre a marzo la liga y en abril la copa. Parón de invierno en diciembre.",
+ "temporada": "De septiembre a marzo la liga y del 11 de abril al 2 de mayo la copa. Parón de invierno en diciembre.",
  "lema": "Fútbol 7 en directo",
  "contacto": {
   "whatsapp": "+34638704620",
@@ -942,8 +942,8 @@
   }
  ],
  "eventos": {
-  "copa_cuando": "Al cierre de la liga, en abril",
-  "mundial_cuando": "Del 27 al 29 de agosto",
+  "copa_cuando": "Del 11 de abril al 2 de mayo de 2027",
+  "mundial_cuando": "Del 27 al 29 de agosto de 2027",
   "_cita": "Presi, 19/12/2026: «mundial del 27 al 29 agosto» · «los fichajes estan incluidos hasta 3» · «la copa es al cierre de liga, en abril»."
  },
  "pava_media": {
