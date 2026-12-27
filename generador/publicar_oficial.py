@@ -24,5 +24,5 @@ def main():
     json.dump(VERCEL, open(os.path.join(DES, 'vercel.json'), 'w'), indent=1); open(os.path.join(DES, '.nojekyll'), 'w').close()
     git('add', '-A')
     if not git('status', '--porcelain'): return print('Sin cambios')
-    git('commit', '-q', '-m', 'Web de La Liga Pava actualizada desde laligapava-web-nueva\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>'); print(git('push', 'origin', a.rama) or 'subido', git('rev-parse', '--short', 'HEAD'))
+    git('commit', '-q', '-m', 'Web de La Liga Pava actualizada desde laligapava-web-nueva\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'); print(git('push', 'origin', a.rama) or 'subido', git('rev-parse', '--short', 'HEAD'))
 if __name__ == '__main__': main()
