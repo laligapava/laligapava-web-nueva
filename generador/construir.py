@@ -44,10 +44,10 @@ BCN = BORRADOR or L['pagina_barcelona']['publicada']
 e = html.escape
 PAGINAS = []  # (ruta, lastmod, imágenes)
 # Imagen al compartir cada página (SEO, 20/12/2026): una foto real de la propia página en vez del logo genérico.
-OG_IMG = {'gala/': 'assets/eventos/final-copa-t4-020.jpg', 'eventos/': 'assets/eventos/final-copa-t4-018.jpg'}
+OG_IMG = {'gala/': 'assets/eventos/final-copa-t4-020.jpg', 'copas/': 'assets/eventos/final-copa-t4-018.jpg'}
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
-# Presi, 28/12/2026: «en vez de eventos pon en competiciones ligas (porque definimos las ligas) y en eventos competiciones». Las direcciones no cambian: ya están indexadas.
-MENU = [('Ligas', 'competiciones/'), ('Competiciones', 'eventos/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
+# Presi, 28/12/2026: «en vez de eventos pon en competiciones ligas (porque definimos las ligas) y en eventos competiciones»; después: «y si en vez de competiciones metemos copas? porque en verdad son 2 copas». Las direcciones pasan a /ligas/ y /copas/ («no se deberia cambiar eso tambien?»); las antiguas redirigen (publicar_oficial.py).
+MENU = [('Ligas', 'ligas/'), ('Copas', 'copas/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
         ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Normativa', 'normativa/'), ('Nosotros', 'nosotros/')]  # presi, 24/12/2026: normativa en el menú y nosotros lo último
 
 
@@ -121,7 +121,7 @@ def enlaza_klasifica(h):
 TITULO_CORTO = {  # SEO 20/12/2026: títulos de ≤ 65 caracteres con la búsqueda principal delante
     '': 'Liga de fútbol 7 en directo en el Baix Llobregat · La Liga Pava',
     'precios/': 'Precios de la liga de fútbol 7 y fútbol 5 · La Liga Pava',
-    'competiciones/': 'Ligas de fútbol 7, femenino y fútbol 5 · La Liga Pava',
+    'ligas/': 'Ligas de fútbol 7, femenino y fútbol 5 · La Liga Pava',
     'gala/': 'Gala Pava 2027 · 8 de mayo · Castelldefels · La Liga Pava',
     'jornadas/': 'Clasificación y resultados · Temporada 2026/27 · La Liga Pava',
     'normativa/': 'Normativa y reglamento de fútbol 7 · La Liga Pava',
@@ -273,7 +273,7 @@ def sede_de(x):
 def tarjeta_comp(c, b, link=True):
     ligas = ''.join(f"<li>{e(x['nombre'])} · {e(x['dia'])} {e(x['horario'])}{(' · ' + e(sede_de(x))) if sede_de(x) else ''}</li>" for x in c['ligas'])
     tag = 'a' if link else 'div'
-    href = f' href="{b}competiciones/{c["id"]}/"' if link else ''
+    href = f' href="{b}ligas/{c["id"]}/"' if link else ''
     extra = f'<span class="chip">{e(c["inicio"])}</span>' if c.get('inicio') else ''
     return (f'<{tag} class="tarjeta"{href}><span class="k">{e(c["formato"])}</span><h3>{e(c["nombre"])}</h3>{extra}'
             f'<div class="precio">{c["precio_desde"]} €<small>desde, por split, IVA incluido</small></div>'
@@ -738,7 +738,7 @@ def liga_html(x, extra=''):
 def comp_panel(c, b, enlace=True):
     dias = dias_o(c['ligas'])
     horas = ' · '.join(unicos(x['horario'].replace(':00', '').replace(' ', '\u00a0').replace('–', '\u2060–\u2060').replace('-', '\u2060-\u2060') for x in c['ligas']))
-    boton = (f'<a class="btn" href="{b}competiciones/{c["id"]}/">Ver {e(c["nombre"])}</a>' if enlace
+    boton = (f'<a class="btn" href="{b}ligas/{c["id"]}/">Ver {e(c["nombre"])}</a>' if enlace
              else f'<a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a>')
     caja = (f'<div class="caja"><span class="k">{e(c["formato"])}</span>'
             f'<div class="precio">{c["precio_desde"]} €<small>desde, por split, IVA incluido</small></div>'
@@ -917,7 +917,7 @@ def portada():
                f'<h3>Crónica de la jornada {ult["jornada"]}</h3>{marcador}{mvp_html}'
                f'<span class="cr-leer">Leer la crónica · {nf} fotos</span></div></a>'
                f'<div class="medios"><a class="btn sec" href="jornadas/">Todas las jornadas y la clasificación</a></div></div></section>')
-    comps = ''.join(tarjeta_ctj(c, '', f'competiciones/{c["id"]}/') for c in L['competiciones'])
+    comps = ''.join(tarjeta_ctj(c, '', f'ligas/{c["id"]}/') for c in L['competiciones'])
     destacados = {'Partidos garantizados', 'Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional',
                   'Estadísticas en vivo', 'Premios exclusivos', 'Gala Pava'}
     inc = iconos([(i, t, '') for g in L['incluye_grupos'] for i, t, _ in g['items'] if t in destacados])
@@ -942,7 +942,7 @@ def portada():
 <div class="ctjs">{comps}</div>{escudos_portada()}</div></section>
 
 <section><div class="wrap">{cabeza('Qué incluye', 'Tú juegas.', 'Nosotros, todo lo demás.')}{inc}
-<div class="medios"><a class="btn sec" href="competiciones/">Todo lo que incluye</a></div></div></section>
+<div class="medios"><a class="btn sec" href="ligas/">Todo lo que incluye</a></div></div></section>
 {jor}
 <section class="claro"><div class="wrap">{cabeza('Camino a la gala', 'Así van', 'los premios.', 'Al día con cada jornada.')}{carrera('', completo=False)}
 <div class="medios"><a class="btn" href="gala/">Todos los premios</a></div></div></section>
@@ -1008,7 +1008,7 @@ def compara(b):
         ('Selección Catalana', 'Ojeador en la liga'),
         ('Reglas', 'Sin fuera de juego · cesión penalizada'),
         ('Sedes', sedes(['futbol-7', 'futbol-7-femenino'])),
-    ], f'<a class="btn sec" href="{b}competiciones/futbol-7/">Ver Fútbol 7</a><a class="btn sec" href="{b}competiciones/futbol-7-femenino/">Ver Femenino</a>')
+    ], f'<a class="btn sec" href="{b}ligas/futbol-7/">Ver Fútbol 7</a><a class="btn sec" href="{b}ligas/futbol-7-femenino/">Ver Femenino</a>')
     c5 = cs['futbol-5']
     f5 = tabla('t-f5', 'Entre semana', 'Fútbol 5', [
         ('Jugadores', '5 por equipo'),
@@ -1024,7 +1024,7 @@ def compara(b):
         ('Selección Catalana', 'No'),
         ('Reglas', 'Las del F7, adaptadas · tiempo corrido'),
         ('Sedes', sedes(['futbol-5'])),
-    ], f'<a class="btn sec" href="{b}competiciones/futbol-5/">Ver Fútbol 5</a>')
+    ], f'<a class="btn sec" href="{b}ligas/futbol-5/">Ver Fútbol 5</a>')
     return f'<div class="formatos">{f7}{f5}</div>'
 
 
@@ -1057,10 +1057,10 @@ def competiciones():
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
               + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("En todas las ligas", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>')
-    pagina('competiciones/', 'Ligas de fútbol 7, femenino y fútbol 5 amateur en el Baix Llobregat · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
-           cuerpo, activo='competiciones/', migas=[('Ligas', 'competiciones/')])
+    pagina('ligas/', 'Ligas de fútbol 7, femenino y fútbol 5 amateur en el Baix Llobregat · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
+           cuerpo, activo='ligas/', migas=[('Ligas', 'ligas/')])
     for c in L['competiciones']:
-        ruta = f'competiciones/{c["id"]}/'
+        ruta = f'ligas/{c["id"]}/'
         b = '../../'
         cuarta = '¿Hay liga de fútbol 5 o de fútbol sala?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
         items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
@@ -1077,7 +1077,7 @@ def competiciones():
                          'description': 'Precio por equipo y split, desde'}, 'areaServed': [{'@type': 'Place', 'name': SEDES[s]['nombre'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': SEDES[s]['ciudad'], 'addressCountry': 'ES'}}
                          for s in sorted({x['sede'] for x in c['ligas'] if x.get('sede')})]}],
-               activo='competiciones/', migas=[('Ligas', 'competiciones/'), (c['nombre'], ruta)])
+               activo='ligas/', migas=[('Ligas', 'ligas/'), (c['nombre'], ruta)])
 
 
 LOGO_COMP = {'futbol-7': 'assets/logos/futbol-7.jpg', 'futbol-7-femenino': 'assets/logos/futbol-7-femenino.jpg', 'futbol-5': 'assets/logos/futbol-5.jpg'}
@@ -1268,15 +1268,15 @@ def eventos():
     tabla = '<div class="formatos ev-cols desliza">' + ''.join(
         f'<div class="formato reveal {cls}"><span class="k">{e(cuando)}</span><h3>{e(nom)}</h3><dl class="pt-filas">'
         + ''.join(f'<div><dt>{ico(EV_ICO.get(f[0], "check"))}{e(f[0])}</dt><dd>{e(f[i + 1])}</dd></div>' for f in filas if f[0] != 'Cuándo')
-        + f'</dl><div class="formato-bt"><a class="btn sec" href="{ancla}">Ver {e(nom)}</a></div></div>' for i, (nom, cuando, cls, ancla) in enumerate(cols)) + '</div>'
-    logos = ''.join(f'<a href="{b}competiciones/{c["id"]}/">{logo_comp(c, b, 150)}</a>' for c in L['competiciones'])
+        + f'</dl><div class="formato-bt"><a class="btn sec" href="{ancla}">Ver {e(nom)}</a></div></div>' for i, (nom, cuando, cls, ancla) in [(k, cols[k]) for k in (1, 2, 0)]) + '</div>'   # en Copas, primero las dos copas
+    logos = ''.join(f'<a href="{b}ligas/{c["id"]}/">{logo_comp(c, b, 150)}</a>' for c in L['competiciones'])
     liga = (f'<article class="ev reveal" id="liga"><div class="ev-txt"><span class="k">Temporada · septiembre a marzo</span><h2>Liga <span class="nar">Pava</span></h2>'
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
             + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
             + premio_linea([(f'Premio campeón de invierno · hasta {eur_txt(max_inv)}', '10 % descuento'),
                             (f'Premio campeón de liga · hasta {eur_txt(max_liga)}', 'Hasta 60 % descuento')])
             + '<p class="nota">El descuento depende de la liga (Superliga o Liga Oro) y de si se acumula con el de invierno. Se aplica sobre el primer split de la próxima temporada.</p>'
-            + f'<div class="medios"><a class="btn" href="{b}competiciones/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
+            + f'<div class="medios"><a class="btn" href="{b}ligas/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">Abril · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
@@ -1295,13 +1295,13 @@ def eventos():
                f'{galeria("mundial", b, pc=2.4)}</article>')
     items = faq_de('¿Qué es la Gala Pava?', '¿Cuántos partidos se juegan?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza('Liga, Copa Pava y Mundial F7 · 2026/27', 'Competiciones.', '', 'Tres competiciones, una temporada: la liga cada fin de semana, la Copa Pava en abril para cerrar y la F7 World Cup a finales de agosto como premio final.', h='h1')
-              + f'<div class="ev-salto"><a href="#liga">Liga Pava</a><a href="#copa-pava">Copa Pava</a><a href="#f7-world-cup">F7 World Cup</a></div>'
+              + cabeza('Copa Pava y Mundial F7 · 2026/27', 'Copas.', '', 'Dos copas para acabar la temporada: la Copa Pava en abril, al cierre de la liga, y la F7 World Cup a finales de agosto como premio final.', h='h1')
+              + f'<div class="ev-salto"><a href="#copa-pava">Copa Pava</a><a href="#f7-world-cup">F7 World Cup</a><a href="#liga">Liga Pava</a></div>'
               + tabla + '</div></section>'
-              + f'<section class="claro"><div class="wrap">{liga}</div></section><section><div class="wrap">{copa}</div></section>'
-              + f'<section class="claro"><div class="wrap">{mundial}</div></section>' + faq_bloque(items, b))
-    pagina('eventos/', 'Competiciones: Liga, Copa Pava y F7 World Cup · La Liga Pava',
-           'Liga Pava de septiembre a marzo, Copa Pava (Oro y Plata) en abril y F7 World Cup de Barcelona del 27 al 29 de agosto: fechas, formato y premios.',
+              + f'<section class="claro"><div class="wrap">{copa}</div></section><section><div class="wrap">{mundial}</div></section>'
+              + f'<section class="claro"><div class="wrap">{liga}</div></section>' + faq_bloque(items, b))
+    pagina('copas/', 'Copa Pava y F7 World Cup: copas de fútbol 7 · La Liga Pava',
+           'Las copas de La Liga Pava: Copa Pava (Oro y Plata) en abril, al cierre de la liga, y F7 World Cup de Barcelona del 27 al 29 de agosto. Fechas, formato y premios.',
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': n, 'sport': 'Fútbol 7', 'description': d, 'organizer': {'@id': URL + '/#liga'},
                                             'image': [URL + '/assets/eventos/' + x[0] for x in EV_FOTOS.get(k, [])][:3] or [URL + '/assets/og-liga-pava.jpg'],
                                             'location': {'@type': 'Place', 'name': lugar, 'address': {'@type': 'PostalAddress', 'addressRegion': 'Barcelona', 'addressCountry': 'ES'}},
@@ -1309,7 +1309,7 @@ def eventos():
                                            for k, n, d, lugar in [('liga', 'Liga Pava · Temporada 5', 'Liga de fútbol 7 y fútbol 5 de septiembre a marzo, en dos splits.', 'Castelldefels y Sant Boi de Llobregat'),
                                                                ('copa', 'Copa Pava', 'Torneo de copa de La Liga Pava en categorías Oro y Plata.', 'Castelldefels y Sant Boi de Llobregat'),
                                                                ('mundial', 'F7 World Cup Barcelona', 'Mundial de fútbol 7 en Barcelona, del 27 al 29 de agosto; el campeón de la Copa Oro de La Liga Pava está invitado.', 'Barcelona')] if k in EV_FECHAS],
-           activo='eventos/', migas=[('Competiciones', 'eventos/')])
+           activo='copas/', migas=[('Copas', 'copas/')])
 
 
 DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
@@ -1932,8 +1932,8 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 
 ## Páginas
-- [Ligas]({URL}/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Competiciones]({URL}/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
+- [Ligas]({URL}/ligas/): fútbol 7, fútbol 7 femenino y fútbol 5.
+- [Copas]({URL}/copas/): Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios

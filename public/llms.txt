@@ -30,8 +30,8 @@ Actualizado el 28 de diciembre de 2026. Fuente oficial: https://www.laligapava.c
 
 ## Páginas
 - [Todo el contenido en texto (llms-full.txt)](https://www.laligapava.com/llms-full.txt)
-- [Ligas](https://www.laligapava.com/competiciones/): fútbol 7, fútbol 7 femenino y fútbol 5.
-- [Competiciones](https://www.laligapava.com/eventos/): Liga Pava (septiembre a marzo), Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
+- [Ligas](https://www.laligapava.com/ligas/): fútbol 7, fútbol 7 femenino y fútbol 5.
+- [Copas](https://www.laligapava.com/copas/): Copa Pava (Oro y Plata, en abril al cierre de la liga) y F7 World Cup de Barcelona (del 27 al 29 de agosto), con fotos reales de la final de la Copa Pava T4 (17/05/2026), la Recopa Pava T4 (12/07/2026) y la Selección Catalana en el Mundial.
 - [Precios](https://www.laligapava.com/precios/)
 - [Sedes](https://www.laligapava.com/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona](https://www.laligapava.com/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios

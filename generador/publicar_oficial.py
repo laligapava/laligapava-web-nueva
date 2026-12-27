@@ -8,7 +8,10 @@ FUERA = {'privacidad-cookies.html'}   # la sustituye la redirección a /privacid
 RAIZ = os.path.join(AQUI, 'raiz')   # archivos que van tal cual a la raíz (verificación de Google Search Console, presi 25/12/2026). No borrar: Google la vuelve a comprobar
 # sin cleanUrls, para que el .html de Google responda 200 en su dirección exacta; las .html antiguas se redirigen una a una
 UN_ANO = [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]
-VERCEL = {'trailingSlash': True, 'redirects': [{'source': o, 'destination': d, 'permanent': True} for o, d in (('/index.html', '/'), ('/pava-media.html', '/pava-media/'), ('/privacidad-cookies.html', '/privacidad-cookies/'))], 'headers': [
+VERCEL = {'trailingSlash': True, 'redirects': [{'source': o, 'destination': d, 'permanent': True} for o, d in (('/index.html', '/'), ('/pava-media.html', '/pava-media/'), ('/privacidad-cookies.html', '/privacidad-cookies/'),
+    # presi, 28/12/2026: Competiciones pasa a Ligas y Eventos a Copas. No quitar: Google y los enlaces antiguos dependen de estas
+    ('/competiciones/', '/ligas/'), ('/competiciones/futbol-7/', '/ligas/futbol-7/'), ('/competiciones/futbol-7-femenino/', '/ligas/futbol-7-femenino/'),
+    ('/competiciones/futbol-5/', '/ligas/futbol-5/'), ('/eventos/', '/copas/'))], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'}, {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'}]},
     {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=2592000'}]},
     {'source': '/fotos/(.*)', 'headers': UN_ANO}, {'source': '/web.(css|js)', 'headers': UN_ANO}]}
