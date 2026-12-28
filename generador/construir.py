@@ -639,6 +639,7 @@ def carrera(b, completo=True):
 PUESTO_ICO = {'Porteros': 'escudo', 'Defensas': 'check', 'Medios': 'estrella', 'Delanteros': 'balon'}
 
 
+# Aviso visible: presi, 28/12/2026: «meteria un aviso que hasta que no acabe la liga no se podrá saber los nominados definitivos».
 def balon_html():
     """Nominados provisionales al Balón de Oro, repartidos por puestos (cálculo en sincronizar.balon_oro). Presi, 19/12/2026:
     «deberia repartirse no solo en goleadores sino tambien porteros o cualquier posicion del campo y lo pondria aparte en el
@@ -664,8 +665,8 @@ def balon_html():
                   f'<span class="pos">{rk[x["pos"]]}</span><span class="q"><b>{e(x["jugador"])}{" <em class=\"chip oro\">Nominado</em>" if nom else ""}</b>'
                   f'<small>{e(x["equipo"])} · {e(x["liga"])}</small><span class="bo-datos"><span class="bo-pm">{PUESTO.get(x["pos"], "").lower()}s · </span>{x["mvp"]} MVP · {x["ideal"]}× 7 ideal · nota {coma(x["nota"])}</span></span>'
                   f'<strong>{coma(x["indice"])}</strong></li>')
-    return (f'<div class="bo-lista" data-balon><div class="bo-barra">{filtro}{busca}</div><ol class="bo-ol">{filas}</ol><p class="bo-vacio" hidden>No hay ningún jugador con ese nombre entre los que cumplen el 60 % de asistencia.</p></div>'
-            '<p class="nota">Nominados provisionales hasta la última jornada: 1 portero, 3 defensas, 3 medios y 3 delanteros con mejor índice. En cada puesto se ven los 10 primeros; '
+    return (f'<div class="bo-lista" data-balon><div class="bo-barra">{filtro}{busca}</div><p class="bo-aviso"><b>Nominados provisionales.</b> Cambian cada jornada: los definitivos se sabrán cuando acabe la liga.</p><ol class="bo-ol">{filas}</ol><p class="bo-vacio" hidden>No hay ningún jugador con ese nombre entre los que cumplen el 60 % de asistencia.</p></div>'
+            '<p class="nota">Nominados: 1 portero, 3 defensas, 3 medios y 3 delanteros con mejor índice. En cada puesto se ven los 10 primeros; '
             'con el buscador encuentras tu posición. Índice = nota media de la temporada (con porterías a cero y ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal: ganar MVP suma, pero no asegura la nominación. '
             'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo; si hay empate, gana quien tiene menos tarjetas. Datos de Klasifica. El ganador se vota en la gala.</p>')
 
