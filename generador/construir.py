@@ -218,7 +218,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <meta property="og:updated_time" content="{HOY}"><meta name="last-modified" content="{HOY}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="La Liga Pava"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(descripcion)}"><meta property="og:url" content="{can}">
-<meta property="og:image" content="{URL}/{OG_IMG.get(ruta, "assets/og-liga-pava.jpg")}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{URL}/{OG_IMG.get(ruta, "assets/og-liga-pava-logo.jpg")}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0E">
 <link rel="icon" href="{b}assets/logo-halcon-opt.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1303,7 +1303,7 @@ def eventos():
     pagina('copas/', 'Copa Pava y F7 World Cup: copas de fútbol 7 · La Liga Pava',
            'Las copas de La Liga Pava: Copa Pava (Oro y Plata), del 11 de abril al 2 de mayo, y F7 World Cup de Barcelona, del 27 al 29 de agosto de 2027.',
            cuerpo, [faq_schema(items)] + [{'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': n, 'sport': 'Fútbol 7', 'description': d, 'organizer': {'@id': URL + '/#liga'},
-                                            'image': [URL + '/assets/eventos/' + x[0] for x in EV_FOTOS.get(k, [])][:3] or [URL + '/assets/og-liga-pava.jpg'],
+                                            'image': [URL + '/assets/eventos/' + x[0] for x in EV_FOTOS.get(k, [])][:3] or [URL + '/assets/og-liga-pava-logo.jpg'],
                                             'location': {'@type': 'Place', 'name': lugar, 'address': {'@type': 'PostalAddress', 'addressRegion': 'Barcelona', 'addressCountry': 'ES'}},
                                             'eventStatus': 'https://schema.org/EventScheduled', **EV_FECHAS[k]}
                                            for k, n, d, lugar in [('liga', 'Liga Pava · Temporada 5', 'Liga de fútbol 7 y fútbol 5 de septiembre a marzo, en dos splits.', 'Castelldefels y Sant Boi de Llobregat'),
