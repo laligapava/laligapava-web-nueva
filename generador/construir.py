@@ -1520,14 +1520,20 @@ def fecha_es(iso):
 TWITCH_SEDE = {'La Pava Stadium': 'twitch', 'Constantí Miranda': 'twitch2'}
 
 
+def portada_video(v, base):
+    """Portada propia del directo si la hay (datos/youtube.json → "portada"); si no, la miniatura de YouTube.
+    Presi, 28/12/2026: «cambiar el post de la web donde salen las jornadas resúmenes, porque así quedará más bonito»."""
+    return base + v['portada'] if v.get('portada') else f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
+
+
 def videos_html(j):
     """Directos de YouTube integrados (sin cookies, el reproductor se carga al pulsar) y el canal de Twitch de cada sede."""
     vs = [v for v in j['youtube'] if v.get('id')]
     if not vs:
         return ''
-    caj = ''.join(f'<button type="button" class="yt reveal" data-yt="{v["id"]}" aria-label="Ver {e(v["titulo"])}">'
-                  f'<img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-play">{ico("play")}</span>'
-                  f'<span class="yt-t"><b>{e(v["titulo"])}</b><small>YouTube · jornada {j["jornada"]}</small></span></button>' for v in vs)
+    caj = ''.join(f'<div class="yt-c reveal"><button type="button" class="yt" data-yt="{v["id"]}" aria-label="Ver {e(v["titulo"])}">'
+                  f'<img src="{portada_video(v, "../../")}" alt="" loading="lazy" width="480" height="360"><span class="yt-play">{ico("play")}</span></button>'
+                  f'<p class="yt-t"><b>{e(v["titulo"])}</b><small>YouTube · jornada {j["jornada"]}</small></p></div>' for v in vs)
     tw = ''.join(f'<a class="btn sec" href="{L["redes"][k]}" rel="noopener">{ico("play")} Twitch · {e(sede)}</a>' for sede, k in TWITCH_SEDE.items())
     return (f'<section><div class="wrap">{cabeza("Directos", "Revive", "la jornada.", "Todos los partidos narrados en directo. Cada domingo, en Twitch; después, en YouTube.")}'
             f'<div class="yts">{caj}</div><div class="medios">{tw}<a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Canal de YouTube</a></div></div></section>')
@@ -1629,7 +1635,7 @@ def jornadas():
                      'startDate': j['fecha'], 'organizer': {'@id': URL + '/#liga'}, 'eventStatus': 'https://schema.org/EventScheduled',
                      'description': ' '.join(l['cronica'] for l in j['ligas'].values()),
                      'subjectOf': [{'@type': 'VideoObject', 'name': f"La Liga Pava · Jornada {j['jornada']} · {v['titulo']}", 'description': f"{v['titulo']} de la jornada {j['jornada']} de La Liga Pava, narrado en directo.",
-                                    'thumbnailUrl': f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", 'uploadDate': j['fecha'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{v['id']}",
+                                    'thumbnailUrl': portada_video(v, URL + "/"), 'uploadDate': j['fecha'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{v['id']}",
                                     'url': v['url'], 'publisher': {'@id': URL + '/#liga'}} for v in j['youtube'] if v.get('id')],
                      'location': [{'@type': 'Place', 'name': SEDES[l['sede']]['nombre'], 'address': {'@type': 'PostalAddress', 'addressLocality': SEDES[l['sede']]['ciudad'], 'addressCountry': 'ES'}}
                                   for l in j['ligas'].values() if l.get('sede')][:2]}
