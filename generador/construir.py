@@ -44,7 +44,7 @@ BCN = BORRADOR or L['pagina_barcelona']['publicada']
 e = html.escape
 PAGINAS = []  # (ruta, lastmod, imágenes)
 # Imagen al compartir cada página (SEO, 20/12/2026): una foto real de la propia página en vez del logo genérico.
-OG_IMG = {'gala/': 'assets/eventos/final-copa-t4-020.jpg', 'copas/': 'assets/eventos/final-copa-t4-018.jpg'}
+OG_IMG = {'gala/': 'assets/og-gala-pava-logo.jpg', 'copas/': 'assets/og-copa-pava-logo.jpg'}  # presi, 28/12/2026: al compartir, solo logos, sin fotos
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
 # Presi, 28/12/2026: «en vez de eventos pon en competiciones ligas (porque definimos las ligas) y en eventos competiciones»; después: «y si en vez de competiciones metemos copas? porque en verdad son 2 copas». Las direcciones pasan a /ligas/ y /copas/ («no se deberia cambiar eso tambien?»); las antiguas redirigen (publicar_oficial.py).
 MENU = [('Ligas', 'ligas/'), ('Copas', 'copas/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
