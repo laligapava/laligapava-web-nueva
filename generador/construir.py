@@ -1254,8 +1254,6 @@ def eventos():
     # Presi, 21/12/2026: «Tanto en la liga como en la f7 mundial metería la misma línea de premios como en la copa: Liga: invierno 10% dto
     # (hasta 98€) y campeón liga hasta 60% (dependiendo si es superliga, oro y si acumula o no). F7 world Cup: inscripción próximo año
     # mundial + viaje/estancia incluido en la siguiente sede anual».
-    vp = valor_premios()[0]
-    max_inv = max(vp['Campeón de invierno'])
     max_liga = round(max(TURNO[t]['split'] for t in ('manana', 'tarde')) * .60)
     premio_linea = lambda items: '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} {k}</small><b>{e(v)}</b></div>' for k, v in items) + '</div>'
     filas = [('Qué es', 'La liga regular: un partido a la semana', 'El torneo del KO, en dos categorías: Oro y Plata', 'El mundial de fútbol 7 en Barcelona, con clubes y selecciones'),
@@ -1274,7 +1272,7 @@ def eventos():
     liga = (f'<article class="ev reveal" id="liga"><div class="ev-txt"><span class="k">Temporada · septiembre a marzo</span><h2>Liga <span class="nar">Pava</span></h2>'
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
             + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
-            + premio_linea([(f'Premio campeón de invierno · hasta {eur_txt(max_inv)}', '10 % descuento'),
+            + premio_linea([('Premio campeón de invierno', '10 % descuento'),
                             (f'Premio campeón de liga · hasta {eur_txt(max_liga)}', 'Hasta 60 % descuento')])
             + '<p class="nota">El descuento depende de la liga (Superliga o Liga Oro) y de si se acumula con el de invierno. Se aplica sobre el primer split de la próxima temporada.</p>'
             + f'<div class="medios"><a class="btn" href="{b}ligas/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
@@ -1659,6 +1657,8 @@ def trofeos_fotos():
 
 
 def vp_valor(premio):
+    if premio in ('Campeón de invierno', 'Campeón de las ligas de Sant Boi'):  # presi, 28/12/2026: «elimines el subtítulo de valorar en 98 € el 10% de descuento … queda un poco feo poner 98 €»
+        return ''
     v = valor_premios()[0].get(premio)
     if not v:
         return ''
