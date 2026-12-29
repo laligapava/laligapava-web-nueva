@@ -496,6 +496,11 @@ def eur_txt(n):
     return f'{n:,}'.replace(',', '.') + ' €'
 
 
+def valor_txt(premio):
+    """Valor publicado de un premio; «más de» en los que lo piden (presi, 29/12/2026: Mundial «valorado más de 2500»)."""
+    return ('más de ' if premio in L['gala'].get('valores_mas_de', []) else '') + eur_txt(L['gala']['valores'][premio])
+
+
 def gala_schema():
     g = L['gala']
     return {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Gala Pava · fin de la Temporada 5', 'startDate': f"{g['fecha']}T{g['hora']}:00+02:00",
@@ -1329,7 +1334,7 @@ def eventos():
              ('Cuándo', 'De septiembre a marzo, en 2 splits', L['eventos']['copa_cuando'], L['eventos']['mundial_cuando'] + ', en Barcelona'),
              ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana Amateur F7'),
              ('Formato', 'Todos contra todos · 3 puntos por victoria', 'Eliminatorias con faltas acumuladas y shootout', 'Torneo internacional, retransmitido por La Pava Media'),
-             ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({eur_txt(val["Campeón de la Copa Oro"])}) · Copa Plata: equipación ({eur_txt(val["Campeón de la Copa Plata"])})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
+             ('Premio', 'Trofeos, medallas y descuentos en la Gala Pava', f'Copa Oro: el Mundial ({valor_txt("Campeón de la Copa Oro")}) · Copa Plata: equipación ({valor_txt("Campeón de la Copa Plata")})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
              ('Inscripción', f'Por equipo, desde {eur(TURNO["f5"]["split"])} el split', 'Incluida en la liga', 'Por invitación, en representación de La Liga Pava')]
     # Presi, 20/12/2026: tabla de eventos con colores como las de F7/F5 y deslizante en móvil.
     cols = [('Liga Pava', 'Septiembre – marzo', 'ev-liga', '#liga'), ('Copa Pava', '11 abril – 2 mayo', 'ev-copa', '#copa-pava'), ('F7 World Cup', '27 – 29 agosto', 'ev-mundial', '#f7-world-cup')]
@@ -1349,14 +1354,14 @@ def eventos():
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">11 abril – 2 mayo 2027 · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
             + hechos([('Cuándo', '11 abril – 2 mayo'), ('Categorías', 'Oro y Plata')])
-            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k} · valorado en {eur_txt(val["Campeón de la " + k])}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
+            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k} · valorado en {valor_txt("Campeón de la " + k)}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
             f'{galeria("copa", b, pc=2.4)}</article>')
     mundial = (f'<article class="ev reveal" id="f7-world-cup"><div class="ev-txt"><div class="ev-cab"><img class="ev-escudo" src="{b}assets/logos/f7-cup.jpg" alt="Logo F7 Cup Internacional" width="100" height="100" loading="lazy">'
                f'<div><span class="k">27 – 29 agosto 2027</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
                f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
-               + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', eur_txt(val['Campeón de la Copa Oro']))])
+               + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', valor_txt('Campeón de la Copa Oro').capitalize())])
                + premio_linea([('Campeón del mundial', 'Inscripción gratis'), ('Todo incluido', 'Viaje y estancia')])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
                f'<div class="medios"><a class="btn" href="https://www.instagram.com/p/DZvREtjDqKN/" rel="noopener">Ver en Instagram</a><a class="btn sec" href="{L["redes"]["youtube"]}" rel="noopener">Vídeos en YouTube</a></div></div>'
@@ -1732,7 +1737,7 @@ def vp_valor(premio):
     if not v:
         return ''
     if premio in L['gala']['valores']:
-        return f'<em>Valorado en {eur_txt(v[0])}</em>'
+        return f'<em>Valorado en {valor_txt(premio)}</em>'
     return f'<em>{"Hasta " if len(set(v)) > 1 else ""}{eur_txt(max(v))} por equipo</em>'
 
 
@@ -1931,7 +1936,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - F7 World Cup: el campeón del mundial tiene la inscripción gratis al siguiente y el viaje y la estancia incluidos en la siguiente sede.
 - Patrocinadores: {', '.join(L['patrocinadores'])}.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
-- Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}); dress code {g['dress_code'].lower()}. Precio de la entrada por definir. Premios valorados en más de {eur_txt(valor_premios()[1])} (descuentos en la inscripción, la invitación al Mundial de Barcelona valorada en 1.500 €, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
+- Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}); dress code {g['dress_code'].lower()}. Precio de la entrada por definir. Premios valorados en más de {eur_txt(valor_premios()[1])} (descuentos en la inscripción, la invitación al Mundial de Barcelona valorada en {valor_txt("Campeón de la Copa Oro")}, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
 - Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
 - Misión, visión y valores: {' '.join(f'{t}: {d}' for _, t, d in L['nosotros']['mvv'])}
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.

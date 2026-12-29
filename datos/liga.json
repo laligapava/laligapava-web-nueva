@@ -509,9 +509,11 @@
   "entrada_texto": "A definir",
   "_cita_entrada": "Presi, 19/12/2026: «de momento la gala no pongas precio ni por grupo, a definir».",
   "valores": {
-   "Campeón de la Copa Oro": 1500,
+   "Campeón de la Copa Oro": 2500,
    "Campeón de la Copa Plata": 500
   },
+  "valores_mas_de": ["Campeón de la Copa Oro"],
+  "_cita_mundial_2500": "Presi, 29/12/2026: «en el mundial de la copa campeon pongas valorado más de 2500 (porque la selección catalana tiene un coste de 1000, pero el de clubes tiene un coste de 1700€...)». Sustituye los 1.500 € del 19/12/2026.",
   "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores).",
   "material": {
    "Trofeos": {
