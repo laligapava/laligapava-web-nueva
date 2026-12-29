@@ -1737,10 +1737,11 @@ def vp_foto(premio):
 # y estas cuatro fotos van a la vista, en los datos estructurados y en el sitemap. El dibujo del enlace al compartir sigue siendo solo logo.
 # Después, el mismo día: «Metería fotos de acciones mejor, los premios tampoco se ven estupendas» → cuatro acciones, dos por sede.
 _A = 'assets/sedes/accion-futbol-7-'
-FOTOS_GOOGLE = [(_A + 'la-pava-stadium-castelldefels.jpg', 'Partido de fútbol 7 en La Pava Stadium, Castelldefels', 'La Pava Stadium', 'Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
-                (_A + 'constanti-miranda-sant-boi.jpg', 'Partido de fútbol 7 en el Constantí Miranda, Sant Boi de Llobregat', 'Constantí Miranda', 'Sant Boi', 'sedes/constanti-miranda/', 1200, 1200),
-                (_A + 'castelldefels-disputa.jpg', 'Dos jugadores disputan el balón en La Pava Stadium, Castelldefels', 'La Pava Stadium', 'Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
-                (_A + 'sant-boi-remate.jpg', 'Remate a portería en el Constantí Miranda, Sant Boi de Llobregat', 'Constantí Miranda', 'Sant Boi', 'sedes/constanti-miranda/', 991, 743)]
+# Presi, 29/12/2026: «Pondría en cada una la competición que es». Comprobado con el álbum de Facebook y los equipos: J7 Marroni (Superliga Mañana), J7 y J4 Sant Boi (Liga Oro Tarde), J4 tarde Milagritos (Superliga Tarde).
+FOTOS_GOOGLE = [(_A + 'la-pava-stadium-castelldefels.jpg', 'Superliga de fútbol 7, turno de mañana, en La Pava Stadium, Castelldefels', 'Superliga Mañana', 'La Pava Stadium · Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
+                (_A + 'constanti-miranda-sant-boi.jpg', 'Liga Oro de fútbol 7, turno de tarde, en el Constantí Miranda, Sant Boi de Llobregat', 'Liga Oro Tarde', 'Constantí Miranda · Sant Boi', 'sedes/constanti-miranda/', 1200, 1200),
+                (_A + 'castelldefels-disputa.jpg', 'Dos jugadores disputan el balón en La Pava Stadium, Castelldefels', 'Superliga Tarde', 'La Pava Stadium · Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
+                (_A + 'sant-boi-remate.jpg', 'Remate a portería en el Constantí Miranda, Sant Boi de Llobregat', 'Liga Oro Tarde', 'Constantí Miranda · Sant Boi', 'sedes/constanti-miranda/', 991, 743)]
 
 
 def fotos_portada(cuales):
