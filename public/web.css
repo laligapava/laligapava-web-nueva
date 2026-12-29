@@ -1312,3 +1312,11 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 @media(min-width:1001px){.valor{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:601px){.valor .vp:last-child{grid-column:span 2}.valor .vp:last-child .vp-foto{aspect-ratio:auto;height:clamp(150px,15vw,190px)}}
 @media(min-width:901px) and (max-width:1000px){.valor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Extras al pie de «Premios de cada liga» (29/12/2026): una línea discreta */
+.extras{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--soft)}
+.extras b{color:var(--txt);font-weight:600}
+.extras span{display:inline-flex;align-items:center;gap:8px}
+.extras .ic{width:17px;height:17px;flex:none;color:var(--nar,#ff6a13)}
+.extras .nuevo{margin:0;vertical-align:0}
+@media(max-width:600px){.extras{flex-direction:column;align-items:flex-start}}

@@ -558,8 +558,7 @@ ICO_INCLUYE = {'Parking incluido': 'pin', 'Detalle de bienvenida': 'regalo', 'Ag
 
 def nuevo(t):
     """Distintivo «Nuevo» (presi, 20/12/2026): premios que no son de campeón/subcampeón y el ojeador de la Selección Catalana."""
-    valor = {x[1]: x[3] for x in L['gala'].get('premios_extra', [])}.get(t)  # extras: la misma etiqueta con lo que valen (presi, 29/12/2026)
-    return f' <em class="nuevo">{e(valor)}</em>' if valor else ' <em class="nuevo">Nuevo</em>' if t in L.get('nuevos', []) else ''
+    return ' <em class="nuevo">Nuevo</em>' if t in L.get('nuevos', []) else ''
 
 
 def iconos(items):
@@ -1736,6 +1735,12 @@ def trofeos_fotos():
             f'<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f, t, d, y in fs) + '</div>') if fs else ''
 
 
+def extras_liga():
+    """Pequeños extras al pie de «Premios de cada liga» (presi, 29/12/2026: «algo sutil abajo de todo el bloque … como extra de cosas que iremos dando»)."""
+    x = L['gala'].get('premios_extra', [])
+    return ('<div class="extras reveal"><b>Y además</b>' + ''.join(f'<span>{ico(i)}{e(t)} <em class="nuevo">{e(v)}</em></span>' for i, t, _, v in x) + '</div>') if x else ''
+
+
 def vp_valor(premio):
     if premio in ('Campeón de invierno', 'Campeón de la Liga Oro'):  # presi, 28/12/2026: «elimines el subtítulo de valorar en 98 € el 10% de descuento … queda un poco feo poner 98 €»
         return ''
@@ -1828,7 +1833,7 @@ def gala():
               + (mapa_punto(g.get('lugar_largo', g['lugar']), g['ciudad'], g['lat'], g['lng'], g['mapa'], 'Mapa del lugar de la Gala Pava') if g.get('lat') else '') + '</div>'
               + (iconos([(ICO_INCLUYE.get(x, 'check'), x, '') for x in g.get('incluye', [])]) if g.get('incluye') else '') + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("La temporada pasada", "Así se", "celebra.", "Entregas de la Copa y la Recopa Pava de la Temporada 4.")}{galeria("premios", "../", "fotos-mosaico")}</div></section>'
-              + f'<section><div class="wrap">{cabeza("Por competición", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]] + [tuple(x[:3]) for x in g.get("premios_extra", [])])}' + trofeos_fotos() + '</div></section>'
+              + f'<section><div class="wrap">{cabeza("Por competición", "Premios", "de cada liga.", "Diseñados por MOGALABx y entregados en la gala.")}{iconos([tuple(x) for x in g["premios_liga"]])}' + trofeos_fotos() + extras_liga() + '</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("Toda la competición", "Premios", "globales.")}{iconos([tuple(x) for x in g["premios_globales"]])}</div></section>'
               + f'<section><div class="wrap">{cabeza("En directo", "Así va", "la carrera.", "Datos de Klasifica, al día con cada jornada.")}{carrera("../")}</div></section>'
               + (f'<section class="claro" id="balon-de-oro"><div class="wrap">{cabeza("Se vota en la gala", "Balón", "de Oro.", "Los nominados provisionales y el índice de cada jugador, por puesto. Al día con cada jornada.")}{balon_html()}</div></section>' if balon_html() else '')
@@ -1944,7 +1949,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Patrocinadores: {', '.join(L['patrocinadores'])}.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}); dress code {g['dress_code'].lower()}. Precio de la entrada por definir. Premios valorados en más de {eur_txt(valor_premios()[1])} (descuentos en la inscripción, la plaza en el Nacional F7 de Toledo valorada en {valor_txt("Campeón de la Superliga")}, la invitación al Mundial de Barcelona valorada en {valor_txt("Campeón de la Copa Oro")}, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
-- Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Extras: {'; '.join(f'{x[1]} ({x[3].lower()}): {x[2]}' for x in g.get('premios_extra', []))} Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
+- Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Extras: {'; '.join(f'{x[1]} (valor: {x[3]})' for x in g.get('premios_extra', []))}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
 - Misión, visión y valores: {' '.join(f'{t}: {d}' for _, t, d in L['nosotros']['mvv'])}
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 
