@@ -483,6 +483,11 @@
     "Inscripción del equipo, del 18 al 20 de junio de 2027. Viaje y estancia aparte. Como hay dos Superligas, sus campeones se juegan la plaza en un playoff."
    ],
    [
+    "Subcampeón de la Superliga",
+    "50 % descuento",
+    "Para quien pierda el playoff, sobre el primer split de la próxima temporada. Acumulable con el de invierno: hasta el 60 %."
+   ],
+   [
     "Campeón de la Liga Oro",
     "10 % descuento",
     "Y asciende a la Superliga."
@@ -515,6 +520,7 @@
   },
   "valores_mas_de": ["Campeón de la Superliga", "Campeón de la Copa Oro"],
   "_cita_nacional": "Presi, 29/12/2026: «me gusta lo que propones, para la superliga y en el caso de que hay 2 superligas, pues un playoff previo, no haria entonces descuento de 50% (en caso que el campeon no pueda ir, pasaria al subcampeon o 2os plazas), es solo inscripcion, viaje y estancia aparte esta en toledo y es del 18 al 20 junio» · «está valorado en más de 1700€, contando que cada jugador sale a 110€ y somos 16 maximo por equipo». Sustituye el 50 % (hasta 60 %) del 21/12/2026; el 10 % del campeón de invierno sigue.",
+  "_cita_subcampeon": "Presi, 29/12/2026: «he pensado que el campeon al mundial y el subcampeon el 50% en ese caso, del primer split, como estaba indicado... eso sube el computo global de los premios». Leído como Superliga: campeón al Nacional F7, subcampeón 50 %.",
   "_cita_mundial_2500": "Presi, 29/12/2026: «en el mundial de la copa campeon pongas valorado más de 2500 (porque la selección catalana tiene un coste de 1000, pero el de clubes tiene un coste de 1700€...)». Sustituye los 1.500 € del 19/12/2026.",
   "_cita_valores": "Presi, 19/12/2026: «pon el mundial valorado en 1500€ y la equipación en 500€, sumando el total de premios que se puede optar con los descuentos que se dan porque eso vende mucho... premios valorados en xxx». Sustituye la regla anterior de no publicar € del PDF de la gala (solo para estos valores).",
   "material": {
@@ -560,6 +566,10 @@
    "Campeón de la Superliga": [
     "premios/campeones-equipo-zoom.jpg",
     50
+   ],
+   "Subcampeón de la Superliga": [
+    "eventos/final-copa-t4-058.jpg",
+    45
    ],
    "Campeón de la Liga Oro": [
     "eventos/liga-campeones-equipo.jpg",

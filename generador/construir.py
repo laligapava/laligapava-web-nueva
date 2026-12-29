@@ -414,7 +414,7 @@ def faq_items():
         ('¿Hay plazas libres para enero de 2027?', f"Sí, en el Constantí Miranda (Sant Boi): la nueva Liga Oro Domingo Mañana, de 12 a 16 h, con precio exclusivo de apertura de {eur(L['precios']['abiertas']['plazas'][0]['precio'])} ({L['precios']['abiertas']['plazas'][0]['estado'].lower().replace(' (', ', ').rstrip(')')}), y la última plaza de la Liga Oro Domingo Tarde, de 16 a 21 h, por {eur(L['precios']['abiertas']['plazas'][1]['precio'])}. La Pava Stadium está completo los domingos. La liga vuelve el 10 de enero de 2027."),
         ('¿Qué reglas tiene el fútbol 7 de La Liga Pava?', 'Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero se penaliza y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.'),
         ('¿Me puede ver un ojeador de la Selección Catalana?', 'Sí. Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial de fútbol 7 (F7 World Cup de Barcelona, del 27 al 29 de agosto).'),
-        ('¿Qué gana el campeón de la Superliga?', f'La inscripción de su equipo en el Nacional de fútbol 7 de Toledo, del 18 al 20 de junio de 2027, valorada en {valor_txt("Campeón de la Superliga")}. El viaje y la estancia van aparte. Como hay dos Superligas (mañana y tarde), sus campeones se juegan la plaza en un playoff. Si el ganador no puede ir, la plaza pasa al subcampeón o a los segundos clasificados.'),
+        ('¿Qué gana el campeón de la Superliga?', f'La inscripción de su equipo en el Nacional de fútbol 7 de Toledo, del 18 al 20 de junio de 2027, valorada en {valor_txt("Campeón de la Superliga")}. El viaje y la estancia van aparte. Como hay dos Superligas (mañana y tarde), sus campeones se juegan la plaza en un playoff: quien lo pierde es el subcampeón y gana un 50 % de descuento en el primer split de la próxima temporada. Si el ganador no puede ir, la plaza pasa al subcampeón o a los segundos clasificados.'),
         ('¿Qué es Pava Media?', 'La productora audiovisual de La Liga Pava: retransmisiones en directo con narración, streaming multicampo, fotografía y vídeo deportivo. Además de la liga, ha producido el Partido de las Estrellas en Can Vinader (2025 y 2026), la F7 International Cup, la CIKUP (Castelldefels International Kup), el FIBA U13-U14, The Golden Boxing Fighters y el Torneig Torro Torro de la EPA.'),
         ('¿Puedo apuntarme solo, sin equipo?', 'Escríbenos por WhatsApp y te contamos qué equipos buscan jugadores en tu horario.'),
         ('¿Se pueden ver los partidos?', 'Sí. Todos los partidos se narran en directo en Twitch (twitch.tv/laligapava y twitch.tv/laligapava2) y quedan guardados en YouTube. Cada jornada tiene su álbum de fotos en Facebook y sus estadísticas en Klasifica.'),
@@ -485,10 +485,11 @@ def valor_premios():
     ligas = list(T['clasificaciones'])
     santboi = [x for x in ligas if not x.startswith('Superliga')]
     v = {'Campeón de invierno': [round(temp(x) * .10) for x in ligas],  # todas las ligas (presi, 21/12/2026)
+         'Subcampeón de la Superliga': [round(temp(x) * .50) for x in ligas if x.startswith('Superliga')],  # solo hay uno: lo decide el playoff (presi, 29/12/2026)
          'Campeón de la Liga Oro': [round(temp(x) * .10) for x in santboi]}  # 10 % + ascenso (presi, 21/12/2026)
     v.update({k: [n] for k, n in L['gala']['valores'].items()})
     v.update({k: [m['uds'] * m['precio']] for k, m in L['gala'].get('material', {}).items()})
-    total = sum(sum(x) for x in v.values()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
+    total = sum(min(x) if k.startswith('Subcampeón') else sum(x) for k, x in v.items()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
     return v, total // 100 * 100  # «más de» + cifra redonda
 
 
@@ -1181,13 +1182,13 @@ def precios():
     comp_de = {'manana': 'futbol-7', 'tarde': 'futbol-7', 'f5': 'futbol-5'}
     cs = {c['id']: c for c in L['competiciones']}
     # Presi, 21/12/2026: «descuentos de hasta 60% para la siguiente temporada, medallas y trofeos en la gala pava … (donde son los ticks de incluye:)».
-    inc_f7 = ['Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional', 'Estadísticas en vivo', 'Nacional F7 en Toledo para el campeón de la Superliga', 'Medallas y trofeos en la Gala Pava', 'F7 World Cup']
+    inc_f7 = ['Árbitros federados', 'Narración en directo', 'Streaming multicampo', 'Fotografía profesional', 'Estadísticas en vivo', 'Nacional F7 en Toledo para el campeón de la Superliga', '50 % de descuento para el subcampeón de la Superliga', 'Medallas y trofeos en la Gala Pava', 'F7 World Cup']
     tarjetas = ''
     for t in P['turnos']:
         c = cs[comp_de[t['id']]]
         dias = dias_o(c['ligas'])
         tt = {'manana': 'man', 'tarde': 'tar', 'f5': 'f5'}[t['id']]
-        inc = [x for x in inc_f7 if t['id'] != 'f5' or not x.startswith(('F7 World Cup', 'Nacional F7'))]
+        inc = [x for x in inc_f7 if t['id'] != 'f5' or not x.startswith(('F7 World Cup', 'Nacional F7', '50 %'))]
         tarjetas += (f'<div class="pt reveal t-{tt}{" dest" if t["id"] == "tarde" else ""}" data-t="{tt}">'
                      + f'<div class="pt-cab"><h3><span class="pt-comp">{e(c["nombre"])}</span><span class="pt-sep">·</span><span class="pt-franja">{e(t["nombre"].split(" · ")[1].capitalize())}</span></h3>' + {'tarde': '<em class="pt-badge">Más demandado</em>', 'f5': '<em class="pt-badge nove">Novedad</em>'}.get(t['id'], '') + '</div>'
                      f'<div class="pt-precio"><b data-p-split="{eur(t["split"])}" data-p-temp="{eur(t["temporada"])}">{eur(t["split"])}</b>'
@@ -1335,7 +1336,7 @@ def eventos():
              ('Cuándo', 'De septiembre a marzo, en 2 splits', L['eventos']['copa_cuando'], L['eventos']['mundial_cuando'] + ', en Barcelona'),
              ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana Amateur F7'),
              ('Formato', 'Todos contra todos · 3 puntos por victoria', 'Eliminatorias con faltas acumuladas y shootout', 'Torneo internacional, retransmitido por La Pava Media'),
-             ('Premio', f'Superliga: el Nacional F7 ({valor_txt("Campeón de la Superliga")}) · Liga Oro: 10 % y ascenso', f'Copa Oro: el Mundial ({valor_txt("Campeón de la Copa Oro")}) · Copa Plata: equipación ({valor_txt("Campeón de la Copa Plata")})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
+             ('Premio', f'Superliga: el Nacional F7 ({valor_txt("Campeón de la Superliga")}) y 50 % al subcampeón · Liga Oro: 10 % y ascenso', f'Copa Oro: el Mundial ({valor_txt("Campeón de la Copa Oro")}) · Copa Plata: equipación ({valor_txt("Campeón de la Copa Plata")})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
              ('Inscripción', f'Por equipo, desde {eur(TURNO["f5"]["split"])} el split', 'Incluida en la liga', 'Por invitación, en representación de La Liga Pava')]
     # Presi, 20/12/2026: tabla de eventos con colores como las de F7/F5 y deslizante en móvil.
     cols = [('Liga Pava', 'Septiembre – marzo', 'ev-liga', '#liga'), ('Copa Pava', '11 abril – 2 mayo', 'ev-copa', '#copa-pava'), ('F7 World Cup', '27 – 29 agosto', 'ev-mundial', '#f7-world-cup')]
@@ -1348,8 +1349,9 @@ def eventos():
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
             + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
             + premio_linea([(f'Premio Superliga · valorado en {valor_txt("Campeón de la Superliga")}', 'Nacional F7 en Toledo'),
+                            ('Premio subcampeón Superliga', '50 % descuento'),
                             ('Premio Liga Oro', '10 % descuento y ascenso'), ('Premio campeón de invierno', '10 % descuento')])
-            + '<p class="nota">Nacional F7: del 18 al 20 de junio de 2027. Incluye la inscripción del equipo; el viaje y la estancia van aparte. Los campeones de las dos Superligas se juegan la plaza en un playoff y, si el ganador no puede ir, pasa al subcampeón o a los segundos clasificados. Los descuentos se aplican sobre el primer split de la próxima temporada.</p>'
+            + '<p class="nota">Nacional F7: del 18 al 20 de junio de 2027. Incluye la inscripción del equipo; el viaje y la estancia van aparte. Los campeones de las dos Superligas se juegan la plaza en un playoff y, si el ganador no puede ir, pasa al subcampeón o a los segundos clasificados. El subcampeón es quien pierde el playoff. Los descuentos se aplican sobre el primer split de la próxima temporada.</p>'
             + f'<div class="medios"><a class="btn" href="{b}ligas/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">11 abril – 2 mayo 2027 · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
@@ -1933,7 +1935,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Horario por sede: La Pava Stadium (Castelldefels): sábado y domingo 12–16 h y 16–21 h (fútbol 7, Superliga), martes y miércoles 19–23 h (fútbol 5). Constantí Miranda (Sant Boi): sábado y domingo 12–16 h y 16–21 h (fútbol 7 Liga Oro y Fútbol 7 Femenino).
 - Plazas abiertas para enero de 2027: {'; '.join(f"{x['liga']} ({x['horario'].replace(':00', '').replace(' h', ' h')}, {eur(x['precio'])}, {x['estado'].lower().replace(' (', ', ').rstrip(')')})" for x in L['precios']['abiertas']['plazas'])}. {L['precios']['abiertas']['completo']}
 - Equipos por liga: {', '.join(f"{t['nombre']}: {t['equipos_liga']}" for t in L['precios']['turnos'] if t.get('equipos_liga'))}. El fútbol 5 de los miércoles se juega en 2 campos a la vez.
-- Descuentos de premio (sobre el importe del primer split de la próxima temporada, aunque se pague la temporada completa): campeón de invierno, 10 % en todas las ligas (y el de la Liga Oro asciende a la Superliga); campeón de la Liga Oro, 10 % y asciende a la Superliga.
+- Descuentos de premio (sobre el importe del primer split de la próxima temporada, aunque se pague la temporada completa): campeón de invierno, 10 % en todas las ligas (y el de la Liga Oro asciende a la Superliga); subcampeón de la Superliga (quien pierde el playoff entre los campeones de mañana y tarde), 50 %, acumulable con el de invierno hasta el 60 %; campeón de la Liga Oro, 10 % y asciende a la Superliga.
 - Nacional F7: el campeón de la Superliga gana la inscripción de su equipo en el Nacional de fútbol 7 de Toledo, del 18 al 20 de junio de 2027, valorada en {valor_txt("Campeón de la Superliga")} (viaje y estancia aparte). Los campeones de la Superliga de mañana y de tarde se juegan la plaza en un playoff; si el ganador no puede ir, pasa al subcampeón o a los segundos clasificados.
 - F7 World Cup: el campeón del mundial tiene la inscripción gratis al siguiente y el viaje y la estancia incluidos en la siguiente sede.
 - Patrocinadores: {', '.join(L['patrocinadores'])}.

@@ -1307,3 +1307,8 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 }
 @media(max-width:900px) and (max-height:700px){.menu li:not(.menu-cta) a{font-size:17px;padding-top:9px;padding-bottom:9px}}
 @media(max-width:900px) and (prefers-reduced-motion:reduce){.menu-mov .menu,.menu-mov .menu.abierto,.menu-mov .h-t,.menu-mov .h-x,.menu-mov.menu-on .h-x,.menu-mov .marca,.menu-mov main,.menu-mov .barra,.menu-mov .pie{transition:none}}
+
+/* 7 premios con valor (29/12/2026): el último ocupa dos huecos para que no quede ninguno vacío */
+@media(min-width:1001px){.valor{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px){.valor .vp:last-child{grid-column:span 2}.valor .vp:last-child .vp-foto{aspect-ratio:auto;height:clamp(150px,15vw,190px)}}
+@media(min-width:901px) and (max-width:1000px){.valor{grid-template-columns:repeat(2,minmax(0,1fr))}}
