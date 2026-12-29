@@ -199,7 +199,21 @@
   if (location.hash) { var dh = document.getElementById(location.hash.slice(1)); if (dh && dh.tagName === 'DETAILS') dh.open = true; }
 
   var h = document.querySelector('.hamb'), m = document.querySelector('.menu');
-  if (h) h.addEventListener('click', function () { var a = m.classList.toggle('abierto'); h.setAttribute('aria-expanded', a); });
+  // Menú móvil: entra barriendo desde la derecha y empuja la página; al abrirse, «Menú» pasa a ser la X (presi, 29/12/2026)
+  if (h && m) {
+    var raiz = document.documentElement, resto = document.querySelectorAll('.marca, main, .barra, .pie');
+    var menu = function (a, seco) {
+      raiz.classList.toggle('menu-mov', !seco);
+      raiz.classList.toggle('menu-on', a);
+      m.classList.toggle('abierto', a);
+      h.setAttribute('aria-expanded', a); h.setAttribute('aria-label', a ? 'Cerrar menú' : 'Menú');
+      resto.forEach(function (x) { x.inert = a; });
+    };
+    h.addEventListener('click', function () { menu(!m.classList.contains('abierto')); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && m.classList.contains('abierto')) { menu(false); h.focus(); } });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) menu(false, true); });
+    window.matchMedia('(max-width:900px)').addEventListener('change', function () { menu(false, true); });
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 60px 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });

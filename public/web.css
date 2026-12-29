@@ -1280,3 +1280,30 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .g-res{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-size:14px;white-space:nowrap}
 .g-res:hover{background:#e9e6e0}.g-res small{font-size:13px;color:#444}
 .g-est{background:linear-gradient(90deg,#F5A300 var(--p),#cfcac2 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+
+/* Menú móvil a pantalla completa (presi, 29/12/2026: «la misma transición de barrida hacia la derecha con los colores de la web en negro,
+   y que arriba a la derecha al abrir el menú saliera la X en vez de menú»). El panel entra desde la derecha y empuja la página. */
+.h-x{display:none}
+@media(max-width:900px){
+  .menu,.menu.abierto{display:flex;top:0;left:0;right:auto;width:100%;height:100vh;height:100dvh;max-height:none;padding:72px var(--pad) 0;border:0;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden}
+  .menu.abierto{transform:none;visibility:visible}
+  .menu li:not(.menu-cta) a{font-size:19px;padding:13px 6px}
+  .menu-cta{margin-top:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .hamb{position:relative;z-index:2;min-width:44px;min-height:44px}
+  .h-t{display:block}
+  .h-x{display:block;position:absolute;inset:0;opacity:0}
+  .h-x:before,.h-x:after{content:"";position:absolute;top:50%;right:8px;width:24px;height:2px;margin-top:-1px;border-radius:2px;background:var(--txt);transform:rotate(45deg)}
+  .h-x:after{transform:rotate(-45deg)}
+  .menu-on{overflow:hidden}
+  .menu-on .hamb{background:transparent}
+  .menu-on .h-x{opacity:1}
+  .menu-on .h-t,.menu-on .marca,.menu-on main,.menu-on .barra,.menu-on .pie{transform:translateX(-100vw)}
+  .menu-mov .menu{transition:transform .34s cubic-bezier(.4,0,.2,1),visibility 0s .34s}
+  .menu-mov .menu.abierto{transition:transform .34s cubic-bezier(.4,0,.2,1),visibility 0s}
+  .menu-mov .h-t,.menu-mov .marca,.menu-mov main,.menu-mov .barra,.menu-mov .pie{transition:transform .34s cubic-bezier(.4,0,.2,1)}
+  .menu-mov .hamb{transition:background-color .2s}
+  .menu-mov .h-x{transition:opacity .1s}
+  .menu-mov.menu-on .h-x{transition:opacity .16s .24s}
+}
+@media(max-width:900px) and (max-height:700px){.menu li:not(.menu-cta) a{font-size:17px;padding-top:9px;padding-bottom:9px}}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.menu-mov .menu,.menu-mov .menu.abierto,.menu-mov .h-t,.menu-mov .h-x,.menu-mov.menu-on .h-x,.menu-mov .marca,.menu-mov main,.menu-mov .barra,.menu-mov .pie{transition:none}}

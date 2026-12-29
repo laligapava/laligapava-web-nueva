@@ -296,7 +296,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 </head><body>
 <header class="top"><div class="wrap">
 <a class="marca" href="{b or './'}"><img src="{b}assets/logo-halcon-108.webp" alt="" width="36" height="36">LA LIGA PAVA</a>
-<button class="hamb" aria-expanded="false" aria-controls="menu">Menú</button>
+<button class="hamb" aria-expanded="false" aria-controls="menu" aria-label="Menú"><span class="h-t">Menú</span><span class="h-x" aria-hidden="true"></span></button>
 <ul class="menu" id="menu">{menu}<li class="menu-cta"><a href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="wa" href="{WA}">WhatsApp</a></li></ul>
 <a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a>
 </div></header>
