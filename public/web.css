@@ -1340,3 +1340,17 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .dz-pts button:focus-visible{outline:2px solid var(--nar);outline-offset:-6px;border-radius:12px}
 .lg-car .dz-pts{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;color:#fff}
 .lg-car .dz-pts i:before{opacity:.65}
+
+/* Copas · premios de la liga: uno grande y tres filas cortas (presi, 29/12/2026: «está más saturado la liga») */
+.ev .hechos{row-gap:0}.ev .hechos+.hechos{border-top:0}
+.ev .hechos:has(+.pr-liga){border-bottom:0}
+.pr-liga{border:1px solid var(--line);border-radius:18px;background:var(--bg3);overflow:hidden;margin-top:10px}
+.pr-top{display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(110deg,rgba(242,107,31,.2),rgba(242,107,31,.04))}
+.pr-top>.ic{width:32px;height:32px;flex:none;color:var(--nar)}
+.pr-top small,.pr-top b,.pr-top span{display:block}.pr-top small,.pr-top span{font-size:14px;color:#b9b3a8}.pr-top b{font-size:20px;line-height:1.25;margin:2px 0}
+.pr-fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 18px;border-top:1px solid var(--line);font-size:15px}
+.pr-fila span{color:#b9b3a8}.pr-fila b{text-align:right;white-space:nowrap}
+.pr-mas{border:0;margin-bottom:10px}.pr-mas summary{font-size:14px;font-weight:600;color:var(--soft);padding:14px 40px 14px 0}.pr-mas summary:after{font-size:22px;top:9px;right:14px}
+.pr-mas ul{margin:0 0 10px;padding-left:18px;font-size:14px;color:var(--soft)}.pr-mas li{margin-bottom:6px}
+@media(max-width:360px){.pr-fila{font-size:14px;padding-inline:14px}}
+.copa-premios .pr-val{margin:4px 0 0}

@@ -1352,17 +1352,21 @@ def eventos():
     logos = ''.join(f'<a href="{b}ligas/{c["id"]}/">{logo_comp(c, b, 150)}</a>' for c in L['competiciones'])
     liga = (f'<article class="ev reveal" id="liga"><div class="ev-txt"><span class="k">Temporada · septiembre a marzo</span><h2>Liga <span class="nar">Pava</span></h2>'
             f'<p class="lead">{e(L["propuesta"]["frase"])}</p>'
-            + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo garantizado', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos por temporada')])
-            + premio_linea([(f'Premio Superliga · valorado en {valor_txt("Campeón de la Superliga")}', 'Nacional F7 en Toledo'),
-                            ('Premio subcampeón Superliga', '50 % descuento'),
-                            ('Premio Liga Oro', '10 % descuento y ascenso'), ('Premio campeón de invierno', '10 % descuento')])
-            + '<p class="nota">Nacional F7: del 18 al 20 de junio de 2027. Incluye la inscripción del equipo; el viaje y la estancia van aparte. Los campeones de las dos Superligas se juegan la plaza en un playoff y, si el ganador no puede ir, pasa al subcampeón o a los segundos clasificados. El subcampeón es quien pierde el playoff. Los descuentos se aplican sobre el primer split de la próxima temporada.</p>'
+            + hechos([('Cuándo', 'Sept. – marzo'), ('Equipos', len(EQ['equipos']) or T['equipos']), ('Sedes', '2 sedes, 3 campos'), ('Mínimo por temporada', f'{TURNO["manana"]["partidos_temporada"]}–{TURNO["tarde"]["partidos_temporada"]} partidos')])
+            # Presi, 29/12/2026: «Mejórame las zonas de premios de la liga comparado con el mundial... está más saturado la liga»:
+            # un premio grande, tres filas cortas y la letra pequeña plegada.
+            + f'<div class="pr-liga"><div class="pr-top">{ico("trofeo")}<div><small>Campeón Superliga</small><b>Nacional F7 en Toledo</b><span>Valorado en {valor_txt("Campeón de la Superliga")}</span></div></div>'
+            + ''.join(f'<div class="pr-fila"><span>{k}</span><b>{v}</b></div>' for k, v in (('Subcampeón Superliga', '50 % dto.'), ('Campeón Liga Oro', '10 % dto. y ascenso'), ('Campeón de invierno', '10 % dto.')))
+            + '</div><details class="pr-mas"><summary>Condiciones de los premios</summary><ul><li>Nacional F7: del 18 al 20 de junio de 2027. Incluye la inscripción del equipo; el viaje y la estancia van aparte.</li>'
+            '<li>Los campeones de las dos Superligas se juegan la plaza en un playoff. El subcampeón es quien lo pierde.</li>'
+            '<li>Si el ganador no puede ir, la plaza pasa al subcampeón o a los segundos clasificados.</li>'
+            '<li>Los descuentos se aplican sobre el primer split de la próxima temporada.</li></ul></details>'
             + f'<div class="medios"><a class="btn" href="{b}ligas/">Ver las ligas</a><a class="btn sec" href="{b}jornadas/">Clasificación</a></div></div>'
             f'<div class="ev-logos">{logos}</div></article>')
     copa = (f'<article class="ev reveal" id="copa-pava"><div class="ev-txt"><span class="k">11 abril – 2 mayo 2027 · al cierre de la liga</span><h2>Copa <span class="nar">Pava</span></h2>'
             f'<p class="lead">El torneo de copa de La Liga Pava, con reglas propias: faltas acumuladas por parte y, desde la sexta, shootout desde el centro del campo.</p>'
             + hechos([('Cuándo', '11 abril – 2 mayo'), ('Categorías', 'Oro y Plata')])
-            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Premio {k} · valorado en {valor_txt("Campeón de la " + k)}</small><b>{e(pv["Campeón de la " + k][1])}</b></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
+            + '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} Campeón {k}</small><b>{e(pv["Campeón de la " + k][1])}</b><small class="pr-val">Valor: {valor_txt("Campeón de la " + k)}</small></div>' for k in ('Copa Oro', 'Copa Plata')) + '</div>'
             + f'<p class="nota">Última edición: final de la Copa Pava T4 el 17/05/2026 y final de la Recopa Pava T4 el 12/07/2026.</p>'
             f'<div class="medios"><a class="btn" href="{b}normativa/#copa">Normas de la Copa</a><a class="btn sec" href="{b}gala/">Premios</a></div></div>'
             f'{galeria("copa", b, pc=2.4)}</article>')
