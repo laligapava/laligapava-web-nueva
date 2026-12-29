@@ -490,7 +490,7 @@ def valor_premios():
     v.update({k: [n] for k, n in L['gala']['valores'].items()})
     v.update({k: [m['uds'] * m['precio']] for k, m in L['gala'].get('material', {}).items()})
     total = sum(min(x) if k.startswith('Subcampeón') else sum(x) for k, x in v.items()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
-    return v, total // 100 * 100  # «más de» + cifra redonda
+    return v, total // 1000 * 1000  # «más de» + miles redondos (presi, 29/12/2026: «premios valorados en más de 10.000€ (sin los 400€)»)
 
 
 def eur_txt(n):
