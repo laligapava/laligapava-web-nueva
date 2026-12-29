@@ -135,13 +135,19 @@ TITULO_CORTO = {  # SEO 20/12/2026: títulos de ≤ 65 caracteres con la búsque
     'normativa/': 'Normativa y reglamento de fútbol 7 · La Liga Pava',
     'preguntas-frecuentes/': 'Preguntas frecuentes sobre la liga de fútbol 7 · La Liga Pava',
     'sedes/': 'Campos de fútbol 7 en Castelldefels y Sant Boi · La Liga Pava',
-    'sedes/la-pava-stadium/': 'Fútbol 7 en Castelldefels · La Pava Stadium · La Liga Pava',
-    'sedes/constanti-miranda/': 'Fútbol 7 en Sant Boi · Constantí Miranda · La Liga Pava',
+    'sedes/la-pava-stadium/': 'Liga de fútbol 7 en Castelldefels · La Pava Stadium',
+    'sedes/constanti-miranda/': 'Liga de fútbol 7 en Sant Boi · Constantí Miranda',
     'pava-media/': 'Pava Media · productora audiovisual deportiva en Barcelona',
     'nosotros/': 'Sobre nosotros y contacto · La Liga Pava',
 }
 DESC_PORTADA = ('La única liga de fútbol 7 amateur en directo: partidos narrados en streaming en Castelldefels y Sant Boi. '
                 'Superliga y Liga Oro. Plazas para enero de 2027.')
+
+# Lo que se lee en Google (presi, 29/12/2026: «Me gustaría saber si la pava de Castelldefels también está posicionando y como mejorar los clics»)
+DESC_SEDE = {
+    'la-pava-stadium': 'Juega la liga de fútbol 7 de Castelldefels cada domingo: partidos narrados en directo, fotos y MVP. Vestuarios, parking gratis y bar. Reserva plaza.',
+    'constanti-miranda': 'Juega la liga de fútbol 7 de Sant Boi cada domingo: partidos narrados en directo, fotos y MVP. Vestuarios, parking gratis y bar. Reserva plaza.',
+}
 
 
 def corta_desc(d, n=158):
@@ -274,7 +280,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 </div></header>
 <main>{('<div class="wrap pagina-cab">' + mig + '</div>') if mig else ''}{cuerpo}</main>
 <div class="barra wrap"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
-<footer class="pie"><div class="wrap cols">
+<footer class="pie" data-nosnippet><div class="wrap cols">
 <div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
@@ -1512,7 +1518,7 @@ def sedes():
                   + (f'<section><div class="wrap">{cabeza("En el campo", "Así se juega", "aquí.", "Equipos de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if s['id'] == 'la-pava-stadium' else '')
                   + f'<section{" class=claro" if s["id"] == "la-pava-stadium" else ""}><div class="wrap">{cabeza("Mapa", "Dónde está.", "", "Las dos sedes en el mapa.")}{mapa_sedes(b, foco=s["id"])}</div></section>'
                   + f'<section{"" if s["id"] == "la-pava-stadium" else " class=claro"}><div class="wrap">{cabeza("Otras sedes", "También", "jugamos en…")}<div class="tarjetas">{otras}</div></div></section>')
-        pagina(ruta, f"Liga de fútbol 7 en {s['ciudad']} · {s['nombre']} · La Liga Pava", f"{s['nombre']}, {s['ciudad']}: {campos} de fútbol 7 de césped artificial. Horario semanal de las ligas, equipos y cómo llegar.",
+        pagina(ruta, f"Liga de fútbol 7 en {s['ciudad']} · {s['nombre']} · La Liga Pava", DESC_SEDE[s['id']],
                cuerpo, [{'@context': 'https://schema.org', '@type': 'SportsActivityLocation', 'name': s.get('nombre_largo', s['nombre']), 'hasMap': s['mapa'], 'description': s['texto'],
                          'address': {'@type': 'PostalAddress', 'addressLocality': s['ciudad'], 'addressRegion': 'Barcelona', 'addressCountry': 'ES'},
                          **({'geo': {'@type': 'GeoCoordinates', 'latitude': s['lat'], 'longitude': s['lng']}} if s.get('lat') else {})}],
