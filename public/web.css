@@ -1257,7 +1257,9 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .menu-cta{display:none}
 @media(max-width:900px){
   .menu.abierto{max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:0}
-  .menu-cta{display:block;position:sticky;bottom:0;margin-top:8px;padding:14px 0 18px;background:var(--bg);border-top:1px solid var(--line)}
-  .menu .menu-cta a,.menu .menu-cta a:hover{padding:17px 20px;border-radius:12px;background:var(--nar);color:#fff;font:800 15px/1.1 var(--body);letter-spacing:.05em;text-transform:uppercase;text-align:center}
+  .menu-cta{display:flex;gap:8px;position:sticky;bottom:0;margin-top:8px;padding:14px 0 18px;background:var(--bg);border-top:1px solid var(--line)}
+  .menu .menu-cta a,.menu .menu-cta a:hover{flex:1 1 0;padding:16px 6px;border-radius:12px;background:var(--nar);color:#fff;font:800 13px/1.1 var(--body);letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;text-align:center}
+  .menu .menu-cta a.wa,.menu .menu-cta a.wa:hover{background:#fff;color:#111}  /* presi, 29/12/2026: «a la derecha de reservar plaza el de WhatsApp también, con ese estilo» */
 }
+@media(max-width:360px){.menu .menu-cta a,.menu .menu-cta a:hover{font-size:12px;letter-spacing:.02em}}
 @media(max-width:900px) and (max-height:700px){.menu li:not(.menu-cta) a{padding-top:9px;padding-bottom:9px}}
