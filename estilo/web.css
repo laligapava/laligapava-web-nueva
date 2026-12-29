@@ -1269,3 +1269,8 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 @media(max-width:600px){.partido .l .eq-k img{order:-1}}
 /* enlaces de contacto del pie: zona de toque cómoda en móvil (29/12/2026) */
 .pie p a{display:inline-block;padding:4px 0;min-height:24px}
+/* presi, 29/12/2026: «entre reservar plaza y ver precio, mete contactar WhatsApp en blanco, igual que en móvil» */
+.hero .btn.wa{background:#fff;color:#111}
+.hero .btn.wa:hover{background:#e9e6e0}
+@media(max-width:600px){.hero .acciones .btn{flex:1 1 calc(50% - 5px)}.hero .acciones .btn.sec{flex-basis:100%}}
+@media(max-width:360px){.hero .acciones .btn{padding:14px 6px;font-size:12px;letter-spacing:.02em}}

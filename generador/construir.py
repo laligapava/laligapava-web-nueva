@@ -978,7 +978,7 @@ def portada():
 <h1><span class="nb-pc">La liga de <span class="nb">fútbol 7</span></span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
 <!-- Presi, 21/12/2026: «el titular es la liga de futbol 7 / en directo en el / baix llobregat» -->
 <p class="lead">{e(L['propuesta']['frase'])}</p>
-<div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
+<div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn wa" href="{WA}" rel="noopener">WhatsApp</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
 <div class="hero-foto"><img src="assets/champ-mami.jpg" srcset="assets/champ-mami-480.webp 480w, assets/champ-mami-800.webp 800w, assets/champ-mami-1200.webp 1200w" sizes="(max-width:900px) 92vw, 560px" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
 </div></div></section>
 
