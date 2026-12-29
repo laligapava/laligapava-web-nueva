@@ -17,7 +17,8 @@ TITULOS = {'gala/': 'Gala Pava', 'copas/': 'Copa Pava', 'ligas/': 'Nuestras liga
            'ligas/futbol-7-femenino/': 'Fútbol 7 femenino', 'ligas/futbol-5/': 'Fútbol 5', 'precios/': 'Precios', 'sedes/': 'Nuestros campos',
            'sedes/la-pava-stadium/': 'La Pava Stadium', 'sedes/constanti-miranda/': 'Constantí Miranda', 'jornadas/': 'Clasificación y resultados',
            'normativa/': 'Normativa', 'preguntas-frecuentes/': 'Preguntas frecuentes', 'pava-media/': 'Pava Media', 'nosotros/': 'Sobre nosotros',
-           'privacidad-cookies/': 'Privacidad y cookies', 'liga-futbol-7-barcelona/': 'Fútbol 7 cerca de Barcelona'}
+           'privacidad-cookies/': 'Privacidad y cookies', 'liga-futbol-7-barcelona/': 'Fútbol 7 cerca de Barcelona',
+           'liga-futbol-7-viladecans-prat-cornella/': 'Viladecans, El Prat y Cornellà'}
 _hechos = {}
 
 
