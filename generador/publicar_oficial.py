@@ -58,4 +58,8 @@ def main():
     git('add', '-A')
     if not git('status', '--porcelain'): return print('Sin cambios')
     git('commit', '-q', '-m', 'Web de La Liga Pava actualizada desde laligapava-web-nueva\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'); print(git('push', 'origin', a.rama) or 'subido', git('rev-parse', '--short', 'HEAD'))
+    if a.rama == 'main':
+        from avisa_buscadores import avisa   # Bing se entera de las páginas cambiadas o quitadas en esta publicación
+        cam = [f[:-len('index.html')] for f in git('diff', '--name-only', '--no-renames', 'HEAD~1', 'HEAD').splitlines() if f == 'index.html' or f.endswith('/index.html')]
+        print(avisa(cam))
 if __name__ == '__main__': main()
