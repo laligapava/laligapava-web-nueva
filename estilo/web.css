@@ -2,7 +2,7 @@
    Presi: «Me gustaría que fuera más interactiva y con menos letra … ten en cuenta tiki taka para imitar estructura visual».
    Fondo oscuro, titulares en dos tonos, tarjetas con icono y una línea, pestañas y calculadora. Tokens de la marca:
    naranja #F26B1F, oro #E9B94A, Anton + Archivo + JetBrains Mono. */
-:root{--nar:#F26B1F;--nar-d:#D85A12;--oro:#E9B94A;--bg:#0B0B0E;--bg2:#131317;--bg3:#1B1B20;--txt:#F4F1EA;--soft:#9A958C;--apagado:#5F5B55;
+:root{--nar:#F26B1F;--nar-d:#D85A12;--oro:#E9B94A;--bg:#0B0B0E;--bg2:#131317;--bg3:#1B1B20;--txt:#F4F1EA;--soft:#9A958C;--apagado:#67635c;
   --line:rgba(255,255,255,.09);--disp:'Anton','Archivo',sans-serif;--body:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
   --maxw:1200px;--pad:clamp(18px,4.5vw,56px);--r:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
@@ -1267,3 +1267,5 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .eq-k{color:inherit;text-decoration:none}.eq-k:hover{color:#ff9a5c}
 .partido .eq-k{display:inherit;align-items:inherit;gap:inherit;justify-content:inherit;flex-direction:inherit;text-align:inherit}
 @media(max-width:600px){.partido .l .eq-k img{order:-1}}
+/* enlaces de contacto del pie: zona de toque cómoda en móvil (29/12/2026) */
+.pie p a{display:inline-block;padding:4px 0;min-height:24px}

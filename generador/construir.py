@@ -156,6 +156,37 @@ def corta_desc(d, n=158):
 ESCUDO_CAMBIO = {'https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/418a1e32eb7641afb4854205dd592e5b.webp': 'assets/escudos/olimpo-blanco.png'}
 
 
+def escudos_ligeros():
+    """Velocidad en móvil (presi, 29/12/2026: «En la versión web móvil, el pagespeed de la web de Google me sale mal»): los escudos de Klasifica
+    pesan 20–85 KB para verse a 44 px. Copia ligera de 132 px. El nombre lleva el código de la imagen de Klasifica: si un equipo cambia
+    de escudo, se baja el nuevo solo. Si la descarga falla, se queda el enlace de Klasifica."""
+    import io
+    import urllib.request
+    from PIL import Image
+    for x in EQ['equipos']:
+        u = x.get('escudo')
+        if not u or u in ESCUDO_CAMBIO:
+            continue
+        rel = f"assets/escudos/{x['slug']}-{os.path.splitext(os.path.basename(u))[0][:8]}.webp"
+        dest = os.path.join(PUB, *rel.split('/'))
+        if not os.path.exists(dest):
+            try:
+                im = Image.open(io.BytesIO(urllib.request.urlopen(u, timeout=15).read())).convert('RGBA')
+                im.thumbnail((132, 132), Image.LANCZOS)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                im.save(dest, 'WEBP', quality=86, method=6)
+            except Exception as e:
+                print('AVISO escudo', x['slug'], e)
+                continue
+        ESCUDO_CAMBIO[u] = rel
+
+
+FUENTES = open(os.path.join(RAIZ, 'estilo', 'fuentes.css'), encoding='utf-8').read().replace('\n', '')
+PRECARGA = ''.join(f'<link rel="preload" as="font" type="font/woff2" href="{u}" crossorigin>' for u in dict.fromkeys(
+    re.search(r'url\(([^)]+)\)', b).group(1) for b in FUENTES.split('@font-face')[1:]
+    if 'U+0000-00FF' in b and ("'Anton'" in b or "'Archivo'" in b)))
+
+
 def tipografia(t):
     """Une con espacio duro lo que no debe quedar suelto en móvil (presi, 20/12/2026: «revisa todos esos pequeños detalles
     de formato móvil para que quede visualmente armonizado»): número + palabra siguiente, «FC» con su nombre y precios."""
@@ -229,14 +260,14 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <meta property="og:image" content="{URL}/{OG_IMG.get(ruta, "assets/og-liga-pava-logo.jpg")}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0E">
 <link rel="icon" href="{b}assets/logo-halcon-opt.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{PRECARGA}
+<style>{FUENTES}</style>
 <link rel="stylesheet" href="{b}web.css?v={VER}">
 <script>document.documentElement.className='js'</script>
 {ld(ORG)}{ld(webpage)}{''.join(ld(s) for s in schema)}
 </head><body>
 <header class="top"><div class="wrap">
-<a class="marca" href="{b or './'}"><img src="{b}assets/logo-halcon-opt.png" alt="" width="36" height="36">LA LIGA PAVA</a>
+<a class="marca" href="{b or './'}"><img src="{b}assets/logo-halcon-108.webp" alt="" width="36" height="36">LA LIGA PAVA</a>
 <button class="hamb" aria-expanded="false" aria-controls="menu">Menú</button>
 <ul class="menu" id="menu">{menu}<li class="menu-cta"><a href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="wa" href="{WA}">WhatsApp</a></li></ul>
 <a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a>
@@ -942,7 +973,7 @@ def portada():
 <!-- Presi, 21/12/2026: «el titular es la liga de futbol 7 / en directo en el / baix llobregat» -->
 <p class="lead">{e(L['propuesta']['frase'])}</p>
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
-<div class="hero-foto"><img src="assets/champ-mami.jpg" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
+<div class="hero-foto"><img src="assets/champ-mami.jpg" srcset="assets/champ-mami-480.webp 480w, assets/champ-mami-800.webp 800w, assets/champ-mami-1200.webp 1200w" sizes="(max-width:900px) 92vw, 560px" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
 </div></div></section>
 
 <section class="directo"><div class="wrap">{cabeza('Lo que nos hace diferentes', 'La única liga en directo.', 'Todos los campos a la vez.', 'Cada partido narrado en streaming, en las dos sedes y los tres campos al mismo tiempo.')}
@@ -1934,6 +1965,7 @@ def cookies():
 
 
 if __name__ == '__main__':
+    escudos_ligeros()
     portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
     if BCN:
         barcelona()
