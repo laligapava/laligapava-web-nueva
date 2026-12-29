@@ -416,7 +416,7 @@ def valor_premios():
     santboi = [x for x in ligas if not x.startswith('Superliga')]
     v = {'Campeón de invierno': [round(temp(x) * .10) for x in ligas],  # todas las ligas (presi, 21/12/2026)
          'Campeón de la Superliga': [round(temp(x) * .50) for x in super_],
-         'Campeón de las ligas de Sant Boi': [round(temp(x) * .10) for x in santboi]}  # 10 % + ascenso (presi, 21/12/2026)
+         'Campeón de la Liga Oro': [round(temp(x) * .10) for x in santboi]}  # 10 % + ascenso (presi, 21/12/2026)
     v.update({k: [n] for k, n in L['gala']['valores'].items()})
     v.update({k: [m['uds'] * m['precio']] for k, m in L['gala'].get('material', {}).items()})
     total = sum(sum(x) for x in v.values()) + L['gala'].get('valor_no_listado', 0)  # se suma sin nombrarlo (presi, 20/12/2026)
@@ -1657,7 +1657,7 @@ def trofeos_fotos():
 
 
 def vp_valor(premio):
-    if premio in ('Campeón de invierno', 'Campeón de las ligas de Sant Boi'):  # presi, 28/12/2026: «elimines el subtítulo de valorar en 98 € el 10% de descuento … queda un poco feo poner 98 €»
+    if premio in ('Campeón de invierno', 'Campeón de la Liga Oro'):  # presi, 28/12/2026: «elimines el subtítulo de valorar en 98 € el 10% de descuento … queda un poco feo poner 98 €»
         return ''
     v = valor_premios()[0].get(premio)
     if not v:
@@ -1929,7 +1929,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Horario por sede: La Pava Stadium (Castelldefels): sábado y domingo 12–16 h y 16–21 h (fútbol 7, Superliga), martes y miércoles 19–23 h (fútbol 5). Constantí Miranda (Sant Boi): sábado y domingo 12–16 h y 16–21 h (fútbol 7 Liga Oro y Fútbol 7 Femenino).
 - Plazas abiertas para enero de 2027: {'; '.join(f"{x['liga']} ({x['horario'].replace(':00', '').replace(' h', ' h')}, {eur(x['precio'])}, {x['estado'].lower().replace(' (', ', ').rstrip(')')})" for x in L['precios']['abiertas']['plazas'])}. {L['precios']['abiertas']['completo']}
 - Equipos por liga: {', '.join(f"{t['nombre']}: {t['equipos_liga']}" for t in L['precios']['turnos'] if t.get('equipos_liga'))}. El fútbol 5 de los miércoles se juega en 2 campos a la vez.
-- Descuentos de premio (sobre el importe del primer split de la próxima temporada, aunque se pague la temporada completa): campeón de invierno, 10 % en todas las ligas (y en Sant Boi, ascenso a la Superliga); campeón de la Superliga, 50 %, acumulable con el de invierno hasta el 60 %; campeón de las ligas de Sant Boi, 10 % y ascenso a la Superliga.
+- Descuentos de premio (sobre el importe del primer split de la próxima temporada, aunque se pague la temporada completa): campeón de invierno, 10 % en todas las ligas (y el de la Liga Oro asciende a la Superliga); campeón de la Superliga, 50 %, acumulable con el de invierno hasta el 60 %; campeón de la Liga Oro, 10 % y asciende a la Superliga.
 - F7 World Cup: el campeón del mundial tiene la inscripción gratis al siguiente y el viaje y la estancia incluidos en la siguiente sede.
 - Patrocinadores: {', '.join(L['patrocinadores'])}.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.

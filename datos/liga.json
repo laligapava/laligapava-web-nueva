@@ -474,7 +474,7 @@
    [
     "Campeón de invierno",
     "10 % descuento",
-    "En todas las ligas, sobre el primer split de la próxima temporada. En Sant Boi, además, ascenso a la Superliga."
+    "En todas las ligas, sobre el primer split de la próxima temporada. En la Liga Oro, además, asciende a la Superliga."
    ],
    [
     "Campeón de la Superliga",
@@ -482,9 +482,9 @@
     "Acumulable con el de invierno: hasta el 60 % del primer split."
    ],
    [
-    "Campeón de las ligas de Sant Boi",
+    "Campeón de la Liga Oro",
     "10 % descuento",
-    "Y ascenso a la Superliga."
+    "Y asciende a la Superliga."
    ],
    [
     "Campeón de la Copa Oro",
@@ -556,7 +556,7 @@
     "premios/campeones-equipo-zoom.jpg",
     50
    ],
-   "Campeón de las ligas de Sant Boi": [
+   "Campeón de la Liga Oro": [
     "eventos/liga-campeones-equipo.jpg",
     40
    ],
