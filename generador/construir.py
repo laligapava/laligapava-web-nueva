@@ -288,8 +288,8 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <meta property="og:image" content="{URL}/{OG_IMG.get(ruta, "assets/og-liga-pava-logo.jpg")}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0E">
 <link rel="icon" href="{b}assets/logo-halcon-opt.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>{PRECARGA}
-<style>{FUENTES}</style>
+{PRECARGA.replace("{b}", b)}
+<style>{FUENTES.replace("{b}", b)}</style>
 <link rel="stylesheet" href="{b}web.css?v={VER}">
 <script>document.documentElement.className='js'</script>
 {ld(ORG)}{ld(webpage)}{''.join(ld(s) for s in schema)}
@@ -306,7 +306,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
+<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Privacidad y cookies</a></li></ul></div>
 <div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
 <div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}<li><a href="{L['redes']['google']}">Google</a></li></ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
@@ -1949,7 +1949,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Normativa por apartados]({URL}/normativa/) (y el reglamento completo en PDF: {URL}/normativa/reglamento-liga-pava.pdf)
 - [Clasificación en directo (Klasifica)]({L['redes']['klasifica']})
 - [Pava Media]({URL}/pava-media/): la productora audiovisual de la liga (narración en directo, streaming, fotografía y vídeo de eventos deportivos): {', '.join(x['nombre'] for x in L['pava_media']['trabajos'])}.
-- [Política de cookies]({URL}/privacidad-cookies/): la web no usa cookies propias.
+- [Privacidad y cookies]({URL}/privacidad-cookies/): la web no usa cookies propias; para qué se usan los datos de los formularios.
 - [Nosotros y contacto]({URL}/nosotros/): misión, visión y valores; {'; '.join(a + ' (' + b2 + ')' for a, b2, _ in L['nosotros']['staff'])}. Marcas que confían: {', '.join(m[0] if isinstance(m, list) else m.get('nombre', '') for m in L['nosotros']['marcas'])}.
 
 ## Búsquedas a las que responde
@@ -1970,22 +1970,31 @@ def cookies():
     """Política de cookies propia de la web nueva (presi, 20/12/2026: «tienes que hacer un apartado de cookies igual que el
     original pero en esta nueva web y adaptado»). Describe lo que la web hace de verdad: sin cookies propias; visitas con Vercel Web Analytics (presi, 28/12/2026)."""
     mail = L['contacto']['email']
+    # Presi, 29/12/2026: «lo que hacemos con los formularios y demás sí que lo puedes aplicar, que es básicamente informar a las
+    # solicitudes sobre los costes». El aviso legal con titular espera a la SLU («hay que constituir la SLu»).
     bloques = [
-        ('¿Qué cookies usamos?', '<p>Ninguna propia. Esta web no instala cookies ni guarda nada en tu navegador, y no usa publicidad ni te sigue por otras webs. Por eso no te mostramos ningún aviso de cookies.</p>'),
+        ('Datos que nos envías', '<p>Esta web no recoge datos por sí misma. Los recibimos cuando rellenas uno de nuestros formularios o nos escribes por WhatsApp o correo:</p>'
+         '<ul><li><b>Reservar plaza</b>: competición y horario, nombre y escudo del equipo, número aproximado de jugadores, y nombre, WhatsApp y correo del capitán o responsable.</li>'
+         '<li><b>Unirme al staff</b>: nombre, teléfono, correo, experiencia, disponibilidad y el trabajo o currículum que quieras enseñarnos.</li>'
+         '<li><b>Patrocinar</b>: empresa, responsable, ubicación, teléfono, correo, web o Instagram y cómo te gustaría colaborar.</li></ul>'),
+        ('Para qué los usamos', '<p>Para responder a lo que nos pides: informarte de los costes de la liga, los horarios y las plazas, y gestionar tu solicitud. Los tratamos porque nos los das tú al escribirnos.</p>'
+         '<p>Los formularios funcionan con <b>Fillout</b> y los mensajes con <b>WhatsApp</b> (Meta), que procesan esos datos para prestar su servicio según sus propias políticas de privacidad.</p>'),
+        ('Tus derechos', f'<p>Puedes pedirnos ver, corregir o borrar tus datos, limitar su uso, oponerte a él o llevártelos a otro servicio. Escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>. Si crees que no los tratamos bien, puedes reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.</p>'),
+        ('¿Qué cookies usamos?', '<p>Ninguna propia. Esta web no instala cookies ni guarda datos tuyos en el navegador, y no usa publicidad ni te sigue por otras webs. Por eso no te mostramos ningún aviso de cookies.</p>'),
         ('Medición de visitas', '<p>Usamos <b>Vercel Web Analytics</b>, del mismo proveedor que aloja la web, para saber cuántas visitas tenemos. Funciona sin cookies y nos da datos agregados: páginas vistas, web de procedencia, país o zona aproximada, tipo de dispositivo, sistema y navegador. Para no contar dos veces la misma visita, Vercel crea un código a partir de la petición, que descarta a las 24 horas.</p>'),
         ('Contenido de otros servicios', '<p>Para mostrarse, algunas partes de la web cargan archivos de otros servicios. Al servirlos reciben tu dirección IP, como cualquier web que visitas, pero no instalan cookies:</p>'
-         '<ul><li><b>Google Fonts</b>: los tipos de letra.</li><li><b>MapLibre</b> (desde unpkg), <b>CARTO</b> y <b>OpenStreetMap</b>: el mapa de las sedes.</li>'
+         '<ul><li><b>MapLibre</b> (desde unpkg), <b>CARTO</b> y <b>OpenStreetMap</b>: el mapa de las sedes.</li>'
          '<li><b>Klasifica</b>: los escudos de los equipos y los datos de la liga.</li><li><b>YouTube</b>: las miniaturas de los vídeos.</li></ul>'),
-        ('Vídeos de YouTube', '<p>Los directos y vídeos no se cargan hasta que pulsas sobre ellos, y entonces se abren en el modo de privacidad mejorada de YouTube (youtube-nocookie.com).</p>'),
+        ('Vídeos de YouTube', '<p>Los directos y vídeos no se cargan hasta que pulsas sobre ellos, y entonces se abren en el modo de privacidad mejorada de YouTube (youtube-nocookie.com). En ese momento, YouTube recibe tu dirección IP y guarda en tu navegador datos técnicos del reproductor, como si usas subtítulos. Si no pulsas ningún vídeo, no se guarda nada.</p>'),
         ('Publicaciones de Instagram', '<p>En la página de cada jornada mostramos la portada de publicaciones de nuestro Instagram. Son imágenes guardadas en esta web: no cargan nada de Instagram. Al tocarlas se abre Instagram (Meta), con su propia política de cookies y privacidad.</p>'),
         ('Enlaces externos', '<p>Algunos botones llevan a otros servicios: Instagram, Facebook, LinkedIn, YouTube, Twitch, WhatsApp, Klasifica, Fillout y Google Maps. Al entrar en ellos se aplican sus propias políticas de cookies y privacidad.</p>'),
         ('Cómo controlarlas', '<p>Puedes bloquear o borrar las cookies de cualquier web desde la configuración de tu navegador. La web de La Liga Pava funciona igual con todas bloqueadas.</p>'),
-        ('Contacto', f'<p>Si tienes cualquier duda sobre esta política, escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'),
+        ('Contacto', f'<p>Si tienes cualquier duda sobre tus datos o las cookies, escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>.</p>'),
     ]
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Última actualización · ' + fecha_es(HOY), 'Política de cookies.', '', h='h1')
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Última actualización · ' + fecha_es(HOY), 'Privacidad y cookies.', '', h='h1')
               + '<div class="legal">' + ''.join(f'<h2>{e(t)}</h2>{h}' for t, h in bloques) + '</div></div></section>')
-    pagina('privacidad-cookies/', 'Política de cookies · La Liga Pava', 'La web de La Liga Pava no instala cookies propias ni usa publicidad. Cómo medimos las visitas, qué servicios externos se cargan y cómo controlarlas.',
-           cuerpo, migas=[('Política de cookies', 'privacidad-cookies/')])
+    pagina('privacidad-cookies/', 'Privacidad y cookies · La Liga Pava', 'Qué hacemos con los datos que nos envías por los formularios y WhatsApp. La web de La Liga Pava no instala cookies propias ni usa publicidad.',
+           cuerpo, migas=[('Privacidad y cookies', 'privacidad-cookies/')])
     # la dirección antigua lleva a la nueva
     open(os.path.join(PUB, 'privacidad-cookies.html'), 'w', encoding='utf-8').write(
         '<!doctype html><meta charset="utf-8"><title>Política de cookies · La Liga Pava</title><link rel="canonical" href="privacidad-cookies/">'
