@@ -1738,7 +1738,7 @@ def trofeos_fotos():
 def extras_liga():
     """Pequeños extras al pie de «Premios de cada liga» (presi, 29/12/2026: «algo sutil abajo de todo el bloque … como extra de cosas que iremos dando»)."""
     x = L['gala'].get('premios_extra', [])
-    return ('<div class="extras reveal"><b>Y además</b>' + ''.join(f'<span>{ico(i)}{e(t)} <em class="nuevo">{e(v)}</em></span>' for i, t, _, v in x) + '</div>') if x else ''
+    return ('<div class="extras reveal"><b>Y además</b>' + ''.join(f'<span>{ico(i)}{e(t)}</span>' for i, t, *_ in x) + '</div>') if x else ''
 
 
 def vp_valor(premio):
@@ -1949,7 +1949,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - Patrocinadores: {', '.join(L['patrocinadores'])}.
 - Lo que la hace única: es la única liga de fútbol 7 en directo con streaming narrado y multicampo al unísono (todos los campos emitidos a la vez). Todos los partidos narrados en directo en Twitch (dos canales) y guardados en YouTube; fotos de cada jornada en Facebook; estadísticas en Klasifica.
 - Gala de fin de temporada: {g['fecha_texto']}, {g['hora']} h, {g['lugar']} ({g['ciudad']}); dress code {g['dress_code'].lower()}. Precio de la entrada por definir. Premios valorados en más de {eur_txt(valor_premios()[1])} (descuentos en la inscripción, la plaza en el Nacional F7 de Toledo valorada en {valor_txt("Campeón de la Superliga")}, la invitación al Mundial de Barcelona valorada en {valor_txt("Campeón de la Copa Oro")}, una equipación completa valorada en 500 €, 42 trofeos y 128 medallas).
-- Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Extras: {'; '.join(f'{x[1]} (valor: {x[3]})' for x in g.get('premios_extra', []))}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
+- Premios de cada liga: {', '.join(x[1] for x in g['premios_liga'])}. Extras: {'; '.join(f'{x[1]}' for x in g.get('premios_extra', []))}. Premios de toda la competición: {', '.join(x[1] for x in g['premios_globales'])}. Premios con valor: {'; '.join(a + ': ' + b2.lower() for a, b2, _ in g['premios_valor'])}.
 - Misión, visión y valores: {' '.join(f'{t}: {d}' for _, t, d in L['nosotros']['mvv'])}
 - Contacto: WhatsApp {L['contacto']['whatsapp_texto']} · {L['contacto']['email']}.
 
