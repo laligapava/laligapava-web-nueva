@@ -319,7 +319,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf-8').write(doc)
     imgs = []
-    for src in re.findall(r'<img[^>]+src="((?:\.\./)*assets/(?:eventos|premios|pava-media|equipos-t4|fotos)[^"]+\.jpg)"', doc):
+    for src in re.findall(r'<img[^>]+src="((?:\.\./)*assets/(?:eventos|premios|pava-media|equipos-t4|fotos|sedes/accion)[^"]+\.jpg)"', doc):
         u = URL + '/' + re.sub(r'^(\.\./)+', '', src)
         if u not in imgs:
             imgs.append(u)
@@ -1027,7 +1027,7 @@ def portada():
 <section class="claro"><div class="wrap">{cabeza('Camino a la gala', 'Así van', 'los premios.', 'Al día con cada jornada.')}{carrera('', completo=False)}
 <div class="medios"><a class="btn" href="gala/">Todos los premios</a></div></div></section>
 
-<section><div class="wrap">{cabeza('Castelldefels y Sant Boi', 'Dónde se juega.', '2 sedes, 3 campos.')}{mapa_sedes('')}
+<section><div class="wrap">{cabeza('Castelldefels y Sant Boi', 'Dónde se juega.', '2 sedes, 3 campos.')}{fotos_portada(FOTOS_GOOGLE)}{mapa_sedes('')}
 <div class="medios"><a class="btn sec" href="sedes/">Ver las sedes</a></div></div></section>
 
 <section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="gala-marca" aria-hidden="true">{ico("trofeo")}</span><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
@@ -1037,7 +1037,10 @@ def portada():
 {faq_bloque(items)}"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
-           cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'}, faq_schema(items)])
+           cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'},
+                    {'@context': 'https://schema.org', '@type': 'WebPage', '@id': URL + '/#pagina', 'url': URL + '/', 'name': 'La Liga Pava', 'inLanguage': 'es-ES', 'about': {'@id': URL + '/#liga'},
+                     'primaryImageOfPage': {'@type': 'ImageObject', 'url': f'{URL}/{FOTOS_GOOGLE[0][0]}', 'width': FOTOS_GOOGLE[0][5], 'height': FOTOS_GOOGLE[0][6], 'caption': FOTOS_GOOGLE[0][1]},
+                     'image': [f'{URL}/{x[0]}' for x in FOTOS_GOOGLE]}, faq_schema(items)])
 
 
 def niveles_html(b):
@@ -1727,6 +1730,22 @@ def vp_foto(premio):
     """Foto real del premio, arriba de la tarjeta (presi, 20/12/2026). El segundo valor es la altura del encuadre, para no cortar caras."""
     f = L['gala'].get('fotos_premios', {}).get(premio)
     return f'<img class="vp-foto" src="../assets/{f[0]}" alt="{e(premio)}" loading="lazy" width="600" height="400" style="object-position:50% {f[1]}%">' if f else ''
+
+
+# Presi, 29/12/2026 (captura de Google con cuatro escudos de equipos bajo «la liga pava»): «Por qué aparecen los logos de los equipos? Quizás estaría bien
+# fotos de las 2 sedes o premios limpios». La portada tenía 63 escudos y ninguna foto de las sedes. Los escudos llevan «noindex» (publicar_oficial.py)
+# y estas cuatro fotos van a la vista, en los datos estructurados y en el sitemap. El dibujo del enlace al compartir sigue siendo solo logo.
+# Después, el mismo día: «Metería fotos de acciones mejor, los premios tampoco se ven estupendas» → cuatro acciones, dos por sede.
+_A = 'assets/sedes/accion-futbol-7-'
+FOTOS_GOOGLE = [(_A + 'la-pava-stadium-castelldefels.jpg', 'Partido de fútbol 7 en La Pava Stadium, Castelldefels', 'La Pava Stadium', 'Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
+                (_A + 'constanti-miranda-sant-boi.jpg', 'Partido de fútbol 7 en el Constantí Miranda, Sant Boi de Llobregat', 'Constantí Miranda', 'Sant Boi', 'sedes/constanti-miranda/', 1200, 1200),
+                (_A + 'castelldefels-disputa.jpg', 'Dos jugadores disputan el balón en La Pava Stadium, Castelldefels', 'La Pava Stadium', 'Castelldefels', 'sedes/la-pava-stadium/', 1200, 900),
+                (_A + 'sant-boi-remate.jpg', 'Remate a portería en el Constantí Miranda, Sant Boi de Llobregat', 'Constantí Miranda', 'Sant Boi', 'sedes/constanti-miranda/', 991, 743)]
+
+
+def fotos_portada(cuales):
+    return '<div class="fotos2">' + ''.join(f'<a class="reveal" href="{h}"><img src="{f}" alt="{e(a)}" width="{w}" height="{al}" loading="lazy"><span><b>{e(t)}</b>{e(d)}</span></a>'
+                                            for f, a, t, d, h, w, al in cuales) + '</div>'
 
 
 def trofeos_fotos():

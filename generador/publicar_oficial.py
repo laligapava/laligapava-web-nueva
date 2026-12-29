@@ -44,6 +44,8 @@ VERCEL = {'trailingSlash': True, 'redirects': [{'source': o, 'destination': d, '
     ('/equipos/', 'https://laligapava.klasifica.app/?tab=teams'))], 'headers': [
     {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'}, {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'}]},
     {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800, stale-while-revalidate=2592000'}]},
+    # presi, 29/12/2026: Google enseñaba los escudos de los equipos como miniaturas de la portada; siguen en la web pero no en Google Imágenes
+    {'source': '/assets/escudos/(.*)', 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]},
     {'source': '/fotos/(.*)', 'headers': UN_ANO}, {'source': '/web.(css|js)', 'headers': UN_ANO}]}
 def git(*a): return subprocess.run(['git', '-C', DES, *a], check=True, capture_output=True, text=True, encoding='utf-8').stdout.strip()
 def main():
