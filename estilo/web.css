@@ -1219,8 +1219,6 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .lg-ant{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:rgba(10,10,12,.72);color:#fff;font:700 22px/1 inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
 .lg-car.fin .lg-ant{opacity:1;pointer-events:auto}
 .lg-pista{cursor:grab}.lg-pista.arr{cursor:grabbing;scroll-snap-type:none}.lg-pista img{-webkit-user-drag:none;user-select:none}
-.lg-pts{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-.lg-pts i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}.lg-pts i.on{background:#fff;width:18px;border-radius:4px}
 @media(max-width:900px){.lg-car{max-height:none}}
 
 /* Landing · gala: etiqueta dorada de premios sobre la foto (presi, 21/12/2026) */
@@ -1328,3 +1326,17 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .fotos2 a>span{position:absolute;left:14px;right:10px;bottom:12px;z-index:1;color:#fff;font-size:13px;line-height:1.35}
 .fotos2 b{display:block;font-size:16px;color:#fff}
 @media(max-width:800px){.fotos2{grid-template-columns:1fr 1fr;gap:10px}.fotos2 a{border-radius:14px}.fotos2 a>span{left:12px;font-size:12px}.fotos2 b{font-size:14.5px}}
+
+/* Zonas que se deslizan de lado: como la landing de Klasifica, a sangre, asomando la siguiente, y con una pastilla en la base
+   que acompaña al dedo (presi, 29/12/2026: «con un pequeño detalle en la base interactivo al deslizar») */
+@media(max-width:900px){.ev-cols{gap:14px;grid-auto-columns:86%;margin-inline:calc(50% - 50vw);padding:4px 16px 12px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .ev-cols::-webkit-scrollbar{display:none}}
+@media(max-width:760px){.igs:not(.n1):not(.n2){margin-inline:calc(50% - 50vw);padding-inline:16px;scroll-padding-inline:16px;overscroll-behavior-x:contain}}
+.dz-pts{display:flex;justify-content:center;margin-top:10px}.dz-pts[hidden]{display:none}
+.dz-pts button{border:0;background:none;padding:14px 7px;margin:0;cursor:pointer;color:inherit;line-height:0;-webkit-tap-highlight-color:transparent}
+.dz-pts i{--p:0;display:block;position:relative;width:calc(8px + 16px*var(--p));height:8px;border-radius:99px;overflow:hidden}
+.dz-pts i:before,.dz-pts i:after{content:"";position:absolute;inset:0;border-radius:99px;background:currentColor;opacity:.26}
+.dz-pts i:after{background:linear-gradient(90deg,#F7B64A,var(--nar));opacity:var(--p)}
+.dz-pts button:focus-visible{outline:2px solid var(--nar);outline-offset:-6px;border-radius:12px}
+.lg-car .dz-pts{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;color:#fff}
+.lg-car .dz-pts i:before{opacity:.65}

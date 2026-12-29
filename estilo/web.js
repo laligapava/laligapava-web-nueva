@@ -281,8 +281,8 @@ document.querySelectorAll('[data-hw]').forEach(function (c) {
 
 /* Gala · carrusel exterior / sala por dentro */
 document.querySelectorAll('.lg-car').forEach(function(c){
-  var p=c.querySelector('.lg-pista'),pts=c.querySelectorAll('.lg-pts i'),b=c.querySelector('.lg-sig');
-  function act(){var i=Math.round(p.scrollLeft/p.clientWidth);pts.forEach(function(x,k){x.classList.toggle('on',k===i)});c.classList.toggle('fin',i>=pts.length-1)}
+  var p=c.querySelector('.lg-pista'),b=c.querySelector('.lg-sig');
+  function act(){var i=Math.round(p.scrollLeft/p.clientWidth);c.classList.toggle('fin',i>=p.children.length-1)}
   p.addEventListener('scroll',act,{passive:true});
   if(b)b.addEventListener('click',function(){p.scrollBy({left:p.clientWidth,behavior:'smooth'})});
   var a=c.querySelector('.lg-ant'); if(a)a.addEventListener('click',function(){p.scrollBy({left:-p.clientWidth,behavior:'smooth'})});
@@ -295,3 +295,39 @@ document.querySelectorAll('.lg-car').forEach(function(c){
 
 /* Textos con fecha: «vuelve el 10 de enero» pasa solo a «cada domingo en directo» aunque ese día no se publique la web */
 document.querySelectorAll('[data-desde]').forEach(function(x){var t=x.querySelectorAll('.ey-p');if(t.length&&new Date()>=new Date(x.dataset.desde+'T00:00'))t[t.length-1].textContent=x.dataset.luego});
+
+/* Zonas que se deslizan de lado: pastilla en la base que acompaña al dedo, como la landing de Klasifica (presi, 29/12/2026) */
+document.querySelectorAll('.ev-cols, .igs, .lg-pista').forEach(function (z) {
+  var hs = Array.from(z.children), caja = document.createElement('div'), pos = [], pend = false;
+  if (hs.length < 2) return;
+  caja.className = 'dz-pts';
+  var pts = hs.map(function (h, k) {
+    var b = document.createElement('button'), t = h.querySelector('h3, figcaption');
+    b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + (t ? t.textContent.trim() : (k + 1) + ' de ' + hs.length));
+    b.appendChild(document.createElement('i'));
+    b.addEventListener('click', function () {
+      z.scrollTo({ left: pos[k], behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    });
+    caja.appendChild(b); return b;
+  });
+  z.after(caja);
+  function pinta() {
+    pend = false;
+    var x = z.scrollLeft, u = 0, n = hs.length - 1;
+    while (u < n - 1 && x >= pos[u + 1]) u++;
+    var tramo = pos[u + 1] - pos[u], v = u + (tramo > 0 ? Math.min(1, Math.max(0, (x - pos[u]) / tramo)) : 0);
+    pts.forEach(function (b, k) {
+      b.firstChild.style.setProperty('--p', Math.max(0, 1 - Math.abs(v - k)).toFixed(3));
+      if (Math.round(v) === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function mide() {
+    var max = z.scrollWidth - z.clientWidth;
+    caja.hidden = max < 5;
+    pos = hs.map(function (h) { return Math.min(max, h.offsetLeft - hs[0].offsetLeft); });
+    pinta();
+  }
+  z.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(mide).observe(z); else window.addEventListener('resize', mide);
+  mide();
+});
