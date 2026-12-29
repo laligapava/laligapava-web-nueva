@@ -1610,7 +1610,7 @@ def zona():
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero zn-hero"><div><span class="eyebrow">Para equipos del Baix Llobregat y L’Hospitalet</span>'
               f'<h1>Liga de fútbol 7 <span class="g">cerca de Viladecans, El Prat y Cornellà</span></h1><p class="lead">{e(D["lead"])}</p>'
               f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
-              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" fetchpriority="high"></div></div></section>'
+              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="900" height="675" fetchpriority="high"></div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Desde tu municipio", "Lo tenéis", "al lado.", "En coche desde el centro de cada municipio, sin tráfico.")}<div class="zns">{mun}</div><p class="nota">{e(D["otros"])}</p>'
               f'<div class="medios"><a class="btn sec" href="{b}sedes/">Ver los campos</a><a class="btn sec" href="{b}liga-futbol-7-barcelona/">¿Venís de Barcelona?</a></div></div></section>'
               f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div></div></section>'

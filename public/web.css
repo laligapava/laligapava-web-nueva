@@ -1333,7 +1333,7 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
  .ev-cols::-webkit-scrollbar{display:none}}
 @media(max-width:760px){.igs:not(.n1):not(.n2){margin-inline:calc(50% - 50vw);padding-inline:16px;scroll-padding-inline:16px;overscroll-behavior-x:contain}}
 .dz-pts{display:flex;justify-content:center;margin-top:10px}.dz-pts[hidden]{display:none}
-.dz-pts button{border:0;background:none;padding:14px 7px;margin:0;cursor:pointer;color:inherit;line-height:0;-webkit-tap-highlight-color:transparent}
+.dz-pts button{border:0;background:none;padding:14px 8px;margin:0;cursor:pointer;color:inherit;line-height:0;-webkit-tap-highlight-color:transparent}
 .dz-pts i{--p:0;display:block;position:relative;width:calc(8px + 16px*var(--p));height:8px;border-radius:99px;overflow:hidden}
 .dz-pts i:before,.dz-pts i:after{content:"";position:absolute;inset:0;border-radius:99px;background:currentColor;opacity:.26}
 .dz-pts i:after{background:linear-gradient(90deg,#F7B64A,var(--nar));opacity:var(--p)}
