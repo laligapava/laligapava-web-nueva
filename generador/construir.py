@@ -42,6 +42,28 @@ VER = hashlib.md5(b''.join(open(os.path.join(RAIZ, 'estilo', f), 'rb').read() fo
 SEDES = {s['id']: s for s in L['sedes']}
 BCN = BORRADOR or L['pagina_barcelona']['publicada']
 e = html.escape
+# Reseñas de Google. Presi, 29/12/2026: «cuando tengamos reseñas podriamos dejar el logo de las valoraciones encima del landing (justo donde
+# sale vuelve el 10 enero, ahi se cambiaria a cada domingo en directo + las valoraciones de google y que puedan clicar para verlas)».
+# datos/google.json = {nota, total}; lo rellena sincronizar.py desde el bot. Sale solo a partir de RESENAS_MIN. Sin aggregateRating en los
+# datos estructurados: Google no admite que una web marque las estrellas de su propio negocio.
+RESENAS_MIN = 5
+URL_RESENAS = 'https://search.google.com/local/reviews?placeid=ChIJN17lXv2ssGEREYBQU5csYks'
+_G = os.path.join(RAIZ, 'datos', 'google.json')
+RESENAS = json.load(open(_G, encoding='utf-8')) if os.path.exists(_G) else {}
+G_LOGO = ('<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.500z"/>'
+          '<path fill="#FF3D00" d="m6.3 14.7 6.6 4.800A12 12 0 0 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 0 0 6.3 14.700z"/>'
+          '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.200l-6.2-5.200A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/>'
+          '<path fill="#1976D2" d="M43.6 20.500H42V20H24v8h11.300a12 12 0 0 1-4.1 5.600l6.2 5.200C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.500z"/></svg>')
+
+
+def insignia_google():
+    if RESENAS.get('total', 0) < RESENAS_MIN:
+        return ''
+    n = f"{RESENAS['nota']:.1f}".replace('.', ',')
+    return (f'<a class="g-res" href="{URL_RESENAS}" target="_blank" rel="noopener" aria-label="{n} de 5 en Google, {RESENAS["total"]} reseñas. Ver las reseñas">{G_LOGO}<b>{n}</b>'
+            f'<span class="g-est" style="--p:{RESENAS["nota"] / 5 * 100:.0f}%" aria-hidden="true">★★★★★</span><small>{RESENAS["total"]} reseñas</small></a>')
+
+
 PAGINAS = []  # (ruta, lastmod, imágenes)
 # Imagen al compartir cada página (SEO, 20/12/2026): una foto real de la propia página en vez del logo genérico.
 OG_IMG = {'gala/': 'assets/og-gala-pava-logo.jpg', 'copas/': 'assets/og-copa-pava-logo.jpg'}  # presi, 28/12/2026: al compartir, solo logos, sin fotos
@@ -286,7 +308,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
 <div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Política de cookies</a></li></ul></div>
 <div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
-<div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}</ul></div>
+<div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}<li><a href="{L['redes']['google']}">Google</a></li></ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
 <script src="{b}web.js?v={VER}" defer></script>
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -974,7 +996,7 @@ def portada():
     items = faq_items()[:4]
     cuerpo = f"""
 <section class="hero"><div class="wrap"><div class="hero-g">
-<div><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · vuelve el 10 de enero</span>
+<div><div class="hero-ey" data-desde="{L['temporada_actual']['vuelta']}" data-luego="Cada domingo en directo"><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · {'vuelve el 10 de enero' if HOY < L['temporada_actual']['vuelta'] else 'cada domingo en directo'}</span>{insignia_google()}</div>
 <h1><span class="nb-pc">La liga de <span class="nb">fútbol 7</span></span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
 <!-- Presi, 21/12/2026: «el titular es la liga de futbol 7 / en directo en el / baix llobregat» -->
 <p class="lead">{e(L['propuesta']['frase'])}</p>

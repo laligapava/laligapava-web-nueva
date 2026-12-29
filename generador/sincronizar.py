@@ -594,6 +594,13 @@ def main():
                     que.append('Instagram')
             cambios.append(f"J{n} v{j['version']}: {', '.join(que) or 'datos'}")
         escribe(p, j)
+    # Reseñas de Google (google_bot.py --resenas las apunta en el bot): versión nueva si cambia la nota, si llegan a 5 o cada 5 más
+    g = lee(os.path.join(a.bot, 'bot', 'google-resenas.json'), {})
+    ga = lee(os.path.join(DATOS, 'google.json'), {})
+    if g and (g['nota'], g['total']) != (ga.get('nota'), ga.get('total')):
+        escribe(os.path.join(DATOS, 'google.json'), g)
+        if g['total'] >= 5 and (g['nota'] != ga.get('nota') or g['total'] // 5 != ga.get('total', 0) // 5):
+            cambios.append(f"Reseñas de Google: {str(g['nota']).replace('.', ',')} ({g['total']})")
     if cambios:
         versiones.append({'fecha': dt.datetime.now().isoformat(timespec='minutes'), 'cambios': cambios, 'fuente': f'Klasifica {fecha_k}'})
         escribe(os.path.join(DATOS, 'versiones.json'), versiones)

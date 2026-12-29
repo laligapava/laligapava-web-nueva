@@ -278,3 +278,6 @@ document.querySelectorAll('.lg-car').forEach(function(c){
   window.addEventListener('pointermove',function(ev){if(x0===null)return;p.scrollLeft=s0-(ev.clientX-x0)});
   window.addEventListener('pointerup',function(ev){if(x0===null)return;var d=ev.clientX-x0;x0=null;p.classList.remove('arr');var i=Math.round(s0/p.clientWidth)+(d<-40?1:d>40?-1:0);p.scrollTo({left:Math.max(0,i)*p.clientWidth,behavior:'smooth'})});
 });
+
+/* Textos con fecha: «vuelve el 10 de enero» pasa solo a «cada domingo en directo» aunque ese día no se publique la web */
+document.querySelectorAll('[data-desde]').forEach(function(x){var t=x.querySelectorAll('.ey-p');if(t.length&&new Date()>=new Date(x.dataset.desde+'T00:00'))t[t.length-1].textContent=x.dataset.luego});

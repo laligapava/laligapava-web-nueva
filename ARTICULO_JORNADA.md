@@ -178,3 +178,11 @@ mipequeñafabrica, fijate que las pone redondeadas y sin esos acabados que sobre
 Presi: «me gustaría que todo el apartado de equipos se elimine y que todo aquello que redireccionaba a equipos se redireccione bien a
 klasifica». Klasifica es patrocinador y no quiere perder visitas: no volver a crear fichas de equipo en la web. `enlace_eq()` y `url_eq()`
 (construir.py) llevan a `klasifica.app/team/ID`; el listado es `/?tab=teams` (`/teams` da 404). Las direcciones antiguas redirigen (`publicar_oficial.py`).
+
+## Reseñas de Google en la portada (presi, 29/12/2026)
+
+«cuando tengamos reseñas podriamos dejar el logo de las valoraciones encima del landing (…) ahi se cambiaria a cada domingo en directo + las valoraciones de google y que puedan clicar para verlas».
+
+- La tarea de Claude `google-fotos-pava` lee la nota → `google_bot.py --resenas` → `bot/google-resenas.json` → `sincronizar.py` → `datos/google.json`.
+- La insignia sale sola con 5 reseñas o más (`RESENAS_MIN` en construir.py). «Vuelve el 10 de enero» cambia solo ese día (`data-desde`).
+- Sin `aggregateRating`: Google no admite que una web marque las estrellas de su propio negocio.

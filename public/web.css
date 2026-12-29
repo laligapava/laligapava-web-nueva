@@ -1274,3 +1274,9 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .hero .btn.wa:hover{background:#e9e6e0}
 @media(max-width:600px){.hero .acciones .btn{flex:1 1 calc(50% - 5px)}.hero .acciones .btn.sec{flex-basis:100%}}
 @media(max-width:360px){.hero .acciones .btn{padding:14px 6px;font-size:12px;letter-spacing:.02em}}
+
+/* Reseñas de Google en la portada (presi, 29/12/2026) */
+.hero-ey{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}.hero-ey .eyebrow{margin-bottom:0}
+.g-res{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-size:14px;white-space:nowrap}
+.g-res:hover{background:#e9e6e0}.g-res small{font-size:13px;color:#444}
+.g-est{background:linear-gradient(90deg,#F5A300 var(--p),#cfcac2 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
