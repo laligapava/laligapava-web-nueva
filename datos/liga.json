@@ -1206,6 +1206,128 @@
  "_cita_nuevos_3": "Presi, 20/12/2026: «Premio pichichi y Zamora no son nuevos te dije». «No quites a ojeador no». «Metería también balón de oro en el apartado gala y donde pone jornada que redirija a jornada».",
  "_cita_tiktok": "Presi, 21/12/2026: «tiktok somos tambien laligapava».",
  "_cita_foto_horario": "Presi, 21/12/2026: «donde las sedes que abajo aparece de nuevo las fotos, meteria alguna foto de alta definicion en horizontal como fondo de agua y no la misma foto de al pista, para que no se haga repetitivo». Presi, 28/12/2026: «la fotod e fondo de constanti miranda, la cambiases por otra de accion, no tanto de equipo». Y el mismo día: «buscaria otra parecida de la pava, donde los jugadores ocupen mayor % de la foto, no que queden tan dispares»; entre las pruebas eligió el duelo de la J7: «me gustaba mas esta».",
+ "pagina_zona": {
+  "publicada": false,
+  "_cita": "Presi, 30/12/2026: «si pongo Viladecans, El Prat, Cornellà o cualquiera de la periferia que no se meta en Barcelona Centro, no aparecemos para nada. No sé dónde podríamos colocar alguno de estos municipios para que saliéramos al menos indexado». Una sola página con todos, no una copia por municipio (Google penaliza las páginas puerta). Borrador hasta que lo apruebe.",
+  "_fuentes": "Distancias y tiempos en coche: OSRM/OpenStreetMap, 30/12/2026, desde el centro de cada municipio, sin tráfico. Tren FGC línea Llobregat-Anoia con parada en Sant Boi.",
+  "lead": "Vuestra liga está más cerca de lo que parece. Desde Viladecans, El Prat, Cornellà o L’Hospitalet tenéis nuestros campos a unos 15 minutos en coche, con todos los partidos narrados en directo.",
+  "descripcion": "Liga de fútbol 7 amateur para equipos de Viladecans, El Prat, Cornellà y L’Hospitalet: campos a unos 15 minutos en coche y partidos narrados en directo.",
+  "foto": "assets/sedes/accion-futbol-7-sant-boi-remate.jpg",
+  "foto_alt": "Remate en un partido de fútbol 7 de La Liga Pava en Sant Boi",
+  "municipios": [
+   [
+    "Viladecans",
+    [
+     4,
+     12
+    ],
+    [
+     7,
+     12
+    ],
+    "Los dos campos os quedan igual de cerca: podéis elegir liga por nivel y por horario."
+   ],
+   [
+    "El Prat de Llobregat",
+    [
+     8,
+     15
+    ],
+    [
+     14,
+     15
+    ],
+    "Se tarda lo mismo a las dos sedes, aunque el Constantí Miranda está más cerca."
+   ],
+   [
+    "Cornellà de Llobregat",
+    [
+     6,
+     13
+    ],
+    [
+     14,
+     17
+    ],
+    "También en tren: FGC directo hasta Sant Boi desde Cornellà-Riera."
+   ],
+   [
+    "L’Hospitalet de Llobregat",
+    [
+     11,
+     16
+    ],
+    [
+     17,
+     17
+    ],
+    "También en tren: FGC directo hasta Sant Boi desde Av. Carrilet."
+   ],
+   [
+    "Sant Joan Despí",
+    [
+     7,
+     14
+    ],
+    [
+     15,
+     18
+    ],
+    "El Constantí Miranda, al otro lado del río, es vuestro campo más cercano."
+   ],
+   [
+    "Esplugues de Llobregat",
+    [
+     9,
+     17
+    ],
+    [
+     19,
+     19
+    ],
+    "Menos de 20 minutos a cualquiera de las dos sedes."
+   ],
+   [
+    "Sant Feliu de Llobregat",
+    [
+     10,
+     19
+    ],
+    [
+     18,
+     23
+    ],
+    "El Constantí Miranda es la sede que os queda mejor."
+   ],
+   [
+    "Gavà",
+    [
+     10,
+     14
+    ],
+    [
+     6,
+     11
+    ],
+    "La Pava Stadium está a 6 km, en Castelldefels."
+   ]
+  ],
+  "otros": "También venís bien desde Santa Coloma de Cervelló (14 minutos), Sant Vicenç dels Horts (16), Molins de Rei (18), Begues (21) y Sitges (22).",
+  "faq": [
+   [
+    "¿Hay liga de fútbol 7 en Viladecans, El Prat o Cornellà?",
+    "La Liga Pava no juega en esos municipios, pero sí al lado: en el Constantí Miranda (Sant Boi de Llobregat), a 4 km de Viladecans, 6 de Cornellà y 8 de El Prat, y en La Pava Stadium (Castelldefels)."
+   ],
+   [
+    "¿Puede apuntarse un equipo de otro municipio?",
+    "Sí. No hace falta ser de Castelldefels ni de Sant Boi: las condiciones y el precio son los mismos para todos los equipos."
+   ],
+   [
+    "¿Se puede llegar en tren?",
+    "A Sant Boi, sí: los FGC paran en Sant Boi y pasan por L’Hospitalet y Cornellà. Desde la estación, el autobús SB2 lleva hacia el Constantí Miranda."
+   ]
+  ]
+ },
  "pagina_barcelona": {
   "publicada": true,
   "_cita": "Presi, 25/12/2026: «En unos días revisamos si al poner liga fútbol 7 Barcelona salimos de los primeros o como mejorarlo» y «Prepárala y así luego veo si la publicamos». Borrador: no se publica hasta que lo apruebe.",

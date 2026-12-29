@@ -297,7 +297,7 @@ document.querySelectorAll('.lg-car').forEach(function(c){
 document.querySelectorAll('[data-desde]').forEach(function(x){var t=x.querySelectorAll('.ey-p');if(t.length&&new Date()>=new Date(x.dataset.desde+'T00:00'))t[t.length-1].textContent=x.dataset.luego});
 
 /* Zonas que se deslizan de lado: pastilla en la base que acompaña al dedo, como la landing de Klasifica (presi, 29/12/2026) */
-document.querySelectorAll('.ev-cols, .igs, .lg-pista').forEach(function (z) {
+document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista').forEach(function (z) {
   var hs = Array.from(z.children), caja = document.createElement('div'), pos = [], pend = false;
   if (hs.length < 2) return;
   caja.className = 'dz-pts';

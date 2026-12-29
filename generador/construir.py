@@ -41,6 +41,8 @@ import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(RAIZ, 'estilo', f), 'rb').read() for f in ('web.css', 'web.js'))).hexdigest()[:10]
 SEDES = {s['id']: s for s in L['sedes']}
 BCN = BORRADOR or L['pagina_barcelona']['publicada']
+ZONA = BORRADOR or L['pagina_zona']['publicada']
+RUTA_ZONA = 'liga-futbol-7-viladecans-prat-cornella/'
 e = html.escape
 # Reseñas de Google. Presi, 29/12/2026: «cuando tengamos reseñas podriamos dejar el logo de las valoraciones encima del landing (justo donde
 # sale vuelve el 10 enero, ahi se cambiaria a cada domingo en directo + las valoraciones de google y que puedan clicar para verlas)».
@@ -94,7 +96,7 @@ ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': U
        'description': f"{L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
        'knowsAbout': ['Fútbol 7', 'Fútbol 7 femenino', 'Fútbol 5', 'Fútbol amateur', 'Retransmisión deportiva en directo', 'Streaming narrado', 'Multicampo'],
        'sameAs': [v for k, v in L['redes'].items() if isinstance(v, str) and v.startswith('http')],
-       'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Baix Llobregat', 'Barcelona'],
+       'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Gavà', 'Viladecans', 'El Prat de Llobregat', 'Cornellà de Llobregat', "L'Hospitalet de Llobregat", 'Baix Llobregat', 'Barcelona'],
        'email': L['contacto']['email'], 'telephone': L['contacto']['whatsapp'],
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'inscripciones', 'telephone': L['contacto']['whatsapp'],
                         'email': L['contacto']['email'], 'availableLanguage': ['es', 'ca']},
@@ -306,7 +308,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
-<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Privacidad y cookies</a></li></ul></div>
+<div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}{f'<li><a href="{b}{RUTA_ZONA}">Viladecans, El Prat y Cornellà</a></li>' if ZONA else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Privacidad y cookies</a></li></ul></div>
 <div><h3>Pava Media</h3><ul><li><a href="{b}pava-media/">Productora audiovisual</a></li><li><a href="{L['pava_media']['instagram']}">Instagram</a></li><li><a href="{L['pava_media']['linkedin']}">LinkedIn</a></li></ul></div>
 <div><h3>Síguenos</h3><ul class="pie-redes"><li><a href="{L['redes']['instagram']}">Instagram</a></li><li><a href="{L['redes']['twitch']}">Twitch</a></li><li><a href="{L['redes']['youtube']}">YouTube</a></li><li><a href="{L['redes']['facebook']}">Facebook</a></li><li><a href="{L['redes']['linkedin']}">LinkedIn</a></li>{f'<li><a href="{L["redes"]["tiktok"]}">TikTok</a></li>' if L['redes'].get('tiktok') else ''}<li><a href="{L['redes']['google']}">Google</a></li></ul></div>
 </div><div class="wrap pie-base">© {dt.date.today().year} La Liga Pava · {e(L['lema'])} · <time datetime="{HOY}">Actualizado el {HOY_TXT}</time></div></footer>
@@ -380,7 +382,7 @@ def tabla_html(t, b='../'):
 
 TITULO_COMP = {
     'futbol-7': 'Liga de fútbol 7 en Castelldefels y Sant Boi · La Liga Pava',
-    'futbol-7-femenino': 'Liga de fútbol 7 femenino en Barcelona · La Liga Pava',
+    'futbol-7-femenino': 'Liga femenina de fútbol 7 cerca de Barcelona · La Liga Pava',
     'futbol-5': 'Liga de fútbol 5 entre semana en Castelldefels · La Liga Pava',
 }
 
@@ -1028,7 +1030,7 @@ def portada():
 <div class="medios"><a class="btn" href="gala/">Todos los premios</a></div></div></section>
 
 <section><div class="wrap">{cabeza('Castelldefels y Sant Boi', 'Dónde se juega.', '2 sedes, 3 campos.')}{fotos_portada(FOTOS_GOOGLE)}{mapa_sedes('')}
-<div class="medios"><a class="btn sec" href="sedes/">Ver las sedes</a></div></div></section>
+<div class="medios"><a class="btn sec" href="sedes/">Ver las sedes</a>{'<a class="btn sec" href="liga-futbol-7-barcelona/">¿Venís de Barcelona?</a>' if BCN else ''}{f'<a class="btn sec" href="{RUTA_ZONA}">¿De Viladecans, El Prat o Cornellà?</a>' if ZONA else ''}</div></div></section>
 
 <section class="claro"><div class="wrap"><div class="banda banda-gala"><div><span class="gala-marca" aria-hidden="true">{ico("trofeo")}</span><span class="eyebrow">Fin de temporada · jugadores e invitados</span><h2>Gala <span class="oro">Pava</span></h2>
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Dress code', 'Formal')])}
@@ -1530,7 +1532,7 @@ def sedes():
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Campos de fútbol 7 · Castelldefels y Sant Boi', 'Sedes.', '', '2 sedes y 3 campos, siempre en césped artificial.', h='h1')
               + mapa_sedes('../') + f'<div class="tarjetas" style="margin-top:14px">{tarj}</div>'
               + f'<h2 class="mini" style="margin:44px 0 18px">Horarios por sede</h2>{horario_sedes("../")}'
-              + ('<div class="medios"><a class="btn sec" href="../liga-futbol-7-barcelona/">¿Venís de Barcelona?</a></div>' if BCN else '') + '</div></section>')
+              + ('<div class="medios"><a class="btn sec" href="../liga-futbol-7-barcelona/">¿Venís de Barcelona?</a>' + (f'<a class="btn sec" href="../{RUTA_ZONA}">¿De Viladecans, El Prat o Cornellà?</a>' if ZONA else '') + '</div>' if BCN else '') + '</div></section>')
     pagina('sedes/', 'Campos de fútbol 7 en Castelldefels y Sant Boi · Sedes de La Liga Pava', 'Dónde se juega La Liga Pava: La Pava Stadium en Castelldefels (1 campo) y el Constantí Miranda en Sant Boi de Llobregat (2 campos).',
            cuerpo, activo='sedes/', migas=[('Sedes', 'sedes/')])
     norma_formato = '2 × 25 min'
@@ -1588,10 +1590,35 @@ def barcelona():
               f'<section><div class="wrap">{cabeza("Días y horas", "Cuándo", "se juega.", "Ahora, los domingos. Los sábados, el fútbol femenino y el fútbol 5 empiezan en septiembre de 2027.")}{horario_sedes(b)}</div></section>'
               + faq_bloque(items, b))
     ruta = 'liga-futbol-7-barcelona/'
-    pagina(ruta, 'Liga de fútbol 7 cerca de Barcelona · La Liga Pava', D['descripcion'], cuerpo,
+    pagina(ruta, 'Liga de fútbol 7 Barcelona: campos a 20 minutos · La Liga Pava', D['descripcion'], cuerpo,
            [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos de Barcelona', 'serviceType': 'Liga de fútbol 7',
                                 'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + ruta, 'areaServed': [{'@type': 'City', 'name': 'Barcelona'}, {'@type': 'AdministrativeArea', 'name': 'Baix Llobregat'}]}],
            activo='sedes/', migas=[('Sedes', 'sedes/'), ('Desde Barcelona', ruta)])
+
+
+def zona():
+    """Una sola página para los equipos de los municipios de alrededor (presi, 30/12/2026), con la distancia real desde cada uno.
+    Se publica poniendo pagina_zona.publicada a true en datos/liga.json."""
+    D = L['pagina_zona']
+    b = '../'
+    mun = ''
+    for n, c, p, t in D['municipios']:
+        filas = sorted([('Constantí Miranda', 'Sant Boi', c), ('La Pava Stadium', 'Castelldefels', p)], key=lambda x: x[2][1] * 100 + x[2][0])
+        mun += (f'<article class="zn reveal"><h3>{e(n)}</h3>' + ''.join(f'<div class="zn-f"><span><b>{e(x)}</b>{e(y)}</span><span class="zn-m"><b>{z[1]} min</b>{z[0]} km</span></div>' for x, y, z in filas)
+                + f'<p>{e(t)}</p></article>')
+    items = [(q, a) for q, a in D['faq']] + faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué nivel tiene cada liga?', '¿Puedo apuntarme solo, sin equipo?')
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero zn-hero"><div><span class="eyebrow">Para equipos del Baix Llobregat y L’Hospitalet</span>'
+              f'<h1>Liga de fútbol 7 <span class="g">cerca de Viladecans, El Prat y Cornellà</span></h1><p class="lead">{e(D["lead"])}</p>'
+              f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
+              f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" fetchpriority="high"></div></div></section>'
+              f'<section class="claro"><div class="wrap">{cabeza("Desde tu municipio", "Lo tenéis", "al lado.", "En coche desde el centro de cada municipio, sin tráfico.")}<div class="zns">{mun}</div><p class="nota">{e(D["otros"])}</p>'
+              f'<div class="medios"><a class="btn sec" href="{b}sedes/">Ver los campos</a><a class="btn sec" href="{b}liga-futbol-7-barcelona/">¿Venís de Barcelona?</a></div></div></section>'
+              f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div></div></section>'
+              + faq_bloque(items, b))
+    pagina(RUTA_ZONA, 'Liga de fútbol 7: Viladecans, El Prat, Cornellà y L’Hospitalet', D['descripcion'], cuerpo,
+           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos del Baix Llobregat', 'serviceType': 'Liga de fútbol 7',
+                                'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + RUTA_ZONA, 'areaServed': [{'@type': 'City', 'name': m[0]} for m in D['municipios']]}],
+           activo='sedes/', migas=[('Sedes', 'sedes/'), ('Viladecans, El Prat y Cornellà', RUTA_ZONA)])
 
 
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
@@ -1984,7 +2011,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios
-- [Equipos]({KL_EQUIPOS}): los {len(EQ['equipos'])} equipos en competición, con su ficha en Klasifica, la plataforma oficial de estadísticas de la liga.
+{f'- [Liga de fútbol 7 para equipos de Viladecans, El Prat, Cornellà y L’Hospitalet]({URL}/{RUTA_ZONA}): distancia y minutos en coche desde cada municipio a las dos sedes' + chr(10) if ZONA else ''}- [Equipos]({KL_EQUIPOS}): los {len(EQ['equipos'])} equipos en competición, con su ficha en Klasifica, la plataforma oficial de estadísticas de la liga.
 - [Jornadas y clasificación]({URL}/jornadas/){f": la última es la jornada {ult['jornada']} ({fecha_es(ult['fecha'])})." if ult else ''}
 - [Gala Pava]({URL}/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).
 - [Preguntas frecuentes]({URL}/preguntas-frecuentes/)
@@ -2048,5 +2075,7 @@ if __name__ == '__main__':
     portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
     if BCN:
         barcelona()
+    if ZONA:
+        zona()
     extras()
     print(f'OK {len(PAGINAS)} páginas en public/')

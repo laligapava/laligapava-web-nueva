@@ -1360,3 +1360,13 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .pr-top>div{position:relative;z-index:1}
 .pr-top>.ic{position:absolute;right:8px;top:calc(50% - 48px);width:96px;height:96px;opacity:.38;stroke-width:1.4;animation:jr-flota 7s ease-in-out infinite;transform-origin:60% 60%}
 @media(prefers-reduced-motion:reduce){.pr-top>.ic{animation:none}}
+
+/* Página de los municipios de alrededor (presi, 30/12/2026) */
+.zn-hero h1{font-size:clamp(34px,9.6vw,64px)}
+.zns{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.zn{background:var(--bg3);border:1px solid var(--line);border-radius:18px;padding:18px}.zn h3{margin:0 0 8px;font-size:23px}
+.zn-f{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.zn-f b{display:block;color:var(--txt);font-size:15px}.zn-m{text-align:right;white-space:nowrap}.zn-h b,.zn-f:nth-of-type(1) .zn-m b{color:var(--nar)}
+.zn p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.zns{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;margin-inline:calc(50% - 50vw);padding:4px 16px;scroll-padding-inline:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+ .zns::-webkit-scrollbar{display:none}.zns>.zn{scroll-snap-align:start}}
