@@ -172,3 +172,9 @@ mipequeñafabrica, fijate que las pone redondeadas y sin esos acabados que sobre
 - `generador/portadas_ig.py` baja las que faltan a `public/assets/ig/<código>.jpg` y apunta el tipo en `datos/instagram-portadas.json`.
   `sincronizar.py` lo lanza al final. Solo lectura; si falla, la web se construye igual y esa publicación no sale.
 - `pos` en `instagram-portadas.json`: encuadre vertical a mano (0 arriba, 100 abajo; por defecto 45) si el recorte de un reel corta una cara.
+
+## Equipos: siempre a Klasifica (29/12/2026)
+
+Presi: «me gustaría que todo el apartado de equipos se elimine y que todo aquello que redireccionaba a equipos se redireccione bien a
+klasifica». Klasifica es patrocinador y no quiere perder visitas: no volver a crear fichas de equipo en la web. `enlace_eq()` y `url_eq()`
+(construir.py) llevan a `klasifica.app/team/ID`; el listado es `/?tab=teams` (`/teams` da 404). Las direcciones antiguas redirigen (`publicar_oficial.py`).

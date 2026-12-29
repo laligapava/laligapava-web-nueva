@@ -29,7 +29,7 @@ T = json.load(open(os.path.join(RAIZ, 'datos', 'temporada.json'), encoding='utf-
 NORMA = json.load(open(os.path.join(RAIZ, 'datos', 'normativa.json'), encoding='utf-8'))
 _eq = os.path.join(RAIZ, 'datos', 'equipos.json')
 EQ = json.load(open(_eq, encoding='utf-8')) if os.path.exists(_eq) else {'equipos': [], 'fuente': ''}
-SLUG = {x['nombre']: x['slug'] for x in EQ['equipos']}
+KL_ID = {x['nombre']: x['klasifica_id'] for x in EQ['equipos'] if x.get('klasifica_id')}
 J = sorted((json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(RAIZ, 'datos', 'jornadas', '*.json'))),
            key=lambda j: (j['temporada'], j['jornada']))
 URL = L['url']
@@ -47,7 +47,7 @@ PAGINAS = []  # (ruta, lastmod, imágenes)
 OG_IMG = {'gala/': 'assets/og-gala-pava-logo.jpg', 'copas/': 'assets/og-copa-pava-logo.jpg'}  # presi, 28/12/2026: al compartir, solo logos, sin fotos
 WA = f"https://wa.me/{L['contacto']['whatsapp'].lstrip('+')}?text=" + 'Hola%2C%20quiero%20informaci%C3%B3n%20de%20La%20Liga%20Pava'
 # Presi, 28/12/2026: «en vez de eventos pon en competiciones ligas (porque definimos las ligas) y en eventos competiciones»; después: «y si en vez de competiciones metemos copas? porque en verdad son 2 copas». Las direcciones pasan a /ligas/ y /copas/ («no se deberia cambiar eso tambien?»); las antiguas redirigen (publicar_oficial.py).
-MENU = [('Ligas', 'ligas/'), ('Copas', 'copas/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', 'equipos/'),
+MENU = [('Ligas', 'ligas/'), ('Copas', 'copas/'), ('Precios', 'precios/'), ('Sedes', 'sedes/'), ('Jornadas', 'jornadas/'), ('Equipos', L['redes']['klasifica'].rstrip('/') + '/?tab=teams'),
         ('Gala', 'gala/'), ('Preguntas', 'preguntas-frecuentes/'), ('Normativa', 'normativa/'), ('Nosotros', 'nosotros/')]  # presi, 24/12/2026: normativa en el menú y nosotros lo último
 
 
@@ -84,6 +84,14 @@ ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': U
 
 
 KLASIFICA = 'https://laligapava.klasifica.app/'
+# Presi, 29/12/2026: «todo el apartado de equipos se elimine y que todo aquello que redireccionaba a equipos se redireccione bien a
+# klasifica». Las fichas de equipo son de Klasifica (patrocinador): no volver a crear páginas de equipo aquí. /teams da 404; el listado es ?tab=teams.
+KL_EQUIPOS = KLASIFICA + '?tab=teams'
+FUERA = ' target="_blank" rel="noopener"'
+
+
+def url_eq(nombre):
+    return f'{KLASIFICA}team/{KL_ID[nombre]}' if nombre in KL_ID else KL_EQUIPOS
 
 
 def enlaza_texto(h, palabra, url, externo=True):
@@ -197,7 +205,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
     prof = ruta.count('/')
     b = '../' * prof
     can = URL + '/' + ruta
-    menu = ''.join(f'<li><a href="{b}{u}"{" aria-current=page" if activo == u else ""}>{n}</a></li>' for n, u in MENU)
+    menu = ''.join(f'<li><a href="{u}"{FUERA}>{n}</a></li>' if u.startswith('http') else f'<li><a href="{b}{u}"{" aria-current=page" if activo == u else ""}>{n}</a></li>' for n, u in MENU)
     mig = ''
     if migas:
         items = [('Inicio', '')] + migas
@@ -290,20 +298,22 @@ def partidos_html(ps):
         m = f"{p['gl']} - {p['gv']}" if p['estado'] == 'jugado' else 'Aplazado'
         cls = 'partido' if p['estado'] == 'jugado' else 'partido aplazado'
         mvp = f'<span class="pm">{ico("estrella")}MVP · {e(p["mvp"])}</span>' if p.get('mvp') else ''
-        out += (f'<div class="{cls}"><span class="l">{e(p["local"])}{escudo(p.get("escudo_l"))}</span><span class="m">{m}</span>'
-                f'<span class="v">{escudo(p.get("escudo_v"))}{e(p["visitante"])}</span>{mvp}</div>')
+        out += (f'<div class="{cls}"><span class="l">{enlace_eq(p["local"], e(p["local"]) + escudo(p.get("escudo_l")))}</span><span class="m">{m}</span>'
+                f'<span class="v">{enlace_eq(p["visitante"], escudo(p.get("escudo_v")) + e(p["visitante"]))}</span>{mvp}</div>')
     return out
 
 
-def enlace_eq(nombre, b):
-    return f'<a href="{b}equipos/{SLUG[nombre]}/">{e(nombre)}</a>' if nombre in SLUG else e(nombre)
+def enlace_eq(nombre, dentro=None):
+    """Nombre (o escudo + nombre) enlazado a la ficha del equipo en Klasifica."""
+    t = dentro or e(nombre)
+    return f'<a class="eq-k" href="{url_eq(nombre)}"{FUERA} title="{e(nombre)} en Klasifica">{t}</a>' if nombre in KL_ID else t
 
 
 def tabla_html(t, b='../'):
     # Presi, 20/12/2026: «En la clasificación quita los goles … para que no desborde en móvil».
     # Presi, 20/12/2026: «en la clasificacion de cada liga me gustaria saliera a la derecha de los nombres equipo la secuencia de los ultimos 5 partidos».
     forma = {x['nombre']: x.get('forma') for x in EQ['equipos']}
-    filas = ''.join(f'<tr><td>{x["pos"]}</td><td class="izq"><span class="eq">{escudo(x.get("escudo"), 22)}{enlace_eq(x["equipo"], b)}</span></td>'
+    filas = ''.join(f'<tr><td>{x["pos"]}</td><td class="izq"><span class="eq">{escudo(x.get("escudo"), 22)}{enlace_eq(x["equipo"])}</span></td>'
                     f'<td class="izq td-forma">{forma_html(forma.get(x["equipo"]))}</td><td>{x["pj"]}</td><td>{x["g"]}</td><td>{x["e"]}</td><td>{x["p"]}</td><td><b>{x["pts"]}</b></td></tr>' for x in t)
     return (f'<div><table class="tabla"><thead><tr><th>#</th><th class="izq">Equipo</th><th class="izq">Últimos 5</th><th>PJ</th><th>G</th><th>E</th><th>P</th>'
             f'<th>Pts</th></tr></thead><tbody>{filas}</tbody></table></div>')
@@ -769,8 +779,8 @@ def revelacion_liga(j, liga):
     _, p, txt, _ = c
     txt = txt or 'El partido con más goles de la liga'
     return (f'<div class="rev reveal"><span class="k">{ico("estrella")} Partido revelación</span><div class="rev-m">'
-            f'<span class="rev-eq">{escudo(p.get("escudo_l"), 38)}<b>{e(p["local"])}</b></span><em>{p["gl"]}<i>-</i>{p["gv"]}</em>'
-            f'<span class="rev-eq">{escudo(p.get("escudo_v"), 38)}<b>{e(p["visitante"])}</b></span></div><p>{e(txt)}</p></div>')
+            f'<span class="rev-eq">{escudo(p.get("escudo_l"), 38)}<b>{enlace_eq(p["local"])}</b></span><em>{p["gl"]}<i>-</i>{p["gv"]}</em>'
+            f'<span class="rev-eq">{escudo(p.get("escudo_v"), 38)}<b>{enlace_eq(p["visitante"])}</b></span></div><p>{e(txt)}</p></div>')
 
 
 def num_liga(j, l):
@@ -869,10 +879,10 @@ def escudos_portada():
         return ''
     # Presi, 20/12/2026: «una tira de escudos y + ver resto de equipos activos, no todos amontonados».
     # Presi, 20/12/2026: «un loop de los escudos de los equipos horizontal … para que se vean todos»: la tira se repite dos veces y se desplaza sin fin.
-    uno = ''.join(f'<a href="equipos/{x["slug"]}/" title="{e(x["nombre"])}">{escudo(x["escudo"], 44)}</a>' for x in eqs)
-    dos = ''.join(f'<a href="equipos/{x["slug"]}/" title="{e(x["nombre"])}" tabindex="-1">{escudo(x["escudo"], 44)}</a>' for x in eqs)
+    uno = ''.join(f'<a href="{url_eq(x["nombre"])}"{FUERA} title="{e(x["nombre"])} en Klasifica">{escudo(x["escudo"], 44)}</a>' for x in eqs)
+    dos = ''.join(f'<a href="{url_eq(x["nombre"])}"{FUERA} title="{e(x["nombre"])} en Klasifica" tabindex="-1">{escudo(x["escudo"], 44)}</a>' for x in eqs)
     return (f'<div class="escudos tira loop" style="--dur:{max(20, len(eqs) * 2)}s"><div class="tira-pista">{uno}<span class="tira-copia" aria-hidden="true">{dos}</span></div>'
-            + f'</div><a class="mas-eq" href="equipos/">+ Ver el resto de los {len(EQ["equipos"])} equipos activos</a>')
+            + f'</div><a class="mas-eq" href="{KL_EQUIPOS}"{FUERA}>+ Ver los {len(EQ["equipos"])} equipos en Klasifica</a>')
 
 
 def portada():
@@ -1402,7 +1412,7 @@ def equipos_sede(s, b):
     if not ligas:
         return ''
     return ''.join(f'<div class="eq-sede"><span class="k">{e(n)} · {len(xs)} equipos</span><div class="escudos">'
-                   + ''.join(f'<a href="{b}equipos/{x["slug"]}/" title="{e(x["nombre"])}">{escudo(x["escudo"], 40)}</a>' for x in xs if x.get('escudo')) + '</div></div>'
+                   + ''.join(f'<a href="{url_eq(x["nombre"])}"{FUERA} title="{e(x["nombre"])} en Klasifica">{escudo(x["escudo"], 40)}</a>' for x in xs if x.get('escudo')) + '</div></div>'
                    for n, xs in ligas.items())
 
 
@@ -1579,8 +1589,8 @@ def resumen_jornada(j, nf):
     top = max(jug, key=lambda p: (p['gl'] + p['gv'], abs(p['gl'] - p['gv'])), default=None)
     pico = ''
     if top:
-        pico = (f'<div class="jr-pico reveal"><span class="k">{ico("estrella")} Partido con más goles</span><div>{escudo(top.get("escudo_l"), 30)}<b>{e(top["local"])}</b>'
-                f'<em>{top["gl"]}<i>-</i>{top["gv"]}</em><b>{e(top["visitante"])}</b>{escudo(top.get("escudo_v"), 30)}</div></div>')
+        pico = (f'<div class="jr-pico reveal"><span class="k">{ico("estrella")} Partido con más goles</span><div>{escudo(top.get("escudo_l"), 30)}<b>{enlace_eq(top["local"])}</b>'
+                f'<em>{top["gl"]}<i>-</i>{top["gv"]}</em><b>{enlace_eq(top["visitante"])}</b>{escudo(top.get("escudo_v"), 30)}</div></div>')
     figs = ''
     for liga, l in j['ligas'].items():
         js = (l.get('ideal') or {}).get('jugadores') or []
@@ -1765,77 +1775,6 @@ def forma_html(f):
     return '<span class="forma">' + ''.join(f'<i class="{FORMA[r][0]}" title="{FORMA[r][1]}">{r}</i>' for r in f) + '</span>' if f else ''
 
 
-def tarjeta_equipo(x, b):
-    return (f'<a class="eqc reveal" href="{b}equipos/{x["slug"]}/">{escudo(x["escudo"], 56)}<span class="q"><b>{e(x["nombre"])}</b>'
-            f'<small>{x["pos"]}.º · {x["pts"]} pts</small>{forma_html(x["forma"])}</span></a>')
-
-
-def equipos():
-    """Equipos activos verificados con Klasifica (presi, 19/12/2026: «un apartado donde verifique los equipos que tenemos
-    activos en la misma web, al tener klasifica podemos meter todos esos datos»). Sin reseñas hasta tener una fuente real."""
-    eqs = EQ['equipos']
-    if not eqs:
-        return
-    ligas = {}
-    for x in eqs:
-        ligas.setdefault(x['liga'], []).append(x)
-    pest = [(n, '<div class="eqs">' + ''.join(tarjeta_equipo(x, '../') for x in sorted(v, key=lambda y: y['pos'])) + '</div>') for n, v in ligas.items()]
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza(L['temporada_actual']['nombre'].split(' · ')[0], 'Equipos.', '',
-                       f'En competición: {len(eqs)} equipos jugando ahora mismo, verificados con las actas de Klasifica.', h='h1')
-              + tabs('eqs', pest) + '</div></section>')
-    pagina('equipos/', f'Equipos de La Liga Pava · {len(eqs)} equipos de fútbol 7 en competición',
-           f'Los {len(eqs)} equipos que juegan La Liga Pava esta temporada: clasificación, resultados, goleadores y MVP de cada uno, verificados con Klasifica.',
-           cuerpo, [{'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
-               {'@type': 'ListItem', 'position': i + 1, 'url': f"{URL}/equipos/{x['slug']}/", 'name': x['nombre']} for i, x in enumerate(eqs)]}],
-           activo='equipos/', migas=[('Equipos', 'equipos/')])
-    for x in eqs:
-        ruta = f"equipos/{x['slug']}/"
-        b = '../../'
-        sede = SEDES.get(x['sede']) if x.get('sede') else None
-        chips = (f'<span class="chip ok">{ico("check")}Activo · verificado en Klasifica</span><span class="chip">{e(x["liga"])}</span>'
-                 + (f'<a class="chip" href="{b}sedes/{x["sede"]}/">{e(sede["nombre"])}</a>' if sede else ''))
-        prox = ''
-        if x.get('proximo'):
-            pr = x['proximo']
-            prox = f'<p class="garant">{ico("calendario")}<span>Próximo partido: <b>{fecha_es(pr["fecha"])}, {pr["hora"]} h</b> contra {enlace_eq(pr["rival"], b)}</span></p>'
-        res = ''
-        for r in reversed(x['resultados']):
-            yo, el = (x['nombre'], x['escudo']), (r['rival'], r['escudo_r'])
-            (ln, le), (vn, ve) = (yo, el) if r['casa'] else (el, yo)
-            gl, gv = (r['gf'], r['gc']) if r['casa'] else (r['gc'], r['gf'])
-            mvp = f'<span class="pm">{ico("estrella")}MVP · {e(r["mvp"])}</span>' if r.get('mvp') else ''
-            res += (f'<div class="partido res-{FORMA[r["r"]][0]}"><span class="l">{enlace_eq(ln, b) if ln != x["nombre"] else e(ln)}{escudo(le)}</span>'
-                    f'<span class="m">{gl} - {gv}</span><span class="v">{escudo(ve)}{enlace_eq(vn, b) if vn != x["nombre"] else e(vn)}</span>'
-                    f'<span class="pm jn">J{r["jornada"]} · {fecha_es(r["fecha"])}</span>{mvp}</div>')
-        ranks = (ranking('Goleadores', [(g['jugador'], '', g['n']) for g in x['goleadores']], 'goles', 'balon')
-                 + ranking('MVP del partido', [(g['jugador'], '', g['n']) for g in x['mvps']], 'veces', 'estrella'))
-        ig = f'<a class="btn sec" href="https://www.instagram.com/{x["instagram"]}/" rel="noopener">Instagram del equipo</a>' if x.get('instagram') else ''
-        # Presi, 19/12/2026: «añadiria tambien algun boton en cada equipo en ver más estadisticas en klasifica»
-        kl = f'<a class="btn" href="{KLASIFICA}team/{x["klasifica_id"]}" rel="noopener">Más estadísticas en Klasifica</a>' if x.get('klasifica_id') else ''
-        cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="eq-cab">{escudo(x["escudo"], 120)}<div>'
-                  f'<span class="eyebrow">{e(x["liga"])} · {e(L["temporada_actual"]["nombre"].split(" · ")[0])}</span><h1>{e(x["nombre"])}</h1>'
-                  f'<div class="chips">{chips}</div></div></div>'
-                  + hechos([('Posición', f'{x["pos"]}.º de {x["equipos_liga"]}'), ('Puntos', x['pts']), ('Partidos', x['pj']),
-                            ('G · E · P', f'{x["g"]} · {x["e"]} · {x["p"]}'), ('Goles', f'{x["gf"]} : {x["gc"]}')])
-                  + f'<div class="forma-l"><small>Últimos partidos</small>{forma_html(x["forma"])}</div>{prox}'
-                  + f'<div class="medios">{kl}{ig}<a class="btn sec" href="{b}jornadas/">Clasificación completa</a></div></div></section>'
-                  + (f'<section class="claro"><div class="wrap">{cabeza("Temporada", "Resultados.", "", "Con el MVP de cada partido.")}{res}</div></section>' if res else '')
-                  + (f'<section><div class="wrap">{cabeza("Jugadores", "Quién marca", "la diferencia.")}<div class="ranks">{ranks}</div></div></section>' if ranks else '')
-                  + f'<section class="claro"><div class="wrap"><p class="nota">Datos de {e(EQ["fuente"])}. Se actualizan con cada jornada.</p></div></section>')
-        sch = {'@context': 'https://schema.org', '@type': 'SportsTeam', 'name': x['nombre'], 'sport': 'Fútbol 7', 'url': URL + '/' + ruta,
-               'memberOf': {'@type': 'SportsOrganization', 'name': 'La Liga Pava', 'url': URL + '/'}}
-        if x.get('escudo'):
-            sch['logo'] = x['escudo']
-        if x.get('instagram'):
-            sch['sameAs'] = [f'https://www.instagram.com/{x["instagram"]}/']
-        if sede:
-            sch['location'] = {'@type': 'Place', 'name': sede['nombre'], 'address': {'@type': 'PostalAddress', 'addressLocality': sede['ciudad'], 'addressCountry': 'ES'}}
-        pagina(ruta, f'{x["nombre"]} · {x["liga"]} · La Liga Pava',
-               f'{x["nombre"]} juega la {x["liga"]} de La Liga Pava: {x["pos"]}.º con {x["pts"]} puntos en {x["pj"]} partidos. Resultados, goleadores y MVP.',
-               cuerpo, [sch], activo='equipos/', migas=[('Equipos', 'equipos/'), (x['nombre'], ruta)])
-
-
 def normativa():
     """Reglamento por apartados (presi, 19/12/2026: «adaptalo/optimizalo por apartados … para que la gente vaya a lo que le
     interesa, porque es eternamente largo»). Resumen fiel del PDF; el PDF completo se descarga desde la misma página."""
@@ -1944,7 +1883,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios
-- [Equipos]({URL}/equipos/): los {len(EQ['equipos'])} equipos en competición, con su ficha (clasificación, resultados, goleadores y MVP).
+- [Equipos]({KL_EQUIPOS}): los {len(EQ['equipos'])} equipos en competición, con su ficha en Klasifica, la plataforma oficial de estadísticas de la liga.
 - [Jornadas y clasificación]({URL}/jornadas/){f": la última es la jornada {ult['jornada']} ({fecha_es(ult['fecha'])})." if ult else ''}
 - [Gala Pava]({URL}/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).
 - [Preguntas frecuentes]({URL}/preguntas-frecuentes/)
@@ -1995,7 +1934,7 @@ def cookies():
 
 
 if __name__ == '__main__':
-    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); equipos(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
+    portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
     if BCN:
         barcelona()
     extras()
