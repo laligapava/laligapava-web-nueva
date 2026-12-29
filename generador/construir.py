@@ -1573,9 +1573,9 @@ def resumen_jornada(j, nf):
     for p in jug:
         esc.setdefault(p['local'], p.get('escudo_l')); esc.setdefault(p['visitante'], p.get('escudo_v'))
     media = (nota_txt(g / np_) if np_ else '0') + ' por partido'
-    tiles = [('balon', 'Goles', g, media, ' jr-gol'), ('camara', 'Fotos', nf, f'en {len(j["fotos"])} sede{"s" if len(j["fotos"]) != 1 else ""}', ''),
+    tiles = [('balon', 'Goles', g, media, ' jr-gol'), ('camara', 'Fotos', nf or '—', f'en {len(j["fotos"])} sede{"s" if len(j["fotos"]) != 1 else ""}' if nf else 'en camino', ''),
              ('silbato', 'Partidos', np_, f'en {len(j["ligas"])} ligas', '')]
-    cifras = ''.join(f'<div class="jr-t{c} reveal">{ico(i)}<b data-cuenta="{n}">{n}</b><span class="jr-l">{e(t)}</span><small>{e(sub)}</small></div>' for i, t, n, sub, c in tiles)
+    cifras = ''.join(f'<div class="jr-t{c} reveal">{ico(i)}<b{f' data-cuenta="{n}"' if isinstance(n, int) else ""}>{n}</b><span class="jr-l">{e(t)}</span><small>{e(sub)}</small></div>' for i, t, n, sub, c in tiles)
     top = max(jug, key=lambda p: (p['gl'] + p['gv'], abs(p['gl'] - p['gv'])), default=None)
     pico = ''
     if top:

@@ -1,5 +1,5 @@
 {
- "fuente": "Klasifica, 2026-12-18",
+ "fuente": "Klasifica, 2026-12-29",
  "equipos": [
   {
    "nombre": "Marroni FC",
@@ -1514,7 +1514,11 @@
      "mvp": "Juan Camilo"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "19:00",
+    "rival": "Pollablava FC"
+   },
    "goleadores": [
     {
      "jugador": "Angel Ramos",
@@ -1672,7 +1676,11 @@
      "mvp": "Juan Camilo"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "18:00",
+    "rival": "Magol FC"
+   },
    "goleadores": [
     {
      "jugador": "Antonio Lajara",
@@ -1841,7 +1849,11 @@
      "mvp": "Daniel Paniagua"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "17:00",
+    "rival": "Recreativo de Hierba FC"
+   },
    "goleadores": [
     {
      "jugador": "Emil Madariaga",
@@ -2014,7 +2026,11 @@
      "mvp": "Razzvan Valentin"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "20:00",
+    "rival": "Garchandgo FC"
+   },
    "goleadores": [
     {
      "jugador": "Oleg Borrego",
@@ -2165,7 +2181,11 @@
      "mvp": "Balanza"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "20:00",
+    "rival": "West Jamón FC"
+   },
    "goleadores": [
     {
      "jugador": "Mateo Longone",
@@ -2308,7 +2328,11 @@
      "mvp": "Razzvan Valentin"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "17:00",
+    "rival": "Gente de Zona FC"
+   },
    "goleadores": [
     {
      "jugador": "Fallagoles",
@@ -2470,7 +2494,11 @@
      "mvp": "Nabil Ahallat"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "16:00",
+    "rival": "Milagritos FC"
+   },
    "goleadores": [
     {
      "jugador": "Nabil Ahallat",
@@ -2631,7 +2659,11 @@
      "mvp": "Balanza"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "16:00",
+    "rival": "Mamitongas FC"
+   },
    "goleadores": [
     {
      "jugador": "Balanza",
@@ -2816,10 +2848,6 @@
     {
      "jugador": "Daniel Paniagua",
      "n": 3
-    },
-    {
-     "jugador": "Castillo",
-     "n": 1
     }
    ],
    "jugadores": 13,
@@ -3099,7 +3127,11 @@
      "mvp": "Gabriel Durán"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "18:00",
+    "rival": "Nakama Lounge FC"
+   },
    "goleadores": [
     {
      "jugador": "Daniel Gossi",
@@ -3272,7 +3304,11 @@
      "mvp": "David Martín"
     }
    ],
-   "proximo": null,
+   "proximo": {
+    "fecha": "2027-01-10",
+    "hora": "19:00",
+    "rival": "Reyes del Pescaito FC"
+   },
    "goleadores": [
     {
      "jugador": "David Martín",

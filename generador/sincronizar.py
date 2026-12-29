@@ -36,6 +36,19 @@ NOMBRE_LIGA = {'SUPERLIGA MAÑANA': 'Superliga Domingo Mañana', 'SUPERLIGA TARD
                'LIGA ORO MAÑANAS': 'Liga Oro Domingo Mañana'}  # presi, 20/12/2026: nombres uniformes
 
 
+def nombra_ligas(k):
+    """Una liga nueva de Klasifica (la Liga Oro de mañanas empieza el 10/01/2027 y aún no se sabe cómo la escribirán) recibe el
+    nombre uniforme por sus palabras: Superliga | Liga Oro + Mañana | Tarde."""
+    for g in {m['group_name'] for m in k['partidos']} | set(k['clasificaciones']):
+        t = g.upper()
+        if g in NOMBRE_LIGA or 'FEMENIN' in t or '5' in t:
+            continue
+        nivel = 'Liga Oro' if 'ORO' in t else 'Superliga' if 'SUPER' in t else None
+        franja = 'Mañana' if 'MAÑANA' in t or 'MANANA' in t else 'Tarde' if 'TARDE' in t else None
+        if nivel and franja:
+            NOMBRE_LIGA[g] = f"{nivel} {'Sábado' if 'SÁBADO' in t or 'SABADO' in t else 'Domingo'} {franja}"
+
+
 def lee(p, defecto=None):
     if not os.path.exists(p):
         if defecto is None:
@@ -45,7 +58,12 @@ def lee(p, defecto=None):
         return json.load(f)
 
 
+SIMULA = False   # --simula: calcula la versión sin tocar ningún fichero (lo usa el bot para preguntar antes de publicar)
+
+
 def escribe(p, d):
+    if SIMULA:
+        return
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
@@ -77,12 +95,19 @@ def klasifica(bot):
         sys.exit('ABORTO: no hay ninguna descarga de Klasifica en datos-klasifica/')
     for f in reversed(fs):  # la más reciente que esté entera
         k = lee(f)
-        eqs = [x['team_name'] for t in (k.get('clasificaciones') or {}).values() for x in t]
-        if eqs and len(eqs) == len(set(eqs)):
+        tablas = [[x['team_name'] for x in t] for t in (k.get('clasificaciones') or {}).values()]
+        eqs = [x for t in tablas for x in t]
+        # 29/12/2026: un equipo que sube o baja está en dos ligas hasta que se carga el segundo split de las dos (Magol y Pollablava).
+        # Eso vale (equipos() se queda con la liga donde juega ahora); repetido dentro de una misma tabla, no.
+        if eqs and (len(eqs) == len(set(eqs)) or ('_fase_tabla' in k and all(len(t) == len(set(t)) for t in tablas))):
+            rep = sorted(x for x, n in Counter(eqs).items() if n > 1)
+            if rep:
+                print(f"AVISO: {os.path.basename(f)} equipos en dos ligas: {', '.join(rep)}")
             return k, os.path.basename(f)[:10]
         # 19/12/2026: la descarga de ese día traía la Superliga Tarde con 20 equipos (repetidos y de otra liga), seguramente
         # porque se estaban montando los grupos de enero en Klasifica. Una tabla así no se publica.
-        print(f'AVISO: {os.path.basename(f)} descartada: equipos repetidos o en dos ligas')
+        rep = sorted(x for x, n in Counter(eqs).items() if n > 1)
+        print(f"AVISO: {os.path.basename(f)} descartada: equipos repetidos o en dos ligas: {', '.join(rep) or 'sin clasificación'}")
     sys.exit('ABORTO: ninguna descarga de Klasifica está entera')
 
 
@@ -116,7 +141,7 @@ def instagram(bot):
 
 def copia_foto(bot, ruta, destino):
     """Copia reducida (1280 px, JPEG 82) a public/fotos/…; sin recortes: la foto entera, caras incluidas."""
-    if os.path.exists(destino):
+    if SIMULA or os.path.exists(destino):
         return
     from PIL import Image
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -230,7 +255,7 @@ def campeones_invierno(k):
     for liga in k['clasificaciones']:
         ms = [m for m in k['partidos'] if m['group_name'] == liga and m['status'] == 'played']
         rondas = {m['round'] for m in ms}
-        if not rondas:
+        if not rondas or '01' <= min(m['date'] for m in ms)[5:7] <= '07':  # una liga que empieza en enero no tiene campeón de invierno
             continue
         t = {}
         for m in ms:
@@ -365,10 +390,17 @@ def equipos(k, pr):
     hoy = dt.date.today().isoformat()
     tarj = pr.tarjetas(k)[0] if pr else {}
     out = []
+    en_ligas = Counter(t['team_name'] for tabla in k['clasificaciones'].values() for t in tabla)
+    liga_actual = {}  # la de su último partido del calendario, jugado o no
+    for m in sorted(k['partidos'], key=lambda m: m['date']):
+        liga_actual[m['home_team']['name']] = liga_actual[m['away_team']['name']] = m['group_name']
     for liga, tabla in k['clasificaciones'].items():
         for t in tabla:
             n = t['team_name']
-            ms = sorted((m for m in k['partidos'] if m['group_name'] == liga and n in (m['home_team']['name'], m['away_team']['name'])), key=lambda m: m['date'])
+            if en_ligas[n] > 1 and liga_actual.get(n, liga) != liga:
+                continue
+            # Todos sus partidos de la temporada, también los de la liga de la que viene (ascensos y descensos del segundo split)
+            ms = sorted((m for m in k['partidos'] if n in (m['home_team']['name'], m['away_team']['name'])), key=lambda m: m['date'])
             jug, forma, res = [m for m in ms if m['status'] == 'played'], [], []
             for m in jug:
                 loc = m['home_team']['name'] == n
@@ -397,7 +429,7 @@ def equipos(k, pr):
             plantilla = {x['id'] for m in jug for x in (k.get('titulares', {}).get(str(m['id']), {}).get(n) or []) if x.get('convocado')}
             c = tarj.get(n, Counter())
             out.append({'nombre': nombre_equipo(n), 'slug': slug_equipo(n), 'liga': NOMBRE_LIGA.get(liga, liga.title()), 'klasifica_id': t.get('team_id'),
-                        'sede': SEDE_WEB.get(ms[0]['venue']['name']) if ms else None, 'escudo': t.get('shield_url'),
+                        'sede': SEDE_WEB.get(next((m for m in reversed(ms) if m['group_name'] == liga), ms[-1])['venue']['name']) if ms else None, 'escudo': t.get('shield_url'),
                         'colores': [t.get('primary_color'), t.get('secondary_color')], 'instagram': IG_EQ.get(n),
                         'pos': t['position'], 'pj': t['played'], 'g': t['won'], 'e': t['drawn'], 'p': t['lost'], 'gf': t['goals_for'],
                         'gc': t['goals_against'], 'pts': t['points'], 'equipos_liga': len(tabla), 'forma': forma[-5:], 'resultados': res,
@@ -406,6 +438,13 @@ def equipos(k, pr):
                         'goleadores': [{'jugador': jn(pid), 'n': v} for pid, v in gol.most_common(5)],
                         'mvps': [{'jugador': jn(pid), 'n': v} for pid, v in mv.most_common(5)],
                         'jugadores': len(plantilla), 'fairplay': sum({'yellow': 1, 'blue': 3, 'red': 5}[x] * v for x, v in c.items())})
+    # Quien ya no sale en ninguna tabla (baja de liga y la nueva aún no está cargada) conserva su última ficha: su página no desaparece
+    estan = {x['slug'] for x in out}
+    juegan = {slug_equipo(m[c]['name']) for m in k['partidos'] for c in ('home_team', 'away_team')}
+    for x in (lee(os.path.join(DATOS, 'equipos.json'), {}) or {}).get('equipos', []):
+        if x['slug'] not in estan and x['slug'] in juegan:
+            print(f"AVISO: {x['nombre']} no está en ninguna tabla; se conserva su última ficha")
+            out.append(x)
     return out
 
 
@@ -450,8 +489,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--bot', required=True, help='carpeta liga-pava-posts del bot')
     ap.add_argument('--temporada', type=int, default=5)
+    ap.add_argument('--simula', action='store_true', help='no escribe nada: solo dice si habría VERSION')
     a = ap.parse_args()
+    global SIMULA
+    SIMULA = a.simula
     k, fecha_k = klasifica(a.bot)
+    nombra_ligas(k)
     ref = os.path.join(os.path.dirname(os.path.abspath(a.bot)), 'skill-liga-pava', 'reference')
     MARCA.update({x: v for x, v in lee(os.path.join(ref, 'equipos-klasifica.json'), {}).items() if not x.startswith('_')})
     IG_EQ.update({x: v for x, v in lee(os.path.join(ref, 'equipos-instagram.json'), {}).items() if not x.startswith('_')})
@@ -459,6 +502,12 @@ def main():
     fotos = fotos_por_jornada(a.bot)
     ig = instagram(a.bot)
     yt = lee(os.path.join(DATOS, 'youtube.json'), [])
+    # Directos nuevos que ha visto el bot en el canal (web_bot.py los apunta en bot/youtube-web.json)
+    vistos = {v['id'] for v in yt}
+    nuevos = [v for v in lee(os.path.join(a.bot, 'bot', 'youtube-web.json'), []) if v['id'] not in vistos]
+    if nuevos:
+        yt = sorted(yt + nuevos, key=lambda v: (v.get('temporada', 5), v['jornada'], v['sede'], v['titulo']))
+        escribe(os.path.join(DATOS, 'youtube.json'), yt)
     versiones = lee(os.path.join(DATOS, 'versiones.json'), [])
     avisos = []
     if not fotos:
@@ -550,8 +599,9 @@ def main():
         escribe(os.path.join(DATOS, 'versiones.json'), versiones)
     for x in avisos:
         print('AVISO:', x)
-    from portadas_ig import portadas  # portadas de Instagram que falten (no cambia la versión)
-    portadas(a.bot)
+    if not SIMULA:
+        from portadas_ig import portadas  # portadas de Instagram que falten (no cambia la versión)
+        portadas(a.bot)
     print('VERSION: ' + ' · '.join(cambios) if cambios else 'SIN CAMBIOS')
 
 

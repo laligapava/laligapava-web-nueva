@@ -132,10 +132,11 @@ la sanción.
 
 ```text
 1. El bot ya mantiene las fuentes (§2).
-2. python generador/actualizar.py --bot "D:/CLAUDE CEREBRO/bot telegram/liga-pava-posts"
-      = sincronizar.py → construir.py → si hay VERSION, un commit local. No publica.
-3. El bot manda al presi por Telegram la línea VERSION y el enlace de la vista previa.
-4. Solo con el «sí» del presi: actualizar.py … --publicar (git push). Imprime «PUBLICADO <commit>».
+2. web_bot.py (bucle del bot) ve datos, fotos o vídeos nuevos y, con la jornada cerrada, lanza
+   python generador/actualizar.py --bot "D:/CLAUDE CEREBRO/bot telegram/liga-pava-posts" --simula   (no toca ningún fichero)
+3. Si hay VERSION, el bot pregunta al presi por Telegram: «✅ Publicar en la web» / «Ahora no». También en ➕ Más → 🌐 Actualizar la web.
+4. Solo con el botón: actualizar.py … --oficial = sincronizar → construir → commit → push → publicar_oficial.py (www.laligapava.com).
+   Si hay cambios a medias en esta carpeta, aborta: al editar la web, deja siempre el commit hecho.
 ```
 
 Vista previa: https://laligapava.github.io/laligapava-web-nueva/ (marcada noindex). Si el despliegue de Pages falla,
@@ -152,10 +153,15 @@ se relanza con `gh workflow run vista-previa.yml`, porque «rerun --failed» fal
 
 | Falta | Efecto | Propuesta |
 |---|---|---|
-| **YouTube se rellena a mano** | La página de la jornada no muestra el vídeo hasta que alguien edita `youtube.json` | `vigila_youtube` del bot ya lee el canal cada 15 min y saca jornada y sede del título (`youtube.lee_titulo`). Que añada la entrada a `youtube.json` cuando detecte un directo nuevo |
-| **El bot no lanza `actualizar.py`** | La web solo se actualiza cuando se lanza a mano | Que lo lance tras cada descarga de Klasifica, álbum nuevo de Facebook o vídeo nuevo, y mande la línea VERSION con dos botones: Publicar / Ahora no |
 | Instagram se refresca solo cuando el bot usa el informe | Una publicación nueva puede tardar hasta un día en salir | Refrescar `medios.json` en la misma pasada de `actualizar.py` |
 | Copa Pava (Oro y Plata) sin cuadrante | La copa no tiene línea de progreso | El presi lo deja de momento (21/12/2026) |
+
+Hecho el 29/12/2026 (presi: «ve preparando el bot para cuando haya jornada de sincronice con la web»): el bot lanza la sincronización y
+apunta los directos nuevos en `bot/youtube-web.json`, que `sincronizar.py` añade a `datos/youtube.json`.
+
+**Segundo split.** En Klasifica es otra fase («Segunda vuelta») del mismo grupo. `klasifica.py` guarda la tabla de la fase que ya ha
+empezado (`_fase_tabla`). Un equipo que cambia de liga sale en la liga de su último partido del calendario; si aún no está en ninguna
+tabla, conserva su última ficha. Una liga que empieza en enero no tiene campeón de invierno.
 
 ## Portadas de Instagram (24/12/2026)
 

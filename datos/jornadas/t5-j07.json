@@ -115,129 +115,6 @@
     ]
    }
   },
-  "Superliga Domingo Tarde": {
-   "sede": "la-pava-stadium",
-   "partidos": [
-    {
-     "local": "Recreativo de Hierba FC",
-     "visitante": "Pachanguitas FC",
-     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
-     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
-     "gl": 6,
-     "gv": 2,
-     "hora": "16:00",
-     "estado": "jugado",
-     "mvp": "Daniel Moral"
-    },
-    {
-     "local": "Garchandgo FC",
-     "visitante": "Nakama Lounge FC",
-     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
-     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
-     "gl": 0,
-     "gv": 0,
-     "hora": "17:00",
-     "estado": "aplazado",
-     "mvp": null
-    },
-    {
-     "local": "Milagritos FC",
-     "visitante": "Gente de Zona FC",
-     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
-     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
-     "gl": 3,
-     "gv": 4,
-     "hora": "18:00",
-     "estado": "jugado",
-     "mvp": "Jhonier Agudelo"
-    },
-    {
-     "local": "West Jamón FC",
-     "visitante": "Reyes del Pescaito FC",
-     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
-     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
-     "gl": 2,
-     "gv": 2,
-     "hora": "19:00",
-     "estado": "jugado",
-     "mvp": "Juan Camilo"
-    },
-    {
-     "local": "Junior do Brasil FC",
-     "visitante": "Mamitongas FC",
-     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
-     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
-     "gl": 5,
-     "gv": 4,
-     "hora": "20:00",
-     "estado": "jugado",
-     "mvp": "Daniel Paniagua"
-    }
-   ],
-   "cronica": "28 goles en 4 partidos en la Superliga Domingo Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamón FC y Reyes del Pescaito FC se repartieron los puntos (2-2).",
-   "ideal": {
-    "formacion": "1-3-2-1",
-    "fuente": "datos",
-    "jugadores": [
-     {
-      "pos": "goalkeeper",
-      "nombre": "Marc Rodríguez",
-      "equipo": "Reyes del Pescaito FC",
-      "nota": 6.4,
-      "detalle": "2 encajados",
-      "mvp": false
-     },
-     {
-      "pos": "defender",
-      "nombre": "Adrian Bareiro",
-      "equipo": "Recreativo de Hierba FC",
-      "nota": 7.2,
-      "detalle": "Titular · victoria",
-      "mvp": false
-     },
-     {
-      "pos": "defender",
-      "nombre": "Santiago",
-      "equipo": "Recreativo de Hierba FC",
-      "nota": 7.2,
-      "detalle": "Titular · victoria",
-      "mvp": false
-     },
-     {
-      "pos": "defender",
-      "nombre": "Andrés Cevallos",
-      "equipo": "Gente de Zona FC",
-      "nota": 6.5,
-      "detalle": "Titular · victoria",
-      "mvp": false
-     },
-     {
-      "pos": "midfielder",
-      "nombre": "Daniel Moral",
-      "equipo": "Recreativo de Hierba FC",
-      "nota": 8.6,
-      "detalle": "2 goles · MVP",
-      "mvp": true
-     },
-     {
-      "pos": "midfielder",
-      "nombre": "Daniel Paniagua",
-      "equipo": "Junior do Brasil FC",
-      "nota": 8.6,
-      "detalle": "2 goles · MVP",
-      "mvp": true
-     },
-     {
-      "pos": "forward",
-      "nombre": "Jhonier Agudelo",
-      "equipo": "Gente de Zona FC",
-      "nota": 8.7,
-      "detalle": "2 goles · MVP",
-      "mvp": true
-     }
-    ]
-   }
-  },
   "Liga Oro Domingo Tarde": {
    "sede": "constanti-miranda",
    "partidos": [
@@ -356,6 +233,129 @@
       "equipo": "Pollablava FC",
       "nota": 9.5,
       "detalle": "5 goles · MVP",
+      "mvp": true
+     }
+    ]
+   }
+  },
+  "Superliga Domingo Tarde": {
+   "sede": "la-pava-stadium",
+   "partidos": [
+    {
+     "local": "Recreativo de Hierba FC",
+     "visitante": "Pachanguitas FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/6dff63f700d9413790f465a93fc32cbf.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/988cfe54d85d401fbc0bca5ba4a500a1.webp",
+     "gl": 6,
+     "gv": 2,
+     "hora": "16:00",
+     "estado": "jugado",
+     "mvp": "Daniel Moral"
+    },
+    {
+     "local": "Garchandgo FC",
+     "visitante": "Nakama Lounge FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/502dc7cd3dd24625a47601d1a637b728.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d820a7b6bd3a4983952dbef3eaa6273d.webp",
+     "gl": 0,
+     "gv": 0,
+     "hora": "17:00",
+     "estado": "aplazado",
+     "mvp": null
+    },
+    {
+     "local": "Milagritos FC",
+     "visitante": "Gente de Zona FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/599436fa75c24b31b8a8aa3fc924aaa9.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ef41e8907a52441ea6b8caf8196db7d0.webp",
+     "gl": 3,
+     "gv": 4,
+     "hora": "18:00",
+     "estado": "jugado",
+     "mvp": "Jhonier Agudelo"
+    },
+    {
+     "local": "West Jamón FC",
+     "visitante": "Reyes del Pescaito FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/ad64a25e52f04e49a3c971cab4260b05.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/d50afa451c804f0391c04af4716fd0d6.webp",
+     "gl": 2,
+     "gv": 2,
+     "hora": "19:00",
+     "estado": "jugado",
+     "mvp": "Juan Camilo"
+    },
+    {
+     "local": "Junior do Brasil FC",
+     "visitante": "Mamitongas FC",
+     "escudo_l": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/1ddea26244cf4b25954f0ec7a3a1acb1.webp",
+     "escudo_v": "https://klasifica-app-media.s3.eu-west-1.amazonaws.com/laligapava/teams/550910cae0a5484db30ba72ceff50a43.webp",
+     "gl": 5,
+     "gv": 4,
+     "hora": "20:00",
+     "estado": "jugado",
+     "mvp": "Daniel Paniagua"
+    }
+   ],
+   "cronica": "28 goles en 4 partidos en la Superliga Domingo Tarde. Recreativo de Hierba FC firmó el resultado más contundente de la jornada: 6-2 a Pachanguitas FC. West Jamón FC y Reyes del Pescaito FC se repartieron los puntos (2-2).",
+   "ideal": {
+    "formacion": "1-3-2-1",
+    "fuente": "datos",
+    "jugadores": [
+     {
+      "pos": "goalkeeper",
+      "nombre": "Marc Rodríguez",
+      "equipo": "Reyes del Pescaito FC",
+      "nota": 6.4,
+      "detalle": "2 encajados",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Adrian Bareiro",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 7.2,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Santiago",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 7.2,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "defender",
+      "nombre": "Andrés Cevallos",
+      "equipo": "Gente de Zona FC",
+      "nota": 6.5,
+      "detalle": "Titular · victoria",
+      "mvp": false
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Moral",
+      "equipo": "Recreativo de Hierba FC",
+      "nota": 8.6,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "midfielder",
+      "nombre": "Daniel Paniagua",
+      "equipo": "Junior do Brasil FC",
+      "nota": 8.6,
+      "detalle": "2 goles · MVP",
+      "mvp": true
+     },
+     {
+      "pos": "forward",
+      "nombre": "Jhonier Agudelo",
+      "equipo": "Gente de Zona FC",
+      "nota": 8.7,
+      "detalle": "2 goles · MVP",
       "mvp": true
      }
     ]

@@ -1,6 +1,6 @@
 {
- "fuente": "Klasifica, 2026-12-18",
- "jugadores": 458,
+ "fuente": "Klasifica, 2026-12-29",
+ "jugadores": 467,
  "equipos": 34,
  "partidos_jugados": 121,
  "clasificaciones": {
@@ -3044,8 +3044,8 @@
     "equipo": "Pollablava FC",
     "liga": "Liga Oro Domingo Tarde",
     "pos": "goalkeeper",
-    "indice": 6.7,
-    "nota": 6.2,
+    "indice": 6.71,
+    "nota": 6.21,
     "mvp": 0,
     "ideal": 2,
     "tarjetas": 0,
