@@ -230,7 +230,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <header class="top"><div class="wrap">
 <a class="marca" href="{b or './'}"><img src="{b}assets/logo-halcon-opt.png" alt="" width="36" height="36">LA LIGA PAVA</a>
 <button class="hamb" aria-expanded="false" aria-controls="menu">Menú</button>
-<ul class="menu" id="menu">{menu}</ul>
+<ul class="menu" id="menu">{menu}<li class="menu-cta"><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li></ul>
 <a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a>
 </div></header>
 <main>{('<div class="wrap pagina-cab">' + mig + '</div>') if mig else ''}{cuerpo}</main>

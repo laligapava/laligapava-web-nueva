@@ -1252,3 +1252,12 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 @media(min-width:1800px){.bcn-hero h1{font-size:82px}}
 .sede-hero .acciones{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){.bcn-hero img{width:100%;max-height:none}}
+
+/* Presi, 29/12/2026: «en el menú nav solo de móvil mete abajo un reservar plaza para que no se tenga que ir buscando». Siempre visible al pie del menú; en pantallas bajas se desliza la lista. */
+.menu-cta{display:none}
+@media(max-width:900px){
+  .menu.abierto{max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:0}
+  .menu-cta{display:block;position:sticky;bottom:0;margin-top:8px;padding:14px 0 18px;background:var(--bg);border-top:1px solid var(--line)}
+  .menu .menu-cta a,.menu .menu-cta a:hover{padding:17px 20px;border-radius:12px;background:var(--nar);color:#fff;font:800 15px/1.1 var(--body);letter-spacing:.05em;text-transform:uppercase;text-align:center}
+}
+@media(max-width:900px) and (max-height:700px){.menu li:not(.menu-cta) a{padding-top:9px;padding-bottom:9px}}
