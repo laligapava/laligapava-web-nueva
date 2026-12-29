@@ -506,7 +506,7 @@ def valor_txt(premio):
 
 def gala_schema():
     g = L['gala']
-    return {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Gala Pava · fin de la Temporada 5', 'startDate': f"{g['fecha']}T{g['hora']}:00+02:00",
+    return {'@context': 'https://schema.org', '@type': 'Event', 'name': 'Gala Pava · fin de la Temporada 5', 'image': [URL + '/assets/og-gala-pava-logo.jpg'], 'startDate': f"{g['fecha']}T{g['hora']}:00+02:00",
             'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
             'location': {'@type': 'Place', 'name': g['lugar'], 'address': {'@type': 'PostalAddress', 'addressLocality': g['ciudad'], 'addressCountry': 'ES'}},
             'organizer': {'@id': URL + '/#liga'}, 'description': 'Gala de fin de temporada de La Liga Pava con la entrega de todos los premios: ' + ', '.join(g['premios']) + '.',
@@ -1744,7 +1744,7 @@ def jornadas():
                   + f'<section style="padding-top:20px"><div class="wrap"><p class="nota">Versión {j["version"]} · actualizada el {fecha_es(j["actualizada"])} · datos de Klasifica.</p>'
                   + f'<div class="pagina-j">{ant}{sig}</div></div></section>')
         PAGINAS_J = {'@context': 'https://schema.org', '@type': 'SportsEvent', 'name': f"La Liga Pava · Jornada {j['jornada']} · Temporada {j['temporada']}",
-                     'startDate': j['fecha'], 'organizer': {'@id': URL + '/#liga'}, 'eventStatus': 'https://schema.org/EventScheduled',
+                     'startDate': j['fecha'], 'endDate': j['fecha'], 'image': [URL + '/' + portada_enlace(ruta)], 'organizer': {'@id': URL + '/#liga'}, 'eventStatus': 'https://schema.org/EventScheduled',
                      'description': ' '.join(l['cronica'] for l in j['ligas'].values()),
                      'subjectOf': [{'@type': 'VideoObject', 'name': f"La Liga Pava · Jornada {j['jornada']} · {v['titulo']}", 'description': f"{v['titulo']} de la jornada {j['jornada']} de La Liga Pava, narrado en directo.",
                                     'thumbnailUrl': portada_video(v, URL + "/"), 'uploadDate': j['fecha'], 'embedUrl': f"https://www.youtube-nocookie.com/embed/{v['id']}",
