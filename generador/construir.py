@@ -46,24 +46,21 @@ RUTA_ZONA = 'liga-futbol-7-viladecans-prat-cornella/'
 e = html.escape
 # Reseñas de Google. Presi, 29/12/2026: «cuando tengamos reseñas podriamos dejar el logo de las valoraciones encima del landing (justo donde
 # sale vuelve el 10 enero, ahi se cambiaria a cada domingo en directo + las valoraciones de google y que puedan clicar para verlas)».
+# Presi, 30/12/2026: «No se puede poner el globo más pequeño solo las estrellas y la cantidad de reviews? Como etiqueta en esquina derecha de la foto». Y: «Más minimalista vaya»: sin caja, abajo a la derecha (arriba tapaba el pelo).
 # datos/google.json = {nota, total}; lo rellena sincronizar.py desde el bot. Sale solo a partir de RESENAS_MIN. Sin aggregateRating en los
 # datos estructurados: Google no admite que una web marque las estrellas de su propio negocio.
 RESENAS_MIN = 5
 URL_RESENAS = 'https://search.google.com/local/reviews?placeid=ChIJN17lXv2ssGEREYBQU5csYks'
 _G = os.path.join(RAIZ, 'datos', 'google.json')
 RESENAS = json.load(open(_G, encoding='utf-8')) if os.path.exists(_G) else {}
-G_LOGO = ('<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.500z"/>'
-          '<path fill="#FF3D00" d="m6.3 14.7 6.6 4.800A12 12 0 0 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 0 0 6.3 14.700z"/>'
-          '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.200l-6.2-5.200A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/>'
-          '<path fill="#1976D2" d="M43.6 20.500H42V20H24v8h11.300a12 12 0 0 1-4.1 5.600l6.2 5.200C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.500z"/></svg>')
 
 
 def insignia_google():
     if RESENAS.get('total', 0) < RESENAS_MIN:
         return ''
     n = f"{RESENAS['nota']:.1f}".replace('.', ',')
-    return (f'<a class="g-res" href="{URL_RESENAS}" target="_blank" rel="noopener" aria-label="{n} de 5 en Google, {RESENAS["total"]} reseñas. Ver las reseñas">{G_LOGO}<b>{n}</b>'
-            f'<span class="g-est" style="--p:{RESENAS["nota"] / 5 * 100:.0f}%" aria-hidden="true">★★★★★</span><small>{RESENAS["total"]} reseñas</small></a>')
+    return (f'<a class="g-res" href="{URL_RESENAS}" target="_blank" rel="noopener" aria-label="{n} de 5 en Google, {RESENAS["total"]} reseñas. Ver las reseñas">'
+            f'<span class="g-est" style="--p:{RESENAS["nota"] / 5 * 100:.0f}%" aria-hidden="true">★★★★★</span><small>({RESENAS["total"]})</small></a>')
 
 
 PAGINAS = []  # (ruta, lastmod, imágenes)
@@ -1008,12 +1005,12 @@ def portada():
     items = faq_items()[:4]
     cuerpo = f"""
 <section class="hero"><div class="wrap"><div class="hero-g">
-<div><div class="hero-ey" data-desde="{L['temporada_actual']['vuelta']}" data-luego="Cada domingo en directo"><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · {'vuelve el 10 de enero' if HOY < L['temporada_actual']['vuelta'] else 'cada domingo en directo'}</span>{insignia_google()}</div>
+<div><div class="hero-ey" data-desde="{L['temporada_actual']['vuelta']}" data-luego="Cada domingo en directo"><span class="eyebrow">{e(L['temporada_actual']['nombre'].split(' · ')[0])} · {'vuelve el 10 de enero' if HOY < L['temporada_actual']['vuelta'] else 'cada domingo en directo'}</span></div>
 <h1><span class="nb-pc">La liga de <span class="nb">fútbol 7</span></span><br class="solo-pc"> <span class="envivo">en directo</span> <span class="g">en el<br class="solo-pc"> Baix Llobregat</span></h1>
 <!-- Presi, 21/12/2026: «el titular es la liga de futbol 7 / en directo en el / baix llobregat» -->
 <p class="lead">{e(L['propuesta']['frase'])}</p>
 <div class="acciones"><a class="btn" href="{L['contacto']['prereserva']}">Reservar plaza</a><a class="btn wa" href="{WA}" rel="noopener">WhatsApp</a><a class="btn sec" href="precios/">Ver precios</a></div></div>
-<div class="hero-foto"><img src="assets/champ-mami.jpg" srcset="assets/champ-mami-480.webp 480w, assets/champ-mami-800.webp 800w, assets/champ-mami-1200.webp 1200w" sizes="(max-width:900px) 92vw, 560px" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high"></div>
+<div class="hero-foto"><div class="hero-marco"><img src="assets/champ-mami.jpg" srcset="assets/champ-mami-480.webp 480w, assets/champ-mami-800.webp 800w, assets/champ-mami-1200.webp 1200w" sizes="(max-width:900px) 92vw, 560px" alt="Jugador de Mamitongas FC en La Liga Pava" width="1200" height="1593" fetchpriority="high">{insignia_google()}</div></div>
 </div></div></section>
 
 <section class="directo"><div class="wrap">{cabeza('Lo que nos hace diferentes', 'La única liga en directo.', 'Todos los campos a la vez.', 'Cada partido narrado en streaming, en las dos sedes y los tres campos al mismo tiempo.')}

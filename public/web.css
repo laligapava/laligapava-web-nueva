@@ -47,7 +47,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .hero .lead{margin-top:20px}
 /* La foto se ve entera, sin recortar (presi: «el encuadre de nuestro jugador se podría no cortar la cabeza»). */
 .hero-foto{border-radius:var(--r);overflow:hidden;background:var(--bg2);justify-self:end;max-width:460px;width:100%}
-.hero-foto img{width:100%;height:auto}
+.hero-marco{position:relative}.hero-foto img{display:block;width:100%;height:auto}
 @media(max-width:820px){.hero-g{grid-template-columns:1fr}.hero-foto{justify-self:center;max-width:420px}}
 .cifras{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:clamp(36px,5vw,60px)}
 .cifras div{padding:20px 18px 0 0}
@@ -229,7 +229,7 @@ h1,h2,h3{text-wrap:balance}
   .tabs button{flex:1 0 auto;padding:10px 12px;font-size:clamp(12px,3.6vw,14px)}
   .medios .btn,.pagina-j .btn{white-space:nowrap}
   .hero-foto{max-width:none;width:100%;justify-self:center;background:none}
-  .hero-foto img{width:min(100%,421px,46.7svh);aspect-ratio:1200/1593;height:auto;margin:0 auto;border-radius:var(--r)}
+  .hero-marco{width:min(100%,421px,46.7svh);margin:0 auto}.hero-foto img{aspect-ratio:1200/1593;border-radius:var(--r)}
   .eyebrow{white-space:normal;font-size:clamp(10px,3vw,12px);letter-spacing:.1em}
   .hechos b{font-size:clamp(13px,3.9vw,15px)}
   .liga b{font-size:clamp(14px,4.2vw,16px)}
@@ -237,7 +237,7 @@ h1,h2,h3{text-wrap:balance}
   .cifras span{font-size:clamp(11px,3.4vw,13px)}
   .chip{font-size:clamp(9px,2.7vw,11px)}
 }
-@media(max-width:600px) and (max-height:700px){.hero-foto img{width:min(100%,39.2svh)}}
+@media(max-width:600px) and (max-height:700px){.hero-marco{width:min(100%,39.2svh)}}
 .iconos.fila .icono{display:flex;align-items:center;gap:12px}.iconos.fila .icono svg{margin:0}
 .liga b{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 @media(max-width:600px){
@@ -1275,8 +1275,8 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 
 /* Reseñas de Google en la portada (presi, 29/12/2026) */
 .hero-ey{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}.hero-ey .eyebrow{margin-bottom:0}
-.g-res{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-size:14px;white-space:nowrap}
-.g-res:hover{background:#e9e6e0}.g-res small{font-size:13px;color:#444}
+.g-res{position:absolute;right:14px;bottom:12px;display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:12px;line-height:1.2;white-space:nowrap}
+.g-res::after{content:"";position:absolute;inset:-14px -10px}.g-res small{font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.8)}.g-res:hover small{text-decoration:underline}
 .g-est{background:linear-gradient(90deg,#F5A300 var(--p),#cfcac2 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
 
 /* Menú móvil a pantalla completa (presi, 29/12/2026: «la misma transición de barrida hacia la derecha con los colores de la web en negro,
