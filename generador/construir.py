@@ -47,12 +47,17 @@ e = html.escape
 # Reseñas de Google. Presi, 29/12/2026: «cuando tengamos reseñas podriamos dejar el logo de las valoraciones encima del landing (justo donde
 # sale vuelve el 10 enero, ahi se cambiaria a cada domingo en directo + las valoraciones de google y que puedan clicar para verlas)».
 # Presi, 30/12/2026: «No se puede poner el globo más pequeño solo las estrellas y la cantidad de reviews? Como etiqueta en esquina derecha de la foto». Y: «Más minimalista vaya»: sin caja, abajo a la derecha (arriba tapaba el pelo).
+# Después, sobre seis estilos: «Me gusta la de G de Google, no sé si se podría poner arriba derecha sin tapar la cara».
 # datos/google.json = {nota, total}; lo rellena sincronizar.py desde el bot. Sale solo a partir de RESENAS_MIN. Sin aggregateRating en los
 # datos estructurados: Google no admite que una web marque las estrellas de su propio negocio.
 RESENAS_MIN = 5
 URL_RESENAS = 'https://search.google.com/local/reviews?placeid=ChIJN17lXv2ssGEREYBQU5csYks'
 _G = os.path.join(RAIZ, 'datos', 'google.json')
 RESENAS = json.load(open(_G, encoding='utf-8')) if os.path.exists(_G) else {}
+G_LOGO = ('<svg viewBox="0 0 48 48" width="14" height="14" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.500z"/>'
+          '<path fill="#FF3D00" d="m6.3 14.7 6.6 4.800A12 12 0 0 1 24 12c3 0 5.8 1.1 8 3l5.6-5.700A20 20 0 0 0 6.3 14.700z"/>'
+          '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.200l-6.2-5.200A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/>'
+          '<path fill="#1976D2" d="M43.6 20.500H42V20H24v8h11.300a12 12 0 0 1-4.1 5.600l6.2 5.200C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.500z"/></svg>')
 
 
 def insignia_google():
@@ -60,7 +65,7 @@ def insignia_google():
         return ''
     n = f"{RESENAS['nota']:.1f}".replace('.', ',')
     return (f'<a class="g-res" href="{URL_RESENAS}" target="_blank" rel="noopener" aria-label="{n} de 5 en Google, {RESENAS["total"]} reseñas. Ver las reseñas">'
-            f'<span class="g-est" style="--p:{RESENAS["nota"] / 5 * 100:.0f}%" aria-hidden="true">★★★★★</span><small>({RESENAS["total"]})</small></a>')
+            f'{G_LOGO}<b>{n}</b><i aria-hidden="true">★</i></a>')
 
 
 PAGINAS = []  # (ruta, lastmod, imágenes)

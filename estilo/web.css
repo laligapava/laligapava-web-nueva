@@ -1275,9 +1275,8 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 
 /* Reseñas de Google en la portada (presi, 29/12/2026) */
 .hero-ey{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}.hero-ey .eyebrow{margin-bottom:0}
-.g-res{position:absolute;right:14px;bottom:12px;display:inline-flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font-size:12px;line-height:1.2;white-space:nowrap}
-.g-res::after{content:"";position:absolute;inset:-14px -10px}.g-res small{font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.8)}.g-res:hover small{text-decoration:underline}
-.g-est{background:linear-gradient(90deg,#F5A300 var(--p),#cfcac2 var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+.g-res{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;background:#fff;color:#111;text-decoration:none;font-size:12px;line-height:1.2;white-space:nowrap}
+.g-res::after{content:"";position:absolute;inset:-10px}.g-res:hover{background:#e9e6e0}.g-res svg{display:block}.g-res i{font-style:normal;color:#F5A300}
 
 /* Menú móvil a pantalla completa (presi, 29/12/2026: «la misma transición de barrida hacia la derecha con los colores de la web en negro,
    y que arriba a la derecha al abrir el menú saliera la X en vez de menú»). El panel entra desde la derecha y empuja la página. */
