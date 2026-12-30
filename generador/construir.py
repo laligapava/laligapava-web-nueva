@@ -1571,7 +1571,16 @@ def barcelona():
     Barcelona ciudad. Se publica poniendo pagina_barcelona.publicada a true en datos/liga.json."""
     D = L['pagina_barcelona']
     b = '../'
-    llegar = ''
+    llegar = equipo = ''
+    X = D.get('propuesta')
+    if X and (BORRADOR or X['publicada']):
+        D = {**D, 'lead': X['lead'], 'descripcion': X['descripcion']}
+        q = X['equipo']
+        equipo = (f'<section><div class="wrap"><div class="vk reveal"><img class="vk-f" src="{b}{q["foto"]}" alt="{e(q["alt"])}" loading="lazy" width="1000" height="879"><div>'
+                  f'<span class="eyebrow">Ya juegan aquí</span><h2>De Barcelona y Terrassa, <span class="g">cada domingo.</span></h2>'
+                  f'<div class="vk-e"><img src="{b}{q["escudo"]}" alt="" width="44" height="44" loading="lazy"><b>{e(q["nombre"])}</b></div>'
+                  + ''.join(f'<p>{e(t)}</p>' for t in q['texto']) + f'<p class="vk-t">{e(q["motivos_t"])}</p><ul class="vk-m">'
+                  + ''.join(f'<li>{ico(i)}{e(t)}</li>' for i, t in q['motivos']) + '</ul></div></div></div></section>')
     for s in L['sedes']:
         v = D['llegar'][s['id']]
         llegar += (f'<div class="tarjeta reveal s-{s["id"]}"><img class="foto" src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" loading="lazy" width="1100" height="619">'
@@ -1584,6 +1593,7 @@ def barcelona():
               f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
               f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="1000" height="1381" fetchpriority="high"></div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Por qué venir", "Vale la pena", "salir de la ciudad.", "Árbitros federados, fotos de cada jornada y todos los partidos narrados en directo.")}{iconos([tuple(x) for x in L["propuesta"]["puntos"]])}</div></section>'
+              + equipo +
               f'<section><div class="wrap">{cabeza("Desde la ciudad", "Cómo llegar.", "", "Tiempos aproximados desde la plaça d’Espanya, sin tráfico.")}<div class="tarjetas">{llegar}</div></div></section>'
               f'<section class="claro"><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div>'
               f'<div class="medios"><a class="btn sec" href="{b}precios/">Todos los precios</a></div></div></section>'

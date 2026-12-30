@@ -37,7 +37,7 @@
   "klasifica": "https://laligapava.klasifica.app/",
   "linkedin": "https://www.linkedin.com/company/laligapava",
   "tiktok": "https://www.tiktok.com/@laligapava",
-    "google": "https://www.google.com/maps?cid=5431953129011707921"
+  "google": "https://www.google.com/maps?cid=5431953129011707921"
  },
  "normativa_pdf": "https://drive.google.com/file/d/1ybJq2dJP5VPR5Ss2IitVzS9zRsXO_enX",
  "sedes": [
@@ -428,8 +428,18 @@
    ]
   ],
   "premios_extra": [
-   ["bandera", "Bandera WayPoss de campeones para Superliga", "Personalizada con el equipo campeón de la Superliga. De Wayposs.", "20 €"],
-   ["canillera", "Espinilleras Predestinado para el MVP de cada liga", "Un par para el primer puesto del MVP de cada liga.", "25 €"]
+   [
+    "bandera",
+    "Bandera WayPoss de campeones para Superliga",
+    "Personalizada con el equipo campeón de la Superliga. De Wayposs.",
+    "20 €"
+   ],
+   [
+    "canillera",
+    "Espinilleras Predestinado para el MVP de cada liga",
+    "Un par para el primer puesto del MVP de cada liga.",
+    "25 €"
+   ]
   ],
   "_cita_premios_extra": "Presi, 29/12/2026: «como pequeños extras aparte de los premios grandes (para meterlos en el apartado de premios de cada liga) el campeon de superliga se lleva tambien una bandera personalizada con el equipo de campeones de wayposs (valorado en 20€, podrias meter una etiqueta como la de nuevo pero con el precio valorado) / el primer puesto de mvp se lleva un par de espinilleras predestinado (valorado en 25€...) / te ire diciendo conforme cierre otros, como un fisio, restaurante..». No suman en el total publicado. 29/12/2026 (2): «Los premios de cada liga hay demasiada letra... Lo pondría como algo sutil abajo de todo el bloque de premios de liga, como extra de cosas que iremos dando». 29/12/2026 (3): «de los extras que entregamos quita el precio (la bandera es de campeones personalizada) y en el campeón de la liga oro añade también eso de que aplicable al primer split de la temporada siguiente».",
   "premios_globales": [
@@ -523,7 +533,10 @@
    "Campeón de la Copa Oro": 2500,
    "Campeón de la Copa Plata": 500
   },
-  "valores_mas_de": ["Campeón de la Superliga", "Campeón de la Copa Oro"],
+  "valores_mas_de": [
+   "Campeón de la Superliga",
+   "Campeón de la Copa Oro"
+  ],
   "_cita_nacional": "Presi, 29/12/2026: «me gusta lo que propones, para la superliga y en el caso de que hay 2 superligas, pues un playoff previo, no haria entonces descuento de 50% (en caso que el campeon no pueda ir, pasaria al subcampeon o 2os plazas), es solo inscripcion, viaje y estancia aparte esta en toledo y es del 18 al 20 junio» · «está valorado en más de 1700€, contando que cada jugador sale a 110€ y somos 16 maximo por equipo». Sustituye el 50 % (hasta 60 %) del 21/12/2026; el 10 % del campeón de invierno sigue.",
   "_cita_subcampeon": "Presi, 29/12/2026: «he pensado que el campeon al mundial y el subcampeon el 50% en ese caso, del primer split, como estaba indicado... eso sube el computo global de los premios». Leído como Superliga: campeón al Nacional F7, subcampeón 50 %.",
   "_cita_mundial_2500": "Presi, 29/12/2026: «en el mundial de la copa campeon pongas valorado más de 2500 (porque la selección catalana tiene un coste de 1000, pero el de clubes tiene un coste de 1700€...)». Sustituye los 1.500 € del 19/12/2026.",
@@ -1376,6 +1389,37 @@
     "Bar",
     "Abierto en todas las jornadas."
    ]
-  ]
+  ],
+  "propuesta": {
+   "publicada": false,
+   "_cita": "Presi, 30/12/2026: «tenemos a Velika que vienen de barcelona y terrassa alguno de ellos» y «el capitan de velika me informo que venian por la seriedad de cada partido, la producion audiovisual y los premios (…) y viene todo el equipo si». Sin nombrar la otra liga. Datos Klasifica tras la jornada 9: 2.º, 56 goles (Betis365 55).",
+   "lead": "¿Tu equipo es de Barcelona y busca liga? Fútbol 7 amateur los domingos en Castelldefels y Sant Boi, a unos 20 minutos en coche de la plaça d’Espanya, con todos los partidos narrados en directo.",
+   "descripcion": "Liga de fútbol 7 amateur para equipos de Barcelona: domingos en Castelldefels y Sant Boi, a unos 20 minutos en coche. Partidos narrados en directo.",
+   "equipo": {
+    "foto": "assets/equipos-velika-alexis-1000.webp",
+    "alt": "Alexis Alvarenga, capitán de Velika FC, choca la mano con un compañero en La Pava Stadium",
+    "escudo": "assets/escudos/velika-2015f0a5.webp",
+    "nombre": "Velika FC",
+    "texto": [
+     "Tenían liga más cerca de casa. Aun así, el equipo entero se cambió a La Liga Pava y cada domingo viene desde Barcelona y Terrassa hasta Castelldefels.",
+     "Cerraron el año segundos de la Superliga Domingo Mañana y como el equipo más goleador de la liga: 56 goles en 9 jornadas."
+    ],
+    "motivos_t": "Por qué se cambiaron, según Alexis, su capitán:",
+    "motivos": [
+     [
+      "silbato",
+      "La seriedad de cada partido"
+     ],
+     [
+      "video",
+      "La producción audiovisual"
+     ],
+     [
+      "trofeo",
+      "Los premios"
+     ]
+    ]
+   }
+  }
  }
 }
