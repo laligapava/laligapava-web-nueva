@@ -1210,8 +1210,8 @@
   "publicada": true,
   "_cita": "Presi, 30/12/2026: «si pongo Viladecans, El Prat, Cornellà o cualquiera de la periferia que no se meta en Barcelona Centro, no aparecemos para nada. No sé dónde podríamos colocar alguno de estos municipios para que saliéramos al menos indexado». Una sola página con todos, no una copia por municipio (Google penaliza las páginas puerta). Aprobada: presi, 30/12/2026: «Publica esa página si, hazlo todo».",
   "_fuentes": "Distancias y tiempos en coche: OSRM/OpenStreetMap, 30/12/2026, desde el centro de cada municipio, sin tráfico. Tren FGC línea Llobregat-Anoia con parada en Sant Boi.",
-  "lead": "Vuestra liga está más cerca de lo que parece. Desde Viladecans, El Prat, Cornellà o L’Hospitalet tenéis nuestros campos a unos 15 minutos en coche, con todos los partidos narrados en directo.",
-  "descripcion": "Liga de fútbol 7 amateur para equipos de Viladecans, El Prat, Cornellà y L’Hospitalet: campos a unos 15 minutos en coche y partidos narrados en directo.",
+  "lead": "Vuestra liga está más cerca de lo que parece. Desde Viladecans, El Prat, Cornellà u Hospitalet tenéis nuestros campos a unos 15 minutos en coche, con todos los partidos narrados en directo.",
+  "descripcion": "Liga de fútbol 7 amateur para equipos de Viladecans, El Prat, Cornellà y Hospitalet: campos a unos 15 minutos en coche y partidos narrados en directo.",
   "foto": "assets/sedes/accion-futbol-7-sant-boi-remate-900.webp",
   "foto_alt": "Remate en un partido de fútbol 7 de La Liga Pava en Sant Boi",
   "municipios": [
@@ -1252,7 +1252,7 @@
     "También en tren: FGC directo hasta Sant Boi desde Cornellà-Riera."
    ],
    [
-    "L’Hospitalet de Llobregat",
+    "Hospitalet de Llobregat",
     [
      11,
      16
@@ -1324,7 +1324,7 @@
    ],
    [
     "¿Se puede llegar en tren?",
-    "A Sant Boi, sí: los FGC paran en Sant Boi y pasan por L’Hospitalet y Cornellà. Desde la estación, el autobús SB2 lleva hacia el Constantí Miranda."
+    "A Sant Boi, sí: los FGC paran en Sant Boi y pasan por Hospitalet y Cornellà. Desde la estación, el autobús SB2 lleva hacia el Constantí Miranda."
    ]
   ]
  },
@@ -1353,7 +1353,7 @@
    ],
    [
     "¿Puede apuntarse un equipo de Barcelona?",
-    "Sí. En La Liga Pava ya juegan equipos de Barcelona, L’Hospitalet, Cornellà y el resto del Baix Llobregat. Las condiciones y el precio son los mismos para todos."
+    "Sí. En La Liga Pava ya juegan equipos de Barcelona, Hospitalet, Cornellà y el resto del Baix Llobregat. Las condiciones y el precio son los mismos para todos."
    ],
    [
     "¿Qué campo queda más cerca de Barcelona?",

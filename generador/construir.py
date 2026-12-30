@@ -96,7 +96,7 @@ ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': U
        'description': f"{L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
        'knowsAbout': ['Fútbol 7', 'Fútbol 7 femenino', 'Fútbol 5', 'Fútbol amateur', 'Retransmisión deportiva en directo', 'Streaming narrado', 'Multicampo'],
        'sameAs': [v for k, v in L['redes'].items() if isinstance(v, str) and v.startswith('http')],
-       'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Gavà', 'Viladecans', 'El Prat de Llobregat', 'Cornellà de Llobregat', "L'Hospitalet de Llobregat", 'Baix Llobregat', 'Barcelona'],
+       'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Gavà', 'Viladecans', 'El Prat de Llobregat', 'Cornellà de Llobregat', "Hospitalet de Llobregat", 'Baix Llobregat', 'Barcelona'],
        'email': L['contacto']['email'], 'telephone': L['contacto']['whatsapp'],
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'inscripciones', 'telephone': L['contacto']['whatsapp'],
                         'email': L['contacto']['email'], 'availableLanguage': ['es', 'ca']},
@@ -407,7 +407,7 @@ def faq_items():
         ('¿Se anulan o aplazan partidos?', 'No. El calendario es anual y se hace al empezar la liga con las preferencias horarias de cada equipo: se juegan 3 jornadas al mes y se descansa 1 (3 sábados o 3 domingos, según tu liga; en fútbol 5, 3 martes o 3 miércoles), evitando festivos locales y fechas comprometidas. Un partido solo se suspende por causa mayor, como el mal tiempo, y entonces se recupera en una jornada de descanso.'),
         ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
         ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
-        ('¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?', "La Liga Pava se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), en el Baix Llobregat, al lado de Barcelona: juegan equipos de Castelldefels, Gavà, Viladecans, Sant Boi, El Prat, Cornellà, L'Hospitalet y Barcelona. Es fútbol 7 amateur con árbitros federados y todos los partidos narrados en directo."),
+        ('¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?', "La Liga Pava se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), en el Baix Llobregat, al lado de Barcelona: juegan equipos de Castelldefels, Gavà, Viladecans, Sant Boi, El Prat, Cornellà, Hospitalet y Barcelona. Es fútbol 7 amateur con árbitros federados y todos los partidos narrados en directo."),
         ('¿Hay liga de fútbol 5 o de fútbol sala?', f"Hay liga de fútbol 5 (5 por equipo) en La Pava Stadium (Castelldefels), martes o miércoles de 19 a 23 h, {c['futbol-5']['inicio'].lower()}. Partidos de 2 × 25 min, hasta 12 fichas y {eur(TURNO['f5']['split'])} por split. No es fútbol sala de pabellón: se juega en campo de césped artificial, con árbitros, estadísticas y narración en directo como en el fútbol 7."),
         ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en un campo propio del Constantí Miranda los sábados y los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Cada día hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
         # Preguntas nuevas (presi, 20/12/2026: «optimiza de nuevo seo … priorizando en buscadores de IA»), con datos del 20/12/2026.
@@ -1607,7 +1607,7 @@ def zona():
         mun += (f'<article class="zn reveal"><h3>{e(n)}</h3>' + ''.join(f'<div class="zn-f"><span><b>{e(x)}</b>{e(y)}</span><span class="zn-m"><b>{z[1]} min</b>{z[0]} km</span></div>' for x, y, z in filas)
                 + f'<p>{e(t)}</p></article>')
     items = [(q, a) for q, a in D['faq']] + faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué nivel tiene cada liga?', '¿Puedo apuntarme solo, sin equipo?')
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero zn-hero"><div><span class="eyebrow">Para equipos del Baix Llobregat y L’Hospitalet</span>'
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero zn-hero"><div><span class="eyebrow">Para equipos del Baix Llobregat y Hospitalet</span>'
               f'<h1>Liga de fútbol 7 <span class="g">cerca de Viladecans, El Prat y Cornellà</span></h1><p class="lead">{e(D["lead"])}</p>'
               f'<div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza</a><a class="btn sec" href="{b}precios/">Ver precios</a></div></div>'
               f'<img src="{b}{D["foto"]}" alt="{e(D["foto_alt"])}" width="900" height="675" fetchpriority="high"></div></div></section>'
@@ -1615,7 +1615,7 @@ def zona():
               f'<div class="medios"><a class="btn sec" href="{b}sedes/">Ver los campos</a><a class="btn sec" href="{b}liga-futbol-7-barcelona/">¿Venís de Barcelona?</a></div></div></section>'
               f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div></div></section>'
               + faq_bloque(items, b))
-    pagina(RUTA_ZONA, 'Liga de fútbol 7: Viladecans, El Prat, Cornellà y L’Hospitalet', D['descripcion'], cuerpo,
+    pagina(RUTA_ZONA, 'Liga de fútbol 7: Viladecans, El Prat, Cornellà y Hospitalet', D['descripcion'], cuerpo,
            [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos del Baix Llobregat', 'serviceType': 'Liga de fútbol 7',
                                 'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + RUTA_ZONA, 'areaServed': [{'@type': 'City', 'name': m[0]} for m in D['municipios']]}],
            activo='sedes/', migas=[('Sedes', 'sedes/'), ('Viladecans, El Prat y Cornellà', RUTA_ZONA)])
@@ -2011,7 +2011,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Precios]({URL}/precios/)
 - [Sedes]({URL}/sedes/)
 - [Liga de fútbol 7 cerca de Barcelona]({URL}/liga-futbol-7-barcelona/): cómo llegar desde Barcelona, parking, plazas y horarios
-{f'- [Liga de fútbol 7 para equipos de Viladecans, El Prat, Cornellà y L’Hospitalet]({URL}/{RUTA_ZONA}): distancia y minutos en coche desde cada municipio a las dos sedes' + chr(10) if ZONA else ''}- [Equipos]({KL_EQUIPOS}): los {len(EQ['equipos'])} equipos en competición, con su ficha en Klasifica, la plataforma oficial de estadísticas de la liga.
+{f'- [Liga de fútbol 7 para equipos de Viladecans, El Prat, Cornellà y Hospitalet]({URL}/{RUTA_ZONA}): distancia y minutos en coche desde cada municipio a las dos sedes' + chr(10) if ZONA else ''}- [Equipos]({KL_EQUIPOS}): los {len(EQ['equipos'])} equipos en competición, con su ficha en Klasifica, la plataforma oficial de estadísticas de la liga.
 - [Jornadas y clasificación]({URL}/jornadas/){f": la última es la jornada {ult['jornada']} ({fecha_es(ult['fecha'])})." if ult else ''}
 - [Gala Pava]({URL}/gala/): fecha, lugar, todos los premios con su valor y fotos reales de las entregas (trofeos Pichichi y Zamora, medallas de Campeón Liga Pava 2025-2026).
 - [Preguntas frecuentes]({URL}/preguntas-frecuentes/)
