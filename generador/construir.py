@@ -1119,9 +1119,9 @@ def ficha_comp():
     # Presi, 19/12/2026: «quiero una distribucion del bloque de precios como esta» (TikiTaka: logo a la izquierda, datos y precio a la derecha).
     m, t, f = TURNO['manana'], TURNO['tarde'], TURNO['f5']
     return {
-        'futbol-7': ('Elige día, franja y nivel', [('Mín. garantizado', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
-        'futbol-7-femenino': ('La nueva liga femenina', [('Mín. garantizado', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
-        'futbol-5': ('Entre semana, por la noche', [('Mín. garantizado', f"{f['partidos_temporada']} por temporada"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
+        'futbol-7': ('Elige día, franja y nivel', [('Partidos garantizados', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Niveles', 'Superliga · Liga Oro')], m['split']),
+        'futbol-7-femenino': ('La nueva liga femenina', [('Partidos garantizados', f"{m['partidos_temporada']}–{t['partidos_temporada']} por temporada"), ('Franja', 'Mañana o tarde'), ('Empieza', 'Sept. 2027')], m['split']),
+        'futbol-5': ('Entre semana, por la noche', [('Partidos garantizados', f"{f['partidos_temporada']} por temporada"), ('Franja', 'Noche, 19–23 h'), ('Días', 'Martes o miércoles')], f['split']),
     }
 
 
