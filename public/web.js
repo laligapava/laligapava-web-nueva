@@ -300,6 +300,11 @@ document.querySelectorAll('[data-desde]').forEach(function(x){var t=x.querySelec
 document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(function (z) {
   var hs = Array.from(z.children), caja = document.createElement('div'), pos = [], pend = false;
   if (hs.length < 2) return;
+  // al asomar la fila se enseñan y cargan todas sus fichas: así ninguna entra apagada a mitad del gesto
+  if (window.IntersectionObserver) new IntersectionObserver(function (es, o) {
+    if (!es.some(function (x) { return x.isIntersecting; })) return;
+    o.disconnect(); hs.forEach(function (h) { h.classList.add('visto'); h.querySelectorAll('img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; }); });
+  }, { rootMargin: '200px 0px' }).observe(z);
   caja.className = 'dz-pts';
   var pts = hs.map(function (h, k) {
     var b = document.createElement('button'), t = h.querySelector('h3, h4, figcaption');

@@ -1389,3 +1389,8 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .mv-nota{position:absolute;top:14px;right:14px;background:var(--oro);color:#17110d;border-radius:12px;padding:7px 11px;font:400 20px/1 var(--disp)}
 .mv.split{outline:2px solid #c3c9d1;outline-offset:-2px}.mv-verano .mv.split{outline-color:var(--oro)}.mv-invierno .mv-nota{background:#c3c9d1}
 @media(max-width:760px){.mv-fila,.mv-fila:not(:has(.mv:nth-child(4))){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}.mv-fila::-webkit-scrollbar{display:none}.mv{flex:0 0 78%;scroll-snap-align:start}.mv-fila{scroll-padding-inline:var(--pad);overscroll-behavior-x:contain}}
+
+/* Filas que se deslizan: solo de lado (presi, 31/12/2026: «que quedase solo horizontal, pero suave y progresivo, que no fuera brusco»).
+   El vertical venía de .reveal: las fichas sin ver esperan 16 px más abajo y la fila podía subir y bajar ese hueco. */
+@media(max-width:900px){.ev-cols,.igs,.zns,.mv-fila,.lg-pista,.tabs,.bo-filtro{overflow-y:hidden}
+ .js :is(.ev-cols,.igs,.zns,.mv-fila)>.reveal{transform:none;transition:opacity .5s ease}}
