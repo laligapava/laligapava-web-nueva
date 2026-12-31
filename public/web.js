@@ -297,12 +297,12 @@ document.querySelectorAll('.lg-car').forEach(function(c){
 document.querySelectorAll('[data-desde]').forEach(function(x){var t=x.querySelectorAll('.ey-p');if(t.length&&new Date()>=new Date(x.dataset.desde+'T00:00'))t[t.length-1].textContent=x.dataset.luego});
 
 /* Zonas que se deslizan de lado: pastilla en la base que acompaña al dedo, como la landing de Klasifica (presi, 29/12/2026) */
-document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista').forEach(function (z) {
+document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(function (z) {
   var hs = Array.from(z.children), caja = document.createElement('div'), pos = [], pend = false;
   if (hs.length < 2) return;
   caja.className = 'dz-pts';
   var pts = hs.map(function (h, k) {
-    var b = document.createElement('button'), t = h.querySelector('h3, figcaption');
+    var b = document.createElement('button'), t = h.querySelector('h3, h4, figcaption');
     b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + (t ? t.textContent.trim() : (k + 1) + ' de ' + hs.length));
     b.appendChild(document.createElement('i'));
     b.addEventListener('click', function () {
@@ -310,10 +310,16 @@ document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista').forEach(function (z
     });
     caja.appendChild(b); return b;
   });
+  // etiqueta «Desliza»: se va en cuanto se mueve una vez (presi, 31/12/2026: «etiqueta de deslizamiento sutil en las fichas de móvil»)
+  var et = null;
+  if (!z.classList.contains('lg-pista')) {
+    et = document.createElement('span'); et.className = 'dz-et'; et.textContent = 'Desliza'; et.setAttribute('aria-hidden', 'true'); caja.appendChild(et);
+  }
   z.after(caja);
   function pinta() {
     pend = false;
     var x = z.scrollLeft, u = 0, n = hs.length - 1;
+    if (et && x > 24) et.classList.add('fuera');
     while (u < n - 1 && x >= pos[u + 1]) u++;
     var tramo = pos[u + 1] - pos[u], v = u + (tramo > 0 ? Math.min(1, Math.max(0, (x - pos[u]) / tramo)) : 0);
     pts.forEach(function (b, k) {
