@@ -1,0 +1,98 @@
+{
+ "invierno-2026|Superliga Domingo Tarde": {
+  "liga": "Superliga Domingo Tarde",
+  "jugador": "Daniel Paniagua",
+  "equipo": "Junior do Brasil FC",
+  "nota": 8.09,
+  "pj": 7,
+  "dorsal": 9
+ },
+ "2026-09|Superliga Domingo Mañana": {
+  "liga": "Superliga Domingo Mañana",
+  "jugador": "Agustín Sena",
+  "equipo": "Marroni FC",
+  "nota": 8.93,
+  "pj": 3,
+  "dorsal": 9
+ },
+ "2026-10|Superliga Domingo Mañana": {
+  "liga": "Superliga Domingo Mañana",
+  "jugador": "Benjamin Guanco",
+  "equipo": "Marroni FC",
+  "nota": 8.43,
+  "pj": 3,
+  "dorsal": 10
+ },
+ "2026-11|Superliga Domingo Mañana": {
+  "liga": "Superliga Domingo Mañana",
+  "jugador": "Jere",
+  "equipo": "Velika FC",
+  "nota": 8.63,
+  "pj": 3,
+  "dorsal": 10
+ },
+ "invierno-2026|Superliga Domingo Mañana": {
+  "liga": "Superliga Domingo Mañana",
+  "jugador": "Jere",
+  "equipo": "Velika FC",
+  "nota": 8.24,
+  "pj": 9,
+  "dorsal": 10
+ },
+ "2026-09|Superliga Domingo Tarde": {
+  "liga": "Superliga Domingo Tarde",
+  "jugador": "Sebastián Larrea",
+  "equipo": "Gente de Zona FC",
+  "nota": 8.45,
+  "pj": 2,
+  "dorsal": 3
+ },
+ "2026-10|Superliga Domingo Tarde": {
+  "liga": "Superliga Domingo Tarde",
+  "jugador": "Aitor Moreno",
+  "equipo": "Reyes del Pescaito FC",
+  "nota": 8.8,
+  "pj": 2,
+  "dorsal": 19
+ },
+ "2026-11|Superliga Domingo Tarde": {
+  "liga": "Superliga Domingo Tarde",
+  "jugador": "Emil Madariaga",
+  "equipo": "Gente de Zona FC",
+  "nota": 8.4,
+  "pj": 3,
+  "dorsal": 9
+ },
+ "2026-09|Liga Oro Domingo Tarde": {
+  "liga": "Liga Oro Domingo Tarde",
+  "jugador": "Aitor Fernandez",
+  "equipo": "Betis365 FC",
+  "nota": 8.2,
+  "pj": 2,
+  "dorsal": 7
+ },
+ "2026-10|Liga Oro Domingo Tarde": {
+  "liga": "Liga Oro Domingo Tarde",
+  "jugador": "Sergio Mercado",
+  "equipo": "Chiricirco FC",
+  "nota": 8.73,
+  "pj": 3,
+  "dorsal": 20
+ },
+ "2026-11|Liga Oro Domingo Tarde": {
+  "liga": "Liga Oro Domingo Tarde",
+  "jugador": "David Martín",
+  "equipo": "Pollablava FC",
+  "nota": 8.27,
+  "pj": 3,
+  "dorsal": 5
+ },
+ "invierno-2026|Liga Oro Domingo Tarde": {
+  "liga": "Liga Oro Domingo Tarde",
+  "jugador": "Aitor Fernandez",
+  "equipo": "Betis365 FC",
+  "nota": 7.92,
+  "pj": 8,
+  "dorsal": 7
+ }
+}

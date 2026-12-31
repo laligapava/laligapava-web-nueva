@@ -5184,6 +5184,201 @@
     "asistencia": 71,
     "pj": 5
    }
-  ]
+  ],
+  "mvp_historico": {
+   "meses": [
+    {
+     "mes": "2026-11",
+     "ganadores": [
+      {
+       "liga": "Superliga Domingo Mañana",
+       "jugador": "Jere",
+       "equipo": "Velika FC",
+       "nota": 8.63,
+       "pj": 3,
+       "dorsal": 10,
+       "foto": {
+        "src": "fotos/mvp/jere.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J8-pava-stadium-2026-11-22/008-122149677315039233.jpg"
+       }
+      },
+      {
+       "liga": "Superliga Domingo Tarde",
+       "jugador": "Emil Madariaga",
+       "equipo": "Gente de Zona FC",
+       "nota": 8.4,
+       "pj": 3,
+       "dorsal": 9,
+       "foto": {
+        "src": "fotos/mvp/emil.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J5-pava-stadium-2026-10-18/130-122145641091039233.jpg"
+       }
+      },
+      {
+       "liga": "Liga Oro Domingo Tarde",
+       "jugador": "David Martín",
+       "equipo": "Pollablava FC",
+       "nota": 8.27,
+       "pj": 3,
+       "dorsal": 5,
+       "foto": {
+        "src": "fotos/mvp/martin.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J6-constanti-2026-10-25/139-122146407477039233.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "mes": "2026-10",
+     "ganadores": [
+      {
+       "liga": "Superliga Domingo Mañana",
+       "jugador": "Benjamin Guanco",
+       "equipo": "Marroni FC",
+       "nota": 8.43,
+       "pj": 3,
+       "dorsal": 10,
+       "foto": {
+        "src": "fotos/mvp/guanco.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J5-pava-stadium-2026-10-18/058-122145643317039233.jpg"
+       }
+      },
+      {
+       "liga": "Superliga Domingo Tarde",
+       "jugador": "Aitor Moreno",
+       "equipo": "Reyes del Pescaito FC",
+       "nota": 8.8,
+       "pj": 2,
+       "dorsal": 19,
+       "foto": {
+        "src": "fotos/mvp/moreno.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J6-pava-stadium-2026-10-25/173-122146385613039233.jpg"
+       }
+      },
+      {
+       "liga": "Liga Oro Domingo Tarde",
+       "jugador": "Sergio Mercado",
+       "equipo": "Chiricirco FC",
+       "nota": 8.73,
+       "pj": 3,
+       "dorsal": 20,
+       "foto": {
+        "src": "fotos/mvp/mercado.jpg",
+        "w": 880,
+        "h": 1100,
+        "origen": "fotos/facebook/J6-constanti-2026-10-25/093-122146403001039233.jpg"
+       }
+      }
+     ]
+    },
+    {
+     "mes": "2026-09",
+     "ganadores": [
+      {
+       "liga": "Superliga Domingo Mañana",
+       "jugador": "Agustín Sena",
+       "equipo": "Marroni FC",
+       "nota": 8.93,
+       "pj": 3,
+       "dorsal": 9,
+       "foto": {
+        "src": "fotos/mvp/sena.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J6-pava-stadium-2026-10-25/098-122146379595039233.jpg"
+       }
+      },
+      {
+       "liga": "Superliga Domingo Tarde",
+       "jugador": "Sebastián Larrea",
+       "equipo": "Gente de Zona FC",
+       "nota": 8.45,
+       "pj": 2,
+       "dorsal": 3,
+       "foto": {
+        "src": "fotos/mvp/larrea.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J5-pava-stadium-2026-10-18/131-122145650883039233.jpg"
+       }
+      },
+      {
+       "liga": "Liga Oro Domingo Tarde",
+       "jugador": "Aitor Fernandez",
+       "equipo": "Betis365 FC",
+       "nota": 8.2,
+       "pj": 2,
+       "dorsal": 7,
+       "foto": {
+        "src": "fotos/mvp/aitor.jpg",
+        "w": 900,
+        "h": 1125,
+        "origen": "fotos/facebook/J5-constanti-2026-10-18/149-122145670767039233.jpg"
+       }
+      }
+     ]
+    }
+   ],
+   "splits": [
+    {
+     "split": "invierno",
+     "periodo": "invierno-2026",
+     "liga": "Superliga Domingo Mañana",
+     "jugador": "Jere",
+     "equipo": "Velika FC",
+     "nota": 8.24,
+     "pj": 9,
+     "dorsal": 10,
+     "foto": {
+      "src": "fotos/mvp/jere.jpg",
+      "w": 900,
+      "h": 1125,
+      "origen": "fotos/facebook/J8-pava-stadium-2026-11-22/008-122149677315039233.jpg"
+     }
+    },
+    {
+     "split": "invierno",
+     "periodo": "invierno-2026",
+     "liga": "Superliga Domingo Tarde",
+     "jugador": "Daniel Paniagua",
+     "equipo": "Junior do Brasil FC",
+     "nota": 8.09,
+     "pj": 7,
+     "dorsal": 9,
+     "foto": {
+      "src": "fotos/mvp/paniagua.jpg",
+      "w": 720,
+      "h": 900,
+      "origen": "fotos/facebook/J9-pava-stadium-2026-11-29/462-122150954181039233.jpg"
+     }
+    },
+    {
+     "split": "invierno",
+     "periodo": "invierno-2026",
+     "liga": "Liga Oro Domingo Tarde",
+     "jugador": "Aitor Fernandez",
+     "equipo": "Betis365 FC",
+     "nota": 7.92,
+     "pj": 8,
+     "dorsal": 7,
+     "foto": {
+      "src": "fotos/mvp/aitor.jpg",
+      "w": 900,
+      "h": 1125,
+      "origen": "fotos/facebook/J5-constanti-2026-10-18/149-122145670767039233.jpg"
+     }
+    }
+   ]
+  }
  }
 }

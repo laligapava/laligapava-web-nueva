@@ -754,6 +754,38 @@ def balon_html():
             'Solo entra quien ha jugado al menos el 60 % de los partidos de su equipo; si hay empate, gana quien tiene menos tarjetas. Datos de Klasifica. El ganador se vota en la gala.</p>')
 
 
+MES_LARGO = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+
+
+def mvp_html(b):
+    """Histórico de MVP del mes y del split, con foto. Presi, 31/12/2026: «que cuando acabe el mes salga el MVP del mes (vaya
+    saliendo un histórico por mes en forma lista o lo que consideres más moderno) y de cada split (invierno y verano)»."""
+    h = (T.get('premios') or {}).get('mvp_historico') or {}
+    if not h.get('meses'):
+        return ''
+    escs = {x['equipo']: x.get('escudo') for t in T['clasificaciones'].values() for x in t}
+    coma = lambda v: f'{v:.2f}'.replace('.', ',')
+    corta = lambda n: n.replace(' Domingo', '')
+    def tarjeta(x, clase=''):
+        f = x.get('foto')
+        img = (f'<img class="mv-foto" src="{b}{e(f["src"])}" alt="{e(x["jugador"])}, {e(x["equipo"])}" loading="lazy" width="{f["w"]}" height="{f["h"]}" style="object-position:{f.get("pos", "50% 20%")}">'
+               if f else f'<span class="mv-sin">{escudo(escs.get(x["equipo"]), 120)}</span>')
+        return (f'<article class="mv {clase}">{img}<div class="mv-pie"><span class="k">{e(corta(x["liga"]))}</span><h4>{e(x["jugador"])}</h4>'
+                f'<p>{escudo(escs.get(x["equipo"]), 22)}{e(x["equipo"])}</p></div><strong class="mv-nota" title="Nota Pava">{coma(x["nota"])}</strong></article>')
+    out = ''
+    for s in ('verano', 'invierno'):
+        g = [x for x in h.get('splits', []) if x['split'] == s]
+        if g:
+            out += (f'<div class="mv-bloque mv-{s}"><h3>MVP de {s} <span class="g">{g[0]["periodo"][-4:]}</span></h3>'
+                    f'<div class="mv-fila">{"".join(tarjeta(x, "split") for x in g)}</div></div>')
+    for m in h['meses']:
+        a, n = m['mes'].split('-')
+        out += (f'<div class="mv-bloque"><h3>{MES_LARGO[int(n) - 1]} <span class="g">{a}</span></h3>'
+                f'<div class="mv-fila">{"".join(tarjeta(x) for x in m["ganadores"])}</div></div>')
+    return (f'<div class="mvs">{out}</div><p class="nota">El MVP del mes es quien tiene la mejor Nota Pava media: goles, MVP de partido, resultado, portería y tarjetas. '
+            'Hay que jugar los partidos de tu equipo ese mes; si son más de dos, se puede faltar a uno. El de invierno y el de verano salen igual, con todo el split y el 60 % de las jornadas jugadas.</p>')
+
+
 def cabeza(eyebrow, t1, t2='', lead='', h='h2'):
     ey = f'<span class="eyebrow">{e(eyebrow)}</span>' if eyebrow else ''
     t2 = f' <span class="g">{e(t2)}</span>' if t2 else ''
@@ -1728,7 +1760,7 @@ def jornadas():
     clas = tabs('clas', [(n, caja_tabla(tabla_html(t))) for n, t in T['clasificaciones'].items()])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
               + cabeza('Resultados y clasificación · ' + L['temporada_actual']['nombre'], 'Jornadas.', '', 'Resultados, fotos y vídeos. Datos de Klasifica, actualizados después de cada jornada.', h='h1')
-              + tabs('jor', [('Jornadas', '<div class="tarjetas">' + lista + '</div>'), ('Clasificación', clas), ('Premios', carrera('../')), ('Balón de Oro', balon_html())]) + '</div></section>')
+              + tabs('jor', [('Jornadas', '<div class="tarjetas">' + lista + '</div>'), ('Clasificación', clas), ('Premios', carrera('../')), ('MVP', mvp_html('../')), ('Balón de Oro', balon_html())]) + '</div></section>')
     pagina('jornadas/', f"Jornadas, resultados y clasificación · {L['temporada_actual']['nombre']} · La Liga Pava",
            'Resultados de cada jornada, clasificación de la Superliga Domingo Mañana, Superliga Domingo Tarde y Liga Oro Domingo Tarde, goleadores, fotos y vídeos de La Liga Pava.',
            cuerpo, activo='jornadas/', migas=[('Jornadas', 'jornadas/')])

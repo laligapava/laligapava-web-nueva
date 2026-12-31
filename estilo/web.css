@@ -1374,3 +1374,17 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
 .vk h2{margin:0 0 16px}.vk p{color:var(--soft);margin:0 0 12px}.vk-e{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:20px}.vk-e img{width:44px;height:44px;object-fit:contain}
 .vk .vk-t{color:var(--txt);font-weight:700;margin:18px 0 10px}.vk-m{list-style:none;margin:0;padding:0;display:grid;gap:10px}.vk-m li{display:flex;align-items:center;gap:12px}.vk-m svg{color:var(--nar);flex:none}
 @media(max-width:900px){.vk{grid-template-columns:minmax(0,1fr)}}
+
+/* MVP del mes y del split (presi, 31/12/2026) */
+.mvs{display:grid;gap:clamp(30px,4vw,48px)}.mv-bloque h3{font-size:clamp(26px,3vw,38px);margin:0 0 16px}.mv-bloque h3 .g{color:var(--apagado)}
+.mv-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mv-fila:not(:has(.mv:nth-child(4))){grid-template-columns:repeat(3,1fr)}
+.mv{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg3);aspect-ratio:4/5;isolation:isolate}
+.mv-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.mv-sin{position:absolute;inset:0 0 28%;display:grid;place-items:center;z-index:-1}.mv-sin img{width:38%;height:auto;opacity:.9}
+.mv:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,14,0) 45%,rgba(11,11,14,.92) 88%)}
+.mv-pie{position:absolute;left:18px;right:18px;bottom:16px}.mv-pie .k{font-size:11.5px;color:#e6e1d8}.mv-pie h4{font:400 clamp(22px,2.3vw,31px)/1 var(--disp);text-transform:uppercase;margin:6px 0 8px;overflow-wrap:break-word}
+.mv-pie p{display:flex;align-items:center;gap:8px;margin:0;font-size:14.5px;color:#e6e1d8}.mv-pie p img{width:22px;height:22px;object-fit:contain}
+.mv-nota{position:absolute;top:14px;right:14px;background:var(--oro);color:#17110d;border-radius:12px;padding:7px 11px;font:400 20px/1 var(--disp)}
+.mv.split{outline:2px solid #c3c9d1;outline-offset:-2px}.mv-verano .mv.split{outline-color:var(--oro)}.mv-invierno .mv-nota{background:#c3c9d1}
+@media(max-width:760px){.mv-fila,.mv-fila:not(:has(.mv:nth-child(4))){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}.mv-fila::-webkit-scrollbar{display:none}.mv{flex:0 0 72%;scroll-snap-align:center}}

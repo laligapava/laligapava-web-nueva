@@ -239,6 +239,7 @@ def premios_temporada(k, pb, pr, ij=None):
             'balon': [{'jugador': j, 'equipo': nombre_equipo(e or ''), 'liga': NOMBRE_LIGA.get(l, l.title()), 'n': n, 'goles': g}
                       for j, e, l, n, g in pr.nominados_balon(k, 7)],
             'invierno': campeones_invierno(k),
+            'mvp_historico': mvp_historico(k, ij),
             'balon_oro': balon_oro(k, ij),
             # Presi, 20/12/2026: «lo de independientemente del mvp, me referia que aunque ganen trofeo mvp pueden ir balon de oro o no,
             # segun las estadisticas … no que le quites la puntuacion de mvp». Orden por índice (nota + MVP + 7 ideal).
@@ -293,6 +294,49 @@ def campeones_invierno(k):
 # penaliza las ausencias) + 0,5 por cada MVP + 0,25 por cada 7 ideal de la jornada. Solo entra quien ha estado convocado
 # en el 60 % de los partidos de su equipo. Empate: menos tarjetas (amarilla 1, azul 3, roja 5) y luego más partidos.
 # Reparto por puestos: 1 portero, 3 defensas, 3 medios y 3 delanteros. El ganador se vota en la gala.
+def mvp_historico(k, ij):
+    """MVP del mes y del split de cada liga. Presi, 31/12/2026: «cuando acabe el mes salga el MVP del mes (vaya saliendo un
+    histórico por mes …) y de cada split (invierno y verano), incluyéndole una foto de Facebook que se puede sacar enlazando
+    dorsal y datos de klasifica». Mes: la misma Nota Pava mensual que ya usa el bot (ideal_jornada.mensual). Split: nota
+    media con el 60 % de las jornadas jugadas. Solo sale lo cerrado: nunca un líder provisional.
+    Un MVP cerrado se guarda en datos/mvp-cerrados.json y ya no se recalcula: Klasifica borra las plantillas de los equipos que
+    se van y la nota de un mes pasado podría cambiar. La foto se elige en datos/mvp-fotos.json, clave «periodo|liga»; sin
+    foto sale el escudo."""
+    if not ij:
+        return {}
+    elegidas, meses, splits = lee(os.path.join(DATOS, 'mvp-fotos.json'), {}), {}, []
+    f_cerrados = os.path.join(DATOS, 'mvp-cerrados.json')
+    cerrados = lee(f_cerrados, {})
+    pl = ij.plantillas()
+    def ficha(r, liga, periodo):
+        nombre, equipo, nota, pj, _, pid = r
+        f = pl.get(pid) or pl.get(str(pid)) or {}
+        nl = NOMBRE_LIGA.get(liga, liga.title())
+        c = cerrados.setdefault(f'{periodo}|{nl}', {'liga': nl, 'jugador': nombre, 'equipo': nombre_equipo(equipo), 'nota': nota, 'pj': pj, 'dorsal': f.get('dorsal')})
+        return {**c, 'foto': elegidas.get(f'{periodo}|{nl}')}
+    for liga in k['clasificaciones']:
+        ms = [m for m in k['partidos'] if m['group_name'] == liga]
+        jug = [m for m in ms if m['status'] == 'played']
+        for mes in sorted({m['date'][:7] for m in jug}):
+            if any(m['status'] != 'played' and m['date'][:7] == mes for m in ms) and mes >= dt.date.today().isoformat()[:7]:
+                continue  # aún queda jornada este mes
+            r = ij.mensual(k, liga, mes, pl)
+            if r:
+                meses.setdefault(mes, []).append(ficha(r[0], liga, mes))
+        # invierno: hasta diciembre · verano: desde enero, cuando no queda ningún partido
+        for nombre, dentro in (('invierno', lambda d: d[5:7] >= '08'), ('verano', lambda d: d[5:7] < '08')):
+            su = [m for m in jug if dentro(m['date'])]
+            if not su or any(m['status'] != 'played' and dentro(m['date']) and m['date'][:10] >= dt.date.today().isoformat() for m in ms):
+                continue
+            n = len({m['round'] for m in su})
+            r = ij.temporada({**k, 'partidos': [m for m in k['partidos'] if m['group_name'] != liga or dentro(m['date'])]}, liga, pl, minimo=-(-n * 6 // 10))
+            if r:
+                periodo = f"{nombre}-{max(m['date'] for m in su)[:4]}"
+                splits.append({'split': nombre, 'periodo': periodo, **ficha(r[0], liga, periodo)})
+    escribe(f_cerrados, cerrados)
+    return {'meses': [{'mes': m, 'ganadores': g} for m, g in sorted(meses.items(), reverse=True)], 'splits': splits}
+
+
 BALON_PESOS = {'mvp': .5, 'ideal': .25, 'asistencia': .6}
 # Presi, 20/12/2026: «haría 1 portero nominado, y el resto posiciones 3, por tanto entraría un delantero más».
 BALON_CUPOS = [('goalkeeper', 'Porteros', 1), ('defender', 'Defensas', 3), ('midfielder', 'Medios', 3), ('forward', 'Delanteros', 3)]
