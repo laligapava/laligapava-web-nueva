@@ -308,6 +308,12 @@ def mvp_historico(k, ij):
     f_cerrados = os.path.join(DATOS, 'mvp-cerrados.json')
     cerrados = lee(f_cerrados, {})
     pl = ij.plantillas()
+    def elige(r, ms):
+        """Con menos de una décima de diferencia gana quien tenga más MVP de partido, como en Klasifica. Presi, 31/12/2026:
+        «correcto, intentamos coincidir con klasifica para que no haya diferencias notorias» (Mercado, 4 MVP y 7,88, sobre
+        Aitor Fernandez, 2 MVP y 7,92)."""
+        n = Counter(v.get('player_id') if isinstance(v, dict) else v for v in (m.get('mvp') for m in ms) if v)
+        return max((x for x in r if round(r[0][2] - x[2], 2) < .1), key=lambda x: (n[x[5]], x[2]))
     def ficha(r, liga, periodo):
         nombre, equipo, nota, pj, _, pid = r
         f = pl.get(pid) or pl.get(str(pid)) or {}
@@ -322,7 +328,7 @@ def mvp_historico(k, ij):
                 continue  # aún queda jornada este mes
             r = ij.mensual(k, liga, mes, pl)
             if r:
-                meses.setdefault(mes, []).append(ficha(r[0], liga, mes))
+                meses.setdefault(mes, []).append(ficha(elige(r, [m for m in jug if m['date'][:7] == mes]), liga, mes))
         # invierno: hasta diciembre · verano: desde enero, cuando no queda ningún partido
         for nombre, dentro in (('invierno', lambda d: d[5:7] >= '08'), ('verano', lambda d: d[5:7] < '08')):
             su = [m for m in jug if dentro(m['date'])]
@@ -332,7 +338,7 @@ def mvp_historico(k, ij):
             r = ij.temporada({**k, 'partidos': [m for m in k['partidos'] if m['group_name'] != liga or dentro(m['date'])]}, liga, pl, minimo=-(-n * 6 // 10))
             if r:
                 periodo = f"{nombre}-{max(m['date'] for m in su)[:4]}"
-                splits.append({'split': nombre, 'periodo': periodo, **ficha(r[0], liga, periodo)})
+                splits.append({'split': nombre, 'periodo': periodo, **ficha(elige(r, su), liga, periodo)})
     escribe(f_cerrados, cerrados)
     return {'meses': [{'mes': m, 'ganadores': g} for m, g in sorted(meses.items(), reverse=True)], 'splits': splits}
 
