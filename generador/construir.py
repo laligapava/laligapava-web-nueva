@@ -772,7 +772,7 @@ def mvp_html(b):
                if f else f'<span class="mv-sin">{escudo(escs.get(x["equipo"]), 120)}</span>')
         return (f'<article class="mv {clase}">{img}<div class="mv-pie"><span class="k">{e(corta(x["liga"]))}</span><h4>{e(x["jugador"])}</h4>'
                 f'<p>{escudo(escs.get(x["equipo"]), 22)}{e(x["equipo"])}</p></div><strong class="mv-nota" title="Nota Pava">{coma(x["nota"])}</strong></article>')
-    # presi, 31/12/2026: «mvp de invierno pondria 1r split y el de verano de 2o split»
+    # presi, 31/12/2026: «mvp de invierno pondria 1r split y el de verano de 2o split»; «que ponga mejor primer y segundo»
     def temporada_de(p):
         a = int(p[-4:]) - (p.startswith('verano'))
         return f'{a}/{(a + 1) % 100:02d}'
@@ -780,7 +780,7 @@ def mvp_html(b):
     for s in ('verano', 'invierno'):
         g = [x for x in h.get('splits', []) if x['split'] == s]
         if g:
-            out += (f'<div class="mv-bloque mv-{s}"><h3>MVP {dict(invierno="1r split", verano="2º split")[s]} <span class="g">{temporada_de(g[0]["periodo"])}</span></h3>'
+            out += (f'<div class="mv-bloque mv-{s}"><h3>MVP {dict(invierno="primer split", verano="segundo split")[s]} <span class="g">{temporada_de(g[0]["periodo"])}</span></h3>'
                     f'<div class="mv-fila">{"".join(tarjeta(x, "split") for x in g)}</div></div>')
     for m in h['meses']:
         a, n = m['mes'].split('-')
