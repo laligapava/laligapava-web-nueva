@@ -8,6 +8,7 @@ Una página por pregunta (competición, sede, precios, jornada, gala, FAQ), todo
 Uso: python generador/construir.py   (después de sincronizar.py). Sin dependencias fuera de la librería estándar.
 """
 import datetime as dt
+import formulario
 import glob
 import html
 import json
@@ -1074,6 +1075,7 @@ def portada():
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Dress code', 'Formal')])}
 <a class="btn" href="gala/" style="margin-top:22px">Ver la gala</a></div>
 <figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
+{formulario.seccion(L, '', WA, cabeza)}
 {faq_bloque(items)}"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
@@ -2093,9 +2095,9 @@ def cookies():
         ('Datos que nos envías', '<p>Esta web no recoge datos por sí misma. Los recibimos cuando rellenas uno de nuestros formularios o nos escribes por WhatsApp o correo:</p>'
          '<ul><li><b>Reservar plaza</b>: competición y horario, nombre y escudo del equipo, número aproximado de jugadores, y nombre, WhatsApp y correo del capitán o responsable.</li>'
          '<li><b>Unirme al staff</b>: nombre, teléfono, correo, experiencia, disponibilidad y el trabajo o currículum que quieras enseñarnos.</li>'
-         '<li><b>Patrocinar</b>: empresa, responsable, ubicación, teléfono, correo, web o Instagram y cómo te gustaría colaborar.</li></ul>'),
+         '<li><b>Patrocinar</b>: empresa, responsable, ubicación, teléfono, correo, web o Instagram y cómo te gustaría colaborar.</li>' + formulario.privacidad(L)[0] + '</ul>'),
         ('Para qué los usamos', '<p>Para responder a lo que nos pides: informarte de los costes de la liga, los horarios y las plazas, y gestionar tu solicitud. Los tratamos porque nos los das tú al escribirnos.</p>'
-         '<p>Los formularios funcionan con <b>Fillout</b> y los mensajes con <b>WhatsApp</b> (Meta), que procesan esos datos para prestar su servicio según sus propias políticas de privacidad.</p>'),
+         '<p>Los formularios funcionan con <b>Fillout</b> y los mensajes con <b>WhatsApp</b> (Meta), que procesan esos datos para prestar su servicio según sus propias políticas de privacidad.</p>' + formulario.privacidad(L)[1]),
         ('Tus derechos', f'<p>Puedes pedirnos ver, corregir o borrar tus datos, limitar su uso, oponerte a él o llevártelos a otro servicio. Escríbenos a <a href="mailto:{e(mail)}">{e(mail)}</a>. Si crees que no los tratamos bien, puedes reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.</p>'),
         ('¿Qué cookies usamos?', '<p>Ninguna propia. Esta web no instala cookies ni guarda datos tuyos en el navegador, y no usa publicidad ni te sigue por otras webs. Por eso no te mostramos ningún aviso de cookies.</p>'),
         ('Medición de visitas', '<p>Usamos <b>Vercel Web Analytics</b>, del mismo proveedor que aloja la web, para saber cuántas visitas tenemos. Funciona sin cookies y nos da datos agregados: páginas vistas, web de procedencia, país o zona aproximada, tipo de dispositivo, sistema y navegador. Para no contar dos veces la misma visita, Vercel crea un código a partir de la petición, que descarta a las 24 horas.</p>'),
@@ -2119,7 +2121,7 @@ def cookies():
 
 
 if __name__ == '__main__':
-    escudos_ligeros()
+    escudos_ligeros(); formulario.guarda_correos(L, eur, PUB)
     portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
     if BCN:
         barcelona()

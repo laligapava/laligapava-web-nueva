@@ -1,0 +1,107 @@
+"""Formulario «¿Quieres saber más?» de la portada y los correos automáticos que lo acompañan.
+Presi, 01/01/2027: «se podría montar un formulario de quieres saber más? No sé si con cuenta Gmail se puede automatizar» y
+«Respecto al formulario, hazlo, e incluso antes de pedir WhatsApp, añadiría un como te gustaría que te contestemos, si llamada, WhatsApp o correo».
+El envío lo hace correo-automatico/Codigo.gs (Apps Script de laligapava@gmail.com). Su dirección va en liga.json → contacto.formulario:
+mientras esté vacía, la web no enseña el formulario. FORM_VISTA=<url> lo enseña solo para probarlo.
+Los textos de los correos salen de aquí (public/correos.json) con los precios y plazas de liga.json: así nunca se quedan viejos."""
+import os, json, html
+e = lambda s: html.escape(str(s), quote=True)
+INTERES = [('equipo', 'Inscribir un equipo'), ('jugador', 'Jugar, no tengo equipo'), ('septiembre', 'Ligas de septiembre'), ('otra', 'Otra consulta')]
+CANAL = [('whatsapp', 'WhatsApp'), ('llamada', 'Llamada'), ('correo', 'Correo')]
+FRANJA = [('manana', 'Por la mañana'), ('tarde', 'Por la tarde'), ('noche', 'A partir de las 20 h')]
+
+
+def url(L):
+    return os.environ.get('FORM_VISTA') or L['contacto'].get('formulario', '')
+
+
+def opciones(nombre, items, marcada=None):
+    return '<div class="fo-ops">' + ''.join(f'<label><input type="radio" name="{nombre}" value="{v}"{" checked" if v == marcada else ""} required><span>{e(t)}</span></label>' for v, t in items) + '</div>'
+
+
+def seccion(L, b, wa, cabeza):
+    u = url(L)
+    if not u:
+        return ''
+    return f"""<section class="info" id="quiero-saber-mas"><div class="wrap info-g"><div class="info-txt">{cabeza('Sin compromiso', '¿Quieres', 'saber más?')}
+<p class="lead">Cuéntanos qué buscas y te mandamos precios, horarios y plazas.</p></div>
+<form class="caja fo" data-info action="{e(u)}" method="post" novalidate>
+<fieldset><legend>¿Qué te interesa?</legend>{opciones('interes', INTERES)}</fieldset>
+<div class="fo-campo"><label for="fo-nombre">Nombre</label><input id="fo-nombre" name="nombre" autocomplete="name" maxlength="60" required></div>
+<div class="fo-campo" data-si-interes="otra"><label for="fo-mensaje">¿Qué quieres saber?</label><textarea id="fo-mensaje" name="mensaje" rows="3" maxlength="600"></textarea></div>
+<fieldset><legend>¿Cómo prefieres que te contestemos?</legend>{opciones('canal', CANAL)}</fieldset>
+<div class="fo-campo" data-si-canal="whatsapp llamada"><label for="fo-tel" data-tel>Teléfono</label><input id="fo-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+<fieldset data-si-canal="llamada"><legend>¿Cuándo te va bien?</legend>{opciones('franja', FRANJA).replace(' required', '')}</fieldset>
+<div class="fo-campo" data-si-canal="whatsapp llamada correo"><label for="fo-correo">Correo <small data-opcional>(opcional)</small></label><input id="fo-correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="fo-nota"><p class="fo-nota" id="fo-nota">Ahí te llega la información al momento.</p></div>
+<div class="fo-miel" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
+<label class="fo-ok"><input type="checkbox" name="privacidad" value="si" required><span>He leído la <a href="{b}privacidad-cookies/">política de privacidad</a> y quiero que me contestéis.</span></label>
+<p class="fo-error" role="alert" hidden></p>
+<button class="btn" type="submit">Quiero saber más</button>
+</form>
+<div class="caja fo-hecho" data-info-hecho tabindex="-1" hidden><h3>¡Recibido!</h3><p data-hecho-txt></p><a class="btn sec" href="{b}precios/">Ver precios</a></div>
+<noscript><p>Escríbenos por <a href="{wa}">WhatsApp</a>.</p></noscript></div></section>"""
+
+
+def privacidad(L):
+    """(punto de «Datos que nos envías», párrafo de quién los procesa), solo si el formulario está puesto"""
+    if not url(L):
+        return '', ''
+    return ('<li><b>¿Quieres saber más?</b>: nombre, qué te interesa, cómo prefieres que te contestemos, y el teléfono o el correo para hacerlo.</li>',
+            '<p>El formulario «¿Quieres saber más?» se guarda en una hoja de <b>Google</b> de la liga, y las respuestas salen de nuestra cuenta de Gmail. Solo usamos esos datos para contestarte.</p>')
+
+
+# ------------------------------------------------ correos automáticos
+NAR = '#F26B1F'
+
+
+def _boton(t, u, sec=False):
+    return f'<a href="{e(u)}" style="display:inline-block;margin:0 8px 10px 0;padding:13px 22px;border-radius:999px;background:{"#1B1B20" if sec else NAR};color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px">{e(t)}</a>'
+
+
+def _tabla(filas):
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:6px 0 18px">' + ''.join(
+        f'<tr><td style="padding:12px 10px 12px 0;border-bottom:1px solid #e6e2da;font-size:15px;line-height:1.4"><b>{e(a)}</b><br><span style="color:#6b665d">{e(d)}</span></td>'
+        f'<td align="right" style="padding:12px 0;border-bottom:1px solid #e6e2da;font-size:17px;font-weight:bold;white-space:nowrap;vertical-align:top">{e(p)}</td></tr>' for a, d, p in filas) + '</table>'
+
+
+def correos(L, eur):
+    web, c, P = L['url'], L['contacto'], L['precios']
+    T = {t['id']: t for t in P['turnos']}
+    sede = {s['id']: s['nombre'] + ', ' + s['ciudad'].replace(' de Llobregat', '') for s in L['sedes']}
+    wa = 'https://wa.me/' + c['whatsapp'].lstrip('+')
+    h2 = lambda t: f'<h2 style="font-size:18px;margin:22px 0 4px;color:#131317">{e(t)}</h2>'
+    p = lambda t: f'<p style="font-size:16px;line-height:1.55;margin:0 0 14px">{t}</p>'
+    lista = lambda xs: '<ul style="font-size:15px;line-height:1.6;margin:4px 0 18px;padding-left:20px">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
+    limpia = lambda s: s.replace('⁠', '').replace('\u00a0', ' ')
+    ab = P['abiertas']['plazas']
+    plazas = [(x['liga'], limpia(f"{x['horario']} · {sede[x['sede']]} · {x['detalle'].split(' · ')[0] if 'garantizados' in x['detalle'] else 'mínimo ' + x['detalle'].split('mínimo ')[1].split(' ·')[0]} · {x['estado'].split(' (')[0]}"), eur(x['precio'])) for x in ab]
+    incluye = ['Árbitros federados en cada partido', 'Todos los partidos narrados en directo', 'Fotografía profesional de cada jornada', 'Estadísticas en vivo, MVP y 7 ideal', 'Medallas y trofeos en la Gala Pava']
+    sept = [('Fútbol 7 · mañana', f"Sábados o domingos · 12 a 16 h · mínimo {T['manana']['partidos_temporada']} partidos", eur(T['manana']['temporada'])),
+            ('Fútbol 7 · tarde', f"Sábados o domingos · 16 a 21 h · mínimo {T['tarde']['partidos_temporada']} partidos", eur(T['tarde']['temporada'])),
+            ('Fútbol 7 femenino', 'Sábados o domingos en Sant Boi · mismas condiciones', 'desde ' + eur(T['manana']['temporada'])),
+            ('Fútbol 5', f"Martes o miércoles · 19 a 23 h en Castelldefels · mínimo {T['f5']['partidos_temporada']} partidos", eur(T['f5']['temporada']))]
+    M = {
+        'equipo': ('Precios, horarios y plazas de La Liga Pava',
+                   (p('Gracias por escribirnos. Esto es lo que tenemos libre ahora mismo para tu equipo:') + h2('Plazas para enero') + _tabla(plazas) + p('Precio por equipo, IVA incluido.')
+                    if plazas else p('Gracias por escribirnos. Ahora mismo las ligas están completas, pero ya se puede reservar para septiembre:') + _tabla(sept) + p('Precio por equipo y temporada completa, IVA incluido.'))
+                   + h2('Qué incluye') + lista(incluye) + p(e(L['precio']['equipacion'])) + _boton('Reservar plaza', c['prereserva']) + _boton('Ver precios', web + '/precios/', True)),
+        'jugador': ('Jugar en La Liga Pava sin equipo',
+                    p('Gracias por escribirnos. No hace falta que tengas equipo: te ayudamos a encontrar uno que busque jugadores en tu horario.')
+                    + h2('Cuéntanos esto y vamos más rápido') + lista(['En qué posición juegas', 'Si prefieres domingo por la mañana o por la tarde', 'Si te va mejor Castelldefels o Sant Boi']) + p('Puedes contestar a este mismo correo o escribirnos por WhatsApp.')
+                    + _boton('Escribir por WhatsApp', wa + '?text=Hola%2C%20quiero%20jugar%20y%20no%20tengo%20equipo.') + _boton('Ver las ligas', web + '/ligas/', True)),
+        'septiembre': ('Las ligas de septiembre de La Liga Pava',
+                       p('Gracias por escribirnos. En septiembre de 2027 abrimos ligas nuevas: fútbol 7 los sábados, fútbol 7 femenino y fútbol 5.') + _tabla(sept)
+                       + p('Precio por equipo y temporada completa en un único pago, IVA incluido.') + h2('Qué incluye') + lista(incluye) + p(e(L['precio']['equipacion'])) + _boton('Reservar plaza', c['prereserva']) + _boton('Ver precios', web + '/precios/', True)),
+        'otra': ('Hemos recibido tu consulta', p('Gracias por escribirnos. Hemos recibido tu consulta y la leemos en persona.') + p('Mientras tanto, puede que la respuesta ya esté en nuestras preguntas frecuentes.') + _boton('Preguntas frecuentes', web + '/preguntas-frecuentes/'))}
+    sal = {}
+    for k, (asunto, cuerpo) in M.items():
+        sal[k] = {'asunto': asunto, 'html': f'<div style="background:#f1eee8;padding:20px 10px;font-family:Arial,Helvetica,sans-serif;color:#131317"><div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">'
+                  f'<div style="background:#0B0B0E;padding:20px 26px"><img src="{web}/assets/logo-halcon-opt.png" alt="" width="44" height="44" style="vertical-align:middle;margin-right:12px"><span style="color:#ffffff;font-size:19px;font-weight:bold;vertical-align:middle">LA LIGA PAVA</span></div>'
+                  f'<div style="padding:26px 26px 14px">{p("Hola, <b>{{NOMBRE}}</b>:")}{cuerpo}{p("{{CONTESTA}}")}<p style="font-size:16px;margin:0 0 14px">Un saludo,<br><b>La Liga Pava</b></p></div>'
+                  f'<div style="background:#f7f5f1;padding:16px 26px;font-size:12px;line-height:1.5;color:#6b665d">Recibes este correo porque alguien ha puesto tu dirección en el formulario de <a href="{web}" style="color:#6b665d">laligapava.com</a>. Si no has sido tú, no tienes que hacer nada. Para ver o borrar tus datos, contesta a este correo. <a href="{web}/privacidad-cookies/" style="color:#6b665d">Privacidad</a></div></div></div>'}
+    return sal
+
+
+def guarda_correos(L, eur, pub):
+    if url(L):
+        json.dump(correos(L, eur), open(os.path.join(pub, 'correos.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

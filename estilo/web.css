@@ -1394,3 +1394,25 @@ a.icono.enlace:hover{border-color:rgba(242,107,31,.6);transform:translateY(-2px)
    El vertical venía de .reveal: las fichas sin ver esperan 16 px más abajo y la fila podía subir y bajar ese hueco. */
 @media(max-width:900px){.ev-cols,.igs,.zns,.mv-fila,.lg-pista,.tabs,.bo-filtro{overflow-y:hidden}
  .js :is(.ev-cols,.igs,.zns,.mv-fila)>.reveal{transform:none;transition:opacity .5s ease}}
+
+/* Formulario «¿Quieres saber más?» (presi, 01/01/2027) */
+.info-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px clamp(28px,5vw,72px);align-items:start}
+.info .cabeza{grid-template-columns:1fr;margin-bottom:18px}
+.fo{display:grid;gap:22px}.fo fieldset{border:0;margin:0;padding:0;min-width:0}
+.fo legend,.fo-campo>label{display:block;padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
+.fo-campo small{font-weight:400;color:var(--soft);font-size:14px}
+.fo-ops{display:flex;flex-wrap:wrap;gap:8px}.fo-ops label{position:relative;cursor:pointer}
+.fo-ops input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.fo-ops span{display:block;padding:11px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:var(--bg3);font-weight:600;font-size:15px;transition:background .15s,border-color .15s}
+.fo-ops label:hover span{border-color:var(--nar)}.fo-ops input:checked+span{background:var(--nar);border-color:var(--nar);color:#fff}
+.fo-ops input:focus-visible+span,.fo .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fo-campo input,.fo-campo textarea{display:block;width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--bg);color:var(--txt);font:inherit;font-size:16px}
+.fo-campo textarea{resize:vertical}.fo-campo input:focus,.fo-campo textarea:focus{outline:2px solid var(--nar);outline-offset:0;border-color:transparent}
+.fo [aria-invalid=true]{border-color:#ff6b5e}.fo-nota{font-size:14px;color:var(--soft);margin:8px 0 0}
+.fo-miel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fo-ok{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--soft);cursor:pointer}.fo-ok input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--nar);flex:none}.fo-ok a{color:var(--txt)}
+.fo-error{margin:0;color:#ff9a8f;font-weight:600;font-size:15px}.fo-error a{color:#fff}
+.fo .btn{width:100%;padding:16px}.fo .btn[disabled]{opacity:.6;cursor:progress}
+.fo-hecho{outline:none}.fo-hecho h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+@media(max-width:820px){.info-g{grid-template-columns:1fr}}
+@media(max-width:520px){.fo-ops span{padding:11px 14px;font-size:14.5px}}

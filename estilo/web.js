@@ -342,3 +342,46 @@ document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(f
   if (window.ResizeObserver) new ResizeObserver(mide).observe(z); else window.addEventListener('resize', mide);
   mide();
 });
+
+/* Formulario «¿Quieres saber más?» (presi, 01/01/2027): enseña solo lo que toca según cómo quiere que le contestemos. */
+(function () {
+  var f = document.querySelector('[data-info]'); if (!f) return;
+  var hecho = document.querySelector('[data-info-hecho]'), err = f.querySelector('.fo-error'), btn = f.querySelector('[type=submit]');
+  function v(n) { var x = f.querySelector('[name=' + n + ']:checked'); return x ? x.value : ''; }
+  function pinta() {
+    ['interes', 'canal'].forEach(function (k) {
+      f.querySelectorAll('[data-si-' + k + ']').forEach(function (c) { c.hidden = c.getAttribute('data-si-' + k).split(' ').indexOf(v(k)) < 0; });
+    });
+    f.querySelector('[data-tel]').textContent = v('canal') === 'whatsapp' ? 'Tu WhatsApp' : 'Tu teléfono';
+    f.querySelector('[data-opcional]').hidden = v('canal') === 'correo';
+  }
+  function falla(t, el) { err.textContent = t; err.hidden = false; if (el) { if (el.type !== 'radio') el.setAttribute('aria-invalid', 'true'); el.focus(); } return false; }
+  function revisa() {
+    err.hidden = true; f.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    var el = f.elements, tel = el.telefono.value.replace(/\D/g, ''), c = v('canal'), mail = el.correo.value.trim();
+    if (!v('interes')) return falla('Elige qué te interesa.', el.interes[0]);
+    if (!el.nombre.value.trim()) return falla('Nos falta tu nombre.', el.nombre);
+    if (v('interes') === 'otra' && !el.mensaje.value.trim()) return falla('Cuéntanos qué quieres saber.', el.mensaje);
+    if (!c) return falla('Elige cómo prefieres que te contestemos.', el.canal[0]);
+    if (c !== 'correo' && (tel.length < 9 || tel.length > 15)) return falla('Revisa el teléfono.', el.telefono);
+    if (c === 'correo' && !mail || mail && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-zA-Z]{2,}$/.test(mail)) return falla('Revisa el correo.', el.correo);
+    if (!el.privacidad.checked) return falla('Falta aceptar la política de privacidad.', el.privacidad);
+    return true;
+  }
+  f.addEventListener('change', pinta); pinta();
+  f.addEventListener('input', function (ev) { if (ev.target.hasAttribute('aria-invalid')) { ev.target.removeAttribute('aria-invalid'); err.hidden = true; } });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (btn.disabled || !revisa()) return;
+    var c = v('canal'), d = new URLSearchParams(new FormData(f));
+    if (c === 'correo') d.delete('telefono'); if (c !== 'llamada') d.delete('franja'); if (v('interes') !== 'otra') d.delete('mensaje');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch(f.action, { method: 'POST', body: d }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) throw 0;
+      hecho.querySelector('[data-hecho-txt]').textContent = (r.correo ? 'Te acabamos de mandar la información al correo. Si no la ves, mira en spam. ' : '')
+        + (c === 'whatsapp' ? 'Te escribimos pronto por WhatsApp.' : c === 'llamada' ? 'Te llamamos pronto.' : r.correo ? '' : 'Te contestamos pronto por correo.');
+      f.hidden = true; hecho.hidden = false; hecho.focus({ preventScroll: true }); hecho.scrollIntoView({ block: 'center' });
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Quiero saber más'; falla('No se ha podido enviar. Prueba otra vez o escríbenos por WhatsApp.');
+    });
+  });
+})();
