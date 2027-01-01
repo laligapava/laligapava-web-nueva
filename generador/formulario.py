@@ -7,9 +7,14 @@ Presi, 01/01/2027: «le dejaría caer alguno de los premios valorados en 10.000�
 Los textos de los correos salen de aquí (public/correos.json) con los precios y plazas de liga.json: así nunca se quedan viejos."""
 import os, json, html
 e = lambda s: html.escape(str(s), quote=True)
-INTERES = [('equipo', 'Inscribir un equipo'), ('jugador', 'Jugar, no tengo equipo'), ('septiembre', 'Ligas de septiembre'), ('otra', 'Otra consulta')]
-CANAL = [('whatsapp', 'WhatsApp'), ('llamada', 'Llamada'), ('correo', 'Correo')]
-FRANJA = [('manana', 'Por la mañana'), ('tarde', 'Por la tarde'), ('noche', 'A partir de las 20 h')]
+# Presi, 01/01/2027: «El seleccionador de qué quieren, lo haría más estético en la web, que no quede tan separado...»: un solo bloque con icono.
+INTERES = [('equipo', 'Inscribir un equipo', 'escudo'), ('jugador', 'Jugar sin equipo', 'camiseta'), ('septiembre', 'Ligas de septiembre', 'calendario'), ('otra', 'Otra consulta', 'pregunta')]
+CANAL = [('whatsapp', 'WhatsApp', 'mensaje'), ('llamada', 'Llamada', 'telefono'), ('correo', 'Correo', 'sobre')]
+FRANJA = [('manana', 'Mañana', None), ('tarde', 'Tarde', None), ('noche', 'Desde las 20 h', None)]
+ICONOS = {'escudo': '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', 'camiseta': '<path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>',
+          'calendario': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 'pregunta': '<circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 2M12 17v.01"/>',
+          'mensaje': '<path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.9z"/>', 'telefono': '<path d="M6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+          'sobre': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>'}
 
 
 def url(L):
@@ -17,7 +22,8 @@ def url(L):
 
 
 def opciones(nombre, items, marcada=None):
-    return '<div class="fo-ops">' + ''.join(f'<label><input type="radio" name="{nombre}" value="{v}"{" checked" if v == marcada else ""} required><span>{e(t)}</span></label>' for v, t in items) + '</div>'
+    ico = lambda i: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONOS[i]}</svg>' if i else ''
+    return f'<div class="fo-ops n{len(items)}">' + ''.join(f'<label><input type="radio" name="{nombre}" value="{v}"{" checked" if v == marcada else ""} required><span>{ico(i)}{e(t)}</span></label>' for v, t, i in items) + '</div>'
 
 
 def seccion(L, b, wa, cabeza, premios):
