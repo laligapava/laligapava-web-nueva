@@ -8,7 +8,9 @@ var WEB = 'https://www.laligapava.com';
 var INTERES = { equipo: 'Inscribir un equipo', jugador: 'Jugar, no tiene equipo', septiembre: 'Ligas de septiembre', otra: 'Otra consulta' };
 var CANAL = { whatsapp: 'WhatsApp', llamada: 'Llamada', correo: 'Correo' };
 var FRANJA = { manana: 'por la mañana', tarde: 'por la tarde', noche: 'a partir de las 20 h' };
-var CABECERA = ['Fecha', 'Nombre', 'Le interesa', 'Prefiere', 'Cuándo', 'Teléfono', 'Correo', 'Mensaje', 'Info enviada', 'Contestado'];
+var CABECERA = ['Estado', 'Fecha', 'Nombre', 'Teléfono', 'Prefiere', 'Cuándo', 'Le interesa', 'Equipo', 'Jugadores', 'Correo', 'Mensaje', 'Info enviada', 'Notas'];
+var ESTADOS = ['Nuevo', 'Contactado', 'Interesado', 'Plaza reservada', 'No le interesa'];
+var COLOR = { 'Nuevo': '#fde0cc', 'Contactado': '#fff2cc', 'Interesado': '#d9e8fb', 'Plaza reservada': '#d5f0dc', 'No le interesa': '#e6e6e6' };
 var RESERVA = 15; // correos del día que se guardan para los avisos a la liga (Gmail permite 100 al día)
 
 function doPost(ev) {
@@ -22,15 +24,14 @@ function doPost(ev) {
     var cache = CacheService.getScriptCache();
     if (cache.get(clave)) return responde({ ok: true, correo: !!d.correo }); // doble clic o repetido en 10 minutos
     hoja = laHoja();
-    hoja.appendRow([new Date(), t(d.nombre), INTERES[d.interes], CANAL[d.canal], FRANJA[d.franja] || '', t(d.telefono), t(d.correo), t(d.mensaje), 'No', '']);
+    hoja.appendRow(['Nuevo', new Date(), t(d.nombre), t(d.telefono), CANAL[d.canal], FRANJA[d.franja] || '', INTERES[d.interes], t(d.equipo), d.jugadores, t(d.correo), t(d.mensaje), 'No', '']);
     fila = hoja.getLastRow();
-    hoja.getRange(fila, 10).insertCheckboxes();
     cache.put(clave, '1', 600);
   } finally { lock.releaseLock(); }
   // La persona ya está apuntada: si un correo falla, no se pierde.
   try { avisa(d, hoja); } catch (x) { console.error('aviso: ' + x); }
   var enviado = false;
-  try { enviado = contesta(d); if (enviado) hoja.getRange(fila, 9).setValue('Sí'); } catch (x) { console.error('respuesta: ' + x); }
+  try { enviado = contesta(d); if (enviado) hoja.getRange(fila, 12).setValue('Sí'); } catch (x) { console.error('respuesta: ' + x); }
   return responde({ ok: true, correo: enviado });
 }
 
@@ -38,14 +39,15 @@ function doGet() { return responde({ ok: true, formulario: 'La Liga Pava' }); }
 
 function lee(p) {
   var c = function (k, n) { return String(p[k] || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n); };
-  var d = { nombre: c('nombre', 60), interes: c('interes', 20), canal: c('canal', 20), franja: c('franja', 20), telefono: c('telefono', 20), correo: c('correo', 120), mensaje: c('mensaje', 600) };
+  var d = { nombre: c('nombre', 60), interes: c('interes', 20), canal: c('canal', 20), franja: c('franja', 20), telefono: c('telefono', 20), correo: c('correo', 120), mensaje: c('mensaje', 600), equipo: c('equipo', 60), jugadores: c('jugadores', 2) };
   d.robot = !!c('web', 50);
   if (!INTERES.hasOwnProperty(d.interes) || !CANAL.hasOwnProperty(d.canal)) throw new Error('faltan datos');
   if (!FRANJA.hasOwnProperty(d.franja) || d.canal !== 'llamada') d.franja = '';
   if (!d.nombre || c('privacidad', 5) !== 'si') throw new Error('faltan datos');
-  if (d.canal === 'correo') d.telefono = '';
+  if (d.interes !== 'equipo' && d.interes !== 'septiembre') d.equipo = d.jugadores = '';
+  if (d.jugadores && !/^[1-9]\d?$/.test(d.jugadores) || d.interes === 'equipo' && !(d.equipo && d.jugadores)) throw new Error('equipo');
   var n = d.telefono.replace(/\D/g, '');
-  if (d.canal !== 'correo' && (n.length < 9 || n.length > 15)) throw new Error('teléfono');
+  if (n.length < 9 || n.length > 15) throw new Error('teléfono');
   if (d.canal === 'correo' && !d.correo) throw new Error('correo');
   if (d.correo && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-zA-Z]{2,}$/.test(d.correo)) throw new Error('correo');
   return d;
@@ -68,24 +70,45 @@ function avisa(d, hoja) {
   var n = d.telefono.replace(/\D/g, ''), b = [], f = function (k, v) { return v ? '<p style="margin:0 0 8px"><b>' + k + ':</b> ' + esc(v) + '</p>' : ''; };
   if (n.length === 9) n = '34' + n;
   var hola = 'Hola, ' + d.nombre + '. Somos La Liga Pava, nos has escrito por la web.';
-  if (d.canal === 'whatsapp') b.push(['Contestar por WhatsApp', 'https://wa.me/' + n + '?text=' + encodeURIComponent(hola)]);
+  if (d.canal !== 'llamada') b.push([d.canal === 'correo' ? 'Escribir por WhatsApp' : 'Contestar por WhatsApp', 'https://wa.me/' + n + '?text=' + encodeURIComponent(hola)]);
   if (d.canal === 'llamada') b.push(['Llamar', 'tel:+' + n]);
   b.push(['Abrir la hoja', hoja.getParent().getUrl()]);
-  var h = '<div style="font-family:Arial,sans-serif;font-size:16px;color:#131317">' + f('Nombre', d.nombre) + f('Le interesa', INTERES[d.interes]) + f('Prefiere', CANAL[d.canal] + (d.franja ? ', ' + FRANJA[d.franja] : ''))
+  var h = '<div style="font-family:Arial,sans-serif;font-size:16px;color:#131317">' + f('Nombre', d.nombre) + f('Le interesa', INTERES[d.interes]) + f('Equipo', d.equipo) + f('Jugadores', d.jugadores) + f('Prefiere', CANAL[d.canal] + (d.franja ? ', ' + FRANJA[d.franja] : ''))
     + f('Teléfono', d.telefono) + f('Correo', d.correo) + f('Mensaje', d.mensaje) + '<p style="margin-top:18px">'
     + b.map(function (x) { return '<a href="' + esc(x[1]) + '" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:999px;background:#F26B1F;color:#fff;text-decoration:none;font-weight:bold">' + x[0] + '</a>'; }).join('') + '</p></div>';
-  var o = { to: Session.getEffectiveUser().getEmail(), subject: 'Web: ' + d.nombre + ' · ' + INTERES[d.interes] + ' · ' + CANAL[d.canal], htmlBody: h, body: plano(h), name: 'Web La Liga Pava' };
+  var o = { to: Session.getEffectiveUser().getEmail(), subject: 'Web: ' + d.nombre + ' · ' + (d.equipo || INTERES[d.interes]) + ' · ' + CANAL[d.canal], htmlBody: h, body: plano(h), name: 'Web La Liga Pava' };
   if (d.correo) o.replyTo = d.correo;
   MailApp.sendEmail(o);
 }
 
 function laHoja() {
-  var h = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (!h.getLastRow()) { h.appendRow(CABECERA); h.setFrozenRows(1); h.getRange(1, 1, 1, CABECERA.length).setFontWeight('bold'); }
+  var l = SpreadsheetApp.getActiveSpreadsheet(), h = l.getSheetByName('Solicitudes');
+  if (!h) { h = l.getSheets()[0]; h.setName('Solicitudes'); }
+  if (!h.getLastRow()) { h.appendRow(CABECERA); h.setFrozenRows(1); }
   return h;
 }
-/** Se ejecuta una vez a mano: pide el permiso y prepara la hoja. */
-function preparar() { laHoja(); UrlFetchApp.fetch(WEB + '/'); console.log('Listo. Correos que quedan hoy: ' + MailApp.getRemainingDailyQuota() + ' · ' + Session.getEffectiveUser().getEmail()); }
+/** Se ejecuta una vez a mano: pide el permiso y deja lista la hoja de seguimiento. Se puede repetir sin perder nada. */
+function preparar() {
+  var h = laHoja(), l = h.getParent(), n = h.getMaxRows() - 1, c = CABECERA.length;
+  h.getRange(1, 1, 1, c).setValues([CABECERA]).setFontWeight('bold').setBackground('#131317').setFontColor('#ffffff');
+  [130, 130, 150, 120, 95, 130, 170, 160, 80, 210, 260, 95, 260].forEach(function (w, i) { h.setColumnWidth(i + 1, w); });
+  h.getRange(2, 2, n, 1).setNumberFormat('dd/mm/yyyy hh:mm'); h.getRange(2, 4, n, 1).setNumberFormat('@'); h.setFrozenColumns(3);
+  var est = h.getRange(2, 1, n, 1);
+  est.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ESTADOS, true).setAllowInvalid(false).build());
+  var reglas = [SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=($A2="Nuevo")*($B2<NOW()-1)').setBackground('#e5352b').setFontColor('#ffffff').setRanges([est]).build()];
+  ESTADOS.forEach(function (e) { reglas.push(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(e).setBackground(COLOR[e]).setRanges([est]).build()); });
+  h.setConditionalFormatRules(reglas);
+  if (!h.getFilter()) h.getRange(1, 1, n + 1, c).createFilter();
+  var r = l.getSheetByName('Resumen') || l.insertSheet('Resumen', 1); r.clear();
+  var cuenta = function (col, v) { return '=COUNTIF(Solicitudes!$' + col + '$2:$' + col + ';"' + v + '")'; }, f = [['Solicitudes', '=COUNTA(Solicitudes!$C$2:$C)'], ['Últimos 7 días', '=COUNTIF(Solicitudes!$B$2:$B;">"&(NOW()-7))'], ['Sin contestar', cuenta('A', 'Nuevo')], ['', ''], ['Por estado', '']];
+  ESTADOS.forEach(function (e) { f.push([e, cuenta('A', e)]); }); f.push(['', ''], ['Qué les interesa', '']);
+  Object.keys(INTERES).forEach(function (k) { f.push([INTERES[k], cuenta('G', INTERES[k])]); }); f.push(['', ''], ['Cómo prefieren que contestemos', '']);
+  Object.keys(CANAL).forEach(function (k) { f.push([CANAL[k], cuenta('E', CANAL[k])]); });
+  r.getRange(1, 1, f.length, 2).setValues(f); r.setColumnWidth(1, 260);
+  f.forEach(function (x, i) { if (i < 3 || (x[0] && !x[1])) r.getRange(i + 1, 1, 1, 2).setFontWeight('bold'); });
+  UrlFetchApp.fetch(WEB + '/');
+  console.log('Listo. Correos que quedan hoy: ' + MailApp.getRemainingDailyQuota() + ' · ' + Session.getEffectiveUser().getEmail());
+}
 
 function t(s) { return /^[=+\-@']/.test(s) ? "'" + s : s; } // que la hoja no lo lea como una fórmula
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }

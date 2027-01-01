@@ -354,6 +354,7 @@ document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(f
     });
     f.querySelector('[data-tel]').textContent = v('canal') === 'whatsapp' ? 'Tu WhatsApp' : 'Tu teléfono';
     f.querySelector('[data-opcional]').hidden = v('canal') === 'correo';
+    f.querySelector('[data-si-tienes]').hidden = v('interes') === 'equipo';
   }
   function falla(t, el) { err.textContent = t; err.hidden = false; if (el) { if (el.type !== 'radio') el.setAttribute('aria-invalid', 'true'); el.focus(); } return false; }
   function revisa() {
@@ -361,9 +362,12 @@ document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(f
     var el = f.elements, tel = el.telefono.value.replace(/\D/g, ''), c = v('canal'), mail = el.correo.value.trim();
     if (!v('interes')) return falla('Elige qué te interesa.', el.interes[0]);
     if (!el.nombre.value.trim()) return falla('Nos falta tu nombre.', el.nombre);
+    var nj = el.jugadores.value.trim(), eq = v('interes') === 'equipo', se = v('interes') === 'septiembre';
+    if (eq && !el.equipo.value.trim()) return falla('Nos falta el nombre del equipo. Vale uno provisional.', el.equipo);
+    if ((eq || se && nj) && !(/^\d{1,2}$/.test(nj) && +nj > 0)) return falla('Dinos cuántos jugadores sois, en número.', el.jugadores);
     if (v('interes') === 'otra' && !el.mensaje.value.trim()) return falla('Cuéntanos qué quieres saber.', el.mensaje);
     if (!c) return falla('Elige cómo prefieres que te contestemos.', el.canal[0]);
-    if (c !== 'correo' && (tel.length < 9 || tel.length > 15)) return falla('Revisa el teléfono.', el.telefono);
+    if (tel.length < 9 || tel.length > 15) return falla('Revisa el teléfono.', el.telefono);
     if (c === 'correo' && !mail || mail && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-zA-Z]{2,}$/.test(mail)) return falla('Revisa el correo.', el.correo);
     if (!el.privacidad.checked) return falla('Falta aceptar la política de privacidad.', el.privacidad);
     return true;
@@ -373,7 +377,7 @@ document.querySelectorAll('.ev-cols, .igs, .zns, .lg-pista, .mv-fila').forEach(f
   f.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (btn.disabled || !revisa()) return;
     var c = v('canal'), d = new URLSearchParams(new FormData(f));
-    if (c === 'correo') d.delete('telefono'); if (c !== 'llamada') d.delete('franja'); if (v('interes') !== 'otra') d.delete('mensaje');
+    if (v('interes') !== 'equipo' && v('interes') !== 'septiembre') { d.delete('equipo'); d.delete('jugadores'); } if (c !== 'llamada') d.delete('franja'); if (v('interes') !== 'otra') d.delete('mensaje');
     btn.disabled = true; btn.textContent = 'Enviando…';
     fetch(f.action, { method: 'POST', body: d }).then(function (r) { return r.json(); }).then(function (r) {
       if (!r.ok) throw 0;

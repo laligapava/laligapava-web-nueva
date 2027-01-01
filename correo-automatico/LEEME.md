@@ -16,3 +16,8 @@ Vacía esa dirección, la web no enseña el formulario. Para verlo sin publicar:
 - Gmail deja 100 correos al día: 2 por persona. Los últimos 15 se guardan para los avisos a la liga.
 - Cambiar `Codigo.gs` obliga a pegarlo otra vez y a publicar una versión nueva de la misma implementación (la dirección no cambia).
 - Probado el 01/01/2027 con un Gmail simulado, en móvil y ordenador. Falta la prueba real.
+
+## Estado (01/01/2027)
+Presi, 01/01/2027: «Crea lo necesario de Google para seguimiento». Hoja «Solicitudes web» y programa «Formulario web La Liga Pava» creados en laligapava@gmail.com, con este mismo `Codigo.gs`. Falta: permiso de Google (lo pulsa el presi), ejecutar `preparar`, implementar, prueba real y OK para publicar.
+La cuenta avisa de «casi sin espacio de almacenamiento»: si se llena, ni se reciben ni se envían correos.
+Hoja: pestaña Solicitudes (Estado: Nuevo, Contactado, Interesado, Plaza reservada, No le interesa; un «Nuevo» de más de un día sale en rojo) y pestaña Resumen.

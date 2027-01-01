@@ -1075,7 +1075,7 @@ def portada():
 {hechos([('Fecha', dia.capitalize() + ' de ' + resto.replace(' de 2027', '')), ('Hora', g['hora'] + ' h'), ('Lugar', g['lugar'] + ', ' + g['ciudad']), ('Dress code', 'Formal')])}
 <a class="btn" href="gala/" style="margin-top:22px">Ver la gala</a></div>
 <figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
-{formulario.seccion(L, '', WA, cabeza)}
+{formulario.seccion(L, '', WA, cabeza, eur_txt(valor_premios()[1]))}
 {faq_bloque(items)}"""
     pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
@@ -2121,7 +2121,7 @@ def cookies():
 
 
 if __name__ == '__main__':
-    escudos_ligeros(); formulario.guarda_correos(L, eur, PUB)
+    escudos_ligeros(); formulario.guarda_correos(L, eur, PUB, eur_txt(valor_premios()[1]))
     portada(); competiciones(); eventos(); precios(); sedes(); jornadas(); gala(); normativa(); preguntas(); pava_media(); nosotros(); cookies()
     if BCN:
         barcelona()
