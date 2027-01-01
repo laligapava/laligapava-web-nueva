@@ -26,7 +26,7 @@
   "prereserva": "https://laligapava.fillout.com/nuevasplazas",
   "patrocinio": "https://laligapava.fillout.com/patrocinador",
   "staff": "https://laligapava.fillout.com/staff",
-  "formulario": "",
+  "formulario": "https://script.google.com/macros/s/AKfycbxbXYFxIWLDkkrIugFXoYw-_M5Tg0E4cqObwvrzplRSq2ea9Bi6S_QiBY2SXK3b575L9g/exec",
   "_cita_formulario": "Presi, 01/01/2027: «Respecto al formulario, hazlo, e incluso antes de pedir WhatsApp, añadiría un como te gustaría que te contestemos, si llamada, WhatsApp o correo». Aquí va la dirección del Apps Script (correo-automatico/LEEME.md); vacía, la web no enseña el formulario.",
   "_cita_barra_movil": "Presi, 20/12/2026: «El botón de quiero jugar y WhatsApp se queda flotando en móvil en mitad de la web cuando bajo». Ahora van fijos al final de cada página, antes del pie."
  },
