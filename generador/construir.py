@@ -791,10 +791,22 @@ def mvp_html(b):
             'Hay que jugar los partidos de tu equipo ese mes; si son más de dos, se puede faltar a uno. El de cada split sale igual, con el 60 % de las jornadas jugadas. Con menos de una décima de diferencia, gana quien tenga más MVP de partido.</p>')
 
 
-def cabeza(eyebrow, t1, t2='', lead='', h='h2'):
+def medida_foto(f):
+    from PIL import Image
+    with Image.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public', 'assets', f)) as im:
+        return f' width="{im.width}" height="{im.height}"'
+
+
+EY_LIGA = {'futbol-7': 'Liga de fútbol 7 · Castelldefels y Sant Boi', 'futbol-7-femenino': 'Liga femenina de fútbol 7 · Sant Boi',
+           'futbol-5': 'Liga de fútbol 5 · Castelldefels'}
+
+
+def cabeza(eyebrow, t1, t2='', lead='', h='h2', junto=False):
     ey = f'<span class="eyebrow">{e(eyebrow)}</span>' if eyebrow else ''
     t2 = f' <span class="g">{e(t2)}</span>' if t2 else ''
     ld_ = f'<p class="lead">{lead}</p>' if lead else ''
+    if junto:  # el supratítulo dentro del h1: se ve igual y Google lee la búsqueda completa
+        return f'<div class="cabeza"><div><{h} class="h1-ey">{ey} {e(t1)}{t2}</{h}></div>{ld_}</div>'
     return f'<div class="cabeza"><div>{ey}<{h}>{e(t1)}{t2}</{h}></div>{ld_}</div>'
 
 
@@ -1177,7 +1189,7 @@ def competiciones():
     tarjeta_comp = lambda c: tarjeta_ctj(c, '../', f'{c["id"]}/')
     tarj = ''.join(tarjeta_comp(c) for c in L['competiciones'])
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza('Fútbol 7 y fútbol 5 · Baix Llobregat', 'Ligas.', '', 'Fútbol 7, femenino y fútbol 5. Todas con árbitros, estadísticas y producción audiovisual.', h='h1')
+              + cabeza('Fútbol 7 y fútbol 5 · Baix Llobregat', 'Ligas.', '', 'Fútbol 7, femenino y fútbol 5. Todas con árbitros, estadísticas y producción audiovisual.', h='h1', junto=True)
               + f'<div class="ctjs">{tarj}</div><h2 class="mini" style="margin:44px 0 18px">Niveles del fútbol 7</h2>{niveles_html("../")}<h2 class="mini" style="margin:44px 0 18px">Horarios por sede</h2>{horario_sedes("../")}<h2 class="mini" style="margin:44px 0 18px">Ligas y horarios</h2>'
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
               + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
@@ -1189,7 +1201,7 @@ def competiciones():
         b = '../../'
         cuarta = '¿Hay liga de fútbol 5 o de fútbol sala?' if c['id'] == 'futbol-5' else ('¿Hay liga femenina?' if 'femenino' in c['id'] else '¿Cuándo se juega?')
         items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Cuántos partidos se juegan?', '¿Cuántos jugadores puede tener un equipo?', '¿La equipación está incluida?', cuarta, '¿Cómo se reserva una plaza?')
-        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">' + cabeza(c['formato'], c['nombre'] + '.', '', c['corto'], h='h1') + '</div>' + comp_panel(c, b, enlace=False) + basico_html(c)
+        cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + f'<div class="comp-hero">' + cabeza(EY_LIGA.get(c['id'], c['formato']), c['nombre'] + '.', '', c['corto'], h='h1', junto=True) + '</div>' + comp_panel(c, b, enlace=False) + basico_html(c)
                   + f'<details style="margin-top:22px"><summary>Más sobre el {e(c["nombre"])}</summary><p>{e(c["texto"])} {e(L["precio"]["plantilla"])}</p></details></div></section>'
                   + (f'<section><div class="wrap">{cabeza("Los equipos", "Gente", "que juega cada domingo.", "Fotos de equipo de la temporada pasada en La Pava Stadium.")}{galeria("equipos", b, "fotos-mosaico", 6)}</div></section>' if c['id'] == 'futbol-7' else '')
                   + (f'<section><div class="wrap">{cabeza("A tu medida", "Elige tu nivel.", "Juega contra equipos como el tuyo.", "Superliga en La Pava Stadium, Liga Oro en el Constantí Miranda.")}{niveles_html(b)}</div></section>' if c['id'] == 'futbol-7' else '')
@@ -1279,7 +1291,7 @@ def precios():
             f'<td><b class="vs-tot gris">0<small>/{len(C["filas"])}</small></b></td></tr></tfoot></table>' + (f'<button type="button" class="btn sec vs-ver" aria-expanded="false" data-mas="Ver las {len(C["filas"])} mejoras" data-menos="Ver menos">Ver las {len(C["filas"])} mejoras</button>' if nv < len(C['filas']) else '') + '</div>')
     items = faq_de('¿Cuánto cuesta inscribir a un equipo?', '¿Qué es un split y en qué se diferencia de la temporada?', '¿Cuántos partidos se juegan?', '¿La equipación está incluida?', '¿Cuántos jugadores puede tener un equipo?', '¿Cómo se reserva una plaza?')
     cuerpo = (f'<section style="padding-top:10px"><div class="wrap">'
-              + cabeza('Temporada 2026/27', 'Precios.', '', f'Por equipo, no por jugador. IVA incluido. Dos splits por temporada: paga la temporada completa de una vez y ahórrate {eur(TURNO["manana"]["ahorro_temporada"])}.', h='h1')
+              + cabeza('Liga de fútbol 7 y fútbol 5 · 2026/27', 'Precios.', '', f'Por equipo, no por jugador. IVA incluido. Dos splits por temporada: paga la temporada completa de una vez y ahórrate {eur(TURNO["manana"]["ahorro_temporada"])}.', h='h1', junto=True)
               + f'<div data-precios>{interruptor}{leyenda(sedes=False)}<div class="pts">{tarjetas}</div></div>'
               + f'<p class="nota">Fútbol 7 femenino: mismo precio que el fútbol 7. {e(L["precio"]["equipacion"])}</p>{ejemplo}</div></section>'
               + f'<section><div class="wrap">{cabeza("F7 o F5", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
@@ -1569,7 +1581,7 @@ def horario_sedes(b):
 
 def sedes():
     tarj = ''.join(tarjeta_sede(s, f'{s["id"]}/', '../' + s['foto'], 'Ligas y cómo llegar') for s in L['sedes'])
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Campos de fútbol 7 · Castelldefels y Sant Boi', 'Sedes.', '', '2 sedes y 3 campos, siempre en césped artificial.', h='h1')
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza('Campos de fútbol 7 · Castelldefels y Sant Boi', 'Sedes.', '', '2 sedes y 3 campos, siempre en césped artificial.', h='h1', junto=True)
               + mapa_sedes('../') + f'<div class="tarjetas" style="margin-top:14px">{tarj}</div>'
               + f'<h2 class="mini" style="margin:44px 0 18px">Horarios por sede</h2>{horario_sedes("../")}'
               + ('<div class="medios"><a class="btn sec" href="../liga-futbol-7-barcelona/">¿Venís de Barcelona?</a>' + (f'<a class="btn sec" href="../{RUTA_ZONA}">¿De Viladecans, El Prat o Cornellà?</a>' if ZONA else '') + '</div>' if BCN else '') + '</div></section>')
@@ -1584,7 +1596,7 @@ def sedes():
         otras = ''.join(tarjeta_sede(o, f'{b}sedes/{o["id"]}/', b + o['foto'], 'Ver la sede') for o in L['sedes'] if o['id'] != s['id'])
         eqs = equipos_sede(s, b)
         cuerpo = (f'<section style="padding-top:10px"><div class="wrap"><div class="sede-hero">'
-                  f'<div><span class="eyebrow">{e(s["ciudad"])} · {campos}</span><h1>{e(s["nombre"])}<span class="g">.</span></h1>'
+                  f'<div><h1 class="h1-ey"><span class="eyebrow">Liga de fútbol 7 en {e(s["ciudad"].replace(" de Llobregat", ""))} · {campos}</span> {e(s["nombre"])}<span class="g">.</span></h1>'
                   f'<p class="lead">{e(s["texto"])}</p><div class="acciones"><a class="btn" href="{L["contacto"]["prereserva"]}">Reservar plaza aquí</a>'
                   f'<a class="btn sec" href="{s["mapa"]}" rel="noopener">Cómo llegar</a></div></div>'
                   f'<img src="{b}{s["foto"]}" alt="{e(s["nombre"])}, {e(s["ciudad"])}" width="1100" height="619"></div>'
@@ -1768,7 +1780,7 @@ def jornadas():
               + cabeza('Resultados y clasificación · ' + L['temporada_actual']['nombre'], 'Jornadas.', '', 'Resultados, fotos y vídeos. Datos de Klasifica, actualizados después de cada jornada.', h='h1')
               + tabs('jor', [('Jornadas', '<div class="tarjetas">' + lista + '</div>'), ('Clasificación', clas), ('Premios', carrera('../')), ('MVP', mvp_html('../')), ('Balón de Oro', balon_html())]) + '</div></section>')
     pagina('jornadas/', f"Jornadas, resultados y clasificación · {L['temporada_actual']['nombre']} · La Liga Pava",
-           'Resultados de cada jornada, clasificación de la Superliga Domingo Mañana, Superliga Domingo Tarde y Liga Oro Domingo Tarde, goleadores, fotos y vídeos de La Liga Pava.',
+           'Resultados de cada jornada, clasificación de la Superliga y la Liga Oro, goleadores, fotos y vídeos de La Liga Pava.',
            cuerpo, activo='jornadas/', migas=[('Jornadas', 'jornadas/')])
     for i, j in enumerate(J):
         ruta = f'jornadas/t{j["temporada"]}-jornada-{j["jornada"]}/'
@@ -1861,7 +1873,7 @@ def pava_media():
     """Presi, 19/12/2026: la página de la productora con el diseño nuevo (fuente: laligapava.com/pava-media.html) + EPA."""
     pm = L['pava_media']
     srv = iconos([(i, t, d) for t, d, i in pm['servicios']])
-    trab = ''.join(f'<article class="pm-trab reveal">' + (f'<img class="pm-broche" src="../assets/pava-media/broches/{x["broche"]}" alt="Logo de {e(x["nombre"])}" width="56" height="56" loading="lazy">' if x.get('broche') else '') + f'<img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}" loading="lazy" style="object-position:50% {PM_POS.get(x['foto'], 50)}%">'
+    trab = ''.join(f'<article class="pm-trab reveal">' + (f'<img class="pm-broche" src="../assets/pava-media/broches/{x["broche"]}" alt="Logo de {e(x["nombre"])}" width="56" height="56" loading="lazy">' if x.get('broche') else '') + f'<img src="../assets/pava-media/{x["foto"]}" alt="{e(x["nombre"])}"{medida_foto("pava-media/" + x["foto"])} loading="lazy" style="object-position:50% {PM_POS.get(x['foto'], 50)}%">'
                    f'<div><span class="k">{e(x["deporte"])}</span><h3>{e(x["nombre"])}</h3><small class="pm-tipo">{e(x["tipo"])}</small><p>{e(x["texto"])}</p>'
                    + (f'<a class="btn sec" href="{x["url"]}" rel="noopener">Ver el trabajo</a>' if x.get('url') else '') + '</div></article>' for x in pm['trabajos'])
     proc = '<ol class="pm-proc">' + ''.join(f'<li class="reveal"><b>{i + 1:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(pm['proceso'])) + '</ol>'

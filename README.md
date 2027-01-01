@@ -25,3 +25,10 @@ Presi, 25/12/2026: «la web la puedes cambiar ya a la oficial de github pero gua
 
 ## Página para equipos de Barcelona (publicada el 25/12/2026)
 Aprobada por el presi el 25/12/2026 (citas en `pagina_barcelona` de `datos/liga.json`). Para quitarla: `publicada` a `false` y borrar `public/liga-futbol-7-barcelona/`. `LIGA_BORRADOR=1` construye en `../borrador-web/` las páginas sin aprobar.
+
+## Auditoría SEO 02/01/2027
+Presi: «Instala las de seo y úsalo para la web pues y de paso audita lo que haya». Skills `seo-audit` y `ai-seo` (coreyhaines31/marketingskills, MIT) instaladas en `~/.claude/skills`.
+- Base Search Console 25–30/12: 31 clics, 789 impresiones, posición 12,3; 57 indexadas, 8 no. «futbol 7 sant boi» 14,9; «f7 sant boi» 24,0; «futbol 7 barcelona» 48,6.
+- Google 02/01: «liga futbol 7 castelldefels» 1.º; «baix llobregat» 1.º; «sant boi» 2.º (1.º la web del estadio, con su propia liga); «femenina barcelona» 2.º; «barcelona» no sale en la primera página.
+- Preparado: supratítulo con la búsqueda dentro del h1 (ligas, sedes, precios), descripción de Jornadas sin cortar, medidas en las fotos de Pava Media. Copias `*.antes-seo0201.*`.
+- Pendiente del presi: enlaces desde la web del Constantí Miranda, Sports La Pava, Klasifica y Wayposs.
