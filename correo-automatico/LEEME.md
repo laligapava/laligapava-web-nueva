@@ -15,10 +15,10 @@ Vacía esa dirección, la web no enseña el formulario. Para verlo sin publicar:
 - La persona se apunta en la hoja antes de mandar nada: si falla un correo, no se pierde.
 - Gmail deja 100 correos al día: 2 por persona. Los últimos 15 se guardan para los avisos a la liga.
 - Cambiar `Codigo.gs` obliga a pegarlo otra vez y a publicar una versión nueva de la misma implementación (la dirección no cambia).
-- Probado el 01/01/2027 con un Gmail simulado, en móvil y ordenador. Falta la prueba real.
+- Probado el 01/01/2027 con un Gmail simulado, en móvil y ordenador.
 
 ## Estado (01/01/2027)
 Presi, 01/01/2027: «Crea lo necesario de Google para seguimiento». Hoja «Solicitudes web» y programa «Formulario web La Liga Pava» creados en laligapava@gmail.com, con este mismo `Codigo.gs`. Permiso dado con autorización del presi («Haz tu esa configuración de Google si puedes, te doy permiso»), `preparar` ejecutado e implementado. Dirección: https://script.google.com/macros/s/AKfycbxbXYFxIWLDkkrIugFXoYw-_M5Tg0E4cqObwvrzplRSq2ea9Bi6S_QiBY2SXK3b575L9g/exec
-Prueba real del 01/01/2027: se apunta en la hoja y avisa a la liga. La respuesta automática lee `correos.json` de la web y solo se puede probar al publicar. Falta: OK para publicar, poner la dirección en `liga.json contacto.formulario`, probar la respuesta y borrar la fila PRUEBA.
+Prueba real del 01/01/2027: se apunta en la hoja y avisa a la liga. Presi, 01/01/2027: «Publica». Publicado ese día; enviado desde la web real: fila con «Info enviada: Sí». Filas de prueba borradas.
 La cuenta avisa de «casi sin espacio de almacenamiento»: si se llena, ni se reciben ni se envían correos.
 Hoja: pestaña Solicitudes (Estado: Nuevo, Contactado, Interesado, Plaza reservada, No le interesa; un «Nuevo» de más de un día sale en rojo) y pestaña Resumen.
