@@ -32,3 +32,6 @@ Presi: «Instala las de seo y úsalo para la web pues y de paso audita lo que ha
 - Google 02/01: «liga futbol 7 castelldefels» 1.º; «baix llobregat» 1.º; «sant boi» 2.º (1.º la web del estadio, con su propia liga); «femenina barcelona» 2.º; «barcelona» no sale en la primera página.
 - PUBLICADO 02/01/2027 (presi: «Publica los arreglos»): supratítulo con la búsqueda dentro del h1 (ligas, sedes, precios), descripción de Jornadas sin cortar, medidas en las fotos de Pava Media. Copias `*.antes-seo0201.*`.
 - Pendiente del presi: enlaces desde la web del Constantí Miranda, Sports La Pava, Klasifica y Wayposs.
+
+## Nota de Google automática (02/01/2027)
+Presi: «La valoración de Google no se actualiza en la web? Podría ser automáticamente». La tarea diaria `google-fotos-pava` (21:30, Chrome del presi) lee nota y total y lanza `generador/resenas_web.py NOTA TOTAL`, que publica solo si cambia y solo esa insignia. El resto de la web sigue con el botón de Telegram.

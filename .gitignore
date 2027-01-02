@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# copias de trabajo: si salen como «cambios», el bot no puede publicar (02/01/2027)
+*.antes-*
+/bot/
