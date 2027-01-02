@@ -96,8 +96,8 @@ def ld(obj):
 ORG = {'@context': 'https://schema.org', '@type': 'SportsOrganization', '@id': URL + '/#liga', 'name': L['nombre'], 'url': URL + '/',
        'logo': URL + '/assets/logo-halcon.png', 'sport': 'Fútbol 7', 'foundingDate': str(L['fundacion']),
        'founder': {'@type': 'Person', 'name': L['fundador']}, 'slogan': L['lema'],
-       'description': f"{L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
-       'knowsAbout': ['Fútbol 7', 'Fútbol 7 femenino', 'Fútbol 5', 'Fútbol amateur', 'Retransmisión deportiva en directo', 'Streaming narrado', 'Multicampo'],
+       'description': f"{L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 del Baix Llobregat desde {L['fundacion']}, con sedes en Castelldefels y Sant Boi de Llobregat.",
+       'knowsAbout': ['Fútbol 7', 'Fútbol 7 femenino', 'Fútbol 5', 'Retransmisión deportiva en directo', 'Streaming narrado', 'Multicampo'],
        'sameAs': [v for k, v in L['redes'].items() if isinstance(v, str) and v.startswith('http')],
        'areaServed': ['Castelldefels', 'Sant Boi de Llobregat', 'Gavà', 'Viladecans', 'El Prat de Llobregat', 'Cornellà de Llobregat', "Hospitalet de Llobregat", 'Baix Llobregat', 'Barcelona'],
        'email': L['contacto']['email'], 'telephone': L['contacto']['whatsapp'],
@@ -167,7 +167,7 @@ TITULO_CORTO = {  # SEO 20/12/2026: títulos de ≤ 65 caracteres con la búsque
     'pava-media/': 'Pava Media · productora audiovisual deportiva en Barcelona',
     'nosotros/': 'Sobre nosotros y contacto · La Liga Pava',
 }
-DESC_PORTADA = ('La única liga de fútbol 7 amateur en directo: partidos narrados en streaming en Castelldefels y Sant Boi. '
+DESC_PORTADA = ('La única liga de fútbol 7 en directo: partidos narrados en streaming en Castelldefels y Sant Boi. '
                 'Superliga y Liga Oro. Plazas para enero de 2027.')
 
 # Lo que se lee en Google (presi, 29/12/2026: «Me gustaría saber si la pava de Castelldefels también está posicionando y como mejorar los clics»)
@@ -308,7 +308,7 @@ def pagina(ruta, titulo, descripcion, cuerpo, schema=(), activo=None, migas=None
 <main>{('<div class="wrap pagina-cab">' + mig + '</div>') if mig else ''}{cuerpo}</main>
 <div class="barra wrap"><a class="btn" href="{L['contacto']['prereserva']}">Quiero jugar</a><a class="btn sec" href="{WA}">WhatsApp</a></div>
 <footer class="pie" data-nosnippet><div class="wrap cols">
-<div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 amateur en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
+<div><h3>La Liga Pava</h3><p>Liga de fútbol 7 y fútbol 5 en directo, en Castelldefels y Sant Boi de Llobregat desde {L['fundacion']}.</p>
 <p><a href="{WA}">WhatsApp {L['contacto']['whatsapp_texto']}</a><br><a href="mailto:{L['contacto']['email']}">{L['contacto']['email']}</a></p></div>
 <div><h3>Únete</h3><ul><li><a href="{L['contacto']['prereserva']}">Reservar plaza</a></li><li><a href="{L['contacto']['patrocinio']}">Patrocinar</a></li><li><a href="{L['contacto']['staff']}">Unirme al staff</a></li></ul></div>
 <div><h3>Info útil</h3><ul><li><a href="{b}normativa/">Normativa</a></li>{f'<li><a href="{b}liga-futbol-7-barcelona/">Equipos de Barcelona</a></li>' if BCN else ''}{f'<li><a href="{b}{RUTA_ZONA}">Viladecans, El Prat y Cornellà</a></li>' if ZONA else ''}<li><a href="{L['redes']['klasifica']}">Estadísticas en Klasifica</a></li><li><a href="{b}privacidad-cookies/">Privacidad y cookies</a></li></ul></div>
@@ -396,7 +396,7 @@ def faq_items():
     c = {x['id']: x for x in L['competiciones']}
     return [
         ('¿Qué hace diferente a La Liga Pava?', f"Es la única liga de fútbol 7 en directo: todos los partidos se narran en streaming y se emiten varios campos a la vez (multicampo), en La Pava Stadium y en el Constantí Miranda, por Twitch (twitch.tv/laligapava y twitch.tv/laligapava2), con la repetición en YouTube y las estadísticas al momento en Klasifica."),
-        ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Esta temporada compiten {len(EQ['equipos']) or T['equipos']} equipos."),
+        ('¿Qué es La Liga Pava?', f"Una liga de fútbol 7 y fútbol 5 del Baix Llobregat que existe desde {L['fundacion']}. Se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), con árbitros federados, estadísticas en Klasifica y todos los partidos narrados en directo. Esta temporada compiten {len(EQ['equipos']) or T['equipos']} equipos."),
         ('¿Cuánto cuesta inscribir a un equipo?', f"{PRECIO_TXT} {L['precio']['iva']}. {L['precio']['plantilla']}"),
         ('¿Cuántos partidos se juegan?', f"Como mínimo, garantizados: {TURNO['manana']['partidos_temporada']} partidos por temporada en fútbol 7 de mañana y en fútbol 5 ({TURNO['manana']['partidos_split']} por split) y {TURNO['tarde']['partidos_temporada']} en fútbol 7 de tarde ({TURNO['tarde']['partidos_split']} por split)."),
         ('¿La equipación está incluida?', L['precio']['equipacion']),
@@ -410,14 +410,14 @@ def faq_items():
         ('¿Se anulan o aplazan partidos?', 'No. El calendario es anual y se hace al empezar la liga con las preferencias horarias de cada equipo: se juegan 3 jornadas al mes y se descansa 1 (3 sábados o 3 domingos, según tu liga; en fútbol 5, 3 martes o 3 miércoles), evitando festivos locales y fechas comprometidas. Un partido solo se suspende por causa mayor, como el mal tiempo, y entonces se recupera en una jornada de descanso.'),
         ('¿Dónde se juega?', 'En La Pava Stadium (Castelldefels, 1 campo) y en el Estadi Municipal Constantí Miranda (Sant Boi de Llobregat, 2 campos), los dos de césped artificial. El fútbol 5 se juega en La Pava Stadium.'),
         ('¿Qué incluye el fútbol 5?', 'Lo mismo que el fútbol 7 (árbitros, narración, fotos, estadísticas, pack de bienvenida, material, agua, sorteos y premios) salvo la F7 World Cup, que es solo para fútbol 7. Hasta 12 fichas por equipo.'),
-        ('¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?', "La Liga Pava se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), en el Baix Llobregat, al lado de Barcelona: juegan equipos de Castelldefels, Gavà, Viladecans, Sant Boi, El Prat, Cornellà, Hospitalet y Barcelona. Es fútbol 7 amateur con árbitros federados y todos los partidos narrados en directo."),
+        ('¿Dónde hay una liga de fútbol 7 en el Baix Llobregat o cerca de Barcelona?', "La Liga Pava se juega en La Pava Stadium (Castelldefels) y en el Constantí Miranda (Sant Boi de Llobregat), en el Baix Llobregat, al lado de Barcelona: juegan equipos de Castelldefels, Gavà, Viladecans, Sant Boi, El Prat, Cornellà, Hospitalet y Barcelona. Es fútbol 7 con árbitros federados y todos los partidos narrados en directo."),
         ('¿Hay liga de fútbol 5 o de fútbol sala?', f"Hay liga de fútbol 5 (5 por equipo) en La Pava Stadium (Castelldefels), martes o miércoles de 19 a 23 h, {c['futbol-5']['inicio'].lower()}. Partidos de 2 × 25 min, hasta 12 fichas y {eur(TURNO['f5']['split'])} por split. No es fútbol sala de pabellón: se juega en campo de césped artificial, con árbitros, estadísticas y narración en directo como en el fútbol 7."),
         ('¿Hay liga femenina?', f"Sí: el Fútbol 7 Femenino se juega en un campo propio del Constantí Miranda los sábados y los domingos, de 12 a 16 h y de 16 a 21 h, de {c['futbol-7-femenino']['inicio'].lower()}. Cada día hay {c['futbol-7-femenino']['ligas'][0]['plazas']} plazas de mañana y {c['futbol-7-femenino']['ligas'][1]['plazas']} de tarde."),
         # Preguntas nuevas (presi, 20/12/2026: «optimiza de nuevo seo … priorizando en buscadores de IA»), con datos del 20/12/2026.
         ('¿Qué nivel tiene cada liga?', 'El fútbol 7 tiene dos niveles. La Superliga es el nivel alto y competitivo, en La Pava Stadium (Castelldefels). La Liga Oro es el nivel intermedio, en el Constantí Miranda (Sant Boi de Llobregat). Entre un split y otro se reajusta el nivel para que cada equipo juegue contra rivales como el suyo.'),
         ('¿Qué ligas hay ahora mismo?', 'En la Temporada 5 (2026/27) se juegan la Superliga Domingo Mañana, la Superliga Domingo Tarde y la Liga Oro Domingo Tarde, y en enero de 2027 abre la Liga Oro Domingo Mañana. Desde septiembre de 2027 se suman las ligas de sábado (Superliga y Liga Oro, mañana y tarde), el Fútbol 7 Femenino (sábado o domingo) y el fútbol 5 (martes o miércoles).'),
         ('¿Hay plazas libres para enero de 2027?', f"Sí, en el Constantí Miranda (Sant Boi): la nueva Liga Oro Domingo Mañana, de 12 a 16 h, con precio exclusivo de apertura de {eur(L['precios']['abiertas']['plazas'][0]['precio'])} ({L['precios']['abiertas']['plazas'][0]['estado'].lower().replace(' (', ', ').rstrip(')')}), y la última plaza de la Liga Oro Domingo Tarde, de 16 a 21 h, por {eur(L['precios']['abiertas']['plazas'][1]['precio'])}. La Pava Stadium está completo los domingos. La liga vuelve el 10 de enero de 2027."),
-        ('¿Qué reglas tiene el fútbol 7 de La Liga Pava?', 'Es fútbol 7 amateur: no hay fuera de juego, la cesión al portero se penaliza y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.'),
+        ('¿Qué reglas tiene el fútbol 7 de La Liga Pava?', 'No hay fuera de juego, la cesión al portero se penaliza y se juegan 2 partes de 25 minutos a tiempo corrido, sin parar el reloj en los fueras. Hacen falta mínimo 5 jugadores para empezar. El fútbol 5 usa las mismas reglas, adaptadas. El reglamento completo está en la página de normativa.'),
         ('¿Me puede ver un ojeador de la Selección Catalana?', 'Sí. Un ojeador de la Selección Catalana de Fútbol 7 sigue el fútbol 7 masculino y el femenino de La Liga Pava: los mejores jugadores y jugadoras pueden ser convocados para el Mundial de fútbol 7 (F7 World Cup de Barcelona, del 27 al 29 de agosto).'),
         ('¿Qué gana el campeón de la Superliga?', f'La inscripción de su equipo en el Nacional de fútbol 7 de Toledo, del 18 al 20 de junio de 2027, valorada en {valor_txt("Campeón de la Superliga")}. El viaje y la estancia van aparte. Como hay dos Superligas (mañana y tarde), sus campeones se juegan la plaza en un playoff: quien lo pierde es el subcampeón y gana un 50 % de descuento en el primer split de la próxima temporada. Si el ganador no puede ir, la plaza pasa al subcampeón o a los segundos clasificados. El campeón se lleva también una bandera personalizada con su equipo.'),
         ('¿Qué es Pava Media?', 'La productora audiovisual de La Liga Pava: retransmisiones en directo con narración, streaming multicampo, fotografía y vídeo deportivo. Además de la liga, ha producido el Partido de las Estrellas en Can Vinader (2025 y 2026), la F7 International Cup, la CIKUP (Castelldefels International Kup), el FIBA U13-U14, The Golden Boxing Fighters y el Torneig Torro Torro de la EPA.'),
@@ -432,7 +432,7 @@ def faq_items():
 # separadores si precisas indexados por *». Tarjeta con icono, línea de resumen y respuesta en puntos, una idea por punto.
 FAQ_FICHA = {  # pregunta → (icono, resumen)
     '¿Qué hace diferente a La Liga Pava?': ('mic', 'Todos los partidos, narrados en directo.'),
-    '¿Qué es La Liga Pava?': ('balon', 'Fútbol 7 y fútbol 5 amateur del Baix Llobregat.'),
+    '¿Qué es La Liga Pava?': ('balon', 'Fútbol 7 y fútbol 5 del Baix Llobregat.'),
     '¿Cuánto cuesta inscribir a un equipo?': ('ticket', 'Precio por equipo, no por jugador.'),
     '¿Cuántos partidos se juegan?': ('calendario', 'El mínimo garantizado de cada liga.'),
     '¿La equipación está incluida?': ('camiseta', 'Proveedor oficial con descuento.'),
@@ -1089,7 +1089,7 @@ def portada():
 <figure class="gala-lugar"><img src="{g.get('foto_interior', g['foto'])}" alt="{e(g['lugar_largo'])}, {e(g['ciudad'])}, donde se celebra la Gala Pava" width="1400" height="933" loading="lazy"><span class="chip oro">Premios valorados en más de {eur_txt(valor_premios()[1])}</span><figcaption>{ico('pin')} {e(g['lugar_largo'])}</figcaption></figure></div></div></section>
 {formulario.seccion(L, '', WA, cabeza, eur_txt(valor_premios()[1]))}
 {faq_bloque(items)}"""
-    pagina('', 'La Liga Pava · Liga de fútbol 7 amateur en directo · Castelldefels, Sant Boi y Barcelona',
+    pagina('', 'La Liga Pava · Liga de fútbol 7 en directo · Castelldefels, Sant Boi y Barcelona',
            f"La única liga de fútbol 7 en directo: todos los partidos narrados en streaming y varios campos a la vez. Baix Llobregat desde {L['fundacion']}, desde {eur(TURNO['manana']['temporada'])} la temporada por equipo.",
            cuerpo, [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'La Liga Pava', 'url': URL + '/', 'inLanguage': 'es-ES'},
                     {'@context': 'https://schema.org', '@type': 'WebPage', '@id': URL + '/#pagina', 'url': URL + '/', 'name': 'La Liga Pava', 'inLanguage': 'es-ES', 'about': {'@id': URL + '/#liga'},
@@ -1194,7 +1194,7 @@ def competiciones():
               + tabs('comp', [(c['nombre'], comp_panel(c, '../')) for c in L['competiciones']]) + '</div></section>'
               + f'<section><div class="wrap">{cabeza("Compara", "Dos formatos.", "", "Fútbol 7 masculino y femenino juegan con las mismas condiciones; el fútbol 5 cambia.")}{compara("../")}</div></section>'
               + f'<section class="claro"><div class="wrap">{cabeza("En todas las ligas", "Qué incluye.", "", e(L["precio"]["equipacion"]))}{incluye()}</div></section>')
-    pagina('ligas/', 'Ligas de fútbol 7, femenino y fútbol 5 amateur en el Baix Llobregat · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
+    pagina('ligas/', 'Ligas de fútbol 7, femenino y fútbol 5 en el Baix Llobregat · La Liga Pava', 'Fútbol 7 masculino, Fútbol 7 Femenino y Fútbol 5 en Castelldefels y Sant Boi: ligas, horarios, sedes y precios.',
            cuerpo, activo='ligas/', migas=[('Ligas', 'ligas/')])
     for c in L['competiciones']:
         ruta = f'ligas/{c["id"]}/'
@@ -1653,7 +1653,7 @@ def barcelona():
               + faq_bloque(items, b))
     ruta = 'liga-futbol-7-barcelona/'
     pagina(ruta, 'Liga de fútbol 7 Barcelona: campos a 20 minutos · La Liga Pava', D['descripcion'], cuerpo,
-           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos de Barcelona', 'serviceType': 'Liga de fútbol 7',
+           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 para equipos de Barcelona', 'serviceType': 'Liga de fútbol 7',
                                 'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + ruta, 'areaServed': [{'@type': 'City', 'name': 'Barcelona'}, {'@type': 'AdministrativeArea', 'name': 'Baix Llobregat'}]}],
            activo='sedes/', migas=[('Sedes', 'sedes/'), ('Desde Barcelona', ruta)])
 
@@ -1678,7 +1678,7 @@ def zona():
               f'<section><div class="wrap">{cabeza("Ahora mismo", "Plazas", "para enero.", e(L["precios"]["abiertas"]["completo"]))}<div class="tarjetas">{plazas_abiertas()}</div></div></section>'
               + faq_bloque(items, b))
     pagina(RUTA_ZONA, 'Liga de fútbol 7: Viladecans, El Prat, Cornellà y Hospitalet', D['descripcion'], cuerpo,
-           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 amateur para equipos del Baix Llobregat', 'serviceType': 'Liga de fútbol 7',
+           [faq_schema(items), {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Liga de fútbol 7 para equipos del Baix Llobregat', 'serviceType': 'Liga de fútbol 7',
                                 'provider': {'@id': URL + '/#liga'}, 'url': URL + '/' + RUTA_ZONA, 'areaServed': [{'@type': 'City', 'name': m[0]} for m in D['municipios']]}],
            activo='sedes/', migas=[('Sedes', 'sedes/'), ('Viladecans, El Prat y Cornellà', RUTA_ZONA)])
 
@@ -1904,7 +1904,7 @@ def nosotros():
     marcas = ''.join((f'<a href="{u}" rel="noopener" title="{e(a)}">' if u else f'<span title="{e(a)}">') + f'<img src="../assets/marcas/{f}" alt="{e(a)}" loading="lazy"{medida_img(os.path.join(PUB, 'assets', 'marcas', f))}>' + ('</a>' if u else '</span>')
                      for a, f, u in n['marcas'])
     c = L['contacto']
-    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f'Desde {L["fundacion"]}', 'Nosotros.', '', f'{e(L["propuesta"]["corta"])} La organiza un equipo pequeño que vive el fútbol amateur del Baix Llobregat, con su propia productora, Pava Media.', h='h1')
+    cuerpo = (f'<section style="padding-top:10px"><div class="wrap">' + cabeza(f'Desde {L["fundacion"]}', 'Nosotros.', '', f'{e(L["propuesta"]["corta"])} La organiza un equipo pequeño que vive el fútbol del Baix Llobregat, con su propia productora, Pava Media.', h='h1')
               + f'<div class="equipo-staff">{staff}</div>'
               + f'<div class="medios" style="margin-top:20px"><a class="btn sec" href="{c["staff"]}" rel="noopener">Unirme al staff</a></div></div></section>'
               + (f'<section class="claro"><div class="wrap">{cabeza("Lo que nos mueve", "Misión, visión", "y valores.")}<div class="mvv">'
@@ -2038,7 +2038,7 @@ def extras():
     ult = J[-1] if J else None
     llms = f"""# La Liga Pava
 
-> {L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 amateur del Baix Llobregat (Barcelona) desde {L['fundacion']}. Sedes: La Pava Stadium (Castelldefels, 1 campo) y Constantí Miranda (Sant Boi de Llobregat, 2 campos). {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos desde {L['fundacion']}; en la {L['temporada_actual']['nombre']} compiten {len(EQ['equipos']) or T['equipos']} equipos.
+> {L['propuesta']['frase']} Liga de fútbol 7 y fútbol 5 del Baix Llobregat (Barcelona) desde {L['fundacion']}. Sedes: La Pava Stadium (Castelldefels, 1 campo) y Constantí Miranda (Sant Boi de Llobregat, 2 campos). {L['acumulado']['jugadores']} jugadores y {L['acumulado']['equipos']} equipos desde {L['fundacion']}; en la {L['temporada_actual']['nombre']} compiten {len(EQ['equipos']) or T['equipos']} equipos.
 
 Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasifica: {L['redes']['klasifica']}).
 
@@ -2084,7 +2084,7 @@ Actualizado el {HOY_TXT}. Fuente oficial: {URL}/ (datos de competición de Klasi
 - [Nosotros y contacto]({URL}/nosotros/): misión, visión y valores; {'; '.join(a + ' (' + b2 + ')' for a, b2, _ in L['nosotros']['staff'])}. Marcas que confían: {', '.join(m[0] if isinstance(m, list) else m.get('nombre', '') for m in L['nosotros']['marcas'])}.
 
 ## Búsquedas a las que responde
-liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol amateur · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.
+liga de fútbol 7 en Castelldefels · liga de fútbol 7 en Sant Boi de Llobregat · liga de fútbol 7 en el Baix Llobregat · liga de fútbol 7 en Barcelona · liga de fútbol 7 femenino en Barcelona · liga de fútbol 5 entre semana · alternativa al fútbol sala · apuntar un equipo a una liga de fútbol 7 · liga de fútbol 7 con streaming y narración en directo · productora audiovisual deportiva en el Baix Llobregat.
 """
     open(os.path.join(PUB, 'llms.txt'), 'w', encoding='utf-8').write(llms.replace('## Páginas', f'## Páginas\n- [Todo el contenido en texto (llms-full.txt)]({URL}/llms-full.txt)', 1))
     # Versión completa para buscadores de IA: todas las preguntas y la normativa por apartados, en texto plano.
