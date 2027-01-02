@@ -1393,7 +1393,7 @@ def eventos():
     premio_linea = lambda items: '<div class="hechos copa-premios">' + ''.join(f'<div><small>{ico("trofeo")} {k}</small><b>{e(v)}</b></div>' for k, v in items) + '</div>'
     filas = [('Qué es', 'La liga regular: un partido a la semana', 'El torneo del KO, en dos categorías: Oro y Plata', 'El mundial de fútbol 7 en Barcelona, con clubes y selecciones'),
              ('Cuándo', 'De septiembre a marzo, en 2 splits', L['eventos']['copa_cuando'], L['eventos']['mundial_cuando'] + ', en Barcelona'),
-             ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana Amateur F7'),
+             ('Quién juega', f'Los {len(EQ["equipos"]) or T["equipos"]} equipos en competición', 'Los equipos de fútbol 7 de la liga', 'El campeón de la Copa Oro y la Selección Catalana de Fútbol 7'),
              ('Formato', 'Todos contra todos · 3 puntos por victoria', 'Eliminatorias con faltas acumuladas y shootout', 'Torneo internacional, retransmitido por La Pava Media'),
              ('Premio', f'Superliga: el Nacional F7 ({valor_txt("Campeón de la Superliga")}) y 50 % al subcampeón · Liga Oro: 10 % y ascenso', f'Copa Oro: el Mundial ({valor_txt("Campeón de la Copa Oro")}) · Copa Plata: equipación ({valor_txt("Campeón de la Copa Plata")})', 'Trofeo, medallas y el próximo mundial: inscripción, viaje y estancia'),
              ('Inscripción', f'Por equipo, desde {eur(TURNO["f5"]["split"])} el split', 'Incluida en la liga', 'Por invitación, en representación de La Liga Pava')]
@@ -1426,7 +1426,7 @@ def eventos():
             f'{galeria("copa", b, pc=2.4)}</article>')
     mundial = (f'<article class="ev reveal" id="f7-world-cup"><div class="ev-txt"><div class="ev-cab"><img class="ev-escudo" src="{b}assets/logos/f7-cup.jpg" alt="Logo F7 Cup Internacional" width="100" height="100" loading="lazy">'
                f'<div><span class="k">27 – 29 agosto 2027</span><h2>F7 World <span class="nar">Cup</span></h2></div></div>'
-               f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana Amateur F7, con jugadores observados en la propia liga.</p>'
+               f'<p class="lead">El mundial de fútbol 7 de Barcelona: clubes y selecciones de todo el mundo. La Liga Pava lleva a su campeón de la Copa Oro y a la Selección Catalana de Fútbol 7, con jugadores observados en la propia liga.</p>'
                + hechos([('Cuándo', '27 – 29 agosto'), ('Dónde', 'Barcelona'), ('Quién va', 'Campeón Copa Oro'), ('Valor', valor_txt('Campeón de la Copa Oro').capitalize())])
                + premio_linea([('Campeón del mundial', 'Inscripción gratis'), ('Todo incluido', 'Viaje y estancia')])
                + f'<p class="nota">{e(pv["Campeón de la Copa Oro"][2])} Solo para fútbol 7.</p>'
